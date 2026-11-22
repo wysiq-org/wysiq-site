@@ -1,0 +1,72 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "noaa_space_weather",
+    "name": "NOAA SWPC — Space Weather",
+    "category": "Space & weather",
+    "topics": "Geomagnetic index, GOES X-ray flux",
+    "coverage": "World",
+    "description": "Time-stamped solar and geomagnetic measurements from NOAA SWPC",
+    "homepage": "https://www.swpc.noaa.gov",
+    "docs_url": "https://services.swpc.noaa.gov/json/",
+    "access": "Public API",
+    "licence": {
+      "name": "US government public data; verify attribution",
+      "commercial": "check",
+      "note": "Check attribution, commercial redistribution and API limits before distribution of third-party data."
+    },
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "UTC"
+    },
+    "resources": [
+      {
+        "key": "planetary_kp",
+        "label": "Planetary geomagnetic Kp index (1 minute)",
+        "url": "https://services.swpc.noaa.gov/json/planetary_k_index_1m.json",
+        "format": "json",
+        "shape": {
+          "kind": "records",
+          "path": "",
+          "x": "time_tag",
+          "values": {
+            "Kp": "kp_index",
+            "estimated_Kp": "estimated_kp"
+          }
+        },
+        "params": [],
+        "time_format": "date",
+        "timestamp_tz": "UTC",
+        "max_period_days": 1,
+        "default_period": {
+          "past_days": 1,
+          "future_days": 0
+        },
+        "status": "beta",
+        "live_minutes": 5,
+        "range": {
+          "past_days": 3,
+          "future_days": 0
+        }
+      }
+    ],
+    "min_engine": 12,
+    "version": 56,
+    "catalog_version": 55
+  },
+  "connector": {
+    "start": "",
+    "name": "NOAA SWPC — Space Weather · Planetary geomagnetic Kp index (1 minute)",
+    "params": {},
+    "mode": "replace",
+    "table": "noaa_space_weather_planetary_kp",
+    "provider": "noaa_space_weather",
+    "resource": "planetary_kp",
+    "end": "",
+    "time_mode": "utc",
+    "columns": []
+  }
+}

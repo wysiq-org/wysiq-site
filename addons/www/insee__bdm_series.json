@@ -1,0 +1,120 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "insee",
+    "name": "INSEE — BDM & Melodi",
+    "category": "Economy",
+    "description": "Official French statistics: searchable INSEE BDM SDMX dataflows, Melodi catalogue and IDBANK time series.",
+    "homepage": "https://www.insee.fr",
+    "signup_url": "https://portail-api.insee.fr/",
+    "login_url": "https://portail-api.insee.fr/",
+    "docs_url": "https://www.insee.fr/fr/information/2862759",
+    "key_help": "Create an account, create an application and subscribe it to the APIs; the key is shown on the application.",
+    "licence": {
+      "name": "Licence Ouverte 2.0 (Etalab)",
+      "commercial": "yes"
+    },
+    "auth": {
+      "kind": "api_key",
+      "optional": true,
+      "in": "header",
+      "name": "X-INSEE-Api-Key-Integration",
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "API key (optional for BDM)",
+          "secret": true
+        }
+      ]
+    },
+    "time": {
+      "tz": "Europe/Paris"
+    },
+    "min_engine": 2,
+    "resources": [
+      {
+        "key": "bdm_series",
+        "label": "BDM — individual series by IDBANK",
+        "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/{idbanks}",
+        "query": {
+          "startPeriod": "{start_year}",
+          "endPeriod": "{end_year}"
+        },
+        "params": [
+          {
+            "key": "idbanks",
+            "label": "Idbanks",
+            "default": "001759970",
+            "help": "Official 9-digit IDBANK code(s), separated by +. For thematic datasets use Discover datasets on the INSEE site."
+          }
+        ],
+        "default_period": {
+          "past_days": 3653,
+          "future_days": 0
+        },
+        "test_days_back": 120,
+        "time_format": "date",
+        "max_period_days": 0,
+        "format": "xml",
+        "shape": {
+          "kind": "sdmx_xml",
+          "name": "{idbanks}",
+          "label_dims": [
+            "IDBANK"
+          ]
+        },
+        "status": "beta",
+        "description": "Retrieve selected INSEE time series by their official nine-digit IDBANK identifiers (not the complete BDM catalogue)."
+      }
+    ],
+    "topics": "INSEE, BDM, Melodi, macroeconomics, unemployment, inflation, national accounts, population, regional statistics",
+    "coverage": "France",
+    "key_steps": [
+      "BDM series need no key. For the other INSEE APIs (Sirene…):",
+      "Sign up ↗: create an account on portail-api.insee.fr.",
+      "Create an application, then subscribe it to the APIs you need.",
+      "Copy the key shown on the application, paste it in « API key » and click Test."
+    ],
+    "catalog_version": 43,
+    "version": 43,
+    "dataset_catalogs": [
+      {
+        "kind": "sdmx_dataflow",
+        "name": "BDM",
+        "url": "https://bdm.insee.fr/series/sdmx/dataflow",
+        "data_base_url": "https://bdm.insee.fr/series/sdmx/data",
+        "structure_base_url": "https://bdm.insee.fr/series/sdmx/dataflow/FR1",
+        "max_bytes": 25165824,
+        "max_options": 1500,
+        "description": "Official BDM dataflows. Use Dimensions to build a partial SDMX filter, or explicitly choose All series (large request). Successful Test is required before Load.",
+        "resource_prefix": "bdm_flow_",
+        "label": "BDM",
+        "agency": "FR1",
+        "codelist_base_url": "https://bdm.insee.fr/series/sdmx/codelist/FR1",
+        "fallback_dsd_by_flow": true
+      },
+      {
+        "kind": "melodi_catalog",
+        "name": "Melodi",
+        "url": "https://api.insee.fr/melodi/catalog/all",
+        "max_bytes": 8388608,
+        "description": "Explore official Melodi dataset metadata. Download integration must be validated separately."
+      }
+    ]
+  },
+  "connector": {
+    "start": "",
+    "name": "INSEE · BDM series by idbank (SDMX)",
+    "params": {
+      "idbanks": "001759970"
+    },
+    "mode": "replace",
+    "table": "insee_bdm_series",
+    "provider": "insee",
+    "resource": "bdm_series",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

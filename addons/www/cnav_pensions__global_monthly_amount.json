@@ -1,0 +1,81 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "cnav_pensions",
+    "name": "Assurance retraite / CNAV — pensions de base",
+    "category": "Retirement & Pensions",
+    "topics": "CNAV, pension moyenne, retraite de base, droit direct, droits dérivés, euros courants / constants",
+    "coverage": "France",
+    "description": "Long annual CNAV pension statistics. A general-scheme pension is NOT a total pension across all French schemes.",
+    "homepage": "https://data.assuranceretraite.fr",
+    "docs_url": "https://data.assuranceretraite.fr/api-console/explore/v2.1/",
+    "signup_url": "",
+    "login_url": "",
+    "key_help": "No API key required for public aggregates.",
+    "licence": {
+      "name": "Public open data (check per dataset)",
+      "commercial": "check",
+      "note": "Attribution to Assurance retraite / DSPR; published pension averages are aggregates only."
+    },
+    "access": "Open data; no key",
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "Europe/Paris"
+    },
+    "resources": [
+      {
+        "key": "global_monthly_amount",
+        "label": "Régime général — pension globale moyenne / mois (1960–)",
+        "description": "CNAV annual December 31 stock: gross average monthly pension actually paid by the general scheme, direct plus survivor rights, excluding supplementary schemes. The 2025-euro series is inflation adjusted; not a nominal pension.",
+        "url": "https://data.assuranceretraite.fr/api/explore/v2.1/catalog/datasets/montant-global-de-la-retraite-au-31-decembre/exports/json",
+        "query": {
+          "order_by": "annees"
+        },
+        "format": "json",
+        "shape": {
+          "kind": "records",
+          "x": "annees_normees",
+          "values": {
+            "pension_moyenne_brute_eur_mois": "montant_mensuel_moyen_au_31_decembre_de_la_retraite_globale_en_euros",
+            "pension_eur_2025_mois": "montant_equivalent_en_2025_montant_en_euros_corrige_de_l_inflation"
+          },
+          "x_format": "%Y",
+          "filter_period": true
+        },
+        "time_format": "date",
+        "default_period": {
+          "past_days": 26000,
+          "future_days": 0
+        },
+        "test_days_back": 380,
+        "test_window_days": 760,
+        "test_period_from_connector": true,
+        "max_period_days": 0,
+        "status": "beta",
+        "frequency": "A",
+        "test_note": "CNAV full annual export (about 66 rows); From/To is applied in WysiQ locally, since the year field is text. Test with real HTTP before production.",
+        "source_url": "https://data.assuranceretraite.fr/explore/assets/montant-global-de-la-retraite-au-31-decembre/view/",
+        "licence_note": "Assurance retraite DSPR, SNSP; public open-data reuse. 2006 and 2020 series breaks; general scheme only. Nominal and 2025-euro columns MUST NOT be added."
+      }
+    ],
+    "min_engine": 7,
+    "version": 59,
+    "catalog_version": 59
+  },
+  "connector": {
+    "start": "",
+    "name": "Assurance retraite / CNAV — pensions de base · Régime général — pension globale moyenne / mois (1960–)",
+    "params": {},
+    "mode": "replace",
+    "table": "cnav_pensions_global_monthly_amount",
+    "table_code": "WWP",
+    "provider": "cnav_pensions",
+    "resource": "global_monthly_amount",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

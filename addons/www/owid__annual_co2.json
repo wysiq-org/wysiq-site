@@ -1,0 +1,138 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "owid",
+    "name": "Our World in Data",
+    "category": "Population & health",
+    "topics": "Population, energy, CO2, health, poverty",
+    "coverage": "World",
+    "description": "Curated long-run datasets behind the Our World in Data charts. Each chart offers a CSV download.",
+    "homepage": "https://ourworldindata.org",
+    "signup_url": "",
+    "login_url": "",
+    "docs_url": "https://docs.owid.io/projects/etl/api/",
+    "key_help": "No account: download the CSV of a chart, then use Import file.",
+    "licence": {
+      "name": "OWID content generally CC BY 4.0; underlying data may carry separate licences",
+      "commercial": "check",
+      "note": "Confirm licence and attribution for each chosen chart and upstream source before commercial reuse or redistribution."
+    },
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "UTC"
+    },
+    "resources": [
+      {
+        "key": "annual_co2",
+        "label": "Annual CO2 emissions by country",
+        "description": "Annual country series from an OWID chart. Check underlying data licences and attributions.",
+        "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv",
+        "format": "csv",
+        "query": {
+          "csvType": "full",
+          "useColumnShortNames": "true"
+        },
+        "shape": {
+          "kind": "entity_csv",
+          "x": "Year",
+          "entity_code": "Code",
+          "name": "annual_co2",
+          "filter_param": "countries"
+        },
+        "params": [
+          {
+            "key": "countries",
+            "label": "Countries",
+            "type": "multi",
+            "sep": ",",
+            "default": "FRA,DEU,USA",
+            "options": [
+              {
+                "value": "FRA",
+                "label": "France"
+              },
+              {
+                "value": "DEU",
+                "label": "Germany"
+              },
+              {
+                "value": "GBR",
+                "label": "United Kingdom"
+              },
+              {
+                "value": "ESP",
+                "label": "Spain"
+              },
+              {
+                "value": "ITA",
+                "label": "Italy"
+              },
+              {
+                "value": "USA",
+                "label": "United States"
+              },
+              {
+                "value": "CAN",
+                "label": "Canada"
+              },
+              {
+                "value": "JPN",
+                "label": "Japan"
+              },
+              {
+                "value": "CHN",
+                "label": "China"
+              },
+              {
+                "value": "IND",
+                "label": "India"
+              },
+              {
+                "value": "BRA",
+                "label": "Brazil"
+              },
+              {
+                "value": "ZAF",
+                "label": "South Africa"
+              },
+              {
+                "value": "OWID_WRL",
+                "label": "World"
+              }
+            ],
+            "help": "Select one or more ISO3 countries. One table with a series for each country."
+          }
+        ],
+        "time_format": "date",
+        "default_period": {
+          "past_days": 3650,
+          "future_days": 0
+        },
+        "test_days_back": 1900,
+        "test_window_days": 1850,
+        "status": "beta",
+        "metadata_url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.metadata.json"
+      }
+    ],
+    "catalog_version": 16,
+    "version": 16,
+    "min_engine": 6
+  },
+  "connector": {
+    "start": "2015-01-01",
+    "name": "OWID · Annual CO2 emissions by country",
+    "params": {
+      "countries": "FRA,DEU,USA"
+    },
+    "mode": "replace",
+    "table": "owid_annual_co2",
+    "provider": "owid",
+    "resource": "annual_co2",
+    "end": "2026-10-13",
+    "time_mode": "utc",
+    "columns": []
+  }
+}

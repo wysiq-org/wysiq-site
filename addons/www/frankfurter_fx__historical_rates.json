@@ -1,0 +1,88 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "frankfurter_fx",
+    "name": "Frankfurter v2 — Global FX",
+    "category": "Finance",
+    "topics": "Official exchange rates, currencies, FX historical series",
+    "coverage": "World",
+    "description": "Daily FX historical rates from 104 central banks and institutions; provider-blended rates.",
+    "homepage": "https://frankfurter.dev",
+    "docs_url": "https://frankfurter.dev/",
+    "signup_url": "",
+    "login_url": "",
+    "key_help": "",
+    "licence": {
+      "name": "Open API, no key (verify source data attribution)",
+      "commercial": "check",
+      "note": "Review the source licence, attribution requirements, API quotas and redistribution conditions before commercial use."
+    },
+    "access": "Free / public API",
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "UTC"
+    },
+    "resources": [
+      {
+        "key": "historical_rates",
+        "label": "Exchange rates — daily historical",
+        "description": "Multi-currency rates; quotes defaults USD, GBP, JPY, CHF.",
+        "url": "https://api.frankfurter.dev/v2/rates",
+        "query": {
+          "from": "{start}",
+          "to": "{end_incl}",
+          "base": "{base}",
+          "quotes": "{quotes}"
+        },
+        "format": "json",
+        "shape": {
+          "kind": "records",
+          "path": "",
+          "x": "date",
+          "y": "rate",
+          "group": "{base}_{quote}"
+        },
+        "time_format": "date",
+        "max_period_days": 730,
+        "status": "beta",
+        "timestamp_tz": "UTC",
+        "params": [
+          {
+            "key": "base",
+            "label": "Base currency",
+            "default": "EUR",
+            "type": "text",
+            "help": ""
+          },
+          {
+            "key": "quotes",
+            "label": "Quote currencies",
+            "default": "USD,GBP,JPY,CHF",
+            "type": "text",
+            "help": ""
+          }
+        ]
+      }
+    ],
+    "min_engine": 2,
+    "catalog_version": 15
+  },
+  "connector": {
+    "start": "",
+    "name": "Frankfurter v2 · Exchange rates — daily historical",
+    "params": {
+      "base": "EUR",
+      "quotes": "USD,GBP,JPY,CHF"
+    },
+    "mode": "replace",
+    "table": "frankfurter_fx_historical_rates",
+    "provider": "frankfurter_fx",
+    "resource": "historical_rates",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

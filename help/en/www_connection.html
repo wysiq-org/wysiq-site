@@ -1,4 +1,75 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WysiQ — WWW Connection | Help — WysiQ</title><style>body{margin:0;background:#081422;color:#e8f2fb;font:16px/1.72 system-ui,Segoe UI,sans-serif}a{color:#54d4c8}header{padding:14px 5%;background:#112439;position:sticky;top:0;border-bottom:1px solid #264158}main{max-width:1050px;margin:auto;padding:28px 26px 90px}h1{font-size:36px;line-height:1.2}h2{margin-top:32px;color:#54d4c8;font-size:22px}p{line-height:1.75}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#112439;padding:18px;border-radius:12px}section{padding:8px 0;border-bottom:1px solid #264158}input{background:#112439;color:white;padding:12px;border:1px solid #264158;border-radius:8px;width:100%;max-width:600px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.item{display:block;background:#112439;padding:15px;border:1px solid #264158;border-radius:11px;text-decoration:none}.muted{color:#a6bbce}.nav{display:flex;gap:16px;flex-wrap:wrap}</style></head><body><header><nav class="nav"><a href="../../fr.html">WysiQ FR</a><a href="../../en.html">WysiQ EN</a><a href="../../help/index.html">Help</a><a href="../../how-to-use/index.html">How to Use</a><a href="../../videos.html">WysiQ in 1 minute</a></nav></header><main><p class="muted">Aide intégrée WysiQ · Source : xiquery/help/en/www_connection.txt</p><h1>WysiQ — WWW Connection | Help</h1><pre>Access: Main ▸ Database ▸ WWW Connection.</pre><pre>PURPOSE
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>WysiQ — WWW Connection | Help — WysiQ</title><style>body{margin:0;background:#081422;color:#e8f2fb;font:16px/1.72 system-ui,Segoe UI,sans-serif}a{color:#54d4c8}header{padding:14px 5%;background:#112439;position:sticky;top:0;border-bottom:1px solid #264158}main{max-width:1050px;margin:auto;padding:28px 26px 90px}h1{font-size:36px;line-height:1.2}h2{margin-top:32px;color:#54d4c8;font-size:22px}p{line-height:1.75}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#112439;padding:18px;border-radius:12px}section{padding:8px 0;border-bottom:1px solid #264158}input{background:#112439;color:white;padding:12px;border:1px solid #264158;border-radius:8px;width:100%;max-width:600px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.item{display:block;background:#112439;padding:15px;border:1px solid #264158;border-radius:11px;text-decoration:none}.muted{color:#a6bbce}.nav{display:flex;gap:16px;flex-wrap:wrap}</style></head><body><header><nav class="nav"><a href="../../fr.html">WysiQ FR</a><a href="../../en.html">WysiQ EN</a><a href="../../help/index.html">Help</a><a href="../../how-to-use/index.html">How to Use</a><a href="../../videos.html">WysiQ in 1 minute</a></nav></header><main><p class="muted">Aide intégrée WysiQ · Source : xiquery/help/en/www_connection.txt</p><h1>WysiQ — WWW Connection | Help</h1><section id="www-settings-20261120" style="background:#122d40;border-left:4px solid #54d4c8;border-radius:12px;padding:16px 18px;margin:20px 0 32px"><h2>New: WWW table settings (20 November 2026)</h2><p>Current addition from WysiQ 1.1.3 source. Historical sections below are preserved and may describe an older UI. See editions for feature availability.</p><pre style="background:#0b1d30;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 system-ui,Segoe UI,sans-serif">WWW TABLE SETTINGS — SCREEN GUIDE (20 NOV 2026)
+
+OPENING AND HELP
+The ? button beside the dataset name, or next to a parameter, opens
+this guide. Choose English, Français, Deutsch, Español or Italiano in
+the Help window. The same guide covers the four tabs of this dialog.
+
+WWW TABLE — DATA AND PERIOD
+Dataset: exact provider dataset used by this connector. It is not the
+catalogue row you last clicked elsewhere.
+Symbols (tickers): one or more provider identifiers, separated by commas.
+Use the list button to check or uncheck symbols. The suggestions are NOT
+an official index composition. Yahoo groups (NASDAQ, NYSE, CAC 40, DAX 40,
+etc.) are selection aids, not a guarantee of full index coverage; some
+indices are samples. Right-click a group to select/deselect its symbols;
+right-click an individual symbol for its available actions. Hidden
+suggestions can be restored through the dataset's context menu.
+Bar interval (where provided): 1d, 1h, 1m, etc. Short intervals may
+have restricted history. Each dataset defines its supported choices.
+Series values: output columns such as open, high, low, close, volume,
+dividend or split_ratio. Symbols and series values are DIFFERENT choices.
+They are not checked automatically. Select at least one output column;
+if missing, Load opens the selector before starting the download.
+From: first date requested. To / Live until: last date or the end of a
+Live acquisition. Leave To empty for an open-ended Live acquisition;
+a past end date defines a static period. Use the date labels to choose
+from the calendar. Stored dates use a four-digit year (YYYY-MM-DD).
+Time: Local follows the provider's time context; UTC uses UTC.
+
+WWW TABLE — TARGET AND ACQUISITION
+Table: destination table name in the current workspace.
+New table: create/reload this target; check the target carefully because
+existing content may be replaced according to the connection's rules.
+Append table: add observations for missing dates, where supported.
+Polling (min): how often a Live table requests new observations; 0 turns
+periodic polling off. It is NOT the delay between HTTP requests.
+Request gap (s): minimum pause between successive provider requests.
+WysiQ applies the provider's configured minimum and API restrictions.
+Live mode: when acquisition can start or resume (for example automatically
+on application start, on demand or for this session). The exact choices
+are shown in the menu. Session only: do not retain the Live rule.
+API limits: provider-specific rate or quota details; Docs opens the
+provider's published reference, when available.
+Load: create, reload or append a table with the explicit selections.
+Stop load: stop a running download; existing saved rows are preserved.
+Background: download in chunks while keeping the interface responsive.
+Start live / Stop live: control live acquisition without deleting rows.
+Delete: delete the selected table after confirmation, not the connector.
+Messages / trace: detailed progress, warnings and errors; use Copy or
+Clear. Drag the separator if you need a larger message area.
+
+CONNECTOR TAB
+Name: connector's saved name. Site: data provider. Data: dataset.
+Series: inspect/change the connector's explicit selections.
+Account: API keys, authentication and proxy settings for this provider;
+these are shared by its connectors. Available API Docs or Website links
+open the provider's own pages. Duplicate makes a separate connector;
+it does not clone historical rows into a new table.
+
+HISTORY TAB
+View earlier downloads, their periods, table names and row counts.
+Double-click a history line to reuse its dates; review before loading.
+
+HELP TAB AND IMPORTANT NOTES
+Help opens this independent, resizable guide. Change its language,
+zoom the text and close it without changing connector settings.
+WysiQ cannot guarantee unofficial services' availability or quotas.
+An HTTP 200 with no dividend/split can be a valid empty event result;
+it is not the same as a failed request. Live data is acquired only while
+WysiQ's acquisition service is running. Test the connector before a
+large historical import.</pre></section><pre>Access: Main ▸ Database ▸ WWW Connection.</pre><pre>PURPOSE
 WWW Connection discovers datasets published on the Internet (RTE, ENTSO-E,
 INSEE, Eurostat, ECB, OECD, UN, Open-Meteo, SDMX worldwide…), selects series,
 tests them, then builds a dated WysiQ table: WS (WWW Static, snapshot) or WL
@@ -12,32 +83,32 @@ The usage rights remain those of the provider.</pre><pre>Typical process:
 series key (selection of codes), connection (saved settings) and WysiQ table
 (downloaded data). Discovering a dataflow tells its structure, not that
 observations are guaranteed to exist.</pre><pre>Dates displayed and entered follow the format of Parameters ▸ Globals ▸ Core
-(&quot;Date format (tables)&quot;), as in the other windows.</pre><h2>MAIN WINDOW — TOP BAR</h2><pre>  New                Creates a connector (&quot;New WWW connector&quot;): existing Site
+("Date format (tables)"), as in the other windows.</pre><h2>MAIN WINDOW — TOP BAR</h2><pre>  New                Creates a connector ("New WWW connector"): existing Site
                      or New site, existing Data or New data (URL, Query).
                      Create saves it; Test then shows what the site returns.
   Add URL…           Analyses a provider or dataset URL (Analyze URL), shows
-                     the provider, datasets and limits found; &quot;Create a
-                     connection when a usable dataset was identified&quot; also
+                     the provider, datasets and limits found; "Create a
+                     connection when a usable dataset was identified" also
                      creates the connection; Add to catalog saves, Cancel
                      abandons.
   SDMX worldwide…    Official SDMX directory (Global Discovery Service):
                      Refresh agencies, Explore dataflows, Filter flows, Add
                      selected dataset (adds the dataflow to the catalogue),
                      Copy service URL, Close.
-  Test All…          Tests the connections one by one: &quot;Selected site&quot; or &quot;All
-                     sites&quot;. Start tests starts, Cancel stops, Close closes. A
+  Test All…          Tests the connections one by one: "Selected site" or "All
+                     sites". Start tests starts, Cancel stops, Close closes. A
                      test only succeeds with real numeric observations.
   ?                  This help.
   Folder             Opens the workspace/WWW folder (connectors, profiles).
-  Updates…           &quot;Site updates&quot;: Check reads the signed WysiQ catalogue,
+  Updates…           "Site updates": Check reads the signed WysiQ catalogue,
                      Install selected installs the verified definitions,
-                     Restore previous goes back to the previous version.</pre><pre>SEARCH (&quot;Search worldwide catalogue&quot;)</pre><pre>  Search        Local search in all known sites, datasets and resources (no
+                     Restore previous goes back to the previous version.</pre><pre>SEARCH ("Search worldwide catalogue")</pre><pre>  Search        Local search in all known sites, datasets and resources (no
                 Internet request while typing).
   Where         AND: every word must match; OR: at least one.
   All sites     Removes the site filter.
   Include sites without datasets   Also shows reference sites without a
                 loadable dataset.
-Themes [A-Z] and Sites lists: click to filter.</pre><pre>SITE CONNECTIONS (&quot;Connections of selected site&quot;)</pre><pre>Columns: Connector, Site, Theme, Table, Rows, Last load, Account.
+Themes [A-Z] and Sites lists: click to filter.</pre><pre>SITE CONNECTIONS ("Connections of selected site")</pre><pre>Columns: Connector, Site, Theme, Table, Rows, Last load, Account.
 Click on a header: sort. Double-click: opens the connection editor.
 Statuses of the Account column:
   ✓ ready          last test successful with dated numeric data;
@@ -65,7 +136,7 @@ For full historical files (such as annual DWD CSV), one request validates
 all dated observations within the selected From / To range. An HTTP 200
 response without dated numeric values never makes a connection Ready.
 Between requests controls network spacing only, not the Test date range.</pre><h2>DATA / RESOURCES</h2><pre>  Show                All items, Datasets, Parameters, Series, Fields.
-  Discover datasets   Retrieves the provider&#x27;s official list of datasets /
+  Discover datasets   Retrieves the provider's official list of datasets /
                       dataflows (metadata only, no table created).
   Discover series     Reads the dimensions, codes or series of the selected
                       dataset. For INSEE BDM, the DSD (structure) is read
@@ -73,7 +144,7 @@ Between requests controls network spacing only, not the Test date range.</pre><h
   Download selection  Opens the Download / Live tab of the editor with the
                       current selection (no request when it opens).
 Tree: columns Name, Code, Type; tick the codes directly (☑ / ☐) or double-click
-a parameter to open the picker. The &quot;Selected item&quot; frame details the item
+a parameter to open the picker. The "Selected item" frame details the item
 (Description / Source).
   Select values…  Common value picker for any parameter; several values
                   possible.
@@ -81,7 +152,7 @@ a parameter to open the picker. The &quot;Selected item&quot; frame details the 
 several requests then merges the series on Date. A combination that is too
 large is refused before downloading. An existing connection can be downloaded
 as soon as a dataset or one of its codes is displayed; to combine several
-datasets, explicitly tick their Dataset rows.</pre><pre>&quot;Messages / trace&quot; area (bottom of the catalogue and of the editor): messages
+datasets, explicitly tick their Dataset rows.</pre><pre>"Messages / trace" area (bottom of the catalogue and of the editor): messages
 and errors, kept after a trace is closed. Right-click: Copy all, Clear
 messages.</pre><pre>VALUE PICKER (published codes)</pre><pre>Search filters the list, All / None tick or untick everything, the counter
 shows the selection; OK confirms, Cancel abandons. The window is resizable
@@ -92,7 +163,7 @@ several values to get several series.
   One series     builds the SDMX key of ONE precise series (recommended).
   Apply filter   applies the filter (may give several series).
   Cancel         abandons.
-&quot;All series&quot; / &quot;All series (large)&quot; downloads the whole dataflow: it asks for
+"All series" / "All series (large)" downloads the whole dataflow: it asks for
 an explicit confirmation and may be refused by the provider (HTTP 413);
 prefer Choose series…. WysiQ never invents a filter and refuses an
 unconfirmed massive load. UNData accepts a request without a key (segment
@@ -101,18 +172,18 @@ directly by its IDBANK.</pre><pre>CONNECTION EDITOR — TABS AND COMMON BUTTONS
 Tabs: Download / Live, Connection / Test, History, Columns. Changing tab keeps
 the window size. At the bottom: Messages / trace, Close (closes the editor)
 and ? (this help, in a separate window).</pre><pre>1. DOWNLOAD / LIVE (SINGLE DATA / LIVE)
-&quot;Build and download ONE WysiQ table&quot;.</pre><pre>&quot;Selected datasets / series (uncheck to exclude)&quot; frame (after Download
+"Build and download ONE WysiQ table".</pre><pre>"Selected datasets / series (uncheck to exclude)" frame (after Download
 selection): columns Use / Series, Provider / Dataset, Codes / Filter;
 unticking a row excludes it. Choose series… opens the SDMX picker; All series
 (large) takes the whole dataset after confirmation. Dataflows without a filter
-are marked ALL.</pre><pre>&quot;Data to download&quot; frame:
+are marked ALL.</pre><pre>"Data to download" frame:
   From / To        Requested period.
-  Time             Local (provider&#x27;s time zone; the hour of the autumn clock
+  Time             Local (provider's time zone; the hour of the autumn clock
                    change appears twice) or UTC.
   Update to today  Load adds from the last loaded date up to today (From / To
                    not used).
   Parameters       Connector values (countries, variables, keys); ☰ opens the
-                   value picker.</pre><pre>&quot;Table / Live options&quot; frame:
+                   value picker.</pre><pre>"Table / Live options" frame:
   Table            Name of the WysiQ table to create or update.
   Replace / Append Replace replaces the content; Append adds the dates and
                    series (historical values missing from the new batch are
@@ -122,23 +193,23 @@ are marked ALL.</pre><pre>&quot;Data to download&quot; frame:
                    while WysiQ is running; unticked = WS.
   Polling every    Period in minutes (WL only); 0 = stopped.
   Between requests Delay in WHOLE SECONDS between two HTTP calls; the
-                   provider&#x27;s minimum is still enforced (Background and Test
+                   provider's minimum is still enforced (Background and Test
                    included). Default restores the recommended value.
-  Provider quotas  Known quotas; Docs opens the provider&#x27;s quota page (absent
+  Provider quotas  Known quotas; Docs opens the provider's quota page (absent
                    if not published).
   Load             Downloads the period into the table (created if needed).
-  Clear            Empties the table (definition kept) after &quot;Confirm clear&quot;.
+  Clear            Empties the table (definition kept) after "Confirm clear".
   Drop             Deletes the table (DuckDB, .parquet, definition) after
-                   &quot;Confirm drop&quot;; the connector is kept. The graphs that use
+                   "Confirm drop"; the connector is kept. The graphs that use
                    it are reported.
   Stop             Stops the running download.
   Background       Loads the period in chunks in the background: each chunk
                    is written at once (table usable while it fills), the
                    window can be closed, loading resumes after a restart.
                    Useful for sites that refuse large downloads (HTTP 429).</pre><pre>Load rules:
-  • A table must be named (&quot;Enter a table name&quot;).
+  • A table must be named ("Enter a table name").
   • A discovered SDMX dataflow must have passed Test for this exact selection
-    before creation or update (&quot;Test required&quot;).
+    before creation or update ("Test required").
   • WL requires Time = UTC and an initial Load.
   • Replacing a table that does not come from this WWW source asks for a
     confirmation (protection of foreign tables).
@@ -148,7 +219,7 @@ are marked ALL.</pre><pre>&quot;Data to download&quot; frame:
     Background).
   • Statistical periods (year, quarter, month) are kept as period start
     dates, without UTC shift (2024-Q1 = 2024-01-01).</pre><pre>2. CONNECTION / TEST
-&quot;Connection settings&quot; frame:
+"Connection settings" frame:
   New       Creates a new connection from ALL the displayed values
             (parameters, dimensions, periods, series), with a new table name;
             no data, no history and no Ready status are copied.
@@ -162,7 +233,7 @@ are marked ALL.</pre><pre>&quot;Data to download&quot; frame:
 SDMX dataflows often require a selection in Dimensions; the series key is
 built from the DSD. Use Test connection under the list to check the real
 observations before any load.</pre><pre>3. HISTORY
-&quot;History of this connector&quot;: When, Period, Rows, Mode of the loads of the
+"History of this connector": When, Period, Rows, Mode of the loads of the
 active connection. Double-click on a row: reuses its period in Download /
 Live. The history concerns the connector, not the temporary selection.</pre><pre>4. COLUMNS
 List of the series / columns of the connection. Read series reads a short
@@ -171,7 +242,7 @@ series (no table modified).</pre><pre>5. HELP (? button)
 The ? button (top bar, or next to Close in the editor) opens this help in the
 standard help window: language choice, A− / A+, ↺. There is no Help tab in
 the editor. A single www_connection.txt file per language describes the whole
-WWW window.</pre><pre>SITE ACCOUNT (&quot;WWW — Site account&quot;)</pre><pre>  Site                    Choice of the provider and status.
+WWW window.</pre><pre>SITE ACCOUNT ("WWW — Site account")</pre><pre>  Site                    Choice of the provider and status.
   Links                   Registration, documentation, account.
   How to get the key…     Procedure to obtain the key (and e-mail template:
                           Write e-mail, Copy text).
@@ -188,7 +259,7 @@ WWW window.</pre><pre>SITE ACCOUNT (&quot;WWW — Site account&quot;)</pre><pre>
   Proxy                   Empty = system proxy (e.g. http://proxy.company:8080).
   Verify SSL              Certificate verification (leave ticked).
 The settings are saved automatically, and on closing.</pre><pre>TEST AND CANCELLATION
-During a test, the Account column shows &quot;testing&quot;, then &quot;cancelling&quot; if
+During a test, the Account column shows "testing", then "cancelling" if
 Cancel test is requested. The trace window of a test offers Copy, Cancel test
 and Close. Pauses due to quotas stop immediately; an HTTPS request already
 sent may wait for its timeout (20 s maximum in Test). A cancelled test
@@ -197,7 +268,7 @@ modifies no table and frees the engine for another test.</pre><pre>ERRORS AND LI
   HTTP 413   scope too wide: reduce the dimensions or the period.
   HTTP 429   too many requests: increase Between requests, use Background,
              try again later.
-  HTTP 400   request refused: the provider&#x27;s message is shown as readable
+  HTTP 400   request refused: the provider's message is shown as readable
              text.
   no data    the request succeeded without observations: change the period
              or the codes.
@@ -209,5 +280,5 @@ table (connector, resource) is kept in tables/&lt;table&gt;.json and visible in 
 Table Catalog (Import source). The connectors are in workspace/WWW/connectors/.</pre><pre>DATES AND RATE LIMITS
 From / To define the exact range of the next Load/Download (unless Update to today is selected). “Last background load” refers to a previous transfer; it does not override the current dates. Test samples within the selected range; full historical files are checked over the entire saved range in one request. Between requests is adjustable, while published API quotas stay enforced even at 0 seconds.</pre><pre>WEBSITES AND HISTORICAL DATES
 Right-click a site in Sites: Open website in browser uses the homepage declared in its JSON; Open API documentation opens the provider documentation if supplied. Show site information writes the known description, topics, coverage, licence and available WysiQ datasets to Messages / trace at the lower right.
-Fetch additional website information explicitly downloads public HTML page metadata in the background (title, description, optional keywords, publisher and language). It is stored in the local WWW/www_type/&lt;site&gt;.json and preserved through official catalogue updates. Website metadata is NOT proof of an API&#x27;s available numeric datasets or reuse rights. Selecting a site does not perform a network request.
+Fetch additional website information explicitly downloads public HTML page metadata in the background (title, description, optional keywords, publisher and language). It is stored in the local WWW/www_type/&lt;site&gt;.json and preserved through official catalogue updates. Website metadata is NOT proof of an API's available numeric datasets or reuse rights. Selecting a site does not perform a network request.
 Dates before 1678 remain calendar dates without UTC conversion. WysiQ uses microsecond precision rather than silently removing them due to the TIMESTAMP_NS limit. This behavior is provider-independent.</pre></main></body></html>

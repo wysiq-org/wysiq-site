@@ -1,0 +1,458 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "open_meteo",
+    "name": "Open-Meteo — forecast and history",
+    "category": "Weather & climate",
+    "description": "Hourly temperature, wind, irradiance, cloud cover — forecasts and archive since 1940. No key for non-commercial use.",
+    "homepage": "https://open-meteo.com",
+    "signup_url": "https://open-meteo.com/en/pricing",
+    "login_url": "",
+    "docs_url": "https://open-meteo.com/en/docs",
+    "key_help": "Free API: non-commercial use only. Commercial use needs a paid plan (customer API key, customer-api.open-meteo.com).",
+    "licence": {
+      "name": "CC BY 4.0 data / free API non-commercial",
+      "commercial": "no"
+    },
+    "auth": {
+      "kind": "api_key",
+      "optional": true,
+      "in": "query",
+      "name": "apikey",
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "API key (commercial plan)",
+          "secret": true
+        }
+      ]
+    },
+    "time": {
+      "tz": "Europe/Paris"
+    },
+    "resources": [
+      {
+        "key": "archive_hourly",
+        "label": "Historical archive — hourly (since 1940)",
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "query": {
+          "latitude": "{latitude}",
+          "longitude": "{longitude}",
+          "hourly": "{variables}",
+          "timezone": "UTC",
+          "start_date": "{start}",
+          "end_date": "{end_incl}"
+        },
+        "params": [
+          {
+            "key": "locations",
+            "label": "Locations",
+            "default": "Paris:48.85,2.35;Lille:50.63,3.06;Brest:48.39,-4.49;Nantes:47.22,-1.55;Bordeaux:44.84,-0.58;Lyon:45.76,4.84;Marseille:43.30,5.37;Strasbourg:48.57,7.75",
+            "type": "multi",
+            "sep": ";",
+            "options": [
+              {
+                "value": "Paris:48.85,2.35",
+                "label": "Paris",
+                "group": "France"
+              },
+              {
+                "value": "Lille:50.63,3.06",
+                "label": "Lille",
+                "group": "France"
+              },
+              {
+                "value": "Rouen:49.44,1.10",
+                "label": "Rouen",
+                "group": "France"
+              },
+              {
+                "value": "Caen:49.18,-0.37",
+                "label": "Caen",
+                "group": "France"
+              },
+              {
+                "value": "Brest:48.39,-4.49",
+                "label": "Brest",
+                "group": "France"
+              },
+              {
+                "value": "Rennes:48.11,-1.68",
+                "label": "Rennes",
+                "group": "France"
+              },
+              {
+                "value": "Nantes:47.22,-1.55",
+                "label": "Nantes",
+                "group": "France"
+              },
+              {
+                "value": "Tours:47.39,0.69",
+                "label": "Tours",
+                "group": "France"
+              },
+              {
+                "value": "Orleans:47.90,1.90",
+                "label": "Orléans",
+                "group": "France"
+              },
+              {
+                "value": "Reims:49.26,4.03",
+                "label": "Reims",
+                "group": "France"
+              },
+              {
+                "value": "Strasbourg:48.57,7.75",
+                "label": "Strasbourg",
+                "group": "France"
+              },
+              {
+                "value": "Nancy:48.69,6.18",
+                "label": "Nancy",
+                "group": "France"
+              },
+              {
+                "value": "Dijon:47.32,5.04",
+                "label": "Dijon",
+                "group": "France"
+              },
+              {
+                "value": "Clermont:45.78,3.08",
+                "label": "Clermont-Ferrand",
+                "group": "France"
+              },
+              {
+                "value": "Limoges:45.83,1.26",
+                "label": "Limoges",
+                "group": "France"
+              },
+              {
+                "value": "Bordeaux:44.84,-0.58",
+                "label": "Bordeaux",
+                "group": "France"
+              },
+              {
+                "value": "Toulouse:43.60,1.44",
+                "label": "Toulouse",
+                "group": "France"
+              },
+              {
+                "value": "Montpellier:43.61,3.88",
+                "label": "Montpellier",
+                "group": "France"
+              },
+              {
+                "value": "Perpignan:42.70,2.90",
+                "label": "Perpignan",
+                "group": "France"
+              },
+              {
+                "value": "Marseille:43.30,5.37",
+                "label": "Marseille",
+                "group": "France"
+              },
+              {
+                "value": "Nice:43.70,7.27",
+                "label": "Nice",
+                "group": "France"
+              },
+              {
+                "value": "Lyon:45.76,4.84",
+                "label": "Lyon",
+                "group": "France"
+              },
+              {
+                "value": "Grenoble:45.19,5.72",
+                "label": "Grenoble",
+                "group": "France"
+              },
+              {
+                "value": "Ajaccio:41.93,8.74",
+                "label": "Ajaccio",
+                "group": "France"
+              },
+              {
+                "value": "Berlin:52.52,13.40",
+                "label": "Berlin",
+                "group": "Europe"
+              },
+              {
+                "value": "Hamburg:53.55,9.99",
+                "label": "Hamburg",
+                "group": "Europe"
+              },
+              {
+                "value": "Munich:48.14,11.58",
+                "label": "Munich",
+                "group": "Europe"
+              },
+              {
+                "value": "Brussels:50.85,4.35",
+                "label": "Brussels",
+                "group": "Europe"
+              },
+              {
+                "value": "Amsterdam:52.37,4.90",
+                "label": "Amsterdam",
+                "group": "Europe"
+              },
+              {
+                "value": "London:51.51,-0.13",
+                "label": "London",
+                "group": "Europe"
+              },
+              {
+                "value": "Madrid:40.42,-3.70",
+                "label": "Madrid",
+                "group": "Europe"
+              },
+              {
+                "value": "Seville:37.39,-5.98",
+                "label": "Seville",
+                "group": "Europe"
+              },
+              {
+                "value": "Lisbon:38.72,-9.14",
+                "label": "Lisbon",
+                "group": "Europe"
+              },
+              {
+                "value": "Rome:41.90,12.50",
+                "label": "Rome",
+                "group": "Europe"
+              },
+              {
+                "value": "Milan:45.46,9.19",
+                "label": "Milan",
+                "group": "Europe"
+              },
+              {
+                "value": "Zurich:47.38,8.54",
+                "label": "Zurich",
+                "group": "Europe"
+              },
+              {
+                "value": "Vienna:48.21,16.37",
+                "label": "Vienna",
+                "group": "Europe"
+              },
+              {
+                "value": "Warsaw:52.23,21.01",
+                "label": "Warsaw",
+                "group": "Europe"
+              },
+              {
+                "value": "Copenhagen:55.68,12.57",
+                "label": "Copenhagen",
+                "group": "Europe"
+              },
+              {
+                "value": "Oslo:59.91,10.75",
+                "label": "Oslo",
+                "group": "Europe"
+              },
+              {
+                "value": "Stockholm:59.33,18.07",
+                "label": "Stockholm",
+                "group": "Europe"
+              },
+              {
+                "value": "Helsinki:60.17,24.94",
+                "label": "Helsinki",
+                "group": "Europe"
+              }
+            ],
+            "help": "Name:lat,lon separated by ; — one call for all points, columns are suffixed by the name (temperature_2m_Lyon…). ☰ = choose in the list; other points can be typed."
+          },
+          {
+            "key": "variables",
+            "label": "Variables",
+            "default": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,cloud_cover,pressure_msl,wind_speed_10m,wind_speed_100m,wind_direction_100m,wind_gusts_10m,shortwave_radiation,direct_radiation,diffuse_radiation,direct_normal_irradiance",
+            "type": "multi",
+            "sep": ",",
+            "options": [
+              {
+                "value": "temperature_2m",
+                "label": "Temperature 2 m (°C)",
+                "group": "Temperature"
+              },
+              {
+                "value": "apparent_temperature",
+                "label": "Apparent temperature (°C)",
+                "group": "Temperature"
+              },
+              {
+                "value": "dew_point_2m",
+                "label": "Dew point 2 m (°C)",
+                "group": "Temperature"
+              },
+              {
+                "value": "relative_humidity_2m",
+                "label": "Relative humidity (%)",
+                "group": "Humidity / pressure"
+              },
+              {
+                "value": "pressure_msl",
+                "label": "Pressure, sea level (hPa)",
+                "group": "Humidity / pressure"
+              },
+              {
+                "value": "surface_pressure",
+                "label": "Surface pressure (hPa)",
+                "group": "Humidity / pressure"
+              },
+              {
+                "value": "precipitation",
+                "label": "Precipitation (mm)",
+                "group": "Precipitation"
+              },
+              {
+                "value": "rain",
+                "label": "Rain (mm)",
+                "group": "Precipitation"
+              },
+              {
+                "value": "snowfall",
+                "label": "Snowfall (cm)",
+                "group": "Precipitation"
+              },
+              {
+                "value": "cloud_cover",
+                "label": "Cloud cover (%)",
+                "group": "Clouds"
+              },
+              {
+                "value": "cloud_cover_low",
+                "label": "Low clouds (%)",
+                "group": "Clouds"
+              },
+              {
+                "value": "cloud_cover_mid",
+                "label": "Mid clouds (%)",
+                "group": "Clouds"
+              },
+              {
+                "value": "cloud_cover_high",
+                "label": "High clouds (%)",
+                "group": "Clouds"
+              },
+              {
+                "value": "wind_speed_10m",
+                "label": "Wind speed 10 m (km/h)",
+                "group": "Wind"
+              },
+              {
+                "value": "wind_speed_100m",
+                "label": "Wind speed 100 m (km/h)",
+                "group": "Wind"
+              },
+              {
+                "value": "wind_direction_10m",
+                "label": "Wind direction 10 m (°)",
+                "group": "Wind"
+              },
+              {
+                "value": "wind_direction_100m",
+                "label": "Wind direction 100 m (°)",
+                "group": "Wind"
+              },
+              {
+                "value": "wind_gusts_10m",
+                "label": "Wind gusts 10 m (km/h)",
+                "group": "Wind"
+              },
+              {
+                "value": "shortwave_radiation",
+                "label": "Global horizontal irradiance (W/m²)",
+                "group": "Solar"
+              },
+              {
+                "value": "direct_radiation",
+                "label": "Direct radiation (W/m²)",
+                "group": "Solar"
+              },
+              {
+                "value": "diffuse_radiation",
+                "label": "Diffuse radiation (W/m²)",
+                "group": "Solar"
+              },
+              {
+                "value": "direct_normal_irradiance",
+                "label": "Direct normal irradiance (W/m²)",
+                "group": "Solar"
+              },
+              {
+                "value": "sunshine_duration",
+                "label": "Sunshine duration (s)",
+                "group": "Solar"
+              },
+              {
+                "value": "et0_fao_evapotranspiration",
+                "label": "Evapotranspiration ET0 (mm)",
+                "group": "Other"
+              }
+            ],
+            "help": "Comma-separated Open-Meteo hourly variables. ☰ = choose in the list."
+          }
+        ],
+        "locations_param": "locations",
+        "default_period": {
+          "past_days": 366,
+          "future_days": -2
+        },
+        "time_format": "date",
+        "max_period_days": 366,
+        "format": "json",
+        "range": {
+          "future_days": -1,
+          "hint": "Recent days: use « Forecast »."
+        },
+        "shape": {
+          "kind": "columns",
+          "path": "hourly",
+          "x": "time"
+        },
+        "timestamp_tz": "UTC",
+        "status": "ok"
+      }
+    ],
+    "topics": "Temperature, wind, irradiance, clouds",
+    "coverage": "World",
+    "access": "Free (non-commercial) · paid plans",
+    "key_steps": [
+      "No key for non-commercial use.",
+      "Commercial use: buy a plan (Sign up ↗); the API key is in the customer dashboard.",
+      "Paste it in « API key (commercial plan) » and click Test."
+    ],
+    "catalog_version": 15,
+    "api_limits": {
+      "documented": true,
+      "plan": "Free, non-commercial only",
+      "requests_per_minute": 600,
+      "requests_per_hour": 5000,
+      "requests_per_day": 10000,
+      "min_interval_s": 0.1,
+      "recommended_interval_s": 1,
+      "scope": "Public API / client IP",
+      "source_url": "https://open-meteo.com/en/terms",
+      "note": "Limits are cumulative; long/multi-variable calls may be counted as multiple calls. Free endpoint is non-commercial only."
+    },
+    "version": 21
+  },
+  "connector": {
+    "start": "",
+    "name": "Open-Meteo · Historical archive — hourly (since 1940)",
+    "params": {
+      "locations": "Paris:48.85,2.35;Lille:50.63,3.06;Brest:48.39,-4.49;Nantes:47.22,-1.55;Bordeaux:44.84,-0.58;Lyon:45.76,4.84;Marseille:43.30,5.37;Strasbourg:48.57,7.75",
+      "variables": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,cloud_cover,pressure_msl,wind_speed_10m,wind_speed_100m,wind_direction_100m,wind_gusts_10m,shortwave_radiation,direct_radiation,diffuse_radiation,direct_normal_irradiance"
+    },
+    "mode": "replace",
+    "table": "open_meteo_archive_hourly",
+    "provider": "open_meteo",
+    "resource": "archive_hourly",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

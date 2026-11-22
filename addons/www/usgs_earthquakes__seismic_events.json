@@ -1,0 +1,86 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "usgs_earthquakes",
+    "name": "USGS — Global earthquakes",
+    "category": "Natural hazards",
+    "topics": "Earthquakes, seismic magnitude, real-time events",
+    "coverage": "World",
+    "description": "Seismic event magnitudes and significance derived from the USGS FDSN GeoJSON feed.",
+    "homepage": "https://earthquake.usgs.gov",
+    "docs_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "signup_url": "",
+    "login_url": "",
+    "key_help": "",
+    "licence": {
+      "name": "US government public domain data (check attribution)",
+      "commercial": "yes",
+      "note": "Review the source licence, attribution requirements, API quotas and redistribution conditions before commercial use."
+    },
+    "access": "Free / public API",
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "UTC"
+    },
+    "resources": [
+      {
+        "key": "seismic_events",
+        "label": "Seismic event magnitude / significance",
+        "description": "Each plotted time point is an individual earthquake. No count aggregation; records may share an instant.",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+        "query": {
+          "format": "geojson",
+          "starttime": "{start}",
+          "endtime": "{end}",
+          "minmagnitude": "{minimum}",
+          "orderby": "time-asc",
+          "limit": "20000"
+        },
+        "format": "json",
+        "shape": {
+          "kind": "records",
+          "path": "features",
+          "x": "properties.time",
+          "values": {
+            "magnitude": "properties.mag",
+            "significance": "properties.sig"
+          },
+          "x_unit": "ms"
+        },
+        "time_format": "date",
+        "max_period_days": 30,
+        "status": "beta",
+        "timestamp_tz": "UTC",
+        "params": [
+          {
+            "key": "minimum",
+            "label": "Minimum Richter / moment magnitude",
+            "default": "4",
+            "type": "text",
+            "help": ""
+          }
+        ],
+        "live_minutes": 15
+      }
+    ],
+    "min_engine": 3,
+    "catalog_version": 15
+  },
+  "connector": {
+    "start": "",
+    "name": "USGS · Seismic event magnitude / significance",
+    "params": {
+      "minimum": "4"
+    },
+    "mode": "replace",
+    "table": "usgs_earthquakes_seismic_events",
+    "provider": "usgs_earthquakes",
+    "resource": "seismic_events",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

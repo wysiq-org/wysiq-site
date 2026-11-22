@@ -1,0 +1,68 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connessioni WWW — Guida — WysiQ</title><meta name="description" content="Nuova interfaccia delle tabelle WWW: dati, date, download, Live, connettori e cronologia."><style>body{margin:0;background:#081422;color:#eaf2fa;font:16px/1.65 system-ui,Segoe UI,sans-serif}nav{padding:14px 5%;background:#112439;display:flex;gap:18px;flex-wrap:wrap}a{color:#54d4c8}main{max-width:950px;margin:30px auto;padding:20px}h1{font-size:32px}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;background:#112439;border:1px solid #254157;padding:20px;border-radius:14px}.muted{color:#a3bacd}</style></head><body><nav><a href="../../fr.html">WysiQ</a><a href="../index-it.html">Guida — Italiano</a><a href="../fr/www_connection.html" lang="fr">FR</a><a href="../en/www_connection.html" lang="en">EN</a><a href="../de/www_connection.html" lang="de">DE</a><a href="../es/www_connection.html" lang="es">ES</a><a href="../it/www_connection.html" lang="it">IT</a></nav><main><h1>Connessioni WWW — Guida</h1><p class="muted">Nuova interfaccia delle tabelle WWW: dati, date, download, Live, connettori e cronologia.</p><pre>IMPOSTAZIONI TABELLA WWW — GUIDA DELLA SCHERMATA (20 NOV 2026)
+
+APERTURA E AIUTO
+Il pulsante ? accanto al dataset o a un parametro apre questa guida.
+Nella finestra di aiuto è possibile scegliere Italiano, English,
+Français, Deutsch o Español. La guida descrive tutte e quattro le schede.
+
+WWW TABLE — DATI E PERIODO
+Dataset: insieme di dati effettivo del connettore, indipendente dalla
+riga selezionata in precedenza nel catalogo.
+Symbols (tickers): codici del fornitore separati da virgole.
+Usare il pulsante elenco per selezionare o deselezionare i simboli.
+I gruppi Yahoo (NASDAQ, NYSE, CAC 40, DAX 40 ecc.) aiutano la scelta;
+alcuni sono campioni e non la composizione ufficiale di un indice.
+Clic destro su un gruppo: selezionare/deselezionare i simboli.
+Clic destro su un simbolo: altre azioni. I suggerimenti nascosti
+possono essere ripristinati dal menu contestuale del dataset.
+Bar interval: intervallo dei prezzi (1d, 1h, 1m ecc.); gli intervalli
+brevi possono avere uno storico limitato.
+Series values: colonne di uscita (open, high, low, close, volume,
+dividend, split_ratio ecc.). Simboli e colonne sono DUE scelte distinte,
+senza selezione automatica. Occorre almeno una colonna: altrimenti
+Load apre direttamente la finestra di selezione.
+From: data iniziale. To / Live until: fine periodo o orizzonte Live.
+Vuoto: Live senza scadenza; data nel passato: periodo statico.
+Cliccare sull&#x27;etichetta della data per il calendario. Le date sono
+salvate con l&#x27;anno a quattro cifre (AAAA-MM-GG).
+Time: Local segue il contesto orario del fornitore; UTC usa UTC.
+
+WWW TABLE — DESTINAZIONE E ACQUISIZIONE
+Table: nome della tabella nel workspace corrente.
+New table: crea o ricarica la destinazione. Controllare il nome:
+i dati precedenti possono essere sostituiti secondo le regole previste.
+Append table: aggiunge le date mancanti, quando supportato.
+Polling (min): frequenza di aggiornamento Live; 0 disattiva il polling.
+NON è la pausa fra le richieste HTTP.
+Request gap (s): pausa tra richieste al fornitore; sono rispettati
+i limiti API e l&#x27;intervallo minimo configurato.
+Live mode: quando avviare o riprendere (all&#x27;avvio di WysiQ, su richiesta
+o solo durante la sessione, secondo le opzioni disponibili).
+Session only: non salvare la regola Live in modo permanente.
+API limits: limiti del fornitore; Docs apre la documentazione, se nota.
+Load: crea, ricarica o completa usando soltanto le scelte esplicite.
+Stop load: arresta il download senza eliminare le righe già salvate.
+Background: scarica a blocchi mantenendo reattiva l&#x27;interfaccia.
+Start live / Stop live: avvia o interrompe l&#x27;acquisizione continua.
+Delete: elimina la tabella dopo conferma, non il connettore.
+Messages / trace: avanzamento, errori e avvisi; Copy o Clear.
+Trascinare il separatore per ingrandire i messaggi.
+
+SCHEDA CONNECTOR
+Name: nome del connettore. Site: fornitore. Data: dataset usato.
+Series: scelta esplicita delle serie per il connettore.
+Account: credenziali, chiavi API e proxy condivisi dai connettori
+dello stesso fornitore. API Docs / Website aprono le sue pagine.
+Duplicate crea un nuovo connettore senza copiare lo storico dei dati.
+
+SCHEDA HISTORY
+Mostra acquisizioni passate, periodi, tabelle e numero di righe.
+Doppio clic su una riga: riutilizza le date, da controllare prima di Load.
+
+SCHEDA HELP E AVVERTENZE
+La guida è una finestra ridimensionabile: cambiare lingua o dimensione
+del testo e chiuderla senza alterare il connettore. Le API non ufficiali
+non garantiscono disponibilità o quote. HTTP 200 senza dividendi o
+split può essere un risultato vuoto valido, non un errore. Le
+acquisizioni Live richiedono il servizio WysiQ attivo. Provare il
+connettore prima di importare uno storico molto ampio.</pre></main></body></html>

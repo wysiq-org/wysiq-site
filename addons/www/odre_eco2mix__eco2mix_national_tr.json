@@ -1,0 +1,91 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "odre_eco2mix",
+    "name": "ODRÉ — éCO2mix (RTE open data)",
+    "category": "Energy",
+    "description": "French electricity mix every 15 min (consumption, forecasts, generation by sector, exchanges, CO2) — national and regional. No key required.",
+    "homepage": "https://odre.opendatasoft.com",
+    "signup_url": "https://odre.opendatasoft.com/signup/",
+    "login_url": "https://odre.opendatasoft.com/login/",
+    "docs_url": "https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/api/",
+    "key_help": "Optional: an ODRÉ account API key raises the quotas (Account > API keys).",
+    "licence": {
+      "name": "Licence Ouverte 2.0 (Etalab)",
+      "commercial": "yes"
+    },
+    "auth": {
+      "kind": "api_key",
+      "optional": true,
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Apikey ",
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "API key (optional)",
+          "secret": true
+        }
+      ]
+    },
+    "time": {
+      "tz": "Europe/Paris"
+    },
+    "resources": [
+      {
+        "key": "eco2mix_national_tr",
+        "label": "National — real time (15 min)",
+        "description": "Recent months only: each month moves to the consolidated dataset afterwards.",
+        "older_hint": "Older months: use « National — consolidated / definitive history ».",
+        "url": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-national-tr/exports/json",
+        "query": {
+          "where": "date_heure >= date'{start}' AND date_heure < date'{end}'",
+          "order_by": "date_heure",
+          "timezone": "Europe/Paris"
+        },
+        "time_format": "date",
+        "max_period_days": 92,
+        "format": "json",
+        "shape": {
+          "kind": "records",
+          "path": "",
+          "x": "date_heure",
+          "values": "*",
+          "exclude": [
+            "perimetre",
+            "nature",
+            "date",
+            "heure",
+            "date_heure",
+            "code_insee_region",
+            "libelle_region"
+          ]
+        },
+        "status": "ok",
+        "live_minutes": 15
+      }
+    ],
+    "topics": "Electricity mix, consumption, CO2",
+    "coverage": "France",
+    "key_steps": [
+      "No key needed. Optional, for higher quotas:",
+      "Sign up ↗: create an ODRÉ account, then Account ▸ API keys ▸ create a key.",
+      "Paste it in « API key (optional) » and click Test."
+    ],
+    "catalog_version": 15,
+    "version": 23
+  },
+  "connector": {
+    "start": "",
+    "name": "ODRÉ · National — real time (15 min)",
+    "params": {},
+    "mode": "replace",
+    "table": "odre_eco2mix_eco2mix_national_tr",
+    "provider": "odre_eco2mix",
+    "resource": "eco2mix_national_tr",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

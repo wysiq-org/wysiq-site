@@ -1,0 +1,84 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "eurostat",
+    "name": "Eurostat — dissemination API (SDMX)",
+    "category": "Economy",
+    "description": "EU statistics: GDP, inflation, employment, energy balances, population… No key required.",
+    "homepage": "https://ec.europa.eu/eurostat",
+    "signup_url": "",
+    "login_url": "",
+    "docs_url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+    "key_help": "No registration needed.",
+    "licence": {
+      "name": "Eurostat copyright (reuse allowed, cite source)",
+      "commercial": "yes"
+    },
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "Europe/Brussels"
+    },
+    "resources": [
+      {
+        "key": "dataset",
+        "label": "Dataset + key filter",
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/{dataset}/{key}",
+        "query": {
+          "format": "SDMX-CSV",
+          "startPeriod": "{start_year}",
+          "endPeriod": "{end_year}"
+        },
+        "params": [
+          {
+            "key": "dataset",
+            "label": "Dataset code",
+            "default": "une_rt_m",
+            "help": "Code shown in the Eurostat data browser, e.g. une_rt_m (unemployment, monthly), nama_10_gdp (GDP, annual)"
+          },
+          {
+            "key": "key",
+            "label": "Key filter",
+            "default": "M.SA.TOTAL.PC_ACT.T.FR+DE+IT+ES+EU27_2020",
+            "help": "Dimension codes in the dataset order, separated by dots; + for several values; empty position = all"
+          }
+        ],
+        "default_period": {
+          "past_days": 3653,
+          "future_days": 0
+        },
+        "time_format": "date",
+        "max_period_days": 0,
+        "format": "csv",
+        "shape": {
+          "kind": "sdmx_csv",
+          "x": "TIME_PERIOD",
+          "y": "OBS_VALUE",
+          "name": "{dataset}"
+        },
+        "status": "ok"
+      }
+    ],
+    "topics": "GDP, prices, employment, energy, population",
+    "coverage": "EU",
+    "catalog_version": 30,
+    "version": 30
+  },
+  "connector": {
+    "start": "",
+    "name": "Eurostat · Dataset + key filter",
+    "params": {
+      "dataset": "une_rt_m",
+      "key": "M.SA.TOTAL.PC_ACT.T.FR+DE+IT+ES+EU27_2020"
+    },
+    "mode": "replace",
+    "table": "eurostat_dataset",
+    "provider": "eurostat",
+    "resource": "dataset",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

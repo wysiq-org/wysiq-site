@@ -1,0 +1,70 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WWW-Verbindungen — Hilfe — WysiQ</title><meta name="description" content="Das neue WWW-Tabellenfenster: Daten, Zeitbereiche, Downloads, Live, Konnektoren und Verlauf."><style>body{margin:0;background:#081422;color:#eaf2fa;font:16px/1.65 system-ui,Segoe UI,sans-serif}nav{padding:14px 5%;background:#112439;display:flex;gap:18px;flex-wrap:wrap}a{color:#54d4c8}main{max-width:950px;margin:30px auto;padding:20px}h1{font-size:32px}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;background:#112439;border:1px solid #254157;padding:20px;border-radius:14px}.muted{color:#a3bacd}</style></head><body><nav><a href="../../fr.html">WysiQ</a><a href="../index-de.html">Hilfe — Deutsch</a><a href="../fr/www_connection.html" lang="fr">FR</a><a href="../en/www_connection.html" lang="en">EN</a><a href="../de/www_connection.html" lang="de">DE</a><a href="../es/www_connection.html" lang="es">ES</a><a href="../it/www_connection.html" lang="it">IT</a></nav><main><h1>WWW-Verbindungen — Hilfe</h1><p class="muted">Das neue WWW-Tabellenfenster: Daten, Zeitbereiche, Downloads, Live, Konnektoren und Verlauf.</p><pre>WWW-TABELLENEINSTELLUNGEN — BILDSCHIRMHILFE (20. NOV. 2026)
+
+ÖFFNEN UND HILFE
+Das ? neben dem Dataset-Namen oder einem Parameter öffnet diese Hilfe.
+Im Hilfefenster stehen Deutsch, English, Français, Español und Italiano
+zur Auswahl. Der Leitfaden erklärt alle vier Registerkarten.
+
+WWW TABLE — DATEN UND ZEITRAUM
+Dataset: der tatsächliche Datensatz dieses Konnektors; unabhängig von
+der zuletzt im Katalog angeklickten Zeile.
+Symbols (tickers): Kennungen des Anbieters, durch Kommas getrennt.
+Mit der Listentaste Symbole auswählen bzw. abwählen. Yahoo-Gruppen
+(NASDAQ, NYSE, CAC 40, DAX 40 usw.) dienen nur als Auswahlhilfe; einige
+zeigen Stichproben statt einer offiziellen Indexzusammensetzung.
+Rechtsklick auf eine Gruppe: Gruppensymbole wählen/abwählen.
+Rechtsklick auf ein Symbol: weitere Aktionen. Ausgeblendete Vorschläge
+lassen sich über das Kontextmenü des Datasets wiederherstellen.
+Bar interval: Zeitintervall der Kurse (1d, 1h, 1m usw.); kurze Intervalle
+haben beim Anbieter möglicherweise begrenzte Historien.
+Series values: Ausgabespalten (open, high, low, close, volume, dividend,
+split_ratio usw.). Symbole und Spalten sind ZWEI verschiedene Auswahlen.
+Es erfolgt keine automatische Markierung. Mindestens eine Spalte muss
+gewählt sein; Load öffnet sonst direkt den Spalten-Dialog.
+From: Anfangsdatum. To / Live until: Ende oder Live-Horizont. Leer
+bedeutet Live ohne Enddatum; ein vergangenes Ende statische Daten.
+Durch Klick auf das Datumslabel öffnet sich der Kalender. Speicherung
+im Format JJJJ-MM-TT mit vierstelliger Jahreszahl.
+Time: Local folgt der Zeitzone der Quelle, UTC nutzt Weltzeit.
+
+WWW TABLE — ZIEL UND ABRUF
+Table: Name der Tabelle im aktuellen Workspace.
+New table: Ziel erstellen/neu laden. Prüfen Sie den Namen sorgfältig:
+vorhandene Daten können nach den Regeln des Konnektors ersetzt werden.
+Append table: fehlende Beobachtungsdaten ergänzen, soweit unterstützt.
+Polling (min): Abrufintervall für Live-Tabellen; 0 deaktiviert den
+periodischen Abruf. NICHT die Wartezeit zwischen HTTP-Anfragen.
+Request gap (s): Pause zwischen zwei Anfragen; API-Mindestabstand und
+Anbieterlimits werden berücksichtigt.
+Live mode: Zeitpunkt des Starts bzw. der Wiederaufnahme (automatisch
+beim Programmstart, bei Bedarf oder nur für die Sitzung).
+Session only: Live-Regel nicht dauerhaft speichern.
+API limits: Einschränkungen des Anbieters; Docs öffnet dessen Referenz,
+falls vorhanden.
+Load: Tabelle mit explizit gewählten Werten laden oder ergänzen.
+Stop load: laufenden Download beenden; gespeicherte Zeilen bleiben.
+Background: Daten blockweise laden, ohne die Oberfläche zu blockieren.
+Start live / Stop live: laufende Erfassung starten oder stoppen.
+Delete: nach Bestätigung die Tabelle löschen, nicht den Konnektor.
+Messages / trace: Fortschritt, Fehler und Warnungen; Copy oder Clear.
+Mit dem Trennbalken kann das Protokoll vergrößert werden.
+
+REGISTERKARTE CONNECTOR
+Name: Konnektorname. Site: Anbieter. Data: verwendetes Dataset.
+Series: ausgewählte Ausgabeserien des Konnektors.
+Account: API-Schlüssel, Anmeldung und Proxy für diesen Anbieter; sie
+werden von seinen Konnektoren gemeinsam verwendet. API Docs / Website
+öffnen die Seiten des Anbieters. Duplicate legt einen separaten
+Konnektor ohne Kopie der historischen Tabellendaten an.
+
+REGISTERKARTE HISTORY
+Frühere Downloads, Zeiträume, Tabellen und Zeilenzahlen ansehen.
+Doppelklick übernimmt den Zeitraum; vor Load prüfen.
+
+REGISTERKARTE HELP UND HINWEISE
+Das Hilfefenster kann vergrößert, sprachlich umgestellt und geschlossen
+werden, ohne Konnektoreinstellungen zu ändern. Für inoffizielle APIs
+sind Verfügbarkeit und Kontingente nicht garantiert. HTTP 200 ohne
+Dividende/Split kann ein gültiges leeres Ergebnis statt eines Fehlers
+sein. Live-Abrufe funktionieren nur bei laufendem WysiQ-Erfassungsdienst.
+Vor großen historischen Downloads den Konnektor testen.</pre></main></body></html>

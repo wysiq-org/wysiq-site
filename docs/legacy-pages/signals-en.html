@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to Use — Signals — WysiQ</title><style>body{margin:0;background:#081422;color:#e8f2fb;font:16px/1.72 system-ui,Segoe UI,sans-serif}a{color:#54d4c8}header{padding:14px 5%;background:#112439;position:sticky;top:0;border-bottom:1px solid #264158}main{max-width:1050px;margin:auto;padding:28px 26px 90px}h1{font-size:36px;line-height:1.2}h2{margin-top:32px;color:#54d4c8;font-size:22px}p{line-height:1.75}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#112439;padding:18px;border-radius:12px}section{padding:8px 0;border-bottom:1px solid #264158}input{background:#112439;color:white;padding:12px;border:1px solid #264158;border-radius:8px;width:100%;max-width:600px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.item{display:block;background:#112439;padding:15px;border:1px solid #264158;border-radius:11px;text-decoration:none}.muted{color:#a6bbce}.nav{display:flex;gap:16px;flex-wrap:wrap}article img{max-width:100%;height:auto}article table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto}article td,article th{border:1px solid #264158;padding:7px}article p{color:#d5e7f4}</style></head><body><header><nav class="nav"><a href="../fr.html">WysiQ FR</a><a href="../en.html">WysiQ EN</a><a href="../help/index.html">Help</a><a href="../how-to-use/index.html">How to Use</a><a href="../videos.html">WysiQ in 1 minute</a></nav></header><main><p><a href="../guides/WysiQ_Signals_Guide_EN.odt">Download ODT</a> · Guide Signals, 32 pages, texte et illustrations</p><article><p>WysiQ — Signals Module</p>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>How to Use — Signals — WysiQ</title><style>body{margin:0;background:#081422;color:#e8f2fb;font:16px/1.72 system-ui,Segoe UI,sans-serif}a{color:#54d4c8}header{padding:14px 5%;background:#112439;position:sticky;top:0;border-bottom:1px solid #264158}main{max-width:1050px;margin:auto;padding:28px 26px 90px}h1{font-size:36px;line-height:1.2}h2{margin-top:32px;color:#54d4c8;font-size:22px}p{line-height:1.75}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#112439;padding:18px;border-radius:12px}section{padding:8px 0;border-bottom:1px solid #264158}input{background:#112439;color:white;padding:12px;border:1px solid #264158;border-radius:8px;width:100%;max-width:600px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.item{display:block;background:#112439;padding:15px;border:1px solid #264158;border-radius:11px;text-decoration:none}.muted{color:#a6bbce}.nav{display:flex;gap:16px;flex-wrap:wrap}article img{max-width:100%;height:auto}article table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto}article td,article th{border:1px solid #264158;padding:7px}article p{color:#d5e7f4}</style></head><body><header><nav class="nav"><a href="../../fr.html">WysiQ FR</a><a href="../../en.html">WysiQ EN</a><a href="../../help/index.html">Help</a><a href="../../how-to-use/index.html">How to Use</a><a href="../../videos.html">WysiQ in 1 minute</a></nav></header><main><p><a href="../../guides/WysiQ_Signals_Guide_EN.odt">Download ODT</a> · Guide Signals, 32 pages, texte et illustrations</p><article><p>WysiQ — Signals Module</p>
 <p>User guide and training course</p>
 <p>Measuring the dynamics, roughness and cycles of a series — 22 metrics explained with graphical examples</p>
 <p>Reference version: build FIX35 · October 2026 · Language: English</p>
@@ -101,7 +102,7 @@
 </table>
 <h1 id="why-signals"><span id="anchor-3"></span>1. Why Signals?</h1>
 <p>The Area and Stats palettes answer the question “<strong>how much</strong>?”: mean (AVG), sum (SUM), difference between start and end (DELTA), range (RANGE). They say nothing about <strong>how</strong> the series evolves between two points. Two curves can have exactly the same mean and the same range and still tell completely different stories.</p>
-<p><img src="../../media-en/Pictures/10000001000003FF000001B430FF9B76.png" style="width:6.4961in;height:2.7677in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003FF000001B430FF9B76.png" style="width:6.4961in;height:2.7677in"/></p>
 <p>Figure 1 — Same mean (50) and same range (30 → 70), but very different dynamics.</p>
 <p>In figure 1, AVG is 50 for both series. Yet series B travels a total of <strong>1410</strong> units against <strong>157</strong> for series A (<em>TVAR</em>), and changes direction <strong>98</strong> times instead of <strong>4</strong> (<em>SIGN_CHG</em>). This is exactly what the Signal palette measures: the <strong>internal movement</strong> of a series over an X range.</p>
 <h2 id="questions-signals-answers"><span id="anchor-4"></span>Questions Signals answers</h2>
@@ -196,7 +197,7 @@
 <h2 id="the-eps-threshold"><span id="anchor-9"></span>2.4 The eps threshold</h2>
 <p>The <strong>eps</strong> field sets an amplitude below which a change is treated as noise. It affects the counting metrics: <em>SIGN_CHG</em>, <em>PEAKS</em>, <em>VALLEYS</em>, <em>OSC_PERIOD</em> (through the extrema) and <em>ZERO_X</em>. It does not change TVAR, NTVAR, the slopes or the FFT. Default: 0 (no filtering). How to use it is explained in the SIGN_CHG card (§ 4.5).</p>
 <h2 id="anatomy-of-the-palette"><span id="anchor-10"></span>2.5 Anatomy of the palette</h2>
-<p><img src="../../media-en/Pictures/10000001000003EA000001F28EC2DC6A.png" style="width:6.4961in;height:3.228in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003EA000001F28EC2DC6A.png" style="width:6.4961in;height:3.228in"/></p>
 <p>Figure 2 — Diagram of the Signal palette (normal view: one row per metric, one column per series).</p>
 <table>
 <tbody>
@@ -327,7 +328,7 @@
 <p>All metrics share the same data preparation. Knowing it prevents most interpretation mistakes.</p>
 <h2 id="valid-points-and-transitions"><span id="anchor-16"></span>3.1 Valid points and transitions</h2>
 <p>Only points where both X <strong>and</strong> Y are finite numbers are kept; missing values (NaN) are removed before any calculation. The remaining points are written y0, y1, …, yn, and successive differences <strong>dy[i] = y[i+1] − y[i]</strong>.</p>
-<p><img src="../../media-en/Pictures/10000001000003ED00000160A535D4FF.png" style="width:6.4961in;height:2.2752in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003ED00000160A535D4FF.png" style="width:6.4961in;height:2.2752in"/></p>
 <p>Figure 3 — Two missing values are ignored: nb = 8 valid points, trans = 7 transitions.</p>
 <table>
 <tbody>
@@ -430,7 +431,7 @@
 </tbody>
 </table>
 <p>TVAR adds up the absolute value of every movement: rises and falls <strong>do not cancel out</strong>. It is the “vertical distance travelled” by the curve, like the odometer of a car driving back and forth.</p>
-<p><img src="../../media-en/Pictures/10000001000003FB0000017B06F3E52E.png" style="width:6.4961in;height:2.4177in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003FB0000017B06F3E52E.png" style="width:6.4961in;height:2.4177in"/></p>
 <p>Figure 4 — Same DELTA (0 → 10) but TVAR = 10 for the steady rise and 42 for the zigzag.</p>
 <h3 id="reading-tvar">Reading TVAR</h3>
 <blockquote>
@@ -468,7 +469,7 @@
 </tbody>
 </table>
 <p>Average absolute movement <strong>per transition</strong>. NTVAR lets you compare ranges of different lengths, provided the <strong>sampling step</strong> is the same.</p>
-<p><img src="../../media-en/Pictures/10000001000003ED0000018D93A25D82.png" style="width:6.4961in;height:2.5669in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003ED0000018D93A25D82.png" style="width:6.4961in;height:2.5669in"/></p>
 <p>Figure 5 — The same curve sampled with 51 then 201 points: TVAR stays ≈ 24, but NTVAR drops from 0.479 to 0.120.</p>
 <table>
 <tbody>
@@ -497,7 +498,7 @@
 </tbody>
 </table>
 <p>Counts how many times the slope changes sign, i.e. how many times the curve switches from “rising” to “falling” or back. Zero steps are ignored, and so are steps whose amplitude is below <strong>eps</strong>.</p>
-<p><img src="../../media-en/Pictures/10000001000003FB0000019AF83EEAE2.png" style="width:6.4961in;height:2.6142in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003FB0000019AF83EEAE2.png" style="width:6.4961in;height:2.6142in"/></p>
 <p>Figure 6 — ±0.15 noise adds spurious direction changes; eps = 0.5 removes them (SIGN_CHG: 8 → 4).</p>
 <h3 id="choosing-eps">Choosing eps</h3>
 <blockquote>
@@ -536,7 +537,7 @@
 </tbody>
 </table>
 <p>PEAKS counts local maxima (the curve rises then falls), VALLEYS local minima. Plateaus (zero slope or below eps) are “crossed”: a plateau between a rise and a fall counts as a single peak.</p>
-<p><img src="../../media-en/Pictures/100000010000040D000001B96F0520DC.png" style="width:6.4961in;height:2.7634in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/100000010000040D000001B96F0520DC.png" style="width:6.4961in;height:2.7634in"/></p>
 <p>Figure 7 — A two-component signal: PEAKS = 11, VALLEYS = 11, SIGN_CHG = 22.</p>
 <blockquote>
 <p>• Without eps, SIGN_CHG ≈ PEAKS + VALLEYS almost always holds.</p>
@@ -566,7 +567,7 @@
 </tbody>
 </table>
 <p>OSC_PERIOD finds every peak and dip (with the same eps filtering), then computes the average X distance between two consecutive extrema.</p>
-<p><img src="../../media-en/Pictures/10000001000004130000018C8D127403.png" style="width:6.4961in;height:2.465in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000004130000018C8D127403.png" style="width:6.4961in;height:2.465in"/></p>
 <p>Figure 8 — Sine wave with a 24 h period: OSC_PERIOD = 12, FFT_PERIOD1 = 24.</p>
 <table>
 <tbody>
@@ -597,7 +598,7 @@
 </tbody>
 </table>
 <p>TVAR2 squares each movement before summing: one big jump weighs far more than several small steps with the same total. This is the metric that separates <strong>spread-out movement</strong> from <strong>concentrated movement</strong>.</p>
-<p><img src="../../media-en/Pictures/10000001000003FB0000017B29CAADFD.png" style="width:6.4961in;height:2.4177in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003FB0000017B29CAADFD.png" style="width:6.4961in;height:2.4177in"/></p>
 <p>Figure 9 — Same TVAR (10) but TVAR2 = 10 for 10 steps of 1 and 100 for one jump of 10.</p>
 <blockquote>
 <p>• TVAR2 reacts strongly to ramps and spikes.</p>
@@ -641,7 +642,7 @@
 </tbody>
 </table>
 <p>SPIKE_RATIO compares the mean quadratic energy with the square of the mean movement. It equals <strong>1</strong> when all steps have the same size and grows when a few large movements dominate. Being dimensionless, it can be compared across series of any scale (MW, °C, €…).</p>
-<p><img src="../../media-en/Pictures/10000001000003FE0000018D24EE8F0C.png" style="width:6.4961in;height:2.524in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003FE0000018D24EE8F0C.png" style="width:6.4961in;height:2.524in"/></p>
 <p>Figure 10 — Uniform noise: SPIKE_RATIO = 1.58; three isolated spikes on a calm background: 16.44.</p>
 <table>
 <tbody>
@@ -693,7 +694,7 @@
 </tbody>
 </table>
 <p>RAMP_CONC measures the share of total movement carried by a few large moves. It equals <strong>1</strong> when a single step carries all the movement and falls towards <strong>1/√trans</strong> when all steps are equal (fully diffuse movement).</p>
-<p><img src="../../media-en/Pictures/10000001000003FB0000018D943ACB58.png" style="width:6.4961in;height:2.5315in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003FB0000018D943ACB58.png" style="width:6.4961in;height:2.5315in"/></p>
 <p>Figure 11 — Small regular steps: RAMP_CONC = 0.13 (= 1/√trans); a single ramp: 0.71.</p>
 <table>
 <tbody>
@@ -721,7 +722,7 @@
 </tbody>
 </table>
 <p>Counts how many times <strong>the value</strong> (not the slope) changes sign. Values with |y| &lt; eps are treated as zero and ignored. ZERO_X only makes sense for a series that oscillates around 0: import/export balance, forecast error, negative prices, the derivative of another series.</p>
-<p><img src="../../media-en/Pictures/100000010000040D0000016EEF72FE91.png" style="width:6.4961in;height:2.2913in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/100000010000040D0000016EEF72FE91.png" style="width:6.4961in;height:2.2913in"/></p>
 <p>Figure 12 — ZERO_X = 6: the series switches between positive and negative six times.</p>
 <table>
 <tbody>
@@ -750,7 +751,7 @@
 </tbody>
 </table>
 <p>The local slope |dy/dx| divides each movement by the matching X gap. ABS_SLOPE_AVG gives the average rate of change, ABS_SLOPE_MAX the <strong>steepest ramp</strong> in the range. Unlike NTVAR, the slope does not depend on the sampling step and stays correct when the X step is irregular.</p>
-<p><img src="../../media-en/Pictures/100000010000040100000202C82F2C44.png" style="width:6.4961in;height:3.2559in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/100000010000040100000202C82F2C44.png" style="width:6.4961in;height:3.2559in"/></p>
 <p>Figure 13 — Top: the series; bottom: its absolute slope — mean 1.44, maximum 10.72 (Y per hour).</p>
 <blockquote>
 <p>• If X is a date, the slope is in Y units <strong>per day</strong>: a 1,000 MW ramp in one hour shows as 24,000 MW/day.</p>
@@ -779,7 +780,7 @@
 </tbody>
 </table>
 <p>Correlation between the series and itself shifted by one point. It answers the question: “does knowing the current value help predict the next one?”</p>
-<p><img src="../../media-en/Pictures/100000010000041900000180C34ADAC3.png" style="width:6.4961in;height:2.378in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/100000010000041900000180C34ADAC3.png" style="width:6.4961in;height:2.378in"/></p>
 <p>Figure 14 — Random walk r1 = 0.97, white noise r1 = 0.12, alternation r1 = -0.94.</p>
 <table>
 <tbody>
@@ -827,7 +828,7 @@
 </tbody>
 </table>
 <p>Inverse roughness score: 1 for a perfectly flat series, close to 0 for a very agitated one. Handy for quickly ranking series <strong>of the same unit</strong> from smoothest to roughest.</p>
-<p><img src="../../media-en/Pictures/10000001000004390000018D4A6D2D5F.png" style="width:6.4961in;height:2.3858in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000004390000018D4A6D2D5F.png" style="width:6.4961in;height:2.3858in"/></p>
 <p>Figure 15 — The same curve in MW (SMOOTHNESS = 0.007) and in GW (0.876).</p>
 <table>
 <tbody>
@@ -858,7 +859,7 @@
 </tbody>
 </table>
 <p>The series is smoothed with a centred moving average over w points (the <strong>HF moving average window</strong> parameter, default 7), then the squared differences between the series and its smoothed version are summed. What remains after smoothing is the fast movement: noise, short oscillations, short-term control.</p>
-<p><img src="../../media-en/Pictures/10000001000003FF000001E3ED3A2065.png" style="width:6.4961in;height:3.0669in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003FF000001E3ED3A2065.png" style="width:6.4961in;height:3.0669in"/></p>
 <p>Figure 16 — Top: the signal and its moving average; bottom: the residuals, whose sum of squares is 46.9. Same signal with less noise: 3.6.</p>
 <h3 id="choosing-the-window-w">Choosing the window w</h3>
 <blockquote>
@@ -914,7 +915,7 @@
 </tbody>
 </table>
 <p>FFT_FREQ1 is the frequency carrying the most energy; FFT_PERIOD1 is the matching duration, in X units. It is the direct answer to “does this series have a cycle, and which one?”.</p>
-<p><img src="../../media-en/Pictures/1000000100000413000001C6D5D5F962.png" style="width:6.4961in;height:2.8268in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/1000000100000413000001C6D5D5F962.png" style="width:6.4961in;height:2.8268in"/></p>
 <p>Figure 17 — Two weeks of hourly data: the spectrum shows a clear peak at 0.0417 cycles/hour, i.e. FFT_PERIOD1 = 24.0 h.</p>
 <blockquote>
 <p>• With a date axis, a daily cycle shows as FFT_PERIOD1 ≈ 1.0 (day), a weekly cycle as ≈ 7.0.</p>
@@ -952,7 +953,7 @@
 </tbody>
 </table>
 <p>The spectrum (excluding zero frequency) is split into two halves of equal width. FFT_POWER_HF is the energy share of the upper half, FFT_POWER_LF that of the lower half; they always add up to 1.</p>
-<p><img src="../../media-en/Pictures/100000010000040F000001DB175025D9.png" style="width:6.4961in;height:2.9685in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/100000010000040F000001DB175025D9.png" style="width:6.4961in;height:2.9685in"/></p>
 <p>Figure 18 — Slow trend: FFT_POWER_HF = 0.01; strong noise: 0.44.</p>
 <blockquote>
 <p>• The cut-off sits at a quarter of the sampling frequency, i.e. periods of about <strong>4 steps</strong>. “HF” therefore means movement on the scale of a few points: with hourly data, a daily cycle counts entirely as LF.</p>
@@ -1061,19 +1062,19 @@
 </table>
 <h2 id="graphical-examples"><span id="anchor-46"></span>7.4 Graphical examples</h2>
 <h3 id="rolling-mean-local-variance-local-energy">Rolling mean, Local variance, Local energy</h3>
-<p><img src="../../media-en/Pictures/10000001000003FB000002662264C68B.png" style="width:6.4961in;height:3.9134in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000003FB000002662264C68B.png" style="width:6.4961in;height:3.9134in"/></p>
 <p>Figure 19 — A noisy zone (pink background): the rolling mean smooths it, local variance and local energy pinpoint it.</p>
 <p>Local variance and Local energy turn a visual impression (“it's more agitated here”) into a curve you can threshold: for example a Metric <em>Local_variance &gt; 1</em> that automatically flags agitated periods.</p>
 <h3 id="derivative-and-acceleration">Derivative and Acceleration</h3>
-<p><img src="../../media-en/Pictures/10000001000004050000026ECBE5AC74.png" style="width:6.4961in;height:3.9252in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000004050000026ECBE5AC74.png" style="width:6.4961in;height:3.9252in"/></p>
 <p>Figure 20 — The derivative shows how fast the series rises; the acceleration shows where the ramp starts (positive) and where it brakes (negative).</p>
 <p>The derivative is the point-by-point version of ABS_SLOPE_* (with its sign). Its maximum absolute value matches ABS_SLOPE_MAX. Applying ZERO_X to a Derivative series amounts to counting direction changes.</p>
 <h3 id="rolling-correlation">Rolling correlation</h3>
-<p><img src="../../media-en/Pictures/10000001000004100000020467C188A7.png" style="width:6.4961in;height:3.2248in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/10000001000004100000020467C188A7.png" style="width:6.4961in;height:3.2248in"/></p>
 <p>Figure 21 — Two series first in phase, then in opposition: the rolling correlation flips from +1 to −1.</p>
 <p>Ideal for spotting when the relationship between two series changes (for example generation and consumption, or a price and a temperature).</p>
 <h3 id="local-fractality">Local fractality</h3>
-<p><img src="../../media-en/Pictures/1000000100000406000001E7774611B0.png" style="width:6.4961in;height:3.0713in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/1000000100000406000001E7774611B0.png" style="width:6.4961in;height:3.0713in"/></p>
 <p>Figure 22 — On the straight section, local fractality is 1; on the noisy section it climbs to 10–100 (log scale).</p>
 <p>Within each window, local fractality divides the path length travelled (Σ|dy|) by the gap between the first and last points. It equals 1 for a straight segment and grows with roughness. When the window's start and end have the same value, the ratio is infinite and is replaced by NaN so as not to blow up the Y scale.</p>
 <h1 id="reading-metrics-together"><span id="anchor-47"></span>8. Reading metrics together</h1>
@@ -1174,7 +1175,7 @@
 <blockquote>
 <p><strong>3.</strong> Compare the post-it with the current table.</p>
 </blockquote>
-<p><img src="../../media-en/Pictures/100000010000041A00000230A13B3733.png" style="width:6.4961in;height:3.465in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/100000010000041A00000230A13B3733.png" style="width:6.4961in;height:3.465in"/></p>
 <p>Figure 23 — Winter week (left) and summer week (right): nuclear (blue) modulates as a mirror image of solar (purple).</p>
 <table>
 <tbody>
@@ -1242,7 +1243,7 @@
 </table>
 <h1 id="exercises"><span id="anchor-53"></span>10. Exercises</h1>
 <h2 id="exercise-1-match-curves-and-metrics"><span id="anchor-54"></span>Exercise 1 — Match curves and metrics</h2>
-<p><img src="../../media-en/Pictures/100000010000040F0000016542A907AC.png" style="width:6.4961in;height:2.2323in" /></p>
+<p><img src="../../how-to-use/media-en/Pictures/100000010000040F0000016542A907AC.png" style="width:6.4961in;height:2.2323in"/></p>
 <p>Figure 24 — Three curves of 96 points each.</p>
 <table>
 <tbody>

@@ -1,254 +1,197 @@
-<!doctype html>
-<html lang="fr" class="no-js">
+<!DOCTYPE html>
+
+<html class="no-js" lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>WysiQ — The Data Oscilloscope</title>
-<meta name="description" content="WysiQ, The Data Oscilloscope : explorez, mesurez et simulez des données de sources multiples directement dans le graphe, sans code et sans ETL préalable. Bêta publique complète jusqu’au 31 décembre 2026.">
-<meta property="og:title" content="WysiQ — The Data Oscilloscope">
-<meta property="og:description" content="Comprendre le passé. Suivre le présent. Simuler l’avenir. Le graphe devient l’outil de travail de l’analyse.">
-<meta property="og:image" content="assets/graph_multiseries.png">
-<link rel="alternate" hreflang="en" href="en.html">
-<link rel="alternate" hreflang="fr" href="fr.html">
-<link rel="icon" href="assets/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/home.css?v=20261020f">
+<meta content="WysiQ 1.1.3 : graphiques multi-tables, comparaisons et transparence, WWW Connectors. Éditions Free, Standard, Expert et Enterprise. Téléchargements Windows, Linux et macOS." name="description"/>
+<meta content="WysiQ — The Data Oscilloscope" property="og:title"/>
+<meta content="Comprendre le passé. Suivre le présent. Simuler l’avenir. Le graphe devient l’outil de travail de l’analyse." property="og:description"/>
+<meta content="assets/graph_multiseries.png" property="og:image"/>
+<link href="en.html" hreflang="en" rel="alternate"/>
+<link href="fr.html" hreflang="fr" rel="alternate"/>
+<link href="assets/favicon.ico" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="assets/home.css?v=20261120" rel="stylesheet"/><link href="assets/site-update.css?v=20261120" rel="stylesheet"/>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="fr.html"><img src="assets/wysiq-mark-128.png" alt="">WysiQ</a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#parcours">Le parcours</a>
-      <a href="#fonctions">Fonctions</a>
-      <a href="videos-fr.html">Vidéos</a>
-      <a href="#help">Ressources</a>
-      <a href="#community">Communauté</a>
-    </nav>
-    <div class="head-right">
-      <a class="lang" href="en.html" hreflang="en" lang="en">EN</a>
-      <a class="btn btn-primary btn-sm" href="#download">Télécharger</a>
-    </div>
-  </div>
-</header>
-
+<header class="site-header"><div class="wrap">
+<a class="brand" href="fr.html"><img alt="" src="assets/wysiq-mark-128.png"/>WysiQ</a>
+<nav aria-label="Navigation principale" class="nav"><a aria-current="page" href="fr.html#fonctions">Fonctionnalités</a><a href="editions-fr.html">Éditions</a><a href="connectors-fr.html">Connecteurs WWW</a><a href="changes-fr.html">Corrections &amp; évolutions</a><a href="videos-fr.html">Vidéos</a></nav>
+<div class="head-right"><a class="lang" href="en.html" hreflang="en" lang="en">EN</a><a class="btn btn-primary btn-sm" href="downloads-fr.html">Télécharger</a></div>
+<details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-links"><a href="fr.html">Accueil</a><a href="editions-fr.html">Éditions</a><a href="downloads-fr.html">Téléchargements</a><a href="connectors-fr.html">Connecteurs WWW</a><a href="changes-fr.html">Correctifs &amp; évolutions</a><a href="videos-fr.html">Vidéos</a><a href="en.html">EN</a></div></details>
+</div></header>
 <main>
-
 <!-- HERO -->
 <section class="hero" id="discover">
-  <div class="hero-bg"></div><div class="hero-grid"></div>
-  <canvas id="scope" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="hero-copy">
-      <h1>WysiQ<span class="accent">The Data Oscilloscope</span></h1>
-      <p class="motto"><span class="s">Comprendre le passé.</span> <span class="s hl">Suivre le présent.</span> <span class="s">Simuler l’avenir.</span></p>
-      <p class="hero-lead">WysiQ fait du graphe un véritable outil de travail. Réunissez vos fichiers, vos bases de données et les données publiques d’Internet dans un même graphe, puis explorez, mesurez et simulez — sans écrire de code, sans chaîne ETL préalable.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#download">Télécharger la bêta ↓</a>
-        <a class="btn btn-ghost" href="#parcours">Découvrir WysiQ →</a>
-      </div>
-    </div>
-    <figure class="screen">
-      <div class="screen-bar"><i></i><i></i><i></i><span>WysiQuery — 12 séries RTE 2022-2025 · deux graphes liés</span></div>
-      <img src="assets/graph_multiseries.png" alt="Fenêtre WysiQ : douze séries de consommation et de production électrique 2022-2025, avec un second graphe zoomé et le panneau de pilotage" width="1920" height="1153" fetchpriority="high">
-    </figure>
-  </div>
-</section>
-
+<div class="hero-bg"></div><div class="hero-grid"></div>
+<canvas aria-hidden="true" id="scope"></canvas>
+<div class="wrap">
+<div class="hero-copy">
+<div class="home-version">WysiQ 1.1.3 <span>Free / Standard / Expert / Enterprise</span></div><h1>WysiQ<span class="accent">The Data Oscilloscope</span></h1>
+<p class="motto"><span class="s">Comprendre le passé.</span> <span class="s hl">Suivre le présent.</span> <span class="s">Simuler l’avenir.</span></p>
+<p class="hero-lead">Réunissez vos fichiers, les données publiques WWW et, dès Standard, les bases distantes et les flux Live dans une même analyse. Alignez vos tables dans le temps, ouvrez plusieurs graphes par Query et comparez-les par superposition — sans code ni ETL préalable.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="downloads-fr.html">Windows · Linux · macOS</a>
+<a class="btn btn-ghost" href="#parcours">Découvrir WysiQ →</a>
+</div>
+</div>
+<figure class="screen">
+<div class="screen-bar"><i></i><i></i><i></i><span>WysiQuery — 12 séries RTE 2022-2025 · deux graphes liés</span></div>
+<img alt="Fenêtre WysiQ : douze séries de consommation et de production électrique 2022-2025, avec un second graphe zoomé et le panneau de pilotage" fetchpriority="high" height="1153" src="assets/graph_multiseries.png" width="1920"/>
+</figure>
+</div>
+</section><section class="quick-download" id="download"><div class="wrap"><div class="quick-download-heading"><div><span class="eyebrow">Téléchargements</span><h2>WysiQ pour Windows, Linux et macOS.</h2><p>Free, Standard, Expert et Enterprise : choisissez votre système et votre édition. Les installateurs s’activent à leur publication.</p></div><a class="btn btn-primary" href="downloads-fr.html">Voir toutes les versions</a></div><div class="quick-platforms"><div><strong>⊞ Windows</strong><span>64-bit · x64</span><a aria-disabled="true" class="btn btn-ghost btn-sm disabled" data-download="standard_windows_x64" role="link" tabindex="-1">Publication à venir</a></div><div><strong>λ Linux</strong><span>x86_64</span><a aria-disabled="true" class="btn btn-ghost btn-sm disabled" data-download="standard_linux_x64" role="link" tabindex="-1">Publication à venir</a></div><div><strong>⌘ macOS</strong><span>Apple Silicon / Intel</span><a aria-disabled="true" class="btn btn-ghost btn-sm disabled" data-download="standard_macos_arm64" role="link" tabindex="-1">Publication à venir</a></div></div></div></section>
 <!-- PIPELINE -->
 <section class="pipeline" id="parcours">
-  <div class="wrap">
-    <div class="pipe-intro reveal">
-      <div>
-        <span class="eyebrow">Le parcours</span>
-        <h2 style="margin-top:14px">Une seule chaîne, de la donnée brute à la décision.</h2>
-      </div>
-      <p>Habituellement, ces étapes sont dispersées entre plusieurs logiciels, exports et scripts — et le contexte de l’analyse se perd en route. Dans WysiQ, elles se suivent dans un même espace enregistré, avec le graphe comme fil conducteur.</p>
-    </div>
-    <ol class="steps reveal">
-      <li><span class="dot">01</span><strong>Accéder</strong><small>Fichiers, bases, catalogue WWW</small></li>
-      <li><span class="dot">02</span><strong>Préparer</strong><small>SQL Assistant, tables de travail</small></li>
-      <li><span class="dot">03</span><strong>Observer</strong><small>Graphes LINE &amp; POLAR vivants</small></li>
-      <li><span class="dot">04</span><strong>Mesurer</strong><small>Areas, Metrics, Signals</small></li>
-      <li><span class="dot">05</span><strong>Raisonner</strong><small>Tests, ACP, Rules &amp; Vars</small></li>
-      <li><span class="dot">06</span><strong>Simuler</strong><small>Scénarios et contraintes</small></li>
-      <li><span class="dot">07</span><strong>Expliquer</strong><small>IA sur faits calculés</small></li>
-      <li><span class="dot">08</span><strong>Partager</strong><small>Exports HD, tables BI</small></li>
-    </ol>
-  </div>
-</section>
-
+<div class="wrap">
+<div class="pipe-intro reveal">
+<div>
+<span class="eyebrow">Le parcours</span>
+<h2 style="margin-top:14px">Une seule chaîne, de la donnée brute à la décision.</h2>
+</div>
+<p>WysiQ garde les tables, séries, graphes, analyses et scénarios dans un même espace. Les étapes associées à l’IA et au partage dépendent de l’édition choisie.</p>
+</div>
+<ol class="steps reveal">
+<li><span class="dot">01</span><strong>Accéder</strong><small>Fichiers, bases, catalogue WWW</small></li>
+<li><span class="dot">02</span><strong>Préparer</strong><small>SQL Assistant, tables de travail</small></li>
+<li><span class="dot">03</span><strong>Observer</strong><small>Graphes LINE &amp; POLAR vivants</small></li>
+<li><span class="dot">04</span><strong>Mesurer</strong><small>Areas, Metrics, Signals</small></li>
+<li><span class="dot">05</span><strong>Raisonner</strong><small>Tests, ACP, Rules &amp; Vars</small></li>
+<li><span class="dot">06</span><strong>Simuler</strong><small>Scénarios et contraintes</small></li>
+<li><span class="dot">07</span><strong>Interpréter</strong><small>Résultats, IA selon édition</small></li>
+<li><span class="dot">08</span><strong>Exporter</strong><small>PNG, PDF, tables BI</small></li>
+</ol>
+</div>
+</section><section class="home-editions"><div class="wrap"><div><span class="eyebrow">Éditions</span><h2>Standard va bien au-delà de la version Lite.</h2><p>Standard inclut les connexions aux bases de données distantes, les tables Live et l’ensemble des outils d’analyse. Expert ajoute IA et MCP sans bases externes ; Enterprise rassemble les capacités.</p></div><a class="btn btn-ghost" href="editions-fr.html">Comparer les 4 éditions</a></div></section>
 <!-- PILLARS -->
 <section class="pillars" id="fonctions">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Ce que vous pouvez faire</span>
-      <h2>Explorer, analyser, simuler — directement dans le graphe.</h2>
-    </div>
-
-    <article class="pillar reveal">
-      <div class="pillar-text">
-        <span class="pillar-num">01 · CONNECTER</span>
-        <h3>Toutes vos sources dans un même graphe.</h3>
-        <p>Construisez un graphe à partir de tables d’origines totalement différentes, sans fusion préalable ni consolidation.</p>
-        <ul class="ticks">
-          <li><span><b>Fichiers locaux, serveurs de bases de données</b> et fournisseurs de données Internet, côte à côte.</span></li>
-          <li><span><b>Catalogue WWW multi-domaines</b> : énergie, météo, économie, environnement, santé… (RTE, ENTSO-E, INSEE, Eurostat, BCE, Open-Meteo, NASA POWER…).</span></li>
-          <li><span><b>SQL Assistant</b> pour réduire et rapprocher les jeux de données volumineux avant l’analyse.</span></li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="assets/www_catalog.png" alt="Catalogue WWW Connection de WysiQ : thèmes, sites fournisseurs et jeux de données INSEE" loading="lazy" width="1288" height="875"><figcaption>WWW Connection — catalogue des fournisseurs de données</figcaption></figure>
-    </article>
-
-    <article class="pillar reveal">
-      <div class="pillar-text">
-        <span class="pillar-num">02 · EXPLORER</span>
-        <h3>Voir avant d’agréger.</h3>
-        <p>Le graphe n’est plus l’illustration finale : il sert à trouver la question. Déplacez les bornes, comparez une autre période, superposez.</p>
-        <ul class="ticks">
-          <li><span><b>Plusieurs graphes dans une même Query</b> : valeurs réelles, tendances, séries analytiques, scénarios.</span></li>
-          <li><span><b>Zoom et déplacement synchronisés</b>, superposition avec transparence réglable pour révéler similitudes et écarts.</span></li>
-          <li><span><b>LINE pour la chronologie, POLAR pour les cycles</b>, bascule Values / Percent sans toucher aux données.</span></li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="assets/graph_line_overlay.png" alt="Graphe LINE des données RTE 2022-2025 avec un graphe POLAR superposé en transparence" loading="lazy" width="2048" height="1116"><figcaption>LINE + POLAR superposés — données RTE/EDF 2022-2025</figcaption></figure>
-    </article>
-
-    <article class="pillar reveal">
-      <div class="pillar-text">
-        <span class="pillar-num">03 · ANALYSER &amp; SIMULER</span>
-        <h3>De l’observation à la mesure, puis au futur possible.</h3>
-        <p>Sélectionnez une zone, chiffrez-la, testez-la, transformez le résultat en nouvelle série — et confrontez vos hypothèses sans écraser les observations d’origine.</p>
-        <ul class="ticks">
-          <li><span><b>Metrics, Areas et Signals</b> : pics, pentes, TVAR, FFT… et retour en séries.</span></li>
-          <li><span><b>Tests statistiques, ACP (PCA), corrélations</b> lancés depuis le graphe.</span></li>
-          <li><span><b>Rules &amp; Vars et scénarios</b> : seuils dynamiques, capacités, contraintes de simulation.</span></li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="assets/graph_polar.png" alt="Graphe POLAR de quatre années de données électriques avec le panneau Séries et la table de statistiques" loading="lazy" width="2048" height="1112"><figcaption>POLAR, table de mesures et paramètres — prévisions RTE 2030</figcaption></figure>
-    </article>
-
-    <div class="extras reveal">
-      <div class="extra">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></div>
-        <h3>Exports très haute résolution</h3>
-        <p>PNG et PDF au-delà de la résolution de l’écran, pour inspecter, publier et poursuivre l’exploration ailleurs.</p>
-      </div>
-      <div class="extra">
-        <div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
-        <h3>Des graphes à la BI</h3>
-        <p>Créez des tables SQL finales avec les données sélectionnées et vos résultats, prêtes pour vos outils de Business Intelligence.</p>
-      </div>
-      <div class="extra">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
-        <h3>Analyses et rapports assistés par IA</h3>
-        <p>Partagez les étapes, métriques, tests et simulations avec l’assistant IA de votre choix : l’IA intervient après les faits calculés.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
+<div class="wrap">
+<div class="sec-head reveal">
+<span class="eyebrow">Ce que vous pouvez faire</span>
+<h2>Explorer, analyser, simuler — directement dans le graphe.</h2>
+</div>
+<article class="pillar reveal">
+<div class="pillar-text">
+<span class="pillar-num">01 · CONNECTER</span>
+<h3>Toutes vos sources dans un même graphe.</h3>
+<p>Construisez un graphe à partir de tables d’origines totalement différentes, sans fusion préalable ni consolidation.</p>
+<ul class="ticks">
+<li><span><b>Fichiers locaux et WWW dans toutes les éditions ; bases distantes et Live à partir de Standard.</b></span></li>
+<li><span><b>Catalogue WWW multi-domaines</b> : énergie, météo, économie, environnement, santé… (RTE, ENTSO-E, INSEE, Eurostat, BCE, Open-Meteo, NASA POWER…).</span></li>
+<li><span><b>SQL Assistant</b> pour réduire et rapprocher les jeux de données volumineux avant l’analyse.</span></li>
+</ul>
+</div>
+<figure class="shot"><img alt="Catalogue WWW Connection de WysiQ : thèmes, sites fournisseurs et jeux de données INSEE" height="875" loading="lazy" src="assets/www_catalog.png" width="1288"/><figcaption>WWW Connection — catalogue des fournisseurs de données</figcaption></figure>
+</article>
+<article class="pillar reveal">
+<div class="pillar-text">
+<span class="pillar-num">02 · EXPLORER</span>
+<h3>Voir avant d’agréger.</h3>
+<p>Le graphe n’est plus l’illustration finale : il sert à trouver la question. Déplacez les bornes, comparez une autre période, superposez.</p>
+<ul class="ticks">
+<li><span><b>Plusieurs graphes dans une même Query</b> : valeurs réelles, tendances, séries analytiques, scénarios.</span></li>
+<li><span><b>Zoom et déplacement synchronisés</b>, superposition avec transparence réglable pour révéler similitudes et écarts.</span></li>
+<li><span><b>LINE pour la chronologie, POLAR pour les cycles</b>, bascule Values / Percent sans toucher aux données.</span></li>
+</ul>
+</div>
+<figure class="shot"><img alt="Graphe LINE des données RTE 2022-2025 avec un graphe POLAR superposé en transparence" height="1116" loading="lazy" src="assets/graph_line_overlay.png" width="2048"/><figcaption>LINE + POLAR superposés — données RTE/EDF 2022-2025</figcaption></figure>
+</article>
+<article class="pillar reveal">
+<div class="pillar-text">
+<span class="pillar-num">03 · ANALYSER &amp; SIMULER</span>
+<h3>De l’observation à la mesure, puis au futur possible.</h3>
+<p>Sélectionnez une zone, chiffrez-la, testez-la, transformez le résultat en nouvelle série — et confrontez vos hypothèses sans écraser les observations d’origine.</p>
+<ul class="ticks">
+<li><span><b>Metrics, Areas et Signals</b> : pics, pentes, TVAR, FFT… et retour en séries.</span></li>
+<li><span><b>Tests statistiques, ACP (PCA), corrélations</b> lancés depuis le graphe.</span></li>
+<li><span><b>Rules &amp; Vars et scénarios</b> : seuils dynamiques, capacités, contraintes de simulation.</span></li>
+</ul>
+</div>
+<figure class="shot"><img alt="Graphe POLAR de quatre années de données électriques avec le panneau Séries et la table de statistiques" height="1112" loading="lazy" src="assets/graph_polar.png" width="2048"/><figcaption>POLAR, table de mesures et paramètres — prévisions RTE 2030</figcaption></figure>
+</article>
+<div class="extras reveal">
+<div class="extra">
+<div class="ico"><svg viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></div>
+<h3>Exports très haute résolution</h3>
+<p>PNG et PDF au-delà de la résolution de l’écran, pour inspecter, publier et poursuivre l’exploration ailleurs.</p>
+</div>
+<div class="extra">
+<div class="ico"><svg viewbox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></div>
+<h3>Des graphes à la BI</h3>
+<p>Créez des tables SQL finales avec les données sélectionnées et vos résultats, prêtes pour vos outils de Business Intelligence.</p>
+</div>
+<div class="extra">
+<div class="ico"><svg viewbox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></div>
+<h3>Rapports assistés par IA · Expert / Enterprise</h3>
+<p>Réutilisez les faits calculés, métriques et tests pour des analyses assistées par IA dans les éditions qui l’incluent.</p>
+</div>
+</div>
+</div>
+</section><section class="recent-feature" id="recent"><div class="wrap"><div class="sec-head"><span class="eyebrow">Nouveautés produit</span><h2>Comparer sans perdre le contexte.</h2><p>Les dernières évolutions changent la manière de travailler avec plusieurs données à la fois.</p></div><div class="recent-grid">
+<article><span class="num">01</span><h3>Aligner les tables</h3><p>Dates, fréquences et axes X différents : alignez les séries multi-tables sur un repère commun.</p></article>
+<article><span class="num">02</span><h3>Une Query, plusieurs graphes</h3><p>Créez plusieurs vues, détachez-les et comparez des périodes ou des métriques.</p></article>
+<article><span class="num">03</span><h3>Superposition transparente</h3><p>Rendez transparent le fond d’une fenêtre graphique tout en conservant l’opacité propre des courbes.</p></article>
+<article><span class="num">04</span><h3>WWW à la carte</h3><p>Téléchargez, importez et personnalisez des connecteurs JSON, sans transmettre vos secrets.</p></article>
+</div><div class="recent-links"><a href="connectors-fr.html">Télécharger des connecteurs WWW →</a><a href="changes-fr.html">Voir les correctifs par version →</a></div></div></section>
 <!-- RESOURCES (id="help" kept for docs back-links) -->
 <section class="resources" id="help">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Ressources</span>
-      <h2>Aller plus loin.</h2>
-    </div>
-    <div class="res-grid reveal">
-      <div class="res feature" id="papers">
-        <span class="kind">Livre blanc · Octobre 2026</span>
-        <h3>De la donnée vivante à l’intelligence analytique</h3>
-        <p>La présentation complète de la plateforme : connexions WWW, six modes de tables, SQL Assistant, Query multi-graphes, Rules &amp; Vars, scénarios.</p>
-        <div class="row">
-          <a class="btn btn-primary btn-sm" download href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.pdf">Livre blanc FR · PDF</a>
-          <a class="btn btn-ghost btn-sm" download href="papers/WysiQ_White_Paper_EN_October_2026.pdf">White paper EN · PDF</a>
-        </div>
-        <p class="more">Autres formats : <a download href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.docx">FR DOCX</a><a download href="papers/WysiQ_White_Paper_EN_October_2026.docx">EN DOCX</a><a href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.md">FR MD</a><a href="papers/WysiQ_White_Paper_EN_October_2026.md">EN MD</a></p>
-      </div>
-      <div class="res" id="guides">
-        <span class="kind">Formation</span>
-        <h3>Guide Signals</h3>
-        <p>22 métriques, 32 pages : TVAR, pics, pentes, FFT, Signal → Série, exercices. D’autres modules suivront.</p>
-        <div class="langs">
-          <a href="guides/WysiQ_Signals_Guide_FR.odt">Français <span>ODT</span></a>
-          <a href="guides/WysiQ_Signals_Guide_EN.odt">English <span>ODT</span></a>
-          <a href="guides/WysiQ_Signals_Kurs_DE.odt">Deutsch <span>ODT</span></a>
-        </div>
-      </div>
-      <div class="res">
-        <span class="kind">Aide en ligne</span>
-        <h3>Documentation de référence</h3>
-        <ul class="doclist">
-          <li><a href="docs/installation.html">Installation</a></li>
-          <li><a href="docs/graph-workspace.html">Graph Workspace</a></li>
-          <li><a href="docs/data-studio.html">Data Studio</a></li>
-          <li><a href="docs/wysiquery.html">Queries</a></li>
-          <li><a href="docs/metrics.html">Metrics</a></li>
-          <li><a href="docs/signals.html">Signals</a></li>
-          <li><a href="docs/tests.html">Tests statistiques</a></li>
-          <li><a href="docs/scenarios.html">Scénarios</a></li>
-          <li><a href="docs/workspaces.html">Workspaces</a></li>
-          <li><a href="docs/wos.html">WOS</a></li>
-          <li><a href="docs/share-center.html">Share Center</a></li>
-          <li><a href="docs/ai-sessions.html">AI Sessions</a></li>
-        </ul>
-        <p class="more">Pages en anglais, issues de la documentation du dépôt.</p>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-head reveal">
+<span class="eyebrow">Ressources</span>
+<h2>Aller plus loin.</h2>
+</div>
+<div class="res-grid reveal">
+<div class="res feature" id="papers">
+<span class="kind">Livre blanc · Octobre 2026</span>
+<h3>De la donnée vivante à l’intelligence analytique</h3>
+<p>La présentation complète de la plateforme : connexions WWW, six modes de tables, SQL Assistant, Query multi-graphes, Rules &amp; Vars, scénarios.</p>
+<div class="row">
+<a class="btn btn-primary btn-sm" download="" href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.pdf">Livre blanc FR · PDF</a>
+<a class="btn btn-ghost btn-sm" download="" href="papers/WysiQ_White_Paper_EN_October_2026.pdf">White paper EN · PDF</a>
+</div>
+<p class="more">Autres formats : <a download="" href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.docx">FR DOCX</a><a download="" href="papers/WysiQ_White_Paper_EN_October_2026.docx">EN DOCX</a><a href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.md">FR MD</a><a href="papers/WysiQ_White_Paper_EN_October_2026.md">EN MD</a></p>
+</div>
+<div class="res" id="guides">
+<span class="kind">Formation</span>
+<h3>Guide Signals</h3>
+<p>22 métriques, 32 pages : TVAR, pics, pentes, FFT, Signal → Série, exercices. D’autres modules suivront.</p>
+<div class="langs">
+<a href="guides/WysiQ_Signals_Guide_FR.odt">Français <span>ODT</span></a>
+<a href="guides/WysiQ_Signals_Guide_EN.odt">English <span>ODT</span></a>
+<a href="guides/WysiQ_Signals_Kurs_DE.odt">Deutsch <span>ODT</span></a>
+</div>
+</div>
+<div class="res">
+<span class="kind">Aide en ligne</span>
+<h3>Documentation de référence</h3>
+<ul class="doclist">
+<li><a href="docs/installation.html">Installation</a></li>
+<li><a href="docs/graph-workspace.html">Graph Workspace</a></li>
+<li><a href="docs/data-studio.html">Data Studio</a></li>
+<li><a href="docs/wysiquery.html">Queries</a></li>
+<li><a href="docs/metrics.html">Metrics</a></li>
+<li><a href="docs/signals.html">Signals</a></li>
+<li><a href="docs/tests.html">Tests statistiques</a></li>
+<li><a href="docs/scenarios.html">Scénarios</a></li>
+<li><a href="docs/workspaces.html">Workspaces</a></li>
+<li><a href="docs/wos.html">WOS</a></li>
+<li><a href="docs/share-center.html">Share Center</a></li>
+<li><a href="docs/ai-sessions.html">AI Sessions</a></li>
+</ul>
+<p class="more">Pages en anglais, issues de la documentation du dépôt.</p>
+</div>
+<div class="res"><span class="kind">WWW Connection</span><h3>Compléments de connecteurs</h3><p>14 modèles JSON portables issus des sources WysiQ, à personnaliser et tester avant import de données.</p><div class="row"><a class="btn btn-ghost btn-sm" href="connectors-fr.html">Voir les connecteurs</a></div></div></div>
+</div>
 </section>
-
 <!-- BETA + COMMUNITY -->
-<section class="beta" id="download">
-  <div class="wrap">
-    <div class="beta-card reveal">
-      <div>
-        <span class="eyebrow">Bêta publique</span>
-        <h2>Essayez WysiQ, version complète.</h2>
-        <p>Application Windows 64 bits portable, sans installation. Gratuite jusqu’au 31 décembre 2026 — date fixe, non glissante.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" data-github="releases" href="#">Télécharger sur GitHub ↗</a>
-        </div>
-        <div id="community" style="scroll-margin-top:100px">
-          <p class="status-note" style="margin-top:22px">Questions, exemples, anomalies, idées : rejoignez la communauté.</p>
-          <div class="community">
-            <a class="btn btn-ghost btn-sm" data-github="discussions" href="#">Discussions ↗</a>
-            <a class="btn btn-ghost btn-sm" data-github="issues" href="#">Signaler un problème ↗</a>
-            <a class="btn btn-ghost btn-sm" data-github="repo" href="#">Dépôt GitHub ↗</a>
-          </div>
-          <p class="status-note">Les liens s’activent dès la publication du dépôt communautaire et de la Release.</p>
-        </div>
-      </div>
-      <dl class="beta-facts">
-        <div class="fact"><dt>Plateforme</dt><dd>Windows · 64 bits</dd></div>
-        <div class="fact"><dt>Installation</dt><dd>Aucune — exécutable portable</dd></div>
-        <div class="fact"><dt>Données</dt><dd>Traitées localement sur votre poste</dd></div>
-        <div class="fact"><dt>Échéance</dt><dd>31 décembre 2026</dd></div>
-        <div class="fact"><dt>Avant de commencer</dt><dd>Logiciel bêta : sauvegardez vos données et vérifiez les résultats importants.</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
+<section class="community-section" id="community"><div class="wrap"><div><span class="eyebrow">Ressources et suivi</span><h2>Le développement est documenté.</h2><p>Suivez les améliorations par version, retrouvez les guides et participez lorsque la communauté publique sera activée.</p></div><div class="community"><a class="btn btn-primary btn-sm" href="changes-fr.html">Correctifs &amp; améliorations</a><a class="btn btn-ghost btn-sm" data-github="discussions">Discussions GitHub</a><a class="btn btn-ghost btn-sm" data-github="issues">Signaler un bug</a></div></div></section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap foot">
-    <div>
-      <a class="brand" href="fr.html"><img src="assets/wysiq-mark-64.png" alt="">WysiQ</a>
-      <p>© 2026 WysiQ · Bêta publique. Les connecteurs de données sont soumis aux conditions et à la disponibilité de leurs fournisseurs ; certaines intégrations restent en cours de validation sur les services réels. Ce site n’utilise ni cookies, ni suivi, ni formulaire.</p>
-    </div>
-    <nav class="foot-links" aria-label="Liens de pied de page">
-      <a href="videos-fr.html">Vidéos</a><a href="#papers">Livre blanc</a><a href="#guides">Guides</a><a href="docs/installation.html">Installation</a><a href="#community">Communauté</a><a href="en.html" hreflang="en" lang="en">English</a>
-    </nav>
-  </div>
-</footer>
-
-<script src="assets/config.js?v=20261020f"></script>
-<script src="assets/home.js?v=20261020f"></script>
-</body>
+<footer class="site-footer"><div class="wrap foot"><div><a class="brand" href="fr.html"><img alt="" src="assets/wysiq-mark-64.png"/>WysiQ</a><p>© 2026 WysiQ · WysiQ — The Data Oscilloscope. Les fonctions varient selon l’édition. La disponibilité et les conditions d’utilisation des API dépendent des fournisseurs. Aucun suivi publicitaire sur ce site.</p></div><nav aria-label="Footer links" class="foot-links"><a href="editions-fr.html">Éditions</a><a href="downloads-fr.html">Téléchargements</a><a href="connectors-fr.html">Connecteurs</a><a href="changes-fr.html">Correctifs</a><a href="fr.html#papers">Livre blanc</a><a href="help/index-fr.html">Aide</a><a href="en.html">English</a></nav></div></footer>
+<script src="assets/config.js?v=20261120"></script>
+<script src="assets/home.js?v=20261120"></script>
+<script defer="" src="assets/site-update.js?v=20261120"></script></body>
 </html>

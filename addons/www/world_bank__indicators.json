@@ -1,0 +1,693 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "world_bank",
+    "name": "World Bank — World Development Indicators",
+    "category": "Population & health",
+    "topics": "Population, GDP, energy use, CO2, health, education, demographic ageing, pensions context, health, education, unemployment, public debt, renewables, poverty",
+    "coverage": "World",
+    "description": "1 400+ indicators per country since 1960 (population, GDP, inflation, energy, health…). No key.",
+    "homepage": "https://data.worldbank.org",
+    "signup_url": "",
+    "login_url": "",
+    "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+    "key_help": "No registration needed. Indicator codes (e.g. SP.POP.TOTL) are shown on each indicator page of data.worldbank.org.",
+    "licence": {
+      "name": "CC BY 4.0",
+      "commercial": "yes"
+    },
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "UTC"
+    },
+    "min_engine": 4,
+    "resources": [
+      {
+        "key": "indicators",
+        "label": "Indicators by country (annual)",
+        "url": "https://api.worldbank.org/v2/country/{countries}/indicator/{indicator}",
+        "url_safe": ";",
+        "query": {
+          "format": "json",
+          "date": "{start_year}:{end_year}",
+          "per_page": "1000"
+        },
+        "params": [
+          {
+            "key": "countries",
+            "label": "Countries",
+            "default": "FRA;DEU;USA;CHN",
+            "type": "multi",
+            "sep": ";",
+            "options": [
+              {
+                "value": "FRA",
+                "label": "France",
+                "group": "Europe"
+              },
+              {
+                "value": "DEU",
+                "label": "Germany",
+                "group": "Europe"
+              },
+              {
+                "value": "ITA",
+                "label": "Italy",
+                "group": "Europe"
+              },
+              {
+                "value": "ESP",
+                "label": "Spain",
+                "group": "Europe"
+              },
+              {
+                "value": "PRT",
+                "label": "Portugal",
+                "group": "Europe"
+              },
+              {
+                "value": "BEL",
+                "label": "Belgium",
+                "group": "Europe"
+              },
+              {
+                "value": "NLD",
+                "label": "Netherlands",
+                "group": "Europe"
+              },
+              {
+                "value": "LUX",
+                "label": "Luxembourg",
+                "group": "Europe"
+              },
+              {
+                "value": "CHE",
+                "label": "Switzerland",
+                "group": "Europe"
+              },
+              {
+                "value": "AUT",
+                "label": "Austria",
+                "group": "Europe"
+              },
+              {
+                "value": "GBR",
+                "label": "United Kingdom",
+                "group": "Europe"
+              },
+              {
+                "value": "IRL",
+                "label": "Ireland",
+                "group": "Europe"
+              },
+              {
+                "value": "DNK",
+                "label": "Denmark",
+                "group": "Europe"
+              },
+              {
+                "value": "SWE",
+                "label": "Sweden",
+                "group": "Europe"
+              },
+              {
+                "value": "NOR",
+                "label": "Norway",
+                "group": "Europe"
+              },
+              {
+                "value": "FIN",
+                "label": "Finland",
+                "group": "Europe"
+              },
+              {
+                "value": "POL",
+                "label": "Poland",
+                "group": "Europe"
+              },
+              {
+                "value": "CZE",
+                "label": "Czechia",
+                "group": "Europe"
+              },
+              {
+                "value": "HUN",
+                "label": "Hungary",
+                "group": "Europe"
+              },
+              {
+                "value": "ROU",
+                "label": "Romania",
+                "group": "Europe"
+              },
+              {
+                "value": "GRC",
+                "label": "Greece",
+                "group": "Europe"
+              },
+              {
+                "value": "TUR",
+                "label": "Turkey",
+                "group": "Europe"
+              },
+              {
+                "value": "UKR",
+                "label": "Ukraine",
+                "group": "Europe"
+              },
+              {
+                "value": "USA",
+                "label": "United States",
+                "group": "Americas"
+              },
+              {
+                "value": "CAN",
+                "label": "Canada",
+                "group": "Americas"
+              },
+              {
+                "value": "MEX",
+                "label": "Mexico",
+                "group": "Americas"
+              },
+              {
+                "value": "BRA",
+                "label": "Brazil",
+                "group": "Americas"
+              },
+              {
+                "value": "ARG",
+                "label": "Argentina",
+                "group": "Americas"
+              },
+              {
+                "value": "CHL",
+                "label": "Chile",
+                "group": "Americas"
+              },
+              {
+                "value": "COL",
+                "label": "Colombia",
+                "group": "Americas"
+              },
+              {
+                "value": "CHN",
+                "label": "China",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "JPN",
+                "label": "Japan",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "KOR",
+                "label": "South Korea",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "IND",
+                "label": "India",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "IDN",
+                "label": "Indonesia",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "SAU",
+                "label": "Saudi Arabia",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "ISR",
+                "label": "Israel",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "AUS",
+                "label": "Australia",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "NZL",
+                "label": "New Zealand",
+                "group": "Asia / Oceania"
+              },
+              {
+                "value": "ZAF",
+                "label": "South Africa",
+                "group": "Africa"
+              },
+              {
+                "value": "NGA",
+                "label": "Nigeria",
+                "group": "Africa"
+              },
+              {
+                "value": "EGY",
+                "label": "Egypt",
+                "group": "Africa"
+              },
+              {
+                "value": "MAR",
+                "label": "Morocco",
+                "group": "Africa"
+              },
+              {
+                "value": "DZA",
+                "label": "Algeria",
+                "group": "Africa"
+              },
+              {
+                "value": "SEN",
+                "label": "Senegal",
+                "group": "Africa"
+              },
+              {
+                "value": "CIV",
+                "label": "Côte d'Ivoire",
+                "group": "Africa"
+              }
+            ],
+            "help": "ISO3 country codes (or aggregates: WLD, EUU…). ☰ = choose in the list."
+          },
+          {
+            "key": "indicator",
+            "label": "Indicators",
+            "default": "SP.POP.TOTL",
+            "type": "multi",
+            "sep": ",",
+            "options": [
+              {
+                "value": "SP.POP.TOTL",
+                "label": "Population",
+                "group": "Indicators"
+              },
+              {
+                "value": "SP.DYN.LE00.IN",
+                "label": "Life expectancy at birth",
+                "group": "Indicators"
+              },
+              {
+                "value": "NY.GDP.MKTP.CD",
+                "label": "GDP (current US$)",
+                "group": "Indicators"
+              },
+              {
+                "value": "NY.GDP.PCAP.CD",
+                "label": "GDP per capita (current US$)",
+                "group": "Indicators"
+              },
+              {
+                "value": "NY.GDP.MKTP.KD.ZG",
+                "label": "GDP growth (%)",
+                "group": "Indicators"
+              },
+              {
+                "value": "FP.CPI.TOTL.ZG",
+                "label": "Inflation, CPI (%)",
+                "group": "Indicators"
+              },
+              {
+                "value": "SL.UEM.TOTL.ZS",
+                "label": "Unemployment (%)",
+                "group": "Indicators"
+              },
+              {
+                "value": "NE.EXP.GNFS.ZS",
+                "label": "Exports (% of GDP)",
+                "group": "Indicators"
+              },
+              {
+                "value": "EG.USE.PCAP.KG.OE",
+                "label": "Energy use per capita (kg oil eq.)",
+                "group": "Indicators"
+              },
+              {
+                "value": "EG.ELC.RNEW.ZS",
+                "label": "Renewable electricity (%)",
+                "group": "Indicators"
+              },
+              {
+                "value": "SP.POP.65UP.TO",
+                "label": "Population de 65 ans ou plus (personnes)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.POP.65UP.TO.ZS",
+                "label": "Part des 65 ans ou plus (% population)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.POP.DPND.OL",
+                "label": "Ratio de dépendance des personnes âgées (% des 15–64 ans)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.POP.DPND",
+                "label": "Ratio de dépendance démographique total (% des 15–64 ans)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.POP.1564.TO.ZS",
+                "label": "Part de la population de 15 à 64 ans (% population)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.POP.0014.TO.ZS",
+                "label": "Part des 0–14 ans (% population)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.DYN.LE00.FE.IN",
+                "label": "Espérance de vie à la naissance, femmes (années)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.DYN.LE00.MA.IN",
+                "label": "Espérance de vie à la naissance, hommes (années)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.DYN.TO65.FE.ZS",
+                "label": "Survie jusqu’à 65 ans, femmes (% cohorte)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "SP.DYN.TO65.MA.ZS",
+                "label": "Survie jusqu’à 65 ans, hommes (% cohorte)",
+                "group": "Retirement & Pensions"
+              },
+              {
+                "value": "NY.GDP.PCAP.PP.KD",
+                "label": "PIB par habitant en PPA constante (USD internationaux constants)",
+                "group": "Economy"
+              },
+              {
+                "value": "GC.DOD.TOTL.GD.ZS",
+                "label": "Dette de l’administration centrale (% PIB)",
+                "group": "Economy"
+              },
+              {
+                "value": "NE.IMP.GNFS.ZS",
+                "label": "Importations de biens et services (% PIB)",
+                "group": "Economy"
+              },
+              {
+                "value": "BN.CAB.XOKA.GD.ZS",
+                "label": "Compte courant / PIB (% PIB)",
+                "group": "Economy"
+              },
+              {
+                "value": "BX.KLT.DINV.WD.GD.ZS",
+                "label": "Investissements directs étrangers entrants (% PIB)",
+                "group": "Economy"
+              },
+              {
+                "value": "SL.UEM.TOTL.FE.ZS",
+                "label": "Chômage, femmes (% population active féminine)",
+                "group": "Labour"
+              },
+              {
+                "value": "SL.UEM.TOTL.MA.ZS",
+                "label": "Chômage, hommes (% population active masculine)",
+                "group": "Labour"
+              },
+              {
+                "value": "SL.UEM.1524.ZS",
+                "label": "Chômage des jeunes 15–24 ans (% actifs 15–24)",
+                "group": "Labour"
+              },
+              {
+                "value": "SL.TLF.CACT.ZS",
+                "label": "Participation à la population active (% des 15+)",
+                "group": "Labour"
+              },
+              {
+                "value": "SL.TLF.CACT.FE.ZS",
+                "label": "Participation à l’activité, femmes (% femmes 15+)",
+                "group": "Labour"
+              },
+              {
+                "value": "SL.TLF.CACT.MA.ZS",
+                "label": "Participation à l’activité, hommes (% hommes 15+)",
+                "group": "Labour"
+              },
+              {
+                "value": "SL.EMP.TOTL.SP.ZS",
+                "label": "Taux d’emploi 15 ans ou plus (% population 15+)",
+                "group": "Labour"
+              },
+              {
+                "value": "SL.IND.EMPL.ZS",
+                "label": "Part des emplois dans l’industrie (% emplois totaux)",
+                "group": "Labour"
+              },
+              {
+                "value": "SL.SRV.EMPL.ZS",
+                "label": "Part des emplois dans les services (% emplois totaux)",
+                "group": "Labour"
+              },
+              {
+                "value": "SH.XPD.CHEX.GD.ZS",
+                "label": "Dépenses courantes de santé (% PIB)",
+                "group": "Health"
+              },
+              {
+                "value": "SH.XPD.CHEX.PC.CD",
+                "label": "Dépenses de santé par habitant (USD courants/habitant)",
+                "group": "Health"
+              },
+              {
+                "value": "SH.MED.BEDS.ZS",
+                "label": "Lits hospitaliers (lits / 1 000 habitants)",
+                "group": "Health"
+              },
+              {
+                "value": "SH.MED.PHYS.ZS",
+                "label": "Médecins (médecins / 1 000 habitants)",
+                "group": "Health"
+              },
+              {
+                "value": "SP.DYN.IMRT.IN",
+                "label": "Mortalité infantile (décès / 1 000 naissances)",
+                "group": "Health"
+              },
+              {
+                "value": "SH.DYN.MORT",
+                "label": "Mortalité des moins de cinq ans (décès / 1 000 naissances)",
+                "group": "Health"
+              },
+              {
+                "value": "SH.STA.MMRT",
+                "label": "Mortalité maternelle estimée (décès / 100 000 naissances)",
+                "group": "Health"
+              },
+              {
+                "value": "SH.IMM.MEAS",
+                "label": "Vaccination contre la rougeole (% enfants de 12–23 mois)",
+                "group": "Health"
+              },
+              {
+                "value": "SH.H2O.BASW.ZS",
+                "label": "Accès à une eau potable au moins basique (% population)",
+                "group": "Health"
+              },
+              {
+                "value": "SH.STA.BASS.ZS",
+                "label": "Accès à l’assainissement au moins basique (% population)",
+                "group": "Health"
+              },
+              {
+                "value": "EG.ELC.ACCS.ZS",
+                "label": "Accès à l’électricité (% population)",
+                "group": "Energy"
+              },
+              {
+                "value": "EG.FEC.RNEW.ZS",
+                "label": "Renouvelables dans la consommation finale (% énergie finale)",
+                "group": "Energy"
+              },
+              {
+                "value": "EG.ELC.FOSL.ZS",
+                "label": "Électricité fossile (% production électrique)",
+                "group": "Energy"
+              },
+              {
+                "value": "EG.ELC.NUCL.ZS",
+                "label": "Électricité nucléaire (% production électrique)",
+                "group": "Energy"
+              },
+              {
+                "value": "EG.ELC.HYRO.ZS",
+                "label": "Électricité hydroélectrique (% production électrique)",
+                "group": "Energy"
+              },
+              {
+                "value": "EG.ELC.COAL.ZS",
+                "label": "Électricité produite avec charbon (% production électrique)",
+                "group": "Energy"
+              },
+              {
+                "value": "EG.USE.ELEC.KH.PC",
+                "label": "Consommation d’électricité par habitant (kWh/habitant)",
+                "group": "Energy"
+              },
+              {
+                "value": "EN.ATM.CO2E.PC",
+                "label": "Émissions de CO₂ par habitant (tonnes/habitant)",
+                "group": "Environment"
+              },
+              {
+                "value": "EN.ATM.CO2E.KT",
+                "label": "Émissions territoriales de CO₂ (kilotonnes)",
+                "group": "Environment"
+              },
+              {
+                "value": "EN.ATM.PM25.MC.M3",
+                "label": "Exposition moyenne aux PM2,5 (µg/m³)",
+                "group": "Environment"
+              },
+              {
+                "value": "AG.LND.FRST.ZS",
+                "label": "Surface forestière (% surface terrestre)",
+                "group": "Environment"
+              },
+              {
+                "value": "AG.LND.FRST.K2",
+                "label": "Surface forestière (km²)",
+                "group": "Environment"
+              },
+              {
+                "value": "AG.LND.AGRI.ZS",
+                "label": "Surface agricole (% surface terrestre)",
+                "group": "Environment"
+              },
+              {
+                "value": "EN.POP.DNST",
+                "label": "Densité de population (personnes/km²)",
+                "group": "Environment"
+              },
+              {
+                "value": "ER.H2O.FWTL.ZS",
+                "label": "Prélèvements d’eau douce (% ressources internes)",
+                "group": "Environment"
+              },
+              {
+                "value": "SE.XPD.TOTL.GD.ZS",
+                "label": "Dépenses publiques d’éducation (% PIB)",
+                "group": "Education"
+              },
+              {
+                "value": "SE.PRM.ENRR",
+                "label": "Scolarisation primaire brute (%)",
+                "group": "Education"
+              },
+              {
+                "value": "SE.SEC.ENRR",
+                "label": "Scolarisation secondaire brute (%)",
+                "group": "Education"
+              },
+              {
+                "value": "SE.TER.ENRR",
+                "label": "Scolarisation tertiaire brute (%)",
+                "group": "Education"
+              },
+              {
+                "value": "SE.ADT.LITR.ZS",
+                "label": "Alphabétisation des 15 ans et plus (% adultes)",
+                "group": "Education"
+              },
+              {
+                "value": "SE.PRM.CMPT.ZS",
+                "label": "Achèvement du primaire (% groupe âge pertinent)",
+                "group": "Education"
+              },
+              {
+                "value": "SI.POV.GINI",
+                "label": "Indice de Gini (revenus / consommation) (indice 0–100)",
+                "group": "Social & inequality"
+              },
+              {
+                "value": "SI.POV.NAHC",
+                "label": "Pauvreté selon le seuil national (% population)",
+                "group": "Social & inequality"
+              },
+              {
+                "value": "SI.DST.FRST.20",
+                "label": "Part des revenus, 20 % les plus pauvres (% revenus)",
+                "group": "Social & inequality"
+              },
+              {
+                "value": "SI.DST.05TH.20",
+                "label": "Part des revenus, 20 % les plus riches (% revenus)",
+                "group": "Social & inequality"
+              },
+              {
+                "value": "SG.GEN.PARL.ZS",
+                "label": "Sièges occupés par des femmes au parlement (% sièges)",
+                "group": "Social & inequality"
+              },
+              {
+                "value": "IT.NET.USER.ZS",
+                "label": "Population utilisant Internet (% population)",
+                "group": "Social & inequality"
+              },
+              {
+                "value": "IT.CEL.SETS.P2",
+                "label": "Abonnements de téléphonie mobile (pour 100 habitants)",
+                "group": "Social & inequality"
+              }
+            ],
+            "help": "One request per indicator; columns COUNTRY_indicator. ☰ = choose in the list; any other code can be typed."
+          }
+        ],
+        "fan_out": {
+          "param": "indicator",
+          "sep": ",",
+          "suffix": true
+        },
+        "default_period": {
+          "past_days": 9131,
+          "future_days": 0
+        },
+        "test_days_back": 1100,
+        "time_format": "date",
+        "max_period_days": 0,
+        "format": "json",
+        "pagination": "worldbank",
+        "request_timeout_seconds": 25,
+        "shape": {
+          "kind": "records",
+          "path": "1",
+          "x": "date",
+          "y": "value",
+          "group": "{countryiso3code}"
+        },
+        "status": "ok"
+      }
+    ],
+    "catalog_version": 60,
+    "version": 60
+  },
+  "connector": {
+    "start": "",
+    "name": "World Bank · Indicators by country (annual)",
+    "params": {
+      "countries": "FRA;DEU;USA;CHN",
+      "indicator": "SP.POP.TOTL"
+    },
+    "mode": "replace",
+    "table": "world_bank_indicators",
+    "provider": "world_bank",
+    "resource": "indicators",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

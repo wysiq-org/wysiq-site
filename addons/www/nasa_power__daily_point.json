@@ -1,0 +1,362 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "nasa_power",
+    "name": "NASA POWER — weather and solar since 1981",
+    "category": "Weather & climate",
+    "topics": "Solar irradiance, temperature, wind, precipitation",
+    "coverage": "World",
+    "description": "Daily meteorology and solar energy for any point on Earth since 1981 (satellite + reanalysis). No key.",
+    "homepage": "https://power.larc.nasa.gov",
+    "signup_url": "",
+    "login_url": "",
+    "docs_url": "https://power.larc.nasa.gov/docs/services/api/",
+    "key_help": "No registration needed.",
+    "licence": {
+      "name": "NASA open data (cite POWER)",
+      "commercial": "yes"
+    },
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "UTC"
+    },
+    "min_engine": 2,
+    "resources": [
+      {
+        "key": "daily_point",
+        "label": "Daily — points (since 1981)",
+        "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+        "query": {
+          "parameters": "{variables}",
+          "community": "RE",
+          "latitude": "{latitude}",
+          "longitude": "{longitude}",
+          "start": "{start}",
+          "end": "{end_incl_compact}",
+          "format": "JSON"
+        },
+        "params": [
+          {
+            "key": "point",
+            "label": "Locations",
+            "default": "Paris:48.85,2.35",
+            "type": "multi",
+            "sep": ";",
+            "options": [
+              {
+                "value": "Paris:48.85,2.35",
+                "label": "Paris",
+                "group": "France"
+              },
+              {
+                "value": "Lille:50.63,3.06",
+                "label": "Lille",
+                "group": "France"
+              },
+              {
+                "value": "Rouen:49.44,1.10",
+                "label": "Rouen",
+                "group": "France"
+              },
+              {
+                "value": "Caen:49.18,-0.37",
+                "label": "Caen",
+                "group": "France"
+              },
+              {
+                "value": "Brest:48.39,-4.49",
+                "label": "Brest",
+                "group": "France"
+              },
+              {
+                "value": "Rennes:48.11,-1.68",
+                "label": "Rennes",
+                "group": "France"
+              },
+              {
+                "value": "Nantes:47.22,-1.55",
+                "label": "Nantes",
+                "group": "France"
+              },
+              {
+                "value": "Tours:47.39,0.69",
+                "label": "Tours",
+                "group": "France"
+              },
+              {
+                "value": "Orleans:47.90,1.90",
+                "label": "Orléans",
+                "group": "France"
+              },
+              {
+                "value": "Reims:49.26,4.03",
+                "label": "Reims",
+                "group": "France"
+              },
+              {
+                "value": "Strasbourg:48.57,7.75",
+                "label": "Strasbourg",
+                "group": "France"
+              },
+              {
+                "value": "Nancy:48.69,6.18",
+                "label": "Nancy",
+                "group": "France"
+              },
+              {
+                "value": "Dijon:47.32,5.04",
+                "label": "Dijon",
+                "group": "France"
+              },
+              {
+                "value": "Clermont:45.78,3.08",
+                "label": "Clermont-Ferrand",
+                "group": "France"
+              },
+              {
+                "value": "Limoges:45.83,1.26",
+                "label": "Limoges",
+                "group": "France"
+              },
+              {
+                "value": "Bordeaux:44.84,-0.58",
+                "label": "Bordeaux",
+                "group": "France"
+              },
+              {
+                "value": "Toulouse:43.60,1.44",
+                "label": "Toulouse",
+                "group": "France"
+              },
+              {
+                "value": "Montpellier:43.61,3.88",
+                "label": "Montpellier",
+                "group": "France"
+              },
+              {
+                "value": "Perpignan:42.70,2.90",
+                "label": "Perpignan",
+                "group": "France"
+              },
+              {
+                "value": "Marseille:43.30,5.37",
+                "label": "Marseille",
+                "group": "France"
+              },
+              {
+                "value": "Nice:43.70,7.27",
+                "label": "Nice",
+                "group": "France"
+              },
+              {
+                "value": "Lyon:45.76,4.84",
+                "label": "Lyon",
+                "group": "France"
+              },
+              {
+                "value": "Grenoble:45.19,5.72",
+                "label": "Grenoble",
+                "group": "France"
+              },
+              {
+                "value": "Ajaccio:41.93,8.74",
+                "label": "Ajaccio",
+                "group": "France"
+              },
+              {
+                "value": "Berlin:52.52,13.40",
+                "label": "Berlin",
+                "group": "Europe"
+              },
+              {
+                "value": "Hamburg:53.55,9.99",
+                "label": "Hamburg",
+                "group": "Europe"
+              },
+              {
+                "value": "Munich:48.14,11.58",
+                "label": "Munich",
+                "group": "Europe"
+              },
+              {
+                "value": "Brussels:50.85,4.35",
+                "label": "Brussels",
+                "group": "Europe"
+              },
+              {
+                "value": "Amsterdam:52.37,4.90",
+                "label": "Amsterdam",
+                "group": "Europe"
+              },
+              {
+                "value": "London:51.51,-0.13",
+                "label": "London",
+                "group": "Europe"
+              },
+              {
+                "value": "Madrid:40.42,-3.70",
+                "label": "Madrid",
+                "group": "Europe"
+              },
+              {
+                "value": "Seville:37.39,-5.98",
+                "label": "Seville",
+                "group": "Europe"
+              },
+              {
+                "value": "Lisbon:38.72,-9.14",
+                "label": "Lisbon",
+                "group": "Europe"
+              },
+              {
+                "value": "Rome:41.90,12.50",
+                "label": "Rome",
+                "group": "Europe"
+              },
+              {
+                "value": "Milan:45.46,9.19",
+                "label": "Milan",
+                "group": "Europe"
+              },
+              {
+                "value": "Zurich:47.38,8.54",
+                "label": "Zurich",
+                "group": "Europe"
+              },
+              {
+                "value": "Vienna:48.21,16.37",
+                "label": "Vienna",
+                "group": "Europe"
+              },
+              {
+                "value": "Warsaw:52.23,21.01",
+                "label": "Warsaw",
+                "group": "Europe"
+              },
+              {
+                "value": "Copenhagen:55.68,12.57",
+                "label": "Copenhagen",
+                "group": "Europe"
+              },
+              {
+                "value": "Oslo:59.91,10.75",
+                "label": "Oslo",
+                "group": "Europe"
+              },
+              {
+                "value": "Stockholm:59.33,18.07",
+                "label": "Stockholm",
+                "group": "Europe"
+              },
+              {
+                "value": "Helsinki:60.17,24.94",
+                "label": "Helsinki",
+                "group": "Europe"
+              }
+            ],
+            "help": "Name:lat,lon separated by ; — one request per point, columns suffixed by the name. ☰ = choose in the list."
+          },
+          {
+            "key": "variables",
+            "label": "Variables",
+            "default": "T2M,ALLSKY_SFC_SW_DWN,WS10M,PRECTOTCORR",
+            "type": "multi",
+            "sep": ",",
+            "options": [
+              {
+                "value": "T2M",
+                "label": "Temperature 2 m (°C)",
+                "group": "Variables"
+              },
+              {
+                "value": "T2M_MAX",
+                "label": "Max temperature (°C)",
+                "group": "Variables"
+              },
+              {
+                "value": "T2M_MIN",
+                "label": "Min temperature (°C)",
+                "group": "Variables"
+              },
+              {
+                "value": "RH2M",
+                "label": "Relative humidity (%)",
+                "group": "Variables"
+              },
+              {
+                "value": "PRECTOTCORR",
+                "label": "Precipitation (mm/day)",
+                "group": "Variables"
+              },
+              {
+                "value": "WS10M",
+                "label": "Wind speed 10 m (m/s)",
+                "group": "Variables"
+              },
+              {
+                "value": "WS50M",
+                "label": "Wind speed 50 m (m/s)",
+                "group": "Variables"
+              },
+              {
+                "value": "ALLSKY_SFC_SW_DWN",
+                "label": "Solar irradiance (kWh/m²/day)",
+                "group": "Variables"
+              },
+              {
+                "value": "CLRSKY_SFC_SW_DWN",
+                "label": "Clear-sky irradiance (kWh/m²/day)",
+                "group": "Variables"
+              }
+            ],
+            "help": "Comma-separated POWER parameters (max 20). ☰ = choose in the list."
+          }
+        ],
+        "locations_param": "point",
+        "fan_out": {
+          "param": "point",
+          "sep": ";",
+          "suffix": true
+        },
+        "default_period": {
+          "past_days": 730,
+          "future_days": -5
+        },
+        "test_days_back": 10,
+        "time_format": "compact",
+        "max_period_days": 0,
+        "format": "json",
+        "shape": {
+          "kind": "keyed",
+          "orient": "series",
+          "path": "properties.parameter",
+          "name": "{field}",
+          "x_format": "%Y%m%d",
+          "na_values": [
+            -999
+          ]
+        },
+        "status": "beta"
+      }
+    ],
+    "catalog_version": 15
+  },
+  "connector": {
+    "start": "",
+    "name": "NASA POWER · Daily — points (since 1981)",
+    "params": {
+      "point": "Paris:48.85,2.35",
+      "variables": "T2M,ALLSKY_SFC_SW_DWN,WS10M,PRECTOTCORR"
+    },
+    "mode": "replace",
+    "table": "nasa_power_daily_point",
+    "provider": "nasa_power",
+    "resource": "daily_point",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

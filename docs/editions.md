@@ -1,13 +1,5 @@
-# Community Edition and Enterprise Edition
+# WysiQ editions (source status: 2026-11-20)
 
-WysiQ Community and WysiQ Enterprise share the same analytical workflow.
+The source defines FREE, STANDARD, EXPERT and ENTERPRISE. FREE: local files, WWW and analyses without remote DB and Live. STANDARD: local files, external databases, WWW, Live, full analysis; no AI/MCP/Share. EXPERT: AI/MCP/Share and full analysis; no external database drivers. ENTERPRISE: combined capabilities. MQTT and WysiBroker are not part of the WysiQ editions.
 
-## Community Edition
-
-Designed for analysts. It focuses on local files, visual analysis, AI-enriched analytical knowledge, WysiQueries and sharing.
-
-## Enterprise Edition
-
-Designed for information systems. It builds upon Community Edition with enterprise database connectors, enterprise application connectors, analytical dataset publishing, Business Intelligence integration and enterprise database publishing.
-
-Enterprise Edition closes the analytical loop by publishing reusable AI-enriched analytical datasets back into enterprise information systems and Business Intelligence platforms.
+See [the editions matrix](../editions-en.html).

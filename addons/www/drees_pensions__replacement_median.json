@@ -1,0 +1,77 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "drees_pensions",
+    "name": "DREES — retraites et taux de remplacement",
+    "category": "Retirement & Pensions",
+    "topics": "DREES, taux de remplacement, pension, public / privé, enquête EACR (external XLSX)",
+    "coverage": "France",
+    "description": "Harmonized pension statistics and measured new-retiree replacement rates. EACR 2024 is currently in attached spreadsheets: NOT passed off as an API table.",
+    "homepage": "https://data.drees.solidarites-sante.gouv.fr",
+    "docs_url": "https://data.drees.solidarites-sante.gouv.fr/api-console/explore/v2.1/",
+    "signup_url": "",
+    "login_url": "",
+    "key_help": "No API key required for public aggregates.",
+    "licence": {
+      "name": "Licence Ouverte 2.0 (Etalab)",
+      "commercial": "yes",
+      "note": "Licence Ouverte 2.0; cite DREES. EACR 2024 attachments are NOT encoded as usable JSON records in this release."
+    },
+    "access": "Open data; no key",
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "Europe/Paris"
+    },
+    "resources": [
+      {
+        "key": "replacement_median",
+        "label": "Taux de remplacement médian — sexe (2012–2020)",
+        "description": "DREES quantile 50: first full retirement-year income divided by prior-year income, by sex. Values in percent; not the theoretical OECD replacement rate.",
+        "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/repartition-des-taux-de-remplacement-entre-les-revenus-juste-avant-et-juste-apres-la-retraite/exports/json",
+        "query": {
+          "where": "caracteristique = 'Sexe' AND sexe = 'Ensemble' AND revenu_utilise_pour_le_calcul_du_taux_de_remplacement = 'Retraite / revenus du travail' AND premiere_annee_pleine_de_retraite >= '{start_year}' AND premiere_annee_pleine_de_retraite <= '{end_year}'"
+        },
+        "format": "json",
+        "shape": {
+          "kind": "records",
+          "x": "premiere_annee_pleine_de_retraite",
+          "y": "taux_de_remplacement_quantile_a_50",
+          "group": "remplacement_mediane_{categorie}"
+        },
+        "time_format": "date",
+        "default_period": {
+          "past_days": 6000,
+          "future_days": 0
+        },
+        "test_days_back": 2400,
+        "test_window_days": 400,
+        "test_period_from_connector": true,
+        "max_period_days": 0,
+        "status": "beta",
+        "frequency": "A",
+        "test_note": "API URL and JSON shape must be checked through Test connection before Load or Live.",
+        "source_url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/repartition-des-taux-de-remplacement-entre-les-revenus-juste-avant-et-juste-apres-la-retraite/",
+        "licence_note": "Source DREES/OSOL/BRET, 2026 publication. Observed new retiree cohorts, not existing pensioners; 2012–2020 only."
+      }
+    ],
+    "min_engine": 7,
+    "version": 57,
+    "catalog_version": 57
+  },
+  "connector": {
+    "start": "",
+    "name": "DREES — retraites et taux de remplacement · Taux de remplacement médian — sexe (2012–2020)",
+    "params": {},
+    "mode": "replace",
+    "table": "drees_pensions_replacement_median",
+    "table_code": "WWP",
+    "provider": "drees_pensions",
+    "resource": "replacement_median",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

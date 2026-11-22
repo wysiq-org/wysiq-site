@@ -1,0 +1,88 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "hubeau_hydrometry",
+    "name": "Hub’Eau / Vigicrues — Hydrometrie",
+    "category": "Water & environment",
+    "topics": "Rivers, water level, flow, hydrological time series",
+    "coverage": "France",
+    "description": "Flow and water level monitoring, near-real-time and consolidated daily observations. Measurements: H in mm; Q in L/s.",
+    "homepage": "https://hubeau.eaufrance.fr",
+    "docs_url": "https://hubeau.eaufrance.fr/page/api-hydrometrie",
+    "signup_url": "",
+    "login_url": "",
+    "key_help": "",
+    "licence": {
+      "name": "Open public environmental data (source attribution)",
+      "commercial": "check",
+      "note": "Review the source licence, attribution requirements, API quotas and redistribution conditions before commercial use."
+    },
+    "access": "Free / public API",
+    "auth": {
+      "kind": "none"
+    },
+    "time": {
+      "tz": "UTC"
+    },
+    "resources": [
+      {
+        "key": "hydro_daily",
+        "label": "Rivers — consolidated daily discharge",
+        "description": "Daily averaged water discharge (L/s); data availability varies per station.",
+        "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab",
+        "query": {
+          "code_entite": "{station}",
+          "grandeur_hydro_elab": "QmnJ",
+          "date_debut_obs_elab": "{start}",
+          "date_fin_obs_elab": "{end_incl}",
+          "size": "500",
+          "sort": "asc"
+        },
+        "format": "json",
+        "shape": {
+          "kind": "records",
+          "path": "data",
+          "x": "date_obs_elab",
+          "y": "resultat_obs_elab",
+          "group": "{station}_QmnJ"
+        },
+        "time_format": "date",
+        "max_period_days": 366,
+        "pagination": "hubeau",
+        "page_pause_s": 0.3,
+        "request_timeout_seconds": 15,
+        "test_window_days": 30,
+        "status": "beta",
+        "timestamp_tz": "UTC",
+        "params": [
+          {
+            "key": "station",
+            "label": "Hydro station/site ID",
+            "default": "Y412204001",
+            "type": "text",
+            "help": ""
+          }
+        ],
+        "live_minutes": 1440,
+        "reject_truncated_page": "hubeau"
+      }
+    ],
+    "min_engine": 4,
+    "catalog_version": 15
+  },
+  "connector": {
+    "start": "",
+    "name": "Hub’Eau / Vigicrues · Rivers — consolidated daily discharge",
+    "params": {
+      "station": "Y412204001"
+    },
+    "mode": "replace",
+    "table": "hubeau_hydrometry_hydro_daily",
+    "provider": "hubeau_hydrometry",
+    "resource": "hydro_daily",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

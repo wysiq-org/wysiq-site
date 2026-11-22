@@ -1,0 +1,174 @@
+{
+  "format": "wysiq-www-connector",
+  "version": 1,
+  "site": {
+    "id": "entsoe",
+    "name": "ENTSO-E — Transparency Platform",
+    "category": "Energy",
+    "description": "European electricity: load, generation per type, day-ahead prices, cross-border flows, by bidding zone.",
+    "homepage": "https://transparency.entsoe.eu",
+    "signup_url": "https://transparency.entsoe.eu/",
+    "login_url": "https://transparency.entsoe.eu/",
+    "docs_url": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188-How-to-get-security-token",
+    "signup_note": "Register (top-right « Login / Register ») on the platform.",
+    "key_help": "After registering, request RESTful API access (e-mail to transparency@entsoe.eu, subject « RESTful API access »), then generate the security token in My Account. « How to get the key… » gives every step.",
+    "licence": {
+      "name": "ENTSO-E terms and conditions",
+      "commercial": "check"
+    },
+    "auth": {
+      "kind": "api_key",
+      "in": "query",
+      "name": "securityToken",
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "Security token",
+          "secret": true
+        }
+      ]
+    },
+    "time": {
+      "tz": "Europe/Paris"
+    },
+    "resources": [
+      {
+        "key": "actual_load",
+        "label": "Actual total load (A65)",
+        "url": "https://web-api.tp.entsoe.eu/api",
+        "query": {
+          "documentType": "A65",
+          "processType": "A16",
+          "outBiddingZone_Domain": "{zone}",
+          "periodStart": "{start}",
+          "periodEnd": "{end}"
+        },
+        "params": [
+          {
+            "key": "zone",
+            "label": "Bidding zones",
+            "default": "10YFR-RTE------C",
+            "type": "multi",
+            "sep": ",",
+            "options": [
+              {
+                "value": "10YFR-RTE------C",
+                "label": "France",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10Y1001A1001A82H",
+                "label": "Germany-Luxembourg",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YBE----------2",
+                "label": "Belgium",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YNL----------L",
+                "label": "Netherlands",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YES-REE------0",
+                "label": "Spain",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YPT-REN------W",
+                "label": "Portugal",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YCH-SWISSGRIDZ",
+                "label": "Switzerland",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YAT-APG------L",
+                "label": "Austria",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10Y1001A1001A73I",
+                "label": "Italy North",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YPL-AREA-----S",
+                "label": "Poland",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YCZ-CEPS-----N",
+                "label": "Czech Republic",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YDK-1--------W",
+                "label": "Denmark DK1",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10YNO-1--------2",
+                "label": "Norway NO1",
+                "group": "Bidding zones"
+              },
+              {
+                "value": "10Y1001A1001A46L",
+                "label": "Sweden SE3",
+                "group": "Bidding zones"
+              }
+            ],
+            "help": "One or several zones (one request each, columns suffixed by the zone). ☰ = choose in the list."
+          }
+        ],
+        "fan_out": {
+          "param": "zone",
+          "sep": ",",
+          "suffix": true
+        },
+        "time_format": "entsoe",
+        "max_period_days": 366,
+        "format": "xml",
+        "shape": {
+          "kind": "entsoe_xml",
+          "name": "Load"
+        },
+        "status": "ok",
+        "live_minutes": 60
+      }
+    ],
+    "topics": "Load, generation, day-ahead prices, flows",
+    "coverage": "Europe",
+    "key_steps": [
+      "Sign up ↗: register on the Transparency Platform (top right « Login / Register »), then click the link of the verification e-mail.",
+      "Request RESTful API access: send an e-mail to transparency@entsoe.eu, subject « RESTful API access », with your registered e-mail address in the body (button « Write e-mail »).",
+      "Wait for the confirmation e-mail (up to 3 working days).",
+      "Log in ↗, open My Account (your e-mail, top right) and generate a security token.",
+      "Paste the token in « Security token » and click Test."
+    ],
+    "key_mailto": {
+      "to": "transparency@entsoe.eu",
+      "subject": "RESTful API access",
+      "body": "Hello,\n\nPlease grant RESTful API access to my Transparency Platform account: {login}\n\nThank you."
+    },
+    "catalog_version": 15
+  },
+  "connector": {
+    "start": "",
+    "name": "ENTSO-E · Actual total load (A65)",
+    "params": {
+      "zone": "10YFR-RTE------C"
+    },
+    "mode": "replace",
+    "table": "entsoe_actual_load",
+    "provider": "entsoe",
+    "resource": "actual_load",
+    "end": "",
+    "time_mode": "local",
+    "columns": []
+  }
+}

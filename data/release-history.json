@@ -1,0 +1,287 @@
+{
+  "note_fr": "Dates et rattachements de 1.1.0 à 1.1.2 rétrospectifs, proposés pour validation ; 1.1.3 est la version déclarée dans edition.py au 20/11/2026, non une preuve de publication publique.",
+  "note_en": "Dates and version assignments for 1.1.0–1.1.2 are retrospective proposals pending validation; 1.1.3 is declared in edition.py on 2026-11-20, not proof of a public release.",
+  "releases": [
+    {
+      "version": "1.1.3",
+      "date": "2026-11-20",
+      "certainty": "source",
+      "fr": "Édition Standard étendue et refonte des connecteurs WWW",
+      "en": "Expanded Standard edition and WWW connector redesign",
+      "items": [
+        [
+          "Improvement",
+          "Éditions",
+          "Standard : bases externes, WWW, Live et analyses, sans IA/MCP/Share",
+          "Standard: external databases, WWW, Live and analysis, without AI/MCP/Share",
+          "xiquery/edition.py"
+        ],
+        [
+          "Improvement",
+          "Éditions",
+          "Séparation explicite Free / Standard / Expert / Enterprise",
+          "Clear separation of Free / Standard / Expert / Enterprise",
+          "xiquery/edition.py"
+        ],
+        [
+          "Improvement",
+          "WWW",
+          "Assistant Add connector… pour fournisseurs existants ou API HTTPS personnalisées",
+          "Add connector… wizard for existing providers or custom HTTPS APIs",
+          "README_REFONTE_WWW_20261120_FR.txt"
+        ],
+        [
+          "Improvement",
+          "WWW",
+          "Import/export de connecteurs JSON portables ; secrets et historiques exclus",
+          "Portable WWW JSON import/export; credentials and history excluded",
+          "xiquery/www/connector_exchange.py"
+        ],
+        [
+          "Improvement",
+          "WWW",
+          "Catalogue WWW et configuration des tables WS/WL clairement séparés",
+          "Separate WWW catalogue and WS/WL table configuration",
+          "README_REFONTE_WWW_20261120_FR.txt"
+        ],
+        [
+          "Fix",
+          "WWW",
+          "Aucune série WWW sélectionnée automatiquement lors de la création",
+          "No automatic WWW output-series selection for new connectors",
+          "xiquery/tests/test_www_no_auto_series_and_workspace_guard_20261114.py"
+        ],
+        [
+          "Fix",
+          "WWW",
+          "Le clic droit « Unselect all » conserve correctement une sélection vide",
+          "Right-click Unselect all keeps an explicitly empty selection",
+          "xiquery/tests/test_www_no_auto_series_and_workspace_guard_20261114.py"
+        ],
+        [
+          "Fix",
+          "WWW",
+          "Load ouvre le sélecteur de séries manquantes sans changer le dataset",
+          "Load opens the missing-series selector without changing dataset",
+          "README_CORRECTIF_WWW_LOAD_LAYOUT_20261120_FR.txt"
+        ],
+        [
+          "Fix",
+          "WWW",
+          "Après changement de workspace, sécurisation des exports de tables",
+          "Table exports guarded against stale workspace after switching",
+          "xiquery/tests/test_www_no_auto_series_and_workspace_guard_20261114.py"
+        ],
+        [
+          "Fix",
+          "WWW",
+          "Yahoo Corporate actions : absence de dividende/split reconnue comme réponse valide",
+          "Yahoo Corporate actions: no dividend/split is a valid response",
+          "README_CORRECTIFS_WWW_YAHOO_RESTORE_20261120_FR.txt"
+        ],
+        [
+          "Improvement",
+          "WWW",
+          "Yahoo : restauration des symboles et des sélections par défaut",
+          "Yahoo: restore default symbols and selections",
+          "README_CORRECTIFS_WWW_YAHOO_RESTORE_20261120_FR.txt"
+        ],
+        [
+          "Fix",
+          "WWW",
+          "Dimensions de fenêtre WWW conservées entre catalogue et WWW tables",
+          "WWW window geometry retained between catalogue and WWW tables",
+          "README_CORRECTIF_WWW_LOAD_LAYOUT_20261120_FR.txt"
+        ],
+        [
+          "Improvement",
+          "WWW",
+          "Réglages WWW plus compacts et aide contextuelle en cinq langues",
+          "More compact WWW settings and five-language contextual help",
+          "README_CORRECTIF_WWW_HELP_COMPACT_20261120_FR.txt"
+        ],
+        [
+          "Improvement",
+          "Graphes",
+          "Chemin macOS pour la transparence du fond sans décolorer les courbes (test logiciel)",
+          "macOS transparent-background code path preserves series opacity (code-tested)",
+          "xiquery/tests/test_graph_transparency_macos_20261114.py"
+        ],
+        [
+          "Improvement",
+          "Graphes",
+          "Fenêtres transparentes au-dessus des autres graphes",
+          "Transparent graph windows layered over opaque graphs",
+          "xiquery/tests/test_graph_layers_focus_20261102.py"
+        ]
+      ]
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-10",
+      "certainty": "draft",
+      "fr": "Queries multi-tables et graphes comparatifs",
+      "en": "Multi-table queries and comparative graphs",
+      "items": [
+        [
+          "Improvement",
+          "Queries",
+          "Plusieurs tables d’origines différentes dans une même Query",
+          "Tables from different sources in one Query",
+          "xiquery/series/multi_table_stage2.py"
+        ],
+        [
+          "Improvement",
+          "Queries",
+          "Alignement temporel et repère X entre tables hétérogènes",
+          "Time alignment and X reference across heterogeneous tables",
+          "xiquery/tests/test_fix104_align_to_x.py"
+        ],
+        [
+          "Fix",
+          "Queries",
+          "Bornes de fin réelles et pas temporels variables",
+          "Actual end boundaries and variable sampling intervals",
+          "xiquery/tests/test_fix104_align_to_x.py"
+        ],
+        [
+          "Improvement",
+          "Queries",
+          "Copies indépendantes d’une table dans la même analyse",
+          "Independent instances of one source table within an analysis",
+          "xiquery/tests/test_multitable_temporal_layout_20261012.py"
+        ],
+        [
+          "Improvement",
+          "Graphes",
+          "Plusieurs vues graphiques pour une Query, avec axes propres",
+          "Multiple graph views per Query with independent axes",
+          "xiquery/tests/test_fix117_graph_views_x_axis.py"
+        ],
+        [
+          "Improvement",
+          "Graphes",
+          "Graphes détachables, superposition et comparaisons visuelles",
+          "Detachable graphs, overlays and visual comparisons",
+          "xiquery/graph/mixins/graph_views.py"
+        ],
+        [
+          "Fix",
+          "Tables",
+          "Persistance des dispositions et colonnes multi-tables",
+          "Persisted multi-table layout and columns",
+          "xiquery/tests/test_workspace_table_modes_20261012.py"
+        ],
+        [
+          "Improvement",
+          "WWW",
+          "Tables WS/WL et modes New, Append, Live",
+          "WS/WL tables and New, Append and Live modes",
+          "xiquery/www/ui.py"
+        ],
+        [
+          "Improvement",
+          "Analyses",
+          "Metrics et Signals recalculés par table et série qualifiée",
+          "Metrics and Signals scoped to qualified tables and series",
+          "xiquery/tests/test_fix22_propagation_qualified.py"
+        ]
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-06",
+      "certainty": "draft",
+      "fr": "Analyse dans le graphe et scénarios",
+      "en": "In-graph analysis and scenarios",
+      "items": [
+        [
+          "Improvement",
+          "Analyses",
+          "Areas pour mesurer, annoter et comparer des intervalles",
+          "Areas for measuring, annotating and comparing intervals",
+          "xiquery/graph/window.py"
+        ],
+        [
+          "Improvement",
+          "Analyses",
+          "Metrics calculées à partir de plusieurs séries",
+          "Metrics built from multiple series",
+          "xiquery/catalogs/metric_catalog_window.py"
+        ],
+        [
+          "Improvement",
+          "Analyses",
+          "PCA, tests statistiques et recherche de corrélations",
+          "PCA, statistical tests and correlation search",
+          "xiquery/tests/test_variable_graph_display.py"
+        ],
+        [
+          "Improvement",
+          "Simulation",
+          "Rules & Vars, seuils et scénarios d’analyse",
+          "Rules & Vars, thresholds and analysis scenarios",
+          "xiquery/variables/threshold_scope.py"
+        ],
+        [
+          "Improvement",
+          "Graphes",
+          "Graphes LINE / POLAR, zoom et navigation temporelle",
+          "LINE / POLAR graphs, zoom and time navigation",
+          "xiquery/graph/window.py"
+        ],
+        [
+          "Fix",
+          "Analyses",
+          "Sauvegarde et réouverture des Metrics agrégées",
+          "Save and reopen aggregated Metrics",
+          "xiquery/tests/test_fix21_metric_aggregation_reopen.py"
+        ]
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-01",
+      "certainty": "draft",
+      "fr": "Socle de travail analytique",
+      "en": "Core analytical workspace",
+      "items": [
+        [
+          "Improvement",
+          "Plateforme",
+          "Workspaces et Queries enregistrables",
+          "Saveable Workspaces and Queries",
+          "xiquery/catalogs/query_catalog_window.py"
+        ],
+        [
+          "Improvement",
+          "Données",
+          "Import de fichiers locaux et préparation des tables",
+          "Local file import and table preparation",
+          "xiquery/table/save_dialog.py"
+        ],
+        [
+          "Improvement",
+          "Graphes",
+          "Exploration visuelle de séries sans code",
+          "No-code visual exploration of time series",
+          "xiquery/graph/window.py"
+        ],
+        [
+          "Improvement",
+          "Données",
+          "Connexion aux données Internet depuis WWW Connection",
+          "WWW Connection Internet data acquisition",
+          "xiquery/www/ui.py"
+        ],
+        [
+          "Improvement",
+          "Export",
+          "Export de graphiques et de tables",
+          "Graph and table export",
+          "xiquery/table/exporting.py"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to Use — Signals — WysiQ</title><style>body{margin:0;background:#081422;color:#e8f2fb;font:16px/1.72 system-ui,Segoe UI,sans-serif}a{color:#54d4c8}header{padding:14px 5%;background:#112439;position:sticky;top:0;border-bottom:1px solid #264158}main{max-width:1050px;margin:auto;padding:28px 26px 90px}h1{font-size:36px;line-height:1.2}h2{margin-top:32px;color:#54d4c8;font-size:22px}p{line-height:1.75}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#112439;padding:18px;border-radius:12px}section{padding:8px 0;border-bottom:1px solid #264158}input{background:#112439;color:white;padding:12px;border:1px solid #264158;border-radius:8px;width:100%;max-width:600px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.item{display:block;background:#112439;padding:15px;border:1px solid #264158;border-radius:11px;text-decoration:none}.muted{color:#a6bbce}.nav{display:flex;gap:16px;flex-wrap:wrap}article img{max-width:100%;height:auto}article table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto}article td,article th{border:1px solid #264158;padding:7px}article p{color:#d5e7f4}</style></head><body><header><nav class="nav"><a href="../fr.html">WysiQ FR</a><a href="../en.html">WysiQ EN</a><a href="../help/index.html">Help</a><a href="../how-to-use/index.html">How to Use</a><a href="../videos.html">WysiQ in 1 minute</a></nav></header><main><p><a href="../guides/WysiQ_Signals_Kurs_DE.odt">Download ODT</a> · Guide Signals, 32 pages, texte et illustrations</p><article><p>WysiQ — Modul Signals</p>
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>How to Use — Signals — WysiQ</title><style>body{margin:0;background:#081422;color:#e8f2fb;font:16px/1.72 system-ui,Segoe UI,sans-serif}a{color:#54d4c8}header{padding:14px 5%;background:#112439;position:sticky;top:0;border-bottom:1px solid #264158}main{max-width:1050px;margin:auto;padding:28px 26px 90px}h1{font-size:36px;line-height:1.2}h2{margin-top:32px;color:#54d4c8;font-size:22px}p{line-height:1.75}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#112439;padding:18px;border-radius:12px}section{padding:8px 0;border-bottom:1px solid #264158}input{background:#112439;color:white;padding:12px;border:1px solid #264158;border-radius:8px;width:100%;max-width:600px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.item{display:block;background:#112439;padding:15px;border:1px solid #264158;border-radius:11px;text-decoration:none}.muted{color:#a6bbce}.nav{display:flex;gap:16px;flex-wrap:wrap}article img{max-width:100%;height:auto}article table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto}article td,article th{border:1px solid #264158;padding:7px}article p{color:#d5e7f4}</style></head><body><header><nav class="nav"><a href="../../fr.html">WysiQ FR</a><a href="../../en.html">WysiQ EN</a><a href="../../help/index.html">Help</a><a href="../../how-to-use/index.html">How to Use</a><a href="../../videos.html">WysiQ in 1 minute</a></nav></header><main><p><a href="../../guides/WysiQ_Signals_Kurs_DE.odt">Download ODT</a> · Guide Signals, 32 pages, texte et illustrations</p><article><p>WysiQ — Modul Signals</p>
 <p>Benutzerhandbuch und Schulungskurs</p>
 <p>Dynamik, Rauigkeit und Zyklen einer Zeitreihe messen — 22 Metriken mit grafischen Beispielen erklärt</p>
 <p>Referenzversion: Build FIX35 · Oktober 2026 · Sprache: Deutsch</p>
@@ -101,7 +102,7 @@
 </table>
 <h1 id="warum-signals"><span id="anchor-3"></span>1. Warum Signals?</h1>
 <p>Die Paletten Area und Stats beantworten die Frage „<strong>wie viel</strong>?“: Mittelwert (AVG), Summe (SUM), Differenz zwischen Anfang und Ende (DELTA), Spannweite (RANGE). Sie sagen nichts darüber, <strong>wie</strong> sich die Reihe zwischen zwei Punkten entwickelt. Zwei Kurven können exakt denselben Mittelwert und dieselbe Spannweite haben und dennoch völlig unterschiedliche Geschichten erzählen.</p>
-<p><img src="../../media-de/Pictures/10000001000003FF000001B4F58F56F4.png" style="width:6.4961in;height:2.7677in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003FF000001B4F58F56F4.png" style="width:6.4961in;height:2.7677in"/></p>
 <p>Abbildung 1 — Gleicher Mittelwert (50) und gleiche Spannweite (30 → 70), aber eine völlig andere Dynamik.</p>
 <p>In Abbildung 1 beträgt AVG für beide Reihen 50. Reihe B legt jedoch insgesamt <strong>1410</strong> Einheiten zurück, Reihe A nur <strong>157</strong> (<em>TVAR</em>), und sie wechselt <strong>98</strong>-mal die Richtung statt <strong>4</strong>-mal (<em>SIGN_CHG</em>). Genau das misst die Signal-Palette: die <strong>interne Bewegung</strong> einer Reihe über einen X-Bereich.</p>
 <h2 id="fragen-die-signals-beantwortet"><span id="anchor-4"></span>Fragen, die Signals beantwortet</h2>
@@ -196,7 +197,7 @@
 <h2 id="der-schwellwert-eps"><span id="anchor-9"></span>2.4 Der Schwellwert eps</h2>
 <p>Das Feld <strong>eps</strong> legt eine Amplitude fest, unterhalb derer eine Änderung als Rauschen gilt. Es wirkt auf die Zählmetriken: <em>SIGN_CHG</em>, <em>PEAKS</em>, <em>VALLEYS</em>, <em>OSC_PERIOD</em> (über die Extrema) und <em>ZERO_X</em>. TVAR, NTVAR, Steigungen und FFT bleiben unverändert. Standardwert: 0 (keine Filterung). Die Anwendung wird im Steckbrief SIGN_CHG (§ 4.5) erklärt.</p>
 <h2 id="aufbau-der-palette"><span id="anchor-10"></span>2.5 Aufbau der Palette</h2>
-<p><img src="../../media-de/Pictures/10000001000003EA000001F28EC2DC6A.png" style="width:6.4961in;height:3.228in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003EA000001F28EC2DC6A.png" style="width:6.4961in;height:3.228in"/></p>
 <p>Abbildung 2 — Schema der Signal-Palette (Normalansicht: eine Zeile pro Metrik, eine Spalte pro Reihe).</p>
 <table>
 <tbody>
@@ -327,7 +328,7 @@
 <p>Alle Metriken teilen dieselbe Datenvorbereitung. Wer sie kennt, vermeidet die meisten Fehlinterpretationen.</p>
 <h2 id="gültige-punkte-und-übergänge"><span id="anchor-16"></span>3.1 Gültige Punkte und Übergänge</h2>
 <p>Nur Punkte, an denen X <strong>und</strong> Y endliche Zahlen sind, werden behalten; fehlende Werte (NaN) werden vor jeder Berechnung entfernt. Die verbleibenden Punkte heißen y0, y1, …, yn, die aufeinanderfolgenden Differenzen <strong>dy[i] = y[i+1] − y[i]</strong>.</p>
-<p><img src="../../media-de/Pictures/10000001000003ED00000160C783822A.png" style="width:6.4961in;height:2.2752in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003ED00000160C783822A.png" style="width:6.4961in;height:2.2752in"/></p>
 <p>Abbildung 3 — Zwei fehlende Werte werden ignoriert: nb = 8 gültige Punkte, trans = 7 Übergänge.</p>
 <table>
 <tbody>
@@ -430,7 +431,7 @@
 </tbody>
 </table>
 <p>TVAR summiert den Absolutbetrag jeder Bewegung: Anstiege und Rückgänge <strong>heben sich nicht auf</strong>. Es ist der „vertikal zurückgelegte Weg“ der Kurve, wie der Kilometerzähler eines Autos, das hin- und herfährt.</p>
-<p><img src="../../media-de/Pictures/10000001000003FB0000017B769AE81F.png" style="width:6.4961in;height:2.4177in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003FB0000017B769AE81F.png" style="width:6.4961in;height:2.4177in"/></p>
 <p>Abbildung 4 — Gleiches DELTA (0 → 10), aber TVAR = 10 für den gleichmäßigen Anstieg und 42 für den Zickzack.</p>
 <h3 id="tvar-lesen">TVAR lesen</h3>
 <blockquote>
@@ -468,7 +469,7 @@
 </tbody>
 </table>
 <p>Mittlere absolute Bewegung <strong>pro Übergang</strong>. NTVAR erlaubt den Vergleich von Bereichen unterschiedlicher Länge, sofern die <strong>Abtastschrittweite</strong> gleich ist.</p>
-<p><img src="../../media-de/Pictures/10000001000003ED0000018DE4D5002F.png" style="width:6.4961in;height:2.5669in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003ED0000018DE4D5002F.png" style="width:6.4961in;height:2.5669in"/></p>
 <p>Abbildung 5 — Dieselbe Kurve mit 51 bzw. 201 Punkten abgetastet: TVAR bleibt ≈ 24, NTVAR sinkt aber von 0,479 auf 0,120.</p>
 <table>
 <tbody>
@@ -497,7 +498,7 @@
 </tbody>
 </table>
 <p>Zählt, wie oft die Steigung ihr Vorzeichen wechselt, also wie oft die Kurve von „steigt“ zu „fällt“ wechselt oder umgekehrt. Nullschritte werden ignoriert, ebenso Schritte mit einer Amplitude unter <strong>eps</strong>.</p>
-<p><img src="../../media-de/Pictures/10000001000003FB0000019AA36B2A05.png" style="width:6.4961in;height:2.6142in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003FB0000019AA36B2A05.png" style="width:6.4961in;height:2.6142in"/></p>
 <p>Abbildung 6 — Ein Rauschen von ±0,15 erzeugt zusätzliche Richtungswechsel; eps = 0,5 entfernt sie (SIGN_CHG: 8 → 4).</p>
 <h3 id="eps-wählen">eps wählen</h3>
 <blockquote>
@@ -536,7 +537,7 @@
 </tbody>
 </table>
 <p>PEAKS zählt die lokalen Maxima (die Kurve steigt und fällt wieder), VALLEYS die lokalen Minima. Plateaus (Steigung null oder unter eps) werden „durchquert“: Ein Plateau zwischen Anstieg und Abstieg zählt als eine einzige Spitze.</p>
-<p><img src="../../media-de/Pictures/100000010000040D000001B9B1B54327.png" style="width:6.4961in;height:2.7634in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/100000010000040D000001B9B1B54327.png" style="width:6.4961in;height:2.7634in"/></p>
 <p>Abbildung 7 — Ein Signal mit zwei Komponenten: PEAKS = 11, VALLEYS = 11, SIGN_CHG = 22.</p>
 <blockquote>
 <p>• Ohne eps gilt fast immer SIGN_CHG ≈ PEAKS + VALLEYS.</p>
@@ -566,7 +567,7 @@
 </tbody>
 </table>
 <p>OSC_PERIOD sucht alle Spitzen und Täler (mit derselben eps-Filterung) und berechnet den mittleren X-Abstand zwischen zwei aufeinanderfolgenden Extrema.</p>
-<p><img src="../../media-de/Pictures/10000001000004130000018C68F9D9B9.png" style="width:6.4961in;height:2.465in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000004130000018C68F9D9B9.png" style="width:6.4961in;height:2.465in"/></p>
 <p>Abbildung 8 — Sinus mit 24 h Periode: OSC_PERIOD = 12, FFT_PERIOD1 = 24.</p>
 <table>
 <tbody>
@@ -597,7 +598,7 @@
 </tbody>
 </table>
 <p>TVAR2 quadriert jede Bewegung vor dem Summieren: Ein großer Sprung wiegt viel mehr als mehrere kleine Schritte mit gleicher Summe. Diese Metrik unterscheidet eine <strong>verteilte</strong> von einer <strong>konzentrierten</strong> Bewegung.</p>
-<p><img src="../../media-de/Pictures/10000001000003FB0000017B22D82CBC.png" style="width:6.4961in;height:2.4177in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003FB0000017B22D82CBC.png" style="width:6.4961in;height:2.4177in"/></p>
 <p>Abbildung 9 — Gleiches TVAR (10), aber TVAR2 = 10 für 10 Schritte von 1 und 100 für einen Sprung von 10.</p>
 <blockquote>
 <p>• TVAR2 reagiert stark auf Rampen und Spitzen.</p>
@@ -641,7 +642,7 @@
 </tbody>
 </table>
 <p>SPIKE_RATIO vergleicht die mittlere quadratische Energie mit dem Quadrat der mittleren Bewegung. Es beträgt <strong>1</strong>, wenn alle Schritte gleich groß sind, und steigt, wenn wenige große Bewegungen dominieren. Als dimensionslose Zahl ist es zwischen Reihen jeder Größenordnung vergleichbar (MW, °C, € …).</p>
-<p><img src="../../media-de/Pictures/10000001000003FE0000018DC5717ED6.png" style="width:6.4961in;height:2.524in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003FE0000018DC5717ED6.png" style="width:6.4961in;height:2.524in"/></p>
 <p>Abbildung 10 — Gleichmäßiges Rauschen: SPIKE_RATIO = 1,58; drei isolierte Spitzen auf ruhigem Grund: 16,44.</p>
 <table>
 <tbody>
@@ -693,7 +694,7 @@
 </tbody>
 </table>
 <p>RAMP_CONC misst den Anteil der Gesamtbewegung, der von wenigen großen Bewegungen getragen wird. Es beträgt <strong>1</strong>, wenn ein einziger Schritt die gesamte Bewegung trägt, und sinkt gegen <strong>1/√trans</strong>, wenn alle Schritte gleich sind (völlig diffuse Bewegung).</p>
-<p><img src="../../media-de/Pictures/10000001000003FB0000018DB775CDB4.png" style="width:6.4961in;height:2.5315in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003FB0000018DB775CDB4.png" style="width:6.4961in;height:2.5315in"/></p>
 <p>Abbildung 11 — Kleine gleichmäßige Schritte: RAMP_CONC = 0,13 (= 1/√trans); eine einzige Rampe: 0,71.</p>
 <table>
 <tbody>
@@ -721,7 +722,7 @@
 </tbody>
 </table>
 <p>Zählt, wie oft <strong>der Wert</strong> (nicht die Steigung) das Vorzeichen wechselt. Werte mit |y| &lt; eps gelten als null und werden ignoriert. ZERO_X ist nur für Reihen sinnvoll, die um 0 schwanken: Import-/Exportsaldo, Prognoseabweichung, negative Preise, Ableitung einer anderen Reihe.</p>
-<p><img src="../../media-de/Pictures/100000010000040D0000016E1CC7D5F6.png" style="width:6.4961in;height:2.2913in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/100000010000040D0000016E1CC7D5F6.png" style="width:6.4961in;height:2.2913in"/></p>
 <p>Abbildung 12 — ZERO_X = 6: Die Reihe wechselt sechsmal zwischen positiv und negativ.</p>
 <table>
 <tbody>
@@ -750,7 +751,7 @@
 </tbody>
 </table>
 <p>Die lokale Steigung |dy/dx| teilt jede Bewegung durch den zugehörigen X-Abstand. ABS_SLOPE_AVG liefert die mittlere Änderungsgeschwindigkeit, ABS_SLOPE_MAX die <strong>steilste Rampe</strong> des Bereichs. Anders als NTVAR hängt die Steigung nicht von der Abtastschrittweite ab und bleibt auch bei unregelmäßigem X-Schritt korrekt.</p>
-<p><img src="../../media-de/Pictures/10000001000004010000020204E3C13F.png" style="width:6.4961in;height:3.2559in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000004010000020204E3C13F.png" style="width:6.4961in;height:3.2559in"/></p>
 <p>Abbildung 13 — Oben die Reihe, unten ihre absolute Steigung: Mittel 1,44, Maximum 10,72 (Y pro Stunde).</p>
 <blockquote>
 <p>• Ist X ein Datum, wird die Steigung in Y-Einheit <strong>pro Tag</strong> angegeben: Eine Rampe von 1 000 MW in einer Stunde erscheint als 24 000 MW/Tag.</p>
@@ -779,7 +780,7 @@
 </tbody>
 </table>
 <p>Korrelation der Reihe mit sich selbst, um einen Punkt verschoben. Sie beantwortet die Frage: „Lässt sich aus dem aktuellen Wert der nächste vorhersagen?“</p>
-<p><img src="../../media-de/Pictures/10000001000004190000018024639787.png" style="width:6.4961in;height:2.378in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000004190000018024639787.png" style="width:6.4961in;height:2.378in"/></p>
 <p>Abbildung 14 — Zufallsbewegung r1 = 0,97, weißes Rauschen r1 = 0,12, Alternierung r1 = -0,94.</p>
 <table>
 <tbody>
@@ -827,7 +828,7 @@
 </tbody>
 </table>
 <p>Inverse Rauigkeitskennzahl: 1 für eine völlig flache Reihe, nahe 0 für eine sehr unruhige. Praktisch, um Reihen <strong>gleicher Einheit</strong> schnell von glatt bis rau zu ordnen.</p>
-<p><img src="../../media-de/Pictures/10000001000004390000018D9BB1E7A4.png" style="width:6.4961in;height:2.3858in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000004390000018D9BB1E7A4.png" style="width:6.4961in;height:2.3858in"/></p>
 <p>Abbildung 15 — Dieselbe Kurve in MW (SMOOTHNESS = 0,007) und in GW (0,876).</p>
 <table>
 <tbody>
@@ -858,7 +859,7 @@
 </tbody>
 </table>
 <p>Die Reihe wird mit einem zentrierten gleitenden Mittelwert über w Punkte geglättet (Parameter <strong>HF moving average window</strong>, Standard 7); anschließend werden die quadrierten Abweichungen zwischen Reihe und geglätteter Version summiert. Was nach der Glättung übrig bleibt, sind die schnellen Bewegungen: Rauschen, kurze Schwingungen, kurzfristige Steuerung.</p>
-<p><img src="../../media-de/Pictures/10000001000003FF000001E3C3E23A3C.png" style="width:6.4961in;height:3.0669in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003FF000001E3C3E23A3C.png" style="width:6.4961in;height:3.0669in"/></p>
 <p>Abbildung 16 — Oben das Signal und sein gleitender Mittelwert; unten die Residuen, deren Quadratsumme 46,9 beträgt. Dasselbe Signal mit weniger Rauschen: 3,6.</p>
 <h3 id="fenster-w-wählen">Fenster w wählen</h3>
 <blockquote>
@@ -914,7 +915,7 @@
 </tbody>
 </table>
 <p>FFT_FREQ1 ist die Frequenz mit der meisten Energie; FFT_PERIOD1 die zugehörige Dauer in der Einheit von X. Das ist die direkte Antwort auf die Frage „Hat diese Reihe einen Zyklus, und welchen?“.</p>
-<p><img src="../../media-de/Pictures/1000000100000413000001C607B85323.png" style="width:6.4961in;height:2.8268in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/1000000100000413000001C607B85323.png" style="width:6.4961in;height:2.8268in"/></p>
 <p>Abbildung 17 — Zwei Wochen stündlicher Daten: Das Spektrum zeigt ein klares Maximum bei 0,0417 Zyklen/Stunde, also FFT_PERIOD1 = 24,0 h.</p>
 <blockquote>
 <p>• Bei einer Datumsachse erscheint ein Tageszyklus als FFT_PERIOD1 ≈ 1,0 (Tag), ein Wochenzyklus als ≈ 7,0.</p>
@@ -952,7 +953,7 @@
 </tbody>
 </table>
 <p>Das Spektrum (ohne Frequenz null) wird in zwei gleich breite Hälften geteilt. FFT_POWER_HF ist der Energieanteil der oberen, FFT_POWER_LF der der unteren Hälfte; ihre Summe ist immer 1.</p>
-<p><img src="../../media-de/Pictures/100000010000040F000001DB36AD1B4A.png" style="width:6.4961in;height:2.9685in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/100000010000040F000001DB36AD1B4A.png" style="width:6.4961in;height:2.9685in"/></p>
 <p>Abbildung 18 — Langsamer Trend: FFT_POWER_HF = 0,01; starkes Rauschen: 0,44.</p>
 <blockquote>
 <p>• Die Grenze liegt bei einem Viertel der Abtastfrequenz, also bei Perioden von etwa <strong>4 Schritten</strong>. „HF“ bezeichnet daher Bewegungen auf der Skala weniger Punkte: Bei stündlichen Daten wird ein Tageszyklus vollständig der LF zugeordnet.</p>
@@ -1061,19 +1062,19 @@
 </table>
 <h2 id="grafische-beispiele"><span id="anchor-46"></span>7.4 Grafische Beispiele</h2>
 <h3 id="rolling-mean-local-variance-local-energy">Rolling mean, Local variance, Local energy</h3>
-<p><img src="../../media-de/Pictures/10000001000003FB00000266BD178565.png" style="width:6.4961in;height:3.9134in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000003FB00000266BD178565.png" style="width:6.4961in;height:3.9134in"/></p>
 <p>Abbildung 19 — Ein verrauschter Bereich (rosa hinterlegt): Der gleitende Mittelwert glättet ihn, lokale Varianz und lokale Energie lokalisieren ihn.</p>
 <p>Local variance und Local energy verwandeln einen visuellen Eindruck („hier ist es unruhiger“) in eine Kurve, die man mit einem Schwellwert versehen kann: etwa eine Metric <em>Local_variance &gt; 1</em>, um unruhige Zeiträume automatisch zu markieren.</p>
 <h3 id="derivative-und-acceleration">Derivative und Acceleration</h3>
-<p><img src="../../media-de/Pictures/10000001000004050000026E646A63B9.png" style="width:6.4961in;height:3.9252in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/10000001000004050000026E646A63B9.png" style="width:6.4961in;height:3.9252in"/></p>
 <p>Abbildung 20 — Die Ableitung zeigt die Anstiegsgeschwindigkeit; die Beschleunigung zeigt, wo die Rampe beginnt (positiv) und wo sie abbremst (negativ).</p>
 <p>Die Ableitung ist die punktweise Version von ABS_SLOPE_* (mit Vorzeichen). Ihr betragsmäßiges Maximum entspricht ABS_SLOPE_MAX. ZERO_X auf eine Derivative-Reihe anzuwenden bedeutet, die Richtungswechsel zu zählen.</p>
 <h3 id="rolling-correlation">Rolling correlation</h3>
-<p><img src="../../media-de/Pictures/100000010000041000000204DD365543.png" style="width:6.4961in;height:3.2248in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/100000010000041000000204DD365543.png" style="width:6.4961in;height:3.2248in"/></p>
 <p>Abbildung 21 — Zwei Reihen zunächst gleichphasig, dann gegenphasig: Die gleitende Korrelation kippt von +1 auf −1.</p>
 <p>Ideal, um den Moment zu erkennen, in dem sich die Beziehung zwischen zwei Reihen ändert (z. B. Erzeugung und Verbrauch oder ein Preis und eine Temperatur).</p>
 <h3 id="local-fractality">Local fractality</h3>
-<p><img src="../../media-de/Pictures/1000000100000406000001E719B6F060.png" style="width:6.4961in;height:3.0713in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/1000000100000406000001E719B6F060.png" style="width:6.4961in;height:3.0713in"/></p>
 <p>Abbildung 22 — Auf dem geradlinigen Abschnitt beträgt die lokale Fraktalität 1; auf dem verrauschten Abschnitt steigt sie auf 10–100 (logarithmische Skala).</p>
 <p>In jedem Fenster teilt die lokale Fraktalität die zurückgelegte Weglänge (Σ|dy|) durch den Abstand zwischen erstem und letztem Punkt. Sie beträgt 1 für ein gerades Segment und steigt mit der Rauigkeit. Haben Anfang und Ende des Fensters denselben Wert, ist das Verhältnis unendlich und wird durch NaN ersetzt, damit die Y-Skala nicht gesprengt wird.</p>
 <h1 id="metriken-gemeinsam-lesen"><span id="anchor-47"></span>8. Metriken gemeinsam lesen</h1>
@@ -1174,7 +1175,7 @@
 <blockquote>
 <p><strong>3.</strong> Vergleichen Sie Post-it und aktuelle Tabelle.</p>
 </blockquote>
-<p><img src="../../media-de/Pictures/100000010000041A00000230FDAE7DBA.png" style="width:6.4961in;height:3.465in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/100000010000041A00000230FDAE7DBA.png" style="width:6.4961in;height:3.465in"/></p>
 <p>Abbildung 23 — Winterwoche (links) und Sommerwoche (rechts): Die Kernkraft (blau) moduliert spiegelbildlich zum Solar (violett).</p>
 <table>
 <tbody>
@@ -1242,7 +1243,7 @@
 </table>
 <h1 id="übungen"><span id="anchor-53"></span>10. Übungen</h1>
 <h2 id="übung-1-kurven-und-metriken-zuordnen"><span id="anchor-54"></span>Übung 1 — Kurven und Metriken zuordnen</h2>
-<p><img src="../../media-de/Pictures/100000010000040F000001655F6974C3.png" style="width:6.4961in;height:2.2323in" /></p>
+<p><img src="../../how-to-use/media-de/Pictures/100000010000040F000001655F6974C3.png" style="width:6.4961in;height:2.2323in"/></p>
 <p>Abbildung 24 — Drei Kurven mit je 96 Punkten.</p>
 <table>
 <tbody>
