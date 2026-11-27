@@ -1,16 +1,18 @@
-# WysiQ World — la seule édition présentée sur le site
+# WysiQ — Versions
 
-**WysiQ World** est l'application consacrée à l'exploration scientifique des données mondiales.
-Elle prend en charge les API WWW publiques, les fichiers CSV et XLSX, DuckDB et Parquet,
-les données sur disques locaux ou dossiers partagés, les graphiques interactifs et les outils
-Metrics, Statistical Tests, Identity, Signals, Area, Rules & Vars et Scenario.
+WysiQ désigne la plateforme de connexion, exploration, analyse et simulation des données. Les familles d’accès comprennent les fichiers, les connecteurs WWW et les connexions à des bases distantes selon la version.
 
-World n'inclut pas de connexion directe aux serveurs de bases de données d'entreprise.
-La licence publique et les fichiers exécutables sont indiqués uniquement lorsqu'ils sont finalisés.
+## WysiQ World — version actuellement proposée
 
-- [Accueil WysiQ World](../fr.html)
-- [Téléchargements WysiQ World](../downloads-fr.html)
-- [Vision scientifique](../vision-fr.html)
+- **Sources :** fichiers CSV, XLSX et Parquet sur disques locaux ou dossiers partagés, et connecteurs WWW/API publiques.
+- **Stockage de travail :** seule la base interne liée au workspace courant est utilisée. Il n’existe plus de connexion autonome à d’autres bases locales (y compris des fichiers DuckDB externes).
+- **Exclus :** connexions directes aux bases distantes Oracle, SQL Server, PostgreSQL et MySQL.
+- **Inclus :** Query multi-table, graphes liés ou superposables, Metrics, Statistical Tests, Identity, Signals, Area, Rules & Vars et Scenario.
 
-Les contenus historiques relatifs aux anciennes appellations sont conservés séparément pour
-le suivi interne, mais aucune autre édition n'est présentée au public à ce stade.
+Les téléchargements Windows, Linux et macOS (Intel et Apple Silicon) ne deviennent actifs qu’après publication et qualification des exécutables.
+
+- [Versions en français](../versions-fr.html)
+- [Téléchargements](../downloads-fr.html)
+- [Accueil WysiQ](../fr.html)
+
+Les anciennes appellations sont conservées dans les archives de développement uniquement.
