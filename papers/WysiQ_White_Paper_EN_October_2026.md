@@ -67,7 +67,7 @@ In SDMX, choosing one indicator does not necessarily select one time series. A s
 
 **Access does not imply ownership.** WysiQ provides a catalog, connection aggregation and access tools for third-party data. Original publishers retain the rights defined in their own licenses; caching, downstream reuse and commercial redistribution are subject to those terms, API keys and applicable restrictions.
 
-![WWW Connections catalog with providers and selectable resources.](assets/www_catalog.png)
+![WWW Connections catalog with providers and selectable resources.](../assets/www_catalog.png)
 
 # 3. One table model for local, remote and Live data
 
@@ -104,7 +104,7 @@ An extensive time span can be viewed as a whole and then explored down to a day 
 
 **The key distinction is that the view never substitutes for the data.** Stored values keep their units and provenance. Zooming, panning, rotating and changing transparency affect a representation, not the observations in the table.
 
-![LINE view with overlaid series and a polar detail window.](assets/graph_line_overlay.png)
+![LINE view with overlaid series and a polar detail window.](../assets/graph_line_overlay.webp)
 
 # 6. One Query, several graphs for distinct analytical views
 
@@ -132,7 +132,7 @@ The **multiprocess Graph Hub** coordinates graphs belonging to different WysiQ p
 
 Display settings separately control **zoom step (%)**, **pan step (%)**, **arrow repetition (ms)** and **graph link delay (ms)**. Horizontal zoom preserves Y bounds and vertical zoom preserves X bounds. In POLAR, << X / X >> rotation and radial zoom are designed to respond to the first press, avoiding unnecessary full redraws. These are not cosmetic options: they give the analyst explicit control over precision and responsiveness.
 
-![POLAR view with cyclical series and analytical palettes.](assets/graph_polar.png)
+![POLAR view with cyclical series and analytical palettes.](../assets/graph_polar.webp)
 
 # 9. From observation to measurement: Areas, Metrics, Signals, statistics, PCA, Identify
 

@@ -1,197 +1,60 @@
-<!DOCTYPE html>
-
-<html class="no-js" lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>WysiQ — The Data Oscilloscope</title>
-<meta content="WysiQ 1.1.3: multi-table graphs, comparisons, transparency and WWW Connectors. Free, Standard, Expert and Enterprise editions. Windows, Linux and macOS downloads." name="description"/>
-<meta content="WysiQ — The Data Oscilloscope" property="og:title"/>
-<meta content="Understand the past. Follow the present. Simulate the future. The graph becomes the working tool of analysis." property="og:description"/>
-<meta content="assets/graph_multiseries.png" property="og:image"/>
-<link href="en.html" hreflang="en" rel="alternate"/>
-<link href="fr.html" hreflang="fr" rel="alternate"/>
-<link href="assets/favicon.ico" rel="icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="assets/home.css?v=20261120" rel="stylesheet"/><link href="assets/site-update.css?v=20261120" rel="stylesheet"/>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Data. Your Questions. — WysiQ</title>
+<meta name="description" content="WysiQ brings public data from around the world and your own files into a scientific exploration instrument. Connect series, inspect exact values, discover rules and explore scenarios."><meta name="theme-color" content="#07131c">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/en.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/fr.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/en.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/de.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/es.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/it.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ World">
+<meta property="og:locale" content="en"><meta property="og:title" content="World Data. Your Questions. — WysiQ">
+<meta property="og:description" content="WysiQ brings public data from around the world and your own files into a scientific exploration instrument. Connect series, inspect exact values, discover rules and explore scenarios."><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/en.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="World Data. Your Questions. — WysiQ">
+<link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="assets/world.css?v=20261127">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "WysiQ World", "url": "https://wysiq-org.github.io/wysiq-site/", "inLanguage": ["fr", "en", "de", "es", "it"], "description": "World — Your Source of Infinite Queries"}</script>
 </head>
-<body>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="en.html"><img alt="" src="assets/wysiq-mark-128.png"/>WysiQ</a>
-<nav aria-label="Main navigation" class="nav"><a aria-current="page" href="en.html#capabilities">Features</a><a href="editions-en.html">Editions</a><a href="connectors-en.html">WWW connectors</a><a href="changes-en.html">Fixes &amp; improvements</a><a href="videos-en.html">Videos</a></nav>
-<div class="head-right"><a class="lang" href="fr.html" hreflang="fr" lang="fr">FR</a><a class="btn btn-primary btn-sm" href="downloads-en.html">Download</a></div>
-<details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-links"><a href="en.html">Home</a><a href="editions-en.html">Editions</a><a href="downloads-en.html">Downloads</a><a href="connectors-en.html">WWW connectors</a><a href="changes-en.html">Fixes &amp; improvements</a><a href="videos-en.html">Videos</a><a href="fr.html">FR</a></div></details>
-</div></header>
-<main>
-<!-- HERO -->
-<section class="hero" id="discover">
-<div class="hero-bg"></div><div class="hero-grid"></div>
-<canvas aria-hidden="true" id="scope"></canvas>
-<div class="wrap">
-<div class="hero-copy">
-<div class="home-version">WysiQ 1.1.3 <span>Free / Standard / Expert / Enterprise</span></div><h1>WysiQ<span class="accent">The Data Oscilloscope</span></h1>
-<p class="motto"><span class="s">Understand the past.</span> <span class="s hl">Follow the present.</span> <span class="s">Simulate the future.</span></p>
-<p class="hero-lead">Bring together files, public WWW data and, with Standard, external databases and Live sources. Time-align tables, open multiple graphs per Query and compare them with transparent overlays — no code or preliminary ETL required.</p>
-<div class="hero-actions">
-<a class="btn btn-primary" href="downloads-en.html">Windows · Linux · macOS</a>
-<a class="btn btn-ghost" href="#workflow">Discover WysiQ →</a>
-</div>
-</div>
-<figure class="screen">
-<div class="screen-bar"><i></i><i></i><i></i><span>WysiQuery — 12 RTE series 2022-2025 · two linked graphs</span></div>
-<img alt="WysiQ window: twelve French electricity consumption and production series 2022-2025, with a second zoomed graph and the control panel" fetchpriority="high" height="1153" src="assets/graph_multiseries.png" width="1920"/>
-</figure>
-</div>
-</section><section class="quick-download" id="download"><div class="wrap"><div class="quick-download-heading"><div><span class="eyebrow">Downloads</span><h2>WysiQ for Windows, Linux and macOS.</h2><p>Free, Standard, Expert and Enterprise: choose your system and edition. Installers are enabled as they are published.</p></div><a class="btn btn-primary" href="downloads-en.html">View all builds</a></div><div class="quick-platforms"><div><strong>⊞ Windows</strong><span>64-bit · x64</span><a aria-disabled="true" class="btn btn-ghost btn-sm disabled" data-download="standard_windows_x64" role="link" tabindex="-1">Not published yet</a></div><div><strong>λ Linux</strong><span>x86_64</span><a aria-disabled="true" class="btn btn-ghost btn-sm disabled" data-download="standard_linux_x64" role="link" tabindex="-1">Not published yet</a></div><div><strong>⌘ macOS</strong><span>Apple Silicon / Intel</span><a aria-disabled="true" class="btn btn-ghost btn-sm disabled" data-download="standard_macos_arm64" role="link" tabindex="-1">Not published yet</a></div></div></div></section>
-<!-- PIPELINE -->
-<section class="pipeline" id="workflow">
-<div class="wrap">
-<div class="pipe-intro reveal">
-<div>
-<span class="eyebrow">The workflow</span>
-<h2 style="margin-top:14px">One continuous chain, from raw data to decision.</h2>
-</div>
-<p>WysiQ keeps tables, series, graphs, analyses and scenarios in one workspace. AI and sharing depend on the edition you choose.</p>
-</div>
-<ol class="steps reveal">
-<li><span class="dot">01</span><strong>Access</strong><small>Files, databases, WWW catalog</small></li>
-<li><span class="dot">02</span><strong>Prepare</strong><small>SQL Assistant, working tables</small></li>
-<li><span class="dot">03</span><strong>Observe</strong><small>Live LINE &amp; POLAR graphs</small></li>
-<li><span class="dot">04</span><strong>Measure</strong><small>Areas, Metrics, Signals</small></li>
-<li><span class="dot">05</span><strong>Reason</strong><small>Tests, PCA, Rules &amp; Vars</small></li>
-<li><span class="dot">06</span><strong>Simulate</strong><small>Scenarios and constraints</small></li>
-<li><span class="dot">07</span><strong>Interpret</strong><small>Results, AI by edition</small></li>
-<li><span class="dot">08</span><strong>Export</strong><small>PNG, PDF, BI tables</small></li>
-</ol>
-</div>
-</section><section class="home-editions"><div class="wrap"><div><span class="eyebrow">Editions</span><h2>Standard goes well beyond Lite.</h2><p>Standard includes external database connections, Live tables and full analytical tools. Expert adds AI and MCP without external databases; Enterprise combines these capabilities.</p></div><a class="btn btn-ghost" href="editions-en.html">Compare all 4 editions</a></div></section>
-<!-- PILLARS -->
-<section class="pillars" id="capabilities">
-<div class="wrap">
-<div class="sec-head reveal">
-<span class="eyebrow">What you can do</span>
-<h2>Explore, analyze, simulate — right inside the graph.</h2>
-</div>
-<article class="pillar reveal">
-<div class="pillar-text">
-<span class="pillar-num">01 · CONNECT</span>
-<h3>All your sources in one graph.</h3>
-<p>Build a graph from tables of entirely different origins — no preliminary merging, no data consolidation.</p>
-<ul class="ticks">
-<li><span><b>Local files and WWW in all editions; external databases and Live from Standard onwards.</b></span></li>
-<li><span><b>Multi-domain WWW catalog</b>: energy, weather, economy, environment, health… (RTE, ENTSO-E, INSEE, Eurostat, ECB, Open-Meteo, NASA POWER…).</span></li>
-<li><span><b>SQL Assistant</b> to reduce and align large datasets before analysis.</span></li>
-</ul>
-</div>
-<figure class="shot"><img alt="WysiQ WWW Connection catalog: themes, provider sites and INSEE datasets" height="875" loading="lazy" src="assets/www_catalog.png" width="1288"/><figcaption>WWW Connection — data provider catalog</figcaption></figure>
-</article>
-<article class="pillar reveal">
-<div class="pillar-text">
-<span class="pillar-num">02 · EXPLORE</span>
-<h3>See before you aggregate.</h3>
-<p>The graph is no longer the final illustration: it is where you find the question. Move the bounds, compare another period, overlay.</p>
-<ul class="ticks">
-<li><span><b>Several graphs in one Query</b>: actual values, trends, analytical series, scenarios.</span></li>
-<li><span><b>Synchronized zoom and pan</b>, overlays with adjustable transparency to reveal similarities and gaps.</span></li>
-<li><span><b>LINE for chronology, POLAR for cycles</b>, Values / Percent switch without touching the data.</span></li>
-</ul>
-</div>
-<figure class="shot"><img alt="LINE graph of RTE data 2022-2025 with a POLAR graph overlaid in transparency" height="1116" loading="lazy" src="assets/graph_line_overlay.png" width="2048"/><figcaption>LINE + POLAR overlay — RTE/EDF data 2022-2025</figcaption></figure>
-</article>
-<article class="pillar reveal">
-<div class="pillar-text">
-<span class="pillar-num">03 · ANALYZE &amp; SIMULATE</span>
-<h3>From observation to measurement, then to possible futures.</h3>
-<p>Select a region, quantify it, test it, turn the result into a new series — and challenge your hypotheses without overwriting the original observations.</p>
-<ul class="ticks">
-<li><span><b>Metrics, Areas and Signals</b>: peaks, slopes, TVAR, FFT… and back to series.</span></li>
-<li><span><b>Statistical tests, PCA, correlations</b> launched from the graph.</span></li>
-<li><span><b>Rules &amp; Vars and scenarios</b>: dynamic thresholds, capacities, simulation constraints.</span></li>
-</ul>
-</div>
-<figure class="shot"><img alt="POLAR graph of four years of electricity data with the Series panel and statistics table" height="1112" loading="lazy" src="assets/graph_polar.png" width="2048"/><figcaption>POLAR, measurement table and parameters — RTE 2030 projections</figcaption></figure>
-</article>
-<div class="extras reveal">
-<div class="extra">
-<div class="ico"><svg viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></div>
-<h3>Ultra-high-resolution exports</h3>
-<p>PNG and PDF beyond screen resolution, for close inspection, publishing and further exploration elsewhere.</p>
-</div>
-<div class="extra">
-<div class="ico"><svg viewbox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></div>
-<h3>From graphs to enterprise BI</h3>
-<p>Create final SQL tables with selected data and your results, ready for your existing Business Intelligence tools.</p>
-</div>
-<div class="extra">
-<div class="ico"><svg viewbox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></div>
-<h3>AI-assisted reports · Expert / Enterprise</h3>
-<p>Use calculated facts, metrics and tests for AI-assisted analyses in editions where AI is available.</p>
-</div>
-</div>
-</div>
-</section><section class="recent-feature" id="recent"><div class="wrap"><div class="sec-head"><span class="eyebrow">Product evolution</span><h2>Compare without losing context.</h2><p>Recent changes transform the way you work with multiple sources at once.</p></div><div class="recent-grid">
-<article><span class="num">01</span><h3>Align tables</h3><p>Different dates, frequencies and X axes: align multi-table series to a common reference.</p></article>
-<article><span class="num">02</span><h3>One Query, many graphs</h3><p>Create multiple views, detach them and compare periods or metrics.</p></article>
-<article><span class="num">03</span><h3>Transparent overlays</h3><p>Make a graph window background transparent while keeping each curve’s own opacity.</p></article>
-<article><span class="num">04</span><h3>WWW à la carte</h3><p>Download, import and customize JSON connectors without exporting your secrets.</p></article>
-</div><div class="recent-links"><a href="connectors-en.html">Download WWW connectors →</a><a href="changes-en.html">View fixes by version →</a></div></div></section>
-<!-- RESOURCES (id="help" kept for docs back-links) -->
-<section class="resources" id="help">
-<div class="wrap">
-<div class="sec-head reveal">
-<span class="eyebrow">Resources</span>
-<h2>Go further.</h2>
-</div>
-<div class="res-grid reveal">
-<div class="res feature" id="papers">
-<span class="kind">White paper · October 2026</span>
-<h3>From live data to analytical intelligence</h3>
-<p>The complete platform overview: WWW connections, six table modes, SQL Assistant, multi-graph Query, Rules &amp; Vars, scenarios.</p>
-<div class="row">
-<a class="btn btn-primary btn-sm" download="" href="papers/WysiQ_White_Paper_EN_October_2026.pdf">White paper EN · PDF</a>
-<a class="btn btn-ghost btn-sm" download="" href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.pdf">Livre blanc FR · PDF</a>
-</div>
-<p class="more">Other formats: <a download="" href="papers/WysiQ_White_Paper_EN_October_2026.docx">EN DOCX</a><a download="" href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.docx">FR DOCX</a><a href="papers/WysiQ_White_Paper_EN_October_2026.md">EN MD</a><a href="papers/WysiQ_Livre_Blanc_FR_Octobre_2026.md">FR MD</a></p>
-</div>
-<div class="res" id="guides">
-<span class="kind">Training</span>
-<h3>Signals guide</h3>
-<p>22 metrics, 32 pages: TVAR, peaks, slopes, FFT, Signal → Series, exercises. More modules to come.</p>
-<div class="langs">
-<a href="guides/WysiQ_Signals_Guide_EN.odt">English <span>ODT</span></a>
-<a href="guides/WysiQ_Signals_Guide_FR.odt">Français <span>ODT</span></a>
-<a href="guides/WysiQ_Signals_Kurs_DE.odt">Deutsch <span>ODT</span></a>
-</div>
-</div>
-<div class="res">
-<span class="kind">Online help</span>
-<h3>Reference documentation</h3>
-<ul class="doclist">
-<li><a href="docs/installation.html">Installation</a></li>
-<li><a href="docs/graph-workspace.html">Graph Workspace</a></li>
-<li><a href="docs/data-studio.html">Data Studio</a></li>
-<li><a href="docs/wysiquery.html">Queries</a></li>
-<li><a href="docs/metrics.html">Metrics</a></li>
-<li><a href="docs/signals.html">Signals</a></li>
-<li><a href="docs/tests.html">Statistical tests</a></li>
-<li><a href="docs/scenarios.html">Scenarios</a></li>
-<li><a href="docs/workspaces.html">Workspaces</a></li>
-<li><a href="docs/wos.html">WOS</a></li>
-<li><a href="docs/share-center.html">Share Center</a></li>
-<li><a href="docs/ai-sessions.html">AI Sessions</a></li>
-</ul>
-<p class="more">Derived from the repository documentation.</p>
-</div>
-<div class="res"><span class="kind">WWW Connection</span><h3>Connector add-ons</h3><p>14 portable JSON presets drawn from WysiQ sources, to configure and test before data import.</p><div class="row"><a class="btn btn-ghost btn-sm" href="connectors-en.html">Browse connectors</a></div></div></div>
-</div>
-</section>
-<!-- BETA + COMMUNITY -->
-<section class="community-section" id="community"><div class="wrap"><div><span class="eyebrow">Resources and follow-up</span><h2>Development, documented.</h2><p>Follow improvements by version, browse guides and join discussions once the public community is enabled.</p></div><div class="community"><a class="btn btn-primary btn-sm" href="changes-en.html">Fixes &amp; improvements</a><a class="btn btn-ghost btn-sm" data-github="discussions">Discussions GitHub</a><a class="btn btn-ghost btn-sm" data-github="issues">Report a bug</a></div></div></section>
-</main>
-<footer class="site-footer"><div class="wrap foot"><div><a class="brand" href="en.html"><img alt="" src="assets/wysiq-mark-64.png"/>WysiQ</a><p>© 2026 WysiQ · WysiQ — The Data Oscilloscope. Features vary by edition. Third-party API availability and terms are set by their providers. No advertising tracking on this site.</p></div><nav aria-label="Footer links" class="foot-links"><a href="editions-en.html">Editions</a><a href="downloads-en.html">Downloads</a><a href="connectors-en.html">Connectors</a><a href="changes-en.html">Changelog</a><a href="en.html#papers">White paper</a><a href="help/index-en.html">Help</a><a href="fr.html">Français</a></nav></div></footer>
-<script src="assets/config.js?v=20261120"></script>
-<script src="assets/home.js?v=20261120"></script>
-<script defer="" src="assets/site-update.js?v=20261120"></script></body>
-</html>
+<body data-lang="en" data-page="home">
+<a class="skip" href="#main">Explore</a>
+<header class="header"><div class="wrap">
+ <a class="logo" href="en.html" aria-label="WysiQ World"><img class="" src="assets/wysiq-mark-64.png" alt="" loading="lazy" decoding="async" width="36" height="36"><strong>WysiQ</strong><em>World</em></a>
+ <nav class="nav" aria-label="Documentation"><a href="en.html" aria-current="page">Explore</a><a href="store-en.html">Data Store</a><a href="editions-en.html">Editions</a><a href="benchmarks-en.html">Benchmarks</a><a href="changes-en.html">What’s new</a><a href="help-en.html">Documentation</a></nav>
+ <div class="head-controls">
+ <details class="switcher"><summary aria-label="Language">EN ⌄</summary><div class="langs"><a href="fr.html" lang="fr">Français</a><a href="en.html" lang="en" aria-current="true">English</a><a href="de.html" lang="de">Deutsch</a><a href="es.html" lang="es">Español</a><a href="it.html" lang="it">Italiano</a></div></details>
+ <a class="btn primary compact" href="downloads-en.html">Download</a>
+ <details class="menu"><summary>☰</summary><div class="menu-panel"><a href="en.html">Explore</a><a href="store-en.html">Data Store</a><a href="editions-en.html">Editions</a><a href="benchmarks-en.html">Benchmarks</a><a href="changes-en.html">What’s new</a><a href="help-en.html">Documentation</a><a href="downloads-en.html">Download</a></div></details>
+ </div></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+ <div class="hero-intro"><div class="eyebrow">World — Your Source of Infinite Queries</div><h1>WysiQ <strong>World</strong><span class="second">World Data. Your Questions.</span></h1>
+ <p class="lead">WysiQ brings public data from around the world and your own files into a scientific exploration instrument. Connect series, inspect exact values, discover rules and explore scenarios.</p><div class="btn-row"><a class="btn primary" href="editions-en.html">Discover WysiQ World</a><a class="btn outline" href="store-en.html">Explore WWW data</a></div>
+ <p class="hero-claim"><span>Every Point Matters.</span> &nbsp; Data Integrity · Native Resolution · Interactive Exploration</p></div>
+ <figure class="hero-image"><div class="screen-toolbar"><i></i><i></i><i></i><span>Real WysiQ interface — multiple graphs in one Query</span></div>
+ <img class="" src="assets/world-hero.webp" alt="Actual WysiQ screenshot: RTE energy series, detached views and exact-value inspection. Not a mock-up." loading="eager" decoding="async" width="1600" height="958">
+ <figcaption class="img-caption">Actual WysiQ screenshot: RTE energy series, detached views and exact-value inspection. Not a mock-up.</figcaption></figure>
+ <div class="signal-strip"><div class="signal-stat"><span class="num">379</span><b>Definitions listed in Global V3</b><small>Global V3 · manifest 69</small></div><div class="signal-stat"><span class="num">169</span><b>Identified providers</b><small>Global V3 · The 379 manifest definitions have not all passed real-world qualification.</small></div><div class="signal-stat"><span class="num">14</span><b>Downloadable supplementary templates</b><small>Groupings of the 14 templates currently available.</small></div></div>
+ <div class="notice" style="margin-top:22px"><p>Global V3 lists 379 definitions in manifest version 69 across 169 providers. New templates are still being qualified; 500 is a target, not a released count.</p></div>
+</div></section>
+<section class="section" id="journey"><div class="wrap"><div class="section-head"><div class="eyebrow">WysiQ · World</div><h2>From the real world to simulation</h2><p>One continuous analytical journey, not a collection of tiny dashboard charts.</p></div><ol class="journey"><li><span class="number">01</span><b>Connect</b><small>APIs and files</small></li><li><span class="number">02</span><b>Explore</b><small>Full screen</small></li><li><span class="number">03</span><b>Combine</b><small>Aligned tables</small></li><li><span class="number">04</span><b>Analyze</b><small>Measures and tests</small></li><li><span class="number">05</span><b>Understand</b><small>Cycles and identity</small></li><li><span class="number">06</span><b>Model</b><small>Rules &amp; Vars</small></li><li><span class="number">07</span><b>Simulate</b><small>Scenario</small></li></ol></div></section>
+<section class="section alt" id="features"><div class="wrap"><article class="feature-row "><div class="feature-copy"><span class="eyebrow">01 / Data</span><h2>A world of data, not just files.</h2><p>Connect public WWW APIs, open CSV, XLSX, DuckDB and Parquet, then compare heterogeneous sources. Connector templates can be downloaded and imported without rebuilding WysiQ.</p><ul><li>Worldwide catalogue organized by provider and domain</li><li>Refreshable tables and series</li><li>Local files and shared directories</li></ul></div><figure class="feature-visual"><img class="" src="assets/world-catalog.webp" alt="Real screenshot: exploring the WWW connector catalogue" loading="lazy" decoding="async" width="1288"><figcaption>Real screenshot: exploring the WWW connector catalogue · Real screenshot, not generated</figcaption></figure></article><article class="feature-row flip"><div class="feature-copy"><span class="eyebrow">02 / Graphs</span><h2>Your data. Your entire screen.</h2><p>Graphs are the workspace. Multiple graphs per Query, detachable windows, duplication, linked views and transparent overlays let you compare large-scale phenomena.</p><ul><li>Full screen, zoom and pan</li><li>Original values and dates at your fingertips</li><li>Multi-table alignment and period comparison</li></ul></div><figure class="feature-visual"><img class="" src="assets/world-overlay.webp" alt="Real screenshot: separate windows and overlaid series" loading="lazy" decoding="async" width="1600"><figcaption>Real screenshot: separate windows and overlaid series · Real screenshot, not generated</figcaption></figure></article><article class="feature-row "><div class="feature-copy"><span class="eyebrow">03 / Precision</span><h2>Every Point Matters.</h2><p>Go from the historical overview to an individual value. Original data remains the reference for calculations: render optimizations must not change analytical outcomes.</p><ul><li>Explore the source data at native resolution</li><li>Zoom to exact values and dates</li><li>Data precision is distinct from possible display simplification</li></ul></div><figure class="feature-visual"><img class="" src="assets/world-polar.webp" alt="Real screenshot: dense series and inspection panels" loading="lazy" decoding="async" width="1600"><figcaption>Real screenshot: dense series and inspection panels · Real screenshot, not generated</figcaption></figure></article></div></section>
+<section class="section" id="analysis"><div class="wrap"><div class="section-head"><span class="eyebrow">Beyond visualization</span><h2>Scientific intelligence at the heart of WysiQ.</h2><p>Modules operate on your series, producing new measures, rules and hypotheses.</p></div><div class="module-grid"><div class="module"><span class="code">01 / WYSIQ</span><h3>Query</h3><p>Select and align heterogeneous tables and series.</p></div><div class="module"><span class="code">02 / WYSIQ</span><h3>Metrics</h3><p>Derive calculated series from observations.</p></div><div class="module"><span class="code">03 / WYSIQ</span><h3>Statistical Tests</h3><p>Compare series and populations with statistical tests.</p></div><div class="module"><span class="code">04 / WYSIQ</span><h3>Identity</h3><p>Identify distributions, shapes and characteristics.</p></div><div class="module"><span class="code">05 / WYSIQ</span><h3>Signals</h3><p>Analyze and transform signals, cycles and frequencies.</p></div><div class="module"><span class="code">06 / WYSIQ</span><h3>Area</h3><p>Measure selected portions directly on the graph.</p></div><div class="module"><span class="code">07 / WYSIQ</span><h3>Rules &amp; Vars</h3><p>Define constraints, thresholds, parameters and business rules.</p></div><div class="module"><span class="code">08 / WYSIQ</span><h3>Scenario</h3><p>Explore the outcomes of changing assumptions.</p></div></div></div></section>
+<section class="section alt"><div class="wrap"><div class="case-study"><div><span class="eyebrow">Case study / energy</span><h2 style="margin-top:15px">From electricity history to future rules.</h2><p class="super">The French electricity mix connects generation, demand and import/export constraints. Historical data reveals the limits; scenarios show surplus generation or unmet demand under selected assumptions.</p><p class="note">A scientific workflow example. No simulated results are invented.</p></div><div class="case-logic"><div class="logic-line"><span>01</span><b>Observe actual generation and demand</b></div><div class="logic-line"><span>02</span><b>Identify cycles, constraints and grid limits</b></div><div class="logic-line"><span>03</span><b>Define Rules &amp; Vars before simulating a new energy mix</b></div></div></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div class="eyebrow">WysiQ World / Enterprise</div><h2>World for exploration. Enterprise for connected systems.</h2><p>World does not deliberately restrict mathematical, statistical, graphical or simulation tools.</p></div><div class="two-cards">
+ <article class="edition-card featured"><span class="tag aqua">Public distribution terms to be finalized</span><h3>WysiQ World</h3><p>The core of WysiQ: WWW, CSV, XLSX, DuckDB, Parquet, Metrics, Statistical Tests, Identity, Signals, Area, Rules &amp; Vars and Scenario.</p><a class="btn outline" href="editions-en.html">Compare the editions</a></article>
+ <article class="edition-card"><span class="tag">Business-focused edition</span><h3>WysiQ Enterprise</h3><p>Everything in World, plus direct connections to enterprise database servers.</p><a class="btn outline" href="editions-en.html">Compare the editions</a></article></div></div></section>
+<div class="wrap"><p class="quote">Beautiful graphs are only the visible layer.<br><em>Underneath: data, analysis, rules and scenarios.</em></p></div>
+<section class="cta"><div class="wrap"><h2>Explore the world, point by point.</h2><p>Discover connectors, analytical tools and future reproducible demonstrations of WysiQ.</p><div class="btn-row"><a class="btn primary" href="store-en.html">Visit the Global Data Store</a><a class="btn outline" href="benchmarks-en.html">Benchmarks</a></div></div></section></main>
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+ <div><a class="logo" href="en.html"><img class="" src="assets/wysiq-mark-64.png" alt="" loading="lazy" decoding="async" width="36" height="36"><strong>WysiQ</strong><em>World</em></a><p>WysiQ World · World — Your Source of Infinite Queries. A platform for scientific data exploration.</p><p class="small">Planned primary domain: www.wysiq.net. Additional domains: wysiq.fr, wysiq.eu and wysiq.org.</p></div>
+ <div><h4>Explore</h4><div class="footer-links">
+ <a class="" href="editions-en.html">Editions</a><a class="" href="store-en.html">Data Store</a><a class="" href="benchmarks-en.html">Benchmarks</a><a class="" href="downloads-en.html">Download</a></div></div>
+ <div><h4>Documentation</h4><div class="footer-links"><a class="" href="changes-en.html">What’s new</a><a class="" href="papers-en.html">White papers</a><a class="" href="videos-en.html">Videos</a><a class="" href="help-en.html">Help</a></div></div>
+ </div><div class="footer-bottom">© 2026 WysiQ · WWW templates depend on each provider’s API terms. Upcoming benchmarks are not measured results.</div></div></footer>
+<script defer src="assets/world.js?v=20261127"></script>
+</body></html>

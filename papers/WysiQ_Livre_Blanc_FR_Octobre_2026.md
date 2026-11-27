@@ -67,7 +67,7 @@ Pour les jeux SDMX, choisir un indicateur ne signifie pas nécessairement choisi
 
 **Un accès aux données, pas un transfert de propriété.** WysiQ agit comme catalogue, agrégateur de connexions et outil d'accès aux sources de tiers. Les données restent régies par les conditions de leurs éditeurs ; leur réutilisation, leur mise en cache et toute diffusion commerciale doivent respecter les droits, clés et obligations applicables.
 
-![Catalogue WWW Connections, avec les fournisseurs et les ressources sélectionnables.](assets/www_catalog.png)
+![Catalogue WWW Connections, avec les fournisseurs et les ressources sélectionnables.](../assets/www_catalog.png)
 
 # 3. Un même modèle de tables, qu'elles soient locales, distantes ou Live
 
@@ -104,7 +104,7 @@ Une large plage de données peut être abordée d'abord comme un ensemble, puis 
 
 **Le point essentiel : la représentation ne remplace pas les données.** Les valeurs conservent leurs unités et leur provenance. Les opérations de zoom, de pan, de rotation ou de transparence agissent sur une vue, non sur les observations enregistrées.
 
-![Vue LINE : séries superposées et fenêtre de détail polaire.](assets/graph_line_overlay.png)
+![Vue LINE : séries superposées et fenêtre de détail polaire.](../assets/graph_line_overlay.webp)
 
 # 6. Une Query, plusieurs graphes pour plusieurs lectures
 
@@ -132,7 +132,7 @@ Le **Graph Hub multiprocessus** coordonne les fenêtres de graphe ouvertes dans 
 
 Dans Display, l'utilisateur règle séparément le **pas de zoom (%)**, le **pas de pan (%)**, la **répétition des flèches (ms)** et le **délai de liaison des graphes (ms)**. Le zoom horizontal ne change pas les limites verticales et inversement. En POLAR, rotation << X / X >> et zoom radial privilégient une réaction immédiate, avec un rafraîchissement complet limité lorsque c'est utile. Ces réglages donnent à l'analyste la main sur la précision et la fluidité, sans lui imposer une animation automatique.
 
-![Vue POLAR : lecture cyclique des séries et palettes d'analyse.](assets/graph_polar.png)
+![Vue POLAR : lecture cyclique des séries et palettes d'analyse.](../assets/graph_polar.webp)
 
 # 9. Mesurer : Areas, Metrics, Signals, statistiques, PCA, Identify
 
