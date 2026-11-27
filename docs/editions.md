@@ -1,11 +1,16 @@
-# WysiQ World & Enterprise — éditions en cours de déploiement
+# WysiQ World — la seule édition présentée sur le site
 
-> Mise à jour du positionnement du 27 novembre 2026. L'ancienne comparaison Free / Standard / Expert / Enterprise est archivée dans `docs/editions-archive-20261120.md`.
+**WysiQ World** est l'application consacrée à l'exploration scientifique des données mondiales.
+Elle prend en charge les API WWW publiques, les fichiers CSV et XLSX, DuckDB et Parquet,
+les données sur disques locaux ou dossiers partagés, les graphiques interactifs et les outils
+Metrics, Statistical Tests, Identity, Signals, Area, Rules & Vars et Scenario.
 
-**WysiQ World** correspond à une édition d'exploration et d'analyse scientifique des données mondiales : API WWW publiques, CSV/XLSX, DuckDB, Parquet, fichiers locaux et répertoires partagés, actualisation des données, graphes multiples, alignement multi-tables, Metrics, Statistical Tests, Identity, Signals, Area, Rules & Vars, Scenario.
+World n'inclut pas de connexion directe aux serveurs de bases de données d'entreprise.
+La licence publique et les fichiers exécutables sont indiqués uniquement lorsqu'ils sont finalisés.
 
-**WysiQ Enterprise** reprend cet ensemble et ajoute l'accès direct aux serveurs de bases de données d'entreprise (Oracle, SQL Server, PostgreSQL, MySQL). La tarification et la licence de World ne sont pas encore définitives.
+- [Accueil WysiQ World](../fr.html)
+- [Téléchargements WysiQ World](../downloads-fr.html)
+- [Vision scientifique](../vision-fr.html)
 
-Les éditions IA/MCP/MQTT ne sont pas annoncées comme disponibles.
-
-Voir les comparaisons publiques en cinq langues : `editions-fr.html`, `editions-en.html`, `editions-de.html`, `editions-es.html`, `editions-it.html` à la racine du site.
+Les contenus historiques relatifs aux anciennes appellations sont conservés séparément pour
+le suivi interne, mais aucune autre édition n'est présentée au public à ce stade.

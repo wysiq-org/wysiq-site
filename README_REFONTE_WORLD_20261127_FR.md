@@ -11,7 +11,7 @@ La promesse structurante est **Every Point Matters** : chaque valeur originale d
 | Sujet | Avant | Refonte |
 |---|---|---|
 | Identité | WysiQ — The Data Oscilloscope | **WysiQ World** — World · Your Source of Infinite Queries |
-| Éditions visibles | Free / Standard / Expert / Enterprise | **World / Enterprise** uniquement |
+| Éditions visibles | anciennes dénominations non proposées | **World uniquement** (autres éditions retirées de la navigation) |
 | Page d'accueil | Grafiques/queries | Données mondiales, exploration réelle plein écran, analyse scientifique, Rules & Vars, Scenario |
 | Langues des pages clés | FR/EN | **FR/EN/DE/ES/IT** |
 | WWW | 14 compléments | **Global Data Store** : 14 modèles réels, huit packs starter ; Global V3 379 en qualification |

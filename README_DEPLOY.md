@@ -8,7 +8,7 @@ Ce dépôt contient **le site public statique WysiQ**, pas le code source Python
 2. Décompresser l'archive livrée, puis copier **le contenu** de son dossier `wysiq-site/` dans le clone, et non le dossier complet comme un sous-dossier.
 3. Préserver `.git/` et `.github/` du clone. Les fichiers `.github/workflows/videos-index.yml` fournis peuvent être fusionnés, pas supprimés.
 4. Contrôler les fichiers en attente dans GitHub Desktop, faire **Commit to main**, puis **Push origin**.
-5. Contrôler la page `https://wysiq-org.github.io/wysiq-site/`, ainsi que les pages `fr.html`, `en.html`, `de.html`, `es.html`, `it.html`, `store-fr.html`, `editions-fr.html` et `downloads-fr.html`.
+5. Contrôler la page `https://wysiq-org.github.io/wysiq-site/`, ainsi que les pages `fr.html`, `en.html`, `de.html`, `es.html`, `it.html`, `store-fr.html`, `downloads-fr.html`.
 6. Contrôler l'onglet Actions / déploiement GitHub Pages. Le domaine principal actuel de préproduction reste GitHub Pages, tant que les DNS n'ont pas été configurés.
 
 La compilation du site est **entièrement statique**. Aucune base de données, aucun serveur Python et aucune clé privée ne sont nécessaires pour l'héberger.

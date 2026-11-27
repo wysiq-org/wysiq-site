@@ -1,7 +1,12 @@
-# Install WysiQ
+# Installation — WysiQ World
 
-Download availability by OS and edition: [Downloads](../downloads-en.html).
+Les fichiers d'installation sont suivis séparément pour Windows x86-64/ARM64, Linux x86-64/ARM64
+et macOS Apple Silicon/Intel. Une plateforme ne devient téléchargeable que lorsque son exécutable,
+sa version et son empreinte SHA-256 ont été vérifiés et publiés.
 
-Windows x64, Linux x86_64, macOS ARM64 (Apple Silicon) and macOS Intel are tracked independently. Build availability is not guaranteed until a verified release asset is published. Back up your workspaces before upgrading.
+Téléchargements : [WysiQ World](../downloads-fr.html).
 
-**Mise à jour du 27/11/2026 :** pour les plateformes et les éditions World / Enterprise, consulter [les téléchargements](../downloads-fr.html). Les anciennes références Free / Standard / Expert dans ce document appartiennent à l’historique.
+Conservez une sauvegarde de vos Workspaces avant toute mise à jour.
+
+Les connecteurs WWW complémentaires peuvent être téléchargés au format JSON depuis
+[Global Data Store](../store-fr.html) puis importés dans l'application sans recompilation.
