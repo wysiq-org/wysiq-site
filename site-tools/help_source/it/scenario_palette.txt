@@ -1,0 +1,32 @@
+PALETTE SCENARIO — Curve obiettivo manuali
+
+
+Controlli in alto
+Nome, New/Rename/Duplicate/Delete, Style, Import, JSON, Save, Vars
+(finestra Variables della query — simulare ref durante DRAW/MOVE; Stay open).
+
+Lista e SUM
+Solo lo scenario attivo riceve DRAW/MOVE. SUM = totale degli Y interpolati (fattore Unit della Table).
+
+Sample from e Select points
+Sample from seleziona la serie di riferimento per Select points e SNAP_TO_TREND.
+Select points sostituisce i punti di controllo con campioni dalla riferenza.
+
+Toggle
+DISPLAY, DRAW, MOVE, Snap X, Monotone.
+
+Tipi di Curve
+LINEAR (Smoothing), BEZIER (Tension), STEP (nessun parametro), EASE_INOUT (Tension), SCURVE (Steepness), EXPONENTIAL (Exponent), SNAP_TO_TREND (Trend, richiede Sample from).
+
+LEGENDRE — parametro: Degree
+Modello polinomiale di Legendre ai minimi quadrati tra il primo e l'ultimo punto X. Degree 1..12: basso = trend morbido; alto = più dettaglio, possibili oscillazioni con pochi punti. Fuori range X: NaN. Utile per ipotesi polinomiali lisce.
+
+
+Suggerimenti
+Select points per partire dal reale; LEGENDRE per trend polinomiali; BEZIER/EASE_INOUT per obiettivi continui; STEP per soglie; SCURVE adozione; EXPONENTIAL crescita/decadimento.
+
+DRAW/MOVE
+Percorso rapido overlay/blit durante disegno/spostamento; plot completo dopo → Series.
+
+
+Select points apre la selezione dei punti di controllo, indipendente dai feed IA. Evenly spaced propone circa l’1 % dei punti validi, almeno 100 se disponibili e al massimo 10.000 per impostazione predefinita; il numero è modificabile. I punti coprono tutta la serie, estremi inclusi. First / Last selezionano i primi / ultimi punti validi, Every uno ogni N, All valid points tutti i punti validi. Limit selected points è facoltativo e vale solo per First / Last / Every. Il numero di punti di controllo è indipendente dalle posizioni X di uscita (output X). La curva viene valutata su queste posizioni; fuori dal dominio possono mancare valori. Compute scenario ricalcola dai punti attuali con la modalità di attesa scelta in Output. → AI resta dedicato ai feed IA.

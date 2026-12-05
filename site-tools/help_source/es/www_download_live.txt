@@ -1,0 +1,18 @@
+WWW — Download / Live
+
+Countries y otros parámetros limitan la selección. From y To definen
+el periodo; Local/UTC controla la zona horaria. Update to today completa
+las observaciones hasta hoy.
+
+Table designa la tabla WysiQ. Replace sustituye las observaciones;
+Append añade datos. WS crea una tabla estática y WL una tabla WWW
+incremental. Live y Polling every controlan la actualización automática.
+Between requests es el intervalo mínimo entre llamadas HTTP, limitado
+por las reglas del proveedor. Load descarga, Clear vacía, Drop elimina
+la tabla, Cancel detiene y Background continúa la tarea en segundo plano.
+
+INSEE BDM — FILTRO DE SERIES
+Para un dataflow INSEE descubierto, pulse Dimensions…. WysiQ lee la DSD
+y crea la clave SDMX a partir de los códigos elegidos. Las dimensiones sin
+seleccionar actúan como comodines. All series solicita explícitamente todas
+las series; la descarga puede ser grande. Ejecute Test antes de Load.

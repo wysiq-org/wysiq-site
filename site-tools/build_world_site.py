@@ -1,476 +1,851 @@
 #!/usr/bin/env python3
-"""Build the WysiQ public platform site with World as the sole presented version.
+"""Build the public WysiQ site (December 2026 redesign: WysiQ World 1000 entry point).
 
-Usage from repository root: python site-tools/build_world_site.py
-For launch on www.wysiq.net (after DNS + GitHub Pages configured):
+Usage, from the repository root:
+    python site-tools/build_world_site.py
+After DNS + GitHub Pages are ready for the planned main domain:
     WYSIQ_PUBLIC_BASE=https://www.wysiq.net/ python site-tools/build_world_site.py
 
-No product executable and no secret are generated. Older documentation stays intact.
-The homepage covers the WysiQ data-access platform; Versions exposes World only.
+One architecture for the five languages (FR, EN, DE, ES, IT): every page is
+generated from the same Python builders; texts live in site_i18n.py (new pages)
+and world_content.py (release history, measured-demo protocol, template store).
+
+Catalogue figures are never typed into pages: they come from
+data/catalog-stats.json and data/catalog-providers.json, produced by
+site-tools/catalog_stats.py from the historical catalogue or, later, from a
+WysiNetData export. The browser also refreshes the counters from the JSON.
+
+No executable, price, date or qualified-producer count is invented. Standard
+library only. Older documentation folders (help/, how-to-use/, docs/, papers/)
+are left untouched and linked.
 """
 from __future__ import annotations
+
 import hashlib
-from html import escape
 import json
 import os
+import re
+from html import escape
 from pathlib import Path
-from urllib.parse import urljoin
-from zipfile import ZipFile, ZIP_DEFLATED
 
+from site_i18n import S, LANGS, tr
 from world_content import C
 from world_only_content import apply_world_only_content
+
 apply_world_only_content(C)
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ['fr', 'en', 'de', 'es', 'it']
+TOOLS = Path(__file__).resolve().parent
 PUBLIC_BASE = os.environ.get('WYSIQ_PUBLIC_BASE', 'https://wysiq-org.github.io/wysiq-site/').strip().rstrip('/') + '/'
-SITE_HOST = 'www.wysiq.net'
+ASSET_V = '20261203'
+LASTMOD = '2026-12-03'
 
-FILE_SLUGS = {
-    'home': '{lang}.html',
-    'versions': 'versions-{lang}.html',
-    'store': 'store-{lang}.html',
-    'downloads': 'downloads-{lang}.html',
-    'benchmarks': 'benchmarks-{lang}.html',
-    'changes': 'changes-{lang}.html',
-    'videos': 'videos-{lang}.html',
-    'papers': 'papers-{lang}.html',
-    'vision': 'vision-{lang}.html',
-    'help': 'help-{lang}.html',
+SLUG = {
+    'home': '{lang}.html', 'world': 'world-{lang}.html', 'enterprise': 'enterprise-{lang}.html',
+    'catalog': 'catalog-{lang}.html', 'features': 'features-{lang}.html', 'examples': 'examples-{lang}.html',
+    'docs': 'help-{lang}.html', 'downloads': 'downloads-{lang}.html', 'decision': 'decision-{lang}.html',
+    'ai': 'ai-{lang}.html', 'ecosystem': 'ecosystem-{lang}.html', 'legal': 'legal-{lang}.html',
+    'store': 'store-{lang}.html', 'changes': 'changes-{lang}.html', 'papers': 'papers-{lang}.html',
+    'videos': 'videos-{lang}.html', 'benchmarks': 'benchmarks-{lang}.html',
 }
+NAV = [('home', 'nav_home'), ('world', 'nav_world'), ('enterprise', 'nav_enterprise'), ('catalog', 'nav_catalog'),
+       ('features', 'nav_features'), ('examples', 'nav_examples'), ('docs', 'nav_docs'), ('downloads', 'nav_download')]
 
 
-def filename(page: str, lang: str):
-    return FILE_SLUGS[page].format(lang=lang)
+def fn(key: str, lang: str) -> str:
+    if key.startswith('theme:'):
+        return f'theme-{key[6:].replace("_", "-")}-{lang}.html'
+    if key.startswith('manual:'):
+        return f'docs/manual/{lang}/{key[7:]}.html'
+    return SLUG[key].format(lang=lang)
 
 
-def e(v):
+def e(v) -> str:
     return escape(str(v), quote=True)
 
 
-def link(page: str, lang: str, text: str, css: str = ''):
-    return f'<a class="{css}" href="{filename(page, lang)}">{e(text)}</a>'
+def fmt_int(n: int, lang: str) -> str:
+    s = f'{n:,}'
+    return {'fr': s.replace(',', ' '), 'de': s.replace(',', '.'), 'es': s.replace(',', '.') if n >= 10000 else s.replace(',', ''),
+            'it': s.replace(',', '.'), 'en': s}[lang]
 
 
-def image(rel: str, alt: str, *, cls='', loading='lazy', w=None, h=None):
-    size = (f' width="{w}"' if w else '') + (f' height="{h}"' if h else '')
-    return f'<img class="{e(cls)}" src="{e(rel)}" alt="{e(alt)}" loading="{loading}" decoding="async"{size}>'
+# ── data ────────────────────────────────────────────────────────────────────
+def load_json(rel):
+    return json.loads((ROOT / rel).read_text(encoding='utf8'))
 
 
-def page(lang: str, key: str, title: str, desc: str, main: str, active: str = 'home') -> str:
-    t = C[lang]
-    url = PUBLIC_BASE + filename(key, lang)
-    langs = '\n'.join(f'<link rel="alternate" hreflang="{ll}" href="{e(PUBLIC_BASE + filename(key,ll))}">' for ll in LANGS)
-    lang_links = ''.join(f'<a href="{filename(key,ll)}" lang="{ll}"' + (' aria-current="true"' if ll == lang else '') + f'>{C[ll]["langname"]}</a>' for ll in LANGS)
-    navs = [('home','nav_explore'),('versions','nav_versions'),('store','nav_store'),('benchmarks','nav_bench'),('changes','nav_changes')]
-    nav = ''.join(f'<a href="{filename(pg,lang)}"' + (' aria-current="page"' if pg == active else '') + f'>{e(t[name])}</a>' for pg,name in navs)
-    main_nav = nav + f'<a href="{filename("help",lang)}">{e(t["nav_docs"])}</a>'
-    mobile_nav = ''.join(f'<a href="{filename(pg,lang)}">{e(t[name])}</a>' for pg,name in navs) + f'<a href="{filename("help",lang)}">{e(t["nav_docs"])}</a><a href="{filename("downloads",lang)}">{e(t["nav_download"])}</a>'
-    d = {'@context':'https://schema.org','@type':'WebSite','name':'WysiQ','url':PUBLIC_BASE,'inLanguage':LANGS,
-         'description': 'Data access, scientific exploration, analytics and scenario simulation'}
+STATS = load_json('data/catalog-stats.json')
+PROVIDERS = load_json('data/catalog-providers.json')['providers']
+PROV_BY_ID = {p['id']: p for p in PROVIDERS}
+THEMES = load_json('data/themes.json')['themes']
+THEME_BY_ID = {t['id']: t for t in THEMES}
+CATV = STATS['source'].get('catalog_version') or '—'
+
+
+def theme_count(tid):
+    return (STATS.get('themes', {}).get(tid) or {}).get('site_definitions', 0)
+
+
+# ── shell ───────────────────────────────────────────────────────────────────
+def shell(lang, key, title, desc, body, *, active=None, depth=0, image='assets/world-hero.webp'):
+    P = '../' * depth
+    here = fn(key, lang)
+    url = PUBLIC_BASE + here
+    alts = '\n'.join(f'<link rel="alternate" hreflang="{ll}" href="{e(PUBLIC_BASE + fn(key, ll))}">' for ll in LANGS)
+    langlinks = ''.join(f'<a href="{P}{fn(key, ll)}" lang="{ll}" hreflang="{ll}"' + (' aria-current="true"' if ll == lang else '') + f'>{e(tr("langname", ll))}</a>' for ll in LANGS)
+    nav = ''.join(f'<a href="{P}{fn(k, lang)}"' + (' class="nav-world"' if k == 'world' else '') + (' aria-current="page"' if k == active else '') + f'>{e(tr(lbl, lang))}</a>' for k, lbl in NAV)
+    ld = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'WysiQ World',
+          'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Windows, Linux, macOS',
+          'description': tr('home_sub', 'en'), 'url': PUBLIC_BASE} if key == 'home' else \
+         {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'inLanguage': lang, 'url': url}
+
+    def fl(k, label_key=None, text=None):
+        return f'<li><a href="{P}{fn(k, lang)}">{e(text or tr(label_key, lang))}</a></li>'
+    footer = f'''<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="{P}{fn('home', lang)}"><img src="{P}assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>{e(tr('closing', lang))}</p><p>{e(tr('footer_domains', lang))}</p></div>
+ <div><h2>{e(tr('footer_product', lang))}</h2><ul>{fl('world', 'nav_world')}{fl('enterprise', 'nav_enterprise')}{fl('features', 'nav_features')}{fl('decision', 'nav_decision')}{fl('ai', 'nav_ai')}{fl('downloads', 'nav_download')}</ul></div>
+ <div><h2>{e(tr('footer_data', lang))}</h2><ul>{fl('catalog', 'nav_catalog')}{fl('examples', 'nav_examples')}{fl('store', 'nav_store')}{fl('ecosystem', 'nav_ecosystem')}</ul></div>
+ <div><h2>{e(tr('footer_resources', lang))}</h2><ul>{fl('docs', 'nav_docs')}{fl('changes', 'nav_changes')}{fl('papers', 'nav_papers')}{fl('videos', 'nav_videos')}{fl('benchmarks', 'nav_bench')}</ul></div>
+ <div><h2>{e(tr('footer_info', lang))}</h2><ul>{fl('legal', 'nav_legal')}<li><a href="{P}{fn('legal', lang)}#producers">{e(tr('nav_producers', lang))}</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>{e(tr('footer_data_note', lang))}</span></div>
+</div></footer>'''
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)} — WysiQ</title>
-<meta name="description" content="{e(desc)}"><meta name="theme-color" content="#07131c">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#0e2535">
 <link rel="canonical" href="{e(url)}">
-{langs}
+{alts}
 <link rel="alternate" hreflang="x-default" href="{e(PUBLIC_BASE + 'index.html')}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ">
-<meta property="og:locale" content="{lang}"><meta property="og:title" content="{e(title)} — WysiQ">
-<meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}">
-<meta property="og:image" content="{e(PUBLIC_BASE + 'assets/world-hero.webp')}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)} — WysiQ">
-<link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="assets/world.css?v=20261128v2">
-<script type="application/ld+json">{json.dumps(d,ensure_ascii=False).replace('</','<\\/')}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="{lang}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{e(PUBLIC_BASE + image)}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{P}assets/favicon.ico">
+<link rel="preload" href="{P}assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{P}assets/wysiq.css?v={ASSET_V}">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script>
 </head>
-<body data-lang="{lang}" data-page="{key}">
-<a class="skip" href="#main">{e(t['nav_explore'])}</a>
-<header class="header"><div class="wrap">
- <a class="logo" href="{filename('home',lang)}" aria-label="WysiQ">{image('assets/wysiq-mark-64.png','',w=36,h=36)}<strong>WysiQ</strong></a>
- <nav class="nav" aria-label="{e(t['nav_docs'])}">{main_nav}</nav>
- <div class="head-controls">
- <details class="switcher"><summary aria-label="Language">{lang.upper()} ⌄</summary><div class="langs">{lang_links}</div></details>
- {link('downloads',lang,t['nav_download'],'btn primary compact')}
- <details class="menu"><summary>☰</summary><div class="menu-panel">{mobile_nav}</div></details>
- </div></div></header>
-<main id="main">{main}</main>
-<footer class="footer"><div class="wrap"><div class="footer-inner">
- <div><a class="logo" href="{filename('home',lang)}">{image('assets/wysiq-mark-64.png','',w=36,h=36)}<strong>WysiQ</strong></a><p>{e(t['footer_position'])}</p><p class="small">{e(t['footer_domains'])}</p></div>
- <div><h4>{e(t['nav_explore'])}</h4><div class="footer-links">
- {link('versions',lang,t['nav_versions'])}{link('store',lang,t['nav_store'])}{link('benchmarks',lang,t['nav_bench'])}{link('downloads',lang,t['nav_download'])}</div></div>
- <div><h4>{e(t['nav_docs'])}</h4><div class="footer-links">{link('changes',lang,t['nav_changes'])}{link('papers',lang,t['nav_papers'])}{link('videos',lang,t['nav_videos'])}{link('help',lang,t['nav_help'])}</div></div>
- </div><div class="footer-bottom">© 2026 WysiQ · {e(t['footer_note'])}</div></div></footer>
-<script defer src="assets/world.js?v=20261128v2"></script>
-</body></html>'''
+<body data-page="{e(key)}">
+<a class="skip" href="#main">{e(tr('skip', lang))}</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="{P}{fn('home', lang)}"><img src="{P}assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ">{nav}</nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="{e(tr('lang_label', lang))}">{lang.upper()}</summary><div class="drop-panel">{langlinks}</div></details>
+  <details class="drop menu-toggle"><summary>{e(tr('menu', lang))}</summary><div class="drop-panel">{nav}</div></details>
+ </div>
+</div></header>
+<main id="main">
+{body}
+</main>
+{footer}
+<script defer src="{P}assets/wysiq.js?v={ASSET_V}"></script>
+</body>
+</html>'''
 
 
-def intro(lang, eyebrow, title, desc, tags=()):
-    pills = ''.join(f'<span class="tag aqua">{e(k)}</span>' for k in tags)
-    return f'<section class="page-hero"><div class="wrap"><div class="eyebrow">{e(eyebrow)}</div><h1>{e(title)}</h1><p class="lead">{e(desc)}</p><div class="pill-row">{pills}</div></div></section>'
+def btn(lang, key, label_key, cls='btn-primary', depth=0, anchor=''):
+    return f'<a class="btn {cls}" href="{"../" * depth}{fn(key, lang)}{anchor}">{e(tr(label_key, lang))}</a>'
 
 
-def home(lang):
-    t = C[lang]
-    steps = ''.join(f'<li><span class="number">{i:02d}</span><b>{e(n)}</b><small>{e(t["step_notes"][i-1])}</small></li>' for i,n in enumerate(t['step_names'],1))
-    feats = []
-    imgdata = [('assets/world-catalog.webp',t['feature_first_caption']),('assets/world-overlay.webp',t['feature_second_caption']),('assets/world-polar.webp',t['feature_third_caption'])]
-    for i,n in enumerate(('first','second','third')):
-        p = lambda suffix: t[f'feature_{n}_{suffix}']
-        pts = ''.join(f'<li>{e(x)}</li>' for x in p('points'))
-        vis = f'<figure class="feature-visual">{image(imgdata[i][0],imgdata[i][1],w=(1288 if i==0 else 1600))}<figcaption>{e(imgdata[i][1])} · {e(t["source_real"])}</figcaption></figure>'
-        feats.append(f'<article class="feature-row {"flip" if i == 1 else ""}"><div class="feature-copy"><span class="eyebrow">{e(p("k"))}</span><h2>{e(p("title"))}</h2><p>{e(p("desc"))}</p><ul>{pts}</ul></div>{vis}</article>')
-    names=['Query','Metrics','Statistical Tests','Identity','Signals','Area','Rules & Vars','Scenario']
-    modules=''.join(f'<div class="module"><span class="code">{i:02d} / WYSIQ</span><h3>{e(name)}</h3><p>{e(t["module_desc"][i-1])}</p></div>' for i,name in enumerate(names,1))
-    logic=''.join(f'<div class="logic-line"><span>0{i}</span><b>{e(s)}</b></div>' for i,s in enumerate(t['case_steps'],1))
+def intro(product, h1, lead, crumbs=''):
+    p = f'<p class="product">{e(product)}</p>' if product else ''
+    return f'<section class="intro paper"><div class="wrap">{crumbs}{p}<h1>{e(h1)}</h1>' + (f'<p class="lead">{e(lead)}</p>' if lead else '') + '</div></section>'
+
+
+def figure(src, cap, w, h, loading='lazy', cls='screen'):
+    return f'<figure class="{cls}"><img src="{src}" alt="{e(cap)}" width="{w}" height="{h}" loading="{loading}" decoding="async"><figcaption>{e(cap)}</figcaption></figure>'
+
+
+# ── shared blocks ───────────────────────────────────────────────────────────
+def readout(lang, heading=True):
+    c = STATS['counters']
+    hist = tr('stat_hist_note', lang).format(v=CATV) if STATS['source']['kind'] == 'historical_catalog' else tr('stat_qual_note', lang)
+
+    def box(stat, label_key, note):
+        v = c[stat]['value']
+        if v is None:
+            return (f'<div data-stat-box class="pending"><span class="value" data-stat="{stat}">—</span>'
+                    f'<span class="label">{e(tr(label_key, lang))}</span><span class="state">{e(tr("stat_pending", lang))}. {e(tr("stat_pending_note", lang))}.</span></div>')
+        of = f' <small>{e(tr("stat_of", lang).format(n=c[stat]["of"]))}</small>' if c[stat].get('of') else ''
+        return (f'<div data-stat-box><span class="value num" data-stat="{stat}">{fmt_int(v, lang)}{of}</span>'
+                f'<span class="label">{e(tr(label_key, lang))}</span><span class="state">{e(note)}</span></div>')
+    q = c['qualified_producers']['value']
+    target = STATS.get('target_producers', 1000)
+    width = 0 if q is None else min(100, 100 * q / target)
+    ticks = ''.join(f'<span class="tick{" end" if t == target else ""}" style="left:{100 * t / target:.2f}%"><span class="num">{fmt_int(t, lang)}</span></span>' for t in (0, 250, 500, 750, 1000))
+    head = f'<div class="readout-head"><h2>{e(tr("counters_title", lang))}</h2></div>' if heading else ''
+    return f'''{head}<div class="readout">
+{box('qualified_producers', 'stat_qualified', hist)}{box('countries', 'stat_countries', hist)}{box('connectors', 'stat_connectors', hist)}{box('themes', 'stat_themes', hist)}
+</div>
+<div class="goal"><div class="goal-axis" aria-hidden="true"><span class="track"></span><span class="fill" data-goal-fill style="width:{width:.2f}%"></span>{ticks}</div>
+<p><strong>{e(tr('stat_goal', lang))}</strong></p></div>
+<p class="fineprint">{e(tr('stat_defs_note', lang).format(defs=fmt_int(c['site_definitions']['value'], lang), conn=fmt_int(c['connectors']['value'], lang)))} {e(tr('stat_generated', lang).format(date=STATS['generated_at'][:10]))}</p>'''
+
+
+def theme_index(lang, depth=0):
+    items = []
+    for t in THEMES:
+        n = theme_count(t['id'])
+        cls = '' if n else ' class="building"'
+        cnt = f'<span class="tcount num">{n}</span>' if n else f'<span class="tcount">{e(tr("theme_building", lang))}</span>'
+        items.append(f'<li{cls}><a href="{"../" * depth}{fn("theme:" + t["id"], lang)}"><span class="tname">{e(t["label"][lang])}</span>{cnt}</a></li>')
+    return '<ul class="theme-index">' + ''.join(items) + '</ul>'
+
+
+def glossary(lang):
+    rows = ''.join(f'<div><dt>{e(term[lang])}</dt><dd>{e(d[lang])}</dd></div>' for term, d in S['gloss'])
+    return f'<h2 style="font-size:clamp(1.4rem,2.2vw,1.8rem);margin-bottom:18px">{e(tr("gloss_title", lang))}</h2><dl class="glossary">{rows}</dl>'
+
+
+def badge(state, lang):
+    label = {'impl': tr('st_implemented', lang), 'dev': tr('st_dev', lang), 'planned': tr('st_planned', lang),
+             'yes': tr('cmp_included', lang), 'no': tr('cmp_not', lang)}[state]
+    return f'<span class="badge {state}">{e(label)}</span>'
+
+
+PLATFORMS = [('windows_x64', 'Windows', 'x86-64 (Intel / AMD)', False), ('windows_arm64', 'Windows', 'ARM64', True),
+             ('linux_x64', 'Linux', 'x86-64 (Intel / AMD)', False), ('linux_arm64', 'Linux', 'ARM64 / AArch64', True),
+             ('macos_arm64', 'macOS', 'Apple Silicon (ARM64)', False), ('macos_x64', 'macOS', 'Intel (x86-64)', False)]
+
+
+def platform_cards(lang, edition):
+    out = []
+    for key, osname, arch, planned in PLATFORMS:
+        k = f'{edition}_{key}'
+        st = tr('status_planned', lang) if planned else tr('status_unpublished', lang)
+        out.append(f'<article class="platform"><span class="os">{e(osname)}</span><span class="arch">{e(arch)}</span>'
+                   f'<span class="status" data-download-status="{k}">{e(st)}</span>'
+                   f'<a class="btn btn-secondary btn-small" data-download="{k}" role="link" aria-disabled="true" tabindex="-1">{e(tr("download_soon", lang))}</a></article>')
+    return '<div class="platforms">' + ''.join(out) + '</div>'
+
+
+def compare_table(lang):
+    rows = ''.join(f'<tr><td>{e(lbl[lang])}</td><td>{badge(w, lang)}</td><td>{badge(ent, lang)}</td></tr>' for lbl, w, ent in S['cmp_rows'])
+    return (f'<div class="table-wrap"><table class="compare"><thead><tr><th>{e(tr("cmp_feature", lang))}</th><th>WysiQ World</th><th>WysiQ Enterprise</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><p class="fineprint">{e(tr("st_legend", lang))}</p>')
+
+
+# ── pages ───────────────────────────────────────────────────────────────────
+def p_home(lang):
+    caps = ''.join(f'<div><dt>{e(a[lang])}</dt><dd>{e(b[lang])}</dd></div>' for a, b in S['caps'])
+    steps = ''.join(f'<li><h3>{e(a[lang])}</h3><p>{e(b[lang])}</p></li>' for a, b in S['dec_steps'])
+    exs = ''.join(f'<article><h3><a href="{fn("examples", lang)}#{x["id"]}">{e(x["title"][lang])}</a></h3><p>{e(x["text"][lang])}</p></article>' for x in S['examples'][:6])
     return f'''
-<section class="hero"><div class="wrap">
- <div class="hero-intro"><div class="eyebrow">{e(t['home_tagline'])}</div><h1>WysiQ<span class="second">{e(t['home_headline'])}</span></h1>
- <p class="lead">{e(t['home_intro'])}</p><div class="btn-row">{link('versions',lang,t['home_versions_cta'],'btn primary')}{link('store',lang,t['hero_cta2'],'btn outline')}</div>
- <p class="hero-claim"><span>Every Point Matters.</span> &nbsp; Data Integrity · Native Resolution · Interactive Exploration</p></div>
- <figure class="hero-image"><div class="screen-toolbar"><i></i><i></i><i></i><span>{e(t['screen_title'])}</span></div>
- {image('assets/world-hero.webp',t['screen_caption'],loading='eager',w=1600,h=958)}
- <figcaption class="img-caption">{e(t['screen_caption'])}</figcaption></figure>
- <div class="signal-strip"><div class="signal-stat"><span class="num">379</span><b>{e(t['count_registered'])}</b><small>Global V3 · manifest 69</small></div><div class="signal-stat"><span class="num">169</span><b>{e(t['count_providers'])}</b><small>Global V3 · {e(t['store_qualify'].split('.')[0])}.</small></div><div class="signal-stat"><span class="num">14</span><b>{e(t['count_download'])}</b><small>{e(t['store_packs_desc'].split('.')[0])}.</small></div></div>
- <div class="notice" style="margin-top:22px"><p>{e(t['catalog_warning'])}</p></div>
+<section class="hero paper"><div class="wrap hero-grid">
+ <div>
+  <p class="slogan">WysiQ World 1000. {e(tr('slogan', lang))}</p>
+  <h1>{e(tr('home_h1a', lang))} <span class="l2">{e(tr('home_h1b', lang))}</span></h1>
+  <p class="sub">{e(tr('home_sub', lang))}</p>
+  <p class="audience">{e(tr('home_audience', lang))}</p>
+  <div class="btn-row">{btn(lang, 'world', 'cta_try')}{btn(lang, 'enterprise', 'cta_enterprise', 'btn-secondary')}</div>
+ </div>
+ {figure('assets/world-hero.webp', tr('hero_caption', lang), 1600, 961, loading='eager')}
 </div></section>
-<section class="section data-access-section" id="data-access"><div class="wrap">
- <div class="section-head"><div class="eyebrow">{e(t['data_access_k'])}</div><h2>{e(t['data_access_title'])}</h2><p>{e(t['data_access_intro'])}</p></div>
- <div class="source-grid">
-   <article class="source-card"><span class="source-number">01 / FILES</span><h3>{e(t['access_files_title'])}</h3><p>{e(t['access_files_text'])}</p><div class="data-tech">CSV · XLSX · Parquet</div></article>
-   <article class="source-card"><span class="source-number">02 / WWW</span><h3>{e(t['access_www_title'])}</h3><p>{e(t['access_www_text'])}</p><div class="data-tech">API · JSON · Time series</div></article>
-   <article class="source-card future"><span class="source-number">03 / REMOTE DB</span><h3>{e(t['access_remote_title'])}</h3><p>{e(t['access_remote_text'])}</p><div class="data-tech">Oracle · SQL Server · PostgreSQL · MySQL</div></article>
- </div><p class="data-access-note">{e(t['data_access_note'])} {link('versions',lang,t['nav_versions'])}</p>
+<span id="data-access"></span><section class="readout-section"><div class="wrap">{readout(lang)}</div></section>
+<span id="features"></span><span id="analysis"></span><section class="section band" id="capabilities"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('more_title', lang))}</h2><p>{e(tr('more_lead', lang))}</p></div>
+ <dl class="caps">{caps}</dl>
+ <div class="show"><div class="show-text"><h3>{e(tr('shot_catalog_title', lang))}</h3><p>{e(tr('shot_catalog_text', lang))}</p></div>{figure('assets/world-catalog-window.webp', tr('shot_catalog_cap', lang), 1202, 836)}</div>
+ <div class="show flip"><div class="show-text"><h3>{e(tr('shot_polar_title', lang))}</h3><p>{e(tr('shot_polar_text', lang))}</p></div>{figure('assets/world-polar.webp', tr('shot_polar_cap', lang), 1600, 869)}</div>
+ <div class="show"><div class="show-text"><h3>{e(tr('shot_rules_title', lang))}</h3><p>{e(tr('shot_rules_text', lang))}</p></div>{figure('assets/world-overlay.webp', tr('shot_rules_cap', lang), 1600, 872)}</div>
+ <div class="btn-row">{btn(lang, 'features', 'cta_features', 'btn-secondary')}</div>
 </div></section>
-<span id="journey" class="anchor-alias" aria-hidden="true"></span><section class="section" id="parcours"><div class="wrap"><div class="section-head"><div class="eyebrow">WysiQ · Data exploration</div><h2>{e(t['pathway'])}</h2><p>{e(t['pathway_lead'])}</p></div><ol class="journey">{steps}</ol></div></section>
-<section class="section alt" id="features"><div class="wrap">{''.join(feats)}</div></section>
-<section class="section" id="analysis"><div class="wrap"><div class="section-head"><span class="eyebrow">{e(t['analysis_k'])}</span><h2>{e(t['analysis_title'])}</h2><p>{e(t['analysis_desc'])}</p></div><div class="module-grid">{modules}</div></div></section>
-<section class="section alt"><div class="wrap"><div class="case-study"><div><span class="eyebrow">{e(t['case_k'])}</span><h2 style="margin-top:15px">{e(t['case_title'])}</h2><p class="super">{e(t['case_desc'])}</p><p class="note">{e(t['case_note'])}</p></div><div class="case-logic">{logic}</div></div></div></section>
-<section class="section" id="world"><div class="wrap"><div class="section-head"><div class="eyebrow">{e(t['nav_versions'])}</div><h2>{e(t['home_version_title'])}</h2><p>{e(t['home_version_lead'])}</p></div>
- <article class="edition-card featured world-only-panel"><span class="tag aqua">{e(t['world_pill'])}</span><h3>WysiQ World</h3><p>{e(t['home_world_desc'])}</p><div class="btn-row">{link('versions',lang,t['home_versions_cta'],'btn primary')}{link('downloads',lang,t['nav_download'],'btn outline')}</div></article></div></section>
-<div class="wrap"><p class="quote">{e(t['quote_first'])}<br><em>{e(t['quote_second'])}</em></p></div>
-<section class="cta"><div class="wrap"><h2>{e(t['end_title'])}</h2><p>{e(t['end_desc'])}</p><div class="btn-row">{link('store',lang,t['end_button'],'btn primary')}{link('benchmarks',lang,t['nav_bench'],'btn outline')}</div></div></section>'''
+<section class="section" id="themes"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('themes_title', lang))}</h2><p>{e(tr('themes_lead', lang))}</p></div>
+ {theme_index(lang)}
+ <div class="btn-row">{btn(lang, 'catalog', 'cta_catalog', 'btn-secondary')}</div>
+</div></section>
+<span id="parcours"></span><span id="journey"></span><section class="section deep" id="decision"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('dec_title', lang))}</h2><p>{e(tr('dec_lead', lang))}</p></div>
+ <ol class="steps">{steps}</ol>
+ <p style="margin-top:34px"><a href="{fn('decision', lang)}">{e(tr('cta_decision', lang))}</a></p>
+</div></section>
+<section class="section" id="examples"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('ex_title', lang))}</h2><p>{e(tr('ex_lead', lang))}</p></div>
+ <div class="ex-list">{exs}</div>
+ <div class="btn-row">{btn(lang, 'examples', 'cta_examples', 'btn-secondary')}</div>
+</div></section>
+<span id="world"></span><section class="section band" id="editions"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('ed_title', lang))}</h2></div>
+ <div class="editions">
+  <article class="edition lead-edition"><h3>WysiQ World</h3><p>{e(tr('ed_world', lang))}</p><div class="btn-row">{btn(lang, 'world', 'cta_try')}</div></article>
+  <article class="edition"><h3>WysiQ Enterprise</h3><p>{e(tr('ed_enterprise', lang))}</p><div class="btn-row">{btn(lang, 'enterprise', 'cta_enterprise', 'btn-secondary')}</div></article>
+ </div>
+ <p style="margin-top:20px"><a href="{fn('world', lang)}#compare">{e(tr('cta_compare', lang))}</a></p>
+</div></section>
+<section class="section"><div class="wrap split">
+ <div><h2>{e(tr('net_title', lang))}</h2><p style="margin-top:14px" class="muted">{e(tr('net_text', lang))}</p><p style="margin-top:14px"><a href="{fn('ecosystem', lang)}">{e(tr('cta_ecosystem', lang))}</a></p></div>
+ <div><h2>{e(tr('ai_title', lang))}</h2><p style="margin-top:14px" class="muted">{e(tr('ai_text', lang))}</p><p style="margin-top:14px"><a href="{fn('ai', lang)}">{e(tr('cta_ai', lang))}</a></p></div>
+</div></section>
+<span id="help"></span><section class="closing paper"><div class="wrap">
+ <h2>{e(tr('end_title', lang))}</h2><p>{e(tr('end_text', lang))}</p>
+ <div class="btn-row">{btn(lang, 'world', 'cta_try')}{btn(lang, 'catalog', 'cta_catalog', 'btn-secondary')}</div>
+ <p class="tagline">{e(tr('closing', lang))}</p>
+</div></section>'''
 
 
-PLATFORMS = [
- ('windows_x64', 'Windows', 'Intel / AMD · x86-64', False),
- ('windows_arm64','Windows', 'Qualcomm Snapdragon · ARM64',True),
- ('linux_x64','Linux','Intel / AMD · x86-64',False),
- ('linux_arm64','Linux','ARM64 / AArch64',True),
- ('macos_arm64','macOS','Apple Silicon · ARM64',False),
- ('macos_x64','macOS','Intel · x86-64',False),
+def p_world(lang):
+    items = ''.join(f'<li>{e(x[lang])}</li>' for x in S['world_items'])
+    return intro('WysiQ World 1000', tr('world_h1', lang), tr('world_lead', lang)) + f'''
+<section class="section"><div class="wrap split">
+ <div><h2>{e(tr('world_1000_title', lang))}</h2></div>
+ <div><p>{e(tr('world_1000_text', lang))}</p></div>
+</div>
+<div class="wrap" style="margin-top:44px">{glossary(lang)}</div></section>
+<section class="section band" id="catalogue"><div class="wrap">{readout(lang)}<div class="btn-row">{btn(lang, 'catalog', 'cta_catalog', 'btn-secondary')}</div></div></section>
+<section class="section" id="contents"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('world_contains', lang))}</h2></div>
+ <ul class="checklist">{items}</ul>
+ <div class="note info" style="margin-top:26px"><p>{e(tr('world_excluded', lang))}</p><p>{e(tr('world_no_ai', lang))}</p></div>
+</div></section>
+<section class="section band" id="platforms"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('platforms_title', lang))}</h2><p>{e(tr('dl_portable', lang))}</p></div>
+ {platform_cards(lang, 'world')}
+ <div class="note" style="margin-top:22px"><p>{e(tr('download_notice', lang))}</p><p>{e(tr('world_licence', lang))}</p></div>
+</div></section>
+<section class="section" id="compare"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('cmp_title', lang))}</h2></div>{compare_table(lang)}
+ <div class="btn-row">{btn(lang, 'enterprise', 'cta_enterprise', 'btn-secondary')}{btn(lang, 'features', 'cta_features', 'btn-secondary')}</div>
+</div></section>'''
+
+
+def p_enterprise(lang):
+    caps = ''.join(f'<li><h3>{e(t[lang])}</h3>{badge(st, lang)}<p>{e(d[lang])}</p></li>' for t, st, d in S['ent_caps'])
+    return intro('WysiQ Enterprise', tr('ent_h1', lang), tr('ent_lead', lang)) + f'''
+<section class="section"><div class="wrap split">
+ <div><h2>{e(tr('ent_example_title', lang))}</h2></div><div><p style="font-size:1.15rem">{e(tr('ent_example', lang))}</p></div>
+</div></section>
+<section class="section band"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('ent_caps_title', lang))}</h2><p>{e(tr('st_legend', lang))}</p></div>
+ <ul class="cap-status">{caps}</ul>
+ <div class="note" style="margin-top:24px"><p>{e(tr('ent_avail', lang))}</p></div>
+</div></section>
+<section class="section"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('cmp_title', lang))}</h2></div>{compare_table(lang)}
+ <div class="btn-row">{btn(lang, 'world', 'cta_try')}{btn(lang, 'downloads', 'cta_downloads', 'btn-secondary')}</div>
+</div></section>'''
+
+
+def p_catalog(lang):
+    c = STATS['counters']
+    return intro(tr('nav_catalog', lang), tr('cat_h1', lang), tr('cat_lead', lang)) + f'''
+<section class="readout-section"><div class="wrap">{readout(lang)}</div></section>
+<section class="section band" id="themes"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('themes_title', lang))}</h2><p>{e(tr('themes_lead', lang))}</p></div>
+ {theme_index(lang)}
+</div></section>
+<section class="section"><div class="wrap">{glossary(lang)}</div></section>
+<section class="section band"><div class="wrap split">
+ <div><h2>{e(tr('cat_hist_title', lang))}</h2></div>
+ <div><p>{e(tr('cat_hist_text', lang).format(defs=fmt_int(c['site_definitions']['value'], lang), conn=fmt_int(c['connectors']['value'], lang)))}</p>
+ <p style="margin-top:12px">{e(tr('cat_templates', lang))} <a href="{fn('store', lang)}">{e(tr('nav_store', lang))}</a></p>
+ <p style="margin-top:12px" class="muted">{e(tr('cat_rights', lang))} <a href="{fn('legal', lang)}#producers">{e(tr('nav_producers', lang))}</a></p>
+ <p style="margin-top:12px"><a href="{fn('ecosystem', lang)}">{e(tr('cta_ecosystem', lang))}</a></p></div>
+</div></section>'''
+
+
+def p_theme(lang, t):
+    tid = t['id']
+    provs = sorted((p for p in PROVIDERS if tid in p['themes']), key=lambda p: (-p['connectors'], p['name'].lower()))
+    crumbs = f'<p class="crumbs"><a href="{fn("catalog", lang)}">{e(tr("nav_catalog", lang))}</a> / <a href="{fn("catalog", lang)}#themes">{e(tr("th_all", lang))}</a></p>'
+    body = intro('', t['label'][lang], '', crumbs)
+    body += f'<section class="section"><div class="wrap split"><div><h2>{e(tr("th_scope", lang))}</h2></div><div><p style="font-size:1.15rem">{e(t["scope"][lang])}</p></div></div></section>'
+    if tid == 'energy':
+        body += f'<section class="section band"><div class="wrap">{figure("assets/world-hero.webp", tr("th_shot_cap", lang), 1600, 961)}<p style="margin-top:18px"><a href="{fn("decision", lang)}">{e(tr("cta_decision", lang))}</a></p></div></section>'
+    if provs:
+        rows = []
+        for p in provs:
+            name = e(p['name'])
+            topics = f'<span class="topics">{e(p["topics"])}</span>' if p.get('topics') else ''
+            site = f'<a href="{e(p["homepage"])}" rel="noopener" >{e(tr("th_visit", lang))}</a>' if p.get('homepage', '').startswith('https://') or p.get('homepage', '').startswith('http://') else ''
+            rows.append(f'<tr><td><strong>{name}</strong>{topics}</td><td>{e(p.get("coverage", ""))}</td><td class="n">{p["connectors"]}</td><td>{e(p.get("licence", ""))}</td><td class="link">{site}</td></tr>')
+        n = len(provs)
+        cnt = tr('th_count1', lang) if n == 1 else tr('th_count', lang).format(n=n)
+        body += f'''<section class="section"><div class="wrap">
+<div class="section-head"><h2>{e(tr('th_providers', lang))}</h2><p>{e(cnt)}. {e(tr('th_providers_note', lang).format(v=CATV))}</p></div>
+<div class="table-wrap"><table><thead><tr><th>{e(tr('th_col_name', lang))}</th><th>{e(tr('th_col_cov', lang))}</th><th>{e(tr('th_col_conn', lang))}</th><th>{e(tr('th_col_lic', lang))}</th><th></th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<p class="fineprint">{e(tr('cat_rights', lang))}</p></div></section>'''
+    else:
+        body += f'<section class="section"><div class="wrap"><div class="note"><p><strong>{e(tr("th_empty_title", lang))}.</strong> {e(tr("th_empty_text", lang))}</p></div></div></section>'
+    rel = [x for x in S['examples'] if tid in x['themes']]
+    if rel:
+        exs = ''.join(f'<article><h3><a href="{fn("examples", lang)}#{x["id"]}">{e(x["title"][lang])}</a></h3><p>{e(x["text"][lang])}</p></article>' for x in rel)
+        body += f'<section class="section band"><div class="wrap"><div class="section-head"><h2>{e(tr("th_related", lang))}</h2></div><div class="ex-list">{exs}</div></div></section>'
+    body += f'<section class="section"><div class="wrap"><div class="section-head"><h2>{e(tr("th_all", lang))}</h2></div>{theme_index(lang)}</div></section>'
+    return body
+
+
+def p_features(lang):
+    groups = ''.join(f'<section><h3>{e(g[lang])}</h3><ul>' + ''.join(f'<li>{e(i[lang])}</li>' for i in items) + '</ul></section>' for g, items in S['feat_groups'])
+    names = ['Query', 'Metrics', 'Statistical Tests', 'Identity', 'Signals', 'Area', 'Rules & Vars', 'Scenario']
+    mods = ''.join(f'<div><h3>{e(n)}</h3><p>{e(C[lang]["module_desc"][i])}</p></div>' for i, n in enumerate(names))
+    caps = ''.join(f'<div><dt>{e(a[lang])}</dt><dd>{e(b[lang])}</dd></div>' for a, b in S['caps'])
+    return intro(tr('nav_features', lang), tr('feat_h1', lang), tr('feat_lead', lang)) + f'''
+<section class="section"><div class="wrap"><dl class="caps">{caps}</dl></div></section>
+<section class="section band"><div class="wrap"><div class="groups">{groups}</div></div></section>
+<section class="section"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('feat_modules', lang))}</h2><p>{e(tr('feat_manual', lang))} <a href="{fn('docs', lang)}">{e(tr('nav_docs', lang))}</a></p></div>
+ <div class="modules">{mods}</div>
+ <div class="show"><div class="show-text"><h3>{e(tr('shot_multi_title', lang))}</h3><p>{e(tr('shot_multi_text', lang))}</p></div>{figure('assets/graph_multiseries.webp', tr('shot_multi_cap', lang), 1920, 1153)}</div>
+ <div class="show flip"><div class="show-text"><h3>{e(tr('shot_rules_title', lang))}</h3><p>{e(tr('shot_rules_text', lang))}</p></div>{figure('assets/world-overlay.webp', tr('shot_rules_cap', lang), 1600, 872)}</div>
+</div></section>
+<section class="section deep"><div class="wrap"><div class="section-head"><h2>{e(tr('dec_title', lang))}</h2><p>{e(tr('dec_lead', lang))}</p></div><p><a href="{fn('decision', lang)}">{e(tr('cta_decision', lang))}</a> · <a href="{fn('ai', lang)}">{e(tr('cta_ai', lang))}</a></p></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><h2>{e(tr('cmp_title', lang))}</h2></div>{compare_table(lang)}</div></section>'''
+
+
+def p_decision(lang):
+    steps = ''.join(f'<li><h3>{e(a[lang])}</h3><p>{e(b[lang])}</p></li>' for a, b in S['dec_steps'])
+    energy = ''.join(f'<p>{e(x[lang])}</p>' for x in S['decp_energy'])
+    return intro(tr('decp_title', lang), tr('dec_title', lang), tr('dec_lead', lang)) + f'''
+<section class="section"><div class="wrap"><ol class="steps light">{steps}</ol></div></section>
+<section class="section band" id="energy"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('decp_energy_title', lang))}</h2></div>
+ <div class="split"><div class="prose">{energy}<div class="note"><p>{e(tr('decp_note', lang))}</p></div></div>
+ <div>{figure('assets/world-overlay.webp', tr('shot_rules_cap', lang), 1600, 872)}<div style="height:22px"></div>{figure('assets/world-polar.webp', tr('decp_polar_cap', lang), 1600, 869)}</div></div>
+</div></section>
+<section class="closing paper"><div class="wrap"><h2>{e(tr('end_title', lang))}</h2><p>{e(tr('end_text', lang))}</p><div class="btn-row">{btn(lang, 'world', 'cta_try')}{btn(lang, 'examples', 'cta_examples', 'btn-secondary')}</div></div></section>'''
+
+
+def p_examples(lang):
+    arts = []
+    for x in S['examples']:
+        status = f'<span class="badge {"impl" if x["status"] == "illustrated" else "planned"}">{e(tr("exp_status_illustrated" if x["status"] == "illustrated" else "exp_status_prep", lang))}</span>'
+        themes = ''.join(f'<a class="badge theme" href="{fn("theme:" + t, lang)}">{e(THEME_BY_ID[t]["label"][lang])}</a>' for t in x['themes'])
+        provs = [PROV_BY_ID[p] for p in x['providers'] if p in PROV_BY_ID]
+        plist = '<ul>' + ''.join(f'<li>{e(p["name"])}</li>' for p in provs) + '</ul>' if provs else f'<p class="fineprint">{e(tr("exp_nosource", lang))}</p>'
+        visual = ''
+        if x['status'] == 'illustrated':
+            visual = figure('assets/world-hero.webp', tr('hero_caption', lang), 1600, 961) + f'<p style="margin-top:12px"><a href="{fn("decision", lang)}#energy">{e(tr("cta_decision", lang))}</a></p>'
+        arts.append(f'''<article class="example" id="{x['id']}"><div>
+<h2>{e(x['title'][lang])}</h2><div class="meta">{status}{themes}</div>
+<h3>{e(tr('exp_understand', lang))}</h3><p class="understand">{e(x['text'][lang])}</p>{visual}</div>
+<div><h3 style="margin-top:4px">{e(tr('exp_sources', lang))}</h3>{plist}</div></article>''')
+    return intro(tr('nav_examples', lang), tr('exp_h1', lang), tr('ex_lead', lang)) + f'''
+<section class="section"><div class="wrap"><div class="note info"><p>{e(tr('exp_workspace', lang))}</p></div>{''.join(arts)}</div></section>'''
+
+
+def p_ai(lang):
+    goals = ''.join(f'<li>{e(x[lang])}</li>' for x in S['aip_goals'])
+    return intro(tr('aip_title', lang), tr('aip_h1', lang), tr('aip_lead', lang)) + f'''
+<section class="section"><div class="wrap"><div class="section-head"><h2>{e(tr('aip_goals_title', lang))}</h2><p>{badge('dev', lang)}</p></div><ul class="checklist">{goals}</ul></div></section>
+<section class="section band"><div class="wrap split">
+ <div><h2>{e(tr('aip_local_title', lang))}</h2><p style="margin-top:14px" class="muted">{e(tr('aip_local', lang))}</p></div>
+ <div><h2>{e(tr('aip_limits_title', lang))}</h2><p style="margin-top:14px" class="muted">{e(tr('aip_limits', lang))}</p></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="note info"><p>{e(tr('world_no_ai', lang))}</p></div><div class="btn-row">{btn(lang, 'world', 'cta_try')}{btn(lang, 'enterprise', 'cta_enterprise', 'btn-secondary')}</div></div></section>'''
+
+
+def p_ecosystem(lang):
+    chain = ''.join(f'<li><strong>{e(n)}</strong><span>{e(d[lang])}</span></li>' for n, d in S['eco_chain'])
+    pr = ''.join(f'<li>{e(x[lang])}</li>' for x in S['eco_principles'])
+    return intro('WysiNetData', tr('eco_h1', lang), tr('eco_lead', lang)) + f'''
+<section class="section"><div class="wrap"><div class="section-head"><h2>{e(tr('eco_chain_title', lang))}</h2></div><ol class="chain">{chain}</ol>
+<p class="fineprint" style="margin-top:18px">{e(tr('net_text', lang))}</p></div></section>
+<section class="section band"><div class="wrap"><div class="section-head"><h2>{e(tr('eco_principles_title', lang))}</h2></div><ul class="checklist">{pr}</ul>
+<div class="note" style="margin-top:24px"><p>{e(tr('eco_status', lang))}</p></div></div></section>
+<section class="readout-section"><div class="wrap">{readout(lang)}</div></section>'''
+
+
+def p_downloads(lang):
+    return intro(tr('nav_download', lang), tr('dl_h1', lang), tr('dl_lead', lang)) + f'''
+<section class="section"><div class="wrap">
+ <div class="note" style="margin-bottom:34px"><p>{e(tr('download_notice', lang))}</p><p>{e(tr('dl_portable', lang))}</p></div>
+ <div class="edition-block" id="world"><div class="section-head"><h2>WysiQ World</h2><p>{e(tr('ed_world', lang))}</p></div>{platform_cards(lang, 'world')}</div>
+ <div class="edition-block" id="enterprise"><div class="section-head"><h2>WysiQ Enterprise</h2><p>{e(tr('ent_avail', lang))}</p></div>{platform_cards(lang, 'enterprise')}</div>
+</div></section>
+<section class="section band"><div class="wrap split"><div><h2>{e(tr('nav_store', lang))}</h2></div><div><p>{e(tr('dl_templates', lang))}</p><div class="btn-row">{btn(lang, 'store', 'nav_store', 'btn-secondary')}{btn(lang, 'docs', 'nav_docs', 'btn-secondary')}</div></div></div></section>'''
+
+
+# ── manual (help_source → HTML) ─────────────────────────────────────────────
+MANUAL_GROUPS = [
+    ('start', ['main_window', 'graph', 'graph_window', 'graph_remote', 'params_window', 'params_globals', 'params_zoom_display', 'params_logs', 'save_dialog_create', 'png_export_dialog']),
+    ('data', ['import_files', 'import_check_window', 'table_palette', 'table_layout', 'table_catalog', 'copy_table', 'sort_x', 'live_sources']),
+    ('www', ['www_overview', 'www_connection', 'www_connection_test', 'www_connector_wizard', 'www_discover', 'www_download_live', 'www_history', 'www_sdmx_directory']),
+    ('query', ['query_params', 'query_catalog', 'params_query', 'series_palette', 'combo_editor', 'var_picker', 'variables_catalog']),
+    ('analysis', ['metrics_catalog', 'metric_scope', 'area_palette', 'area_tests', 'area_tests_stats', 'stats_tests_window', 'stats_best_correlation_window', 'stats_notebooks', 'signal_palette', 'pca_workbench', 'query_pca', 'thresholds', 'scenario_palette']),
+    ('enterprise', ['db_connections_json', 'sqlassistant']),
 ]
+_SEP = re.compile(r'^[\s═━─=\-_*~·•]{3,}$')
+_DROP = re.compile(r'^\s*(Screen|Écran|Ecran|Topic|Level|Bildschirm|Pantalla|Schermata)\s*:', re.I)
 
 
-def platform_cards(lang):
-    """A single source of platform architecture labels shared by Versions and Downloads."""
-    t=C[lang]
-    cards=[]
-    for oskey,system,arch,planned in PLATFORMS:
-        key=f'world_{oskey}'
-        note=t['status_planned'] if planned else t['status_unpublished']
-        cards.append(f'''<article class="platform"><span class="eyebrow">{e(system)}</span><h3>{e(arch)}</h3>
-        <span class="status" data-download-status="{key}">{e(note)}</span>
-        <a data-download="{key}" class="btn disabled compact" role="link" aria-disabled="true" tabindex="-1">{e(t['download_soon'])}</a></article>''')
-    return '<div class="platform-grid">'+''.join(cards)+'</div>'
+def _clean(line: str) -> str:
+    line = re.sub(r'xiquery[\\/]', '', line)
+    return line.replace('XIQUERY', 'WysiQ').replace('XiQuery', 'WysiQ')
 
 
-def versions(lang):
-    t=C[lang]
-    included=''.join(f'<li>{e(x)}</li>' for x in t['world_only_points'])
-    return intro(lang,t['nav_versions'],t['versions_title'],t['versions_lead'],('WysiQ World','Files + WWW','Windows / Linux / macOS'))+f'''
-<section class="content-section" id="world"><div class="wrap">
- <div class="section-head"><span class="eyebrow">{e(t['versions_current'])}</span><h2>WysiQ World</h2><p>{e(t['world_only_intro'])}</p></div>
- <div class="version-scope"><article class="scope-card"><span class="source-number">FILES</span><h3>{e(t['world_files_title'])}</h3><p>{e(t['world_files_desc'])}</p></article>
- <article class="scope-card"><span class="source-number">WWW</span><h3>{e(t['world_www_title'])}</h3><p>{e(t['world_www_desc'])}</p></article></div>
- <div class="workspace-notice"><h3>{e(t['world_workspace_title'])}</h3><p>{e(t['world_workspace_desc'])}</p><p>{e(t['world_no_db'])}</p></div>
- <div class="world-capabilities"><h3>{e(t['world_features_title'])}</h3><ul class="checks">{included}</ul></div>
-</div></section>
-<section class="content-section alt" id="platforms"><div class="wrap"><div class="section-head"><span class="eyebrow">WysiQ World</span><h2>{e(t['versions_download_title'])}</h2><p>{e(t['downloads_lead'])}</p></div>
-{platform_cards(lang)}<p class="footnote">{e(t['download_notice'])}</p></div></section>
-<section class="cta"><div class="wrap"><h2>WysiQ World</h2><p>{e(t['home_world_desc'])}</p><div class="btn-row">{link('store',lang,t['nav_store'],'btn primary')}{link('downloads',lang,t['nav_download'],'btn outline')}</div></div></section>'''
+_BULLET = re.compile(r'^\s*([•·\-–*]|\d+[.)]|[a-z][.)])\s+')
+_DEF = re.compile(r'^([^:\s][^:]{0,38}?)\s?:\s+(\S.*)$')
 
 
-def downloads(lang):
-    t=C[lang]
-    return intro(lang,'WysiQ World / Windows / Linux / macOS',t['downloads_title'],t['downloads_lead'],('Windows x86-64 / ARM64','Linux x86-64 / ARM64','macOS Intel / Apple Silicon'))+f'''
-<section class="content-section" id="world"><div class="wrap"><div class="section-head"><span class="eyebrow">WysiQ World</span><h2>{e(t['versions_download_title'])}</h2><p>{e(t['world_files_desc'])} {e(t['world_www_desc'])}</p></div>
-{platform_cards(lang)}
-<div class="notice" style="margin-top:28px"><p>{e(t['download_notice'])}</p></div><p class="footnote">{e(t['platform_desc'])}</p><div class="btn-row" style="margin-top:20px">{link('versions',lang,t['nav_versions'],'btn outline')}</div></div></section>
-<section class="cta"><div class="wrap"><h2>{e(t['installation'])}</h2><p>{e(t['download_help'])}</p><div class="btn-row">{link('store',lang,t['nav_store'],'btn primary')}{link('help',lang,t['nav_docs'],'btn outline')}</div></div></section>'''
-
-REGIONS={
- 'fr':{'fr':'France','en':'France','de':'Frankreich','es':'Francia','it':'Francia'},
- 'eu':{'fr':'Europe','en':'Europe','de':'Europa','es':'Europa','it':'Europa'},
- 'us':{'fr':'États-Unis','en':'United States','de':'USA','es':'Estados Unidos','it':'Stati Uniti'},
- 'global':{'fr':'Monde','en':'Global','de':'Weltweit','es':'Global','it':'Globale'},
-}
-SECTORS={
- 'energy':{'fr':'Énergie','en':'Energy','de':'Energie','es':'Energía','it':'Energia'},
- 'weather':{'fr':'Météo / climat','en':'Weather / Climate','de':'Wetter / Klima','es':'Meteorología / clima','it':'Meteo / clima'},
- 'economy':{'fr':'Économie','en':'Economy','de':'Wirtschaft','es':'Economía','it':'Economia'},
- 'pensions':{'fr':'Retraites','en':'Pensions','de':'Renten','es':'Pensiones','it':'Pensioni'},
- 'environment':{'fr':'Environnement','en':'Environment','de':'Umwelt','es':'Medioambiente','it':'Ambiente'},
- 'finance':{'fr':'Finance','en':'Finance','de':'Finanzen','es':'Finanzas','it':'Finanza'},
- 'science':{'fr':'Sciences','en':'Science','de':'Wissenschaft','es':'Ciencia','it':'Scienza'},
-}
-PROVIDER_REGION = {
- 'odre_eco2mix':'fr','entsoe':'eu','open_meteo':'global','nasa_power':'us',
- 'insee':'fr','eurostat':'eu','cnav_pensions':'fr','drees_pensions':'fr',
- 'usgs_earthquakes':'us','frankfurter_fx':'eu','owid':'global',
- 'hubeau_hydrometry':'fr','world_bank':'global','noaa_space_weather':'us',
-}
-CATEGORY_SECTOR={'Energy':'energy','Weather':'weather','Economy':'economy','Pensions':'pensions','Environment':'environment','Finance':'finance','Science':'science'}
+def _is_heading(line: str) -> bool:
+    x = line.strip()
+    return (0 < len(x) < 64 and not x.endswith(('.', ',', ';', ':')) and not _BULLET.match(line)
+            and not _DEF.match(x) and not line.startswith((' ', '\t')))
 
 
-def get_items():
-    data=json.loads((ROOT/'data/www-addons.json').read_text(encoding='utf8'))
-    for item in data['items']:
-        if item['provider'] not in PROVIDER_REGION:
-            raise ValueError('Unknown provider: '+item['provider'])
-        f=ROOT/item['path']
-        actual=hashlib.sha256(f.read_bytes()).hexdigest()
-        if actual != item['sha256']:
-            raise ValueError(f'Checksum mismatch on existing template {f}')
-    return data['items']
-
-PACKS={
- 'france':('fr',['fr'],[]),
- 'europe':('eu',['eu'],[]),
- 'usa':('us',['us'],[]),
- 'world':('global',['global'],[]),
- 'energy':('energy',[],['energy']),
- 'economy':('economy',[],['economy','finance']),
- 'environment':('environment',[],['weather','environment','science']),
- 'pensions':('pensions',[],['pensions']),
-}
-PACK_LABELS={
- 'france':{l:REGIONS['fr'][l] for l in LANGS},
- 'europe':{l:REGIONS['eu'][l] for l in LANGS},
- 'usa':{l:REGIONS['us'][l] for l in LANGS},
- 'world':{l:REGIONS['global'][l] for l in LANGS},
- 'energy':{l:SECTORS['energy'][l] for l in LANGS},
- 'economy':{l:SECTORS['economy'][l] for l in LANGS},
- 'environment':{l:SECTORS['environment'][l] for l in LANGS},
- 'pensions':{l:SECTORS['pensions'][l] for l in LANGS},
-}
-
-
-def build_packs(items):
-    pdir=ROOT/'addons/packs';pdir.mkdir(parents=True,exist_ok=True)
-    result=[]
-    for key,(_,regions,sectors) in PACKS.items():
-        subset=[item for item in items if (PROVIDER_REGION[item['provider']] in regions) or (CATEGORY_SECTOR[item['category_en']] in sectors)]
-        zipname=f'WysiQ_WWW_Starter_{key}_20261127.zip'
-        manifest={'pack':key,'date':'2026-11-27','type':'starter','templates':len(subset),
-                  'qualification':'Template packages only; individual live APIs not retested for this site build',
-                  'files':[{'file':Path(x['path']).name,'sha256':x['sha256'],'provider':x['provider']} for x in subset]}
-        readme=(f'# WysiQ WWW Starter Pack — {key}\n\n'
-        'FR : modèles JSON provenant du lot WWW du 20/11/2026, sélectionnés par région ou domaine. '
-        'Ce pack ne prouve pas le fonctionnement des APIs. Importez les JSON avec « Add connector… ». '
-        'Aucune clé d’API ni donnée personnelle ne sont incluses.\n\n'
-        'EN: JSON templates extracted from the November 20 WysiQ WWW add-on set and grouped by region or field. '
-        'These files are not evidence that live APIs have been retested. Import through “Add connector…”. '
-        'No API keys or personal data are included.\n')
-        with ZipFile(pdir/zipname,'w',ZIP_DEFLATED,compresslevel=8) as z:
-            z.writestr('README.md',readme)
-            z.writestr('manifest.json',json.dumps(manifest,indent=2,ensure_ascii=False))
-            for item in subset:
-                z.write(ROOT/item['path'],Path(item['path']).name)
-        result.append({'id':key,'path':f'addons/packs/{zipname}','count':len(subset),'sha256':hashlib.sha256((pdir/zipname).read_bytes()).hexdigest()})
-    (ROOT/'data/store-packs.json').write_text(json.dumps({'source':'14 existing WWW JSON templates verified by checksum','packs':result},indent=2,ensure_ascii=False)+'\n',encoding='utf8')
-    return result
+def _render_block(b):
+    """One blank-line-separated block of help text -> HTML."""
+    out = []
+    if len(b) > 1 and _is_heading(b[0]) and not b[1].startswith((' ', '\t')) or (len(b) > 1 and _is_heading(b[0]) and _BULLET.match(b[1])):
+        out.append(f'<h2>{e(b[0].strip())}</h2>')
+        b = b[1:]
+    if len(b) == 1 and _is_heading(b[0]):
+        return out + [f'<h2>{e(b[0].strip())}</h2>']
+    if _BULLET.match(b[0]) and all(_BULLET.match(x) or x.startswith((' ', '\t')) or not x.strip() for x in b):
+        items, cur = [], ''
+        for x in b:
+            if _BULLET.match(x):
+                if cur:
+                    items.append(cur)
+                cur = _BULLET.sub('', x, count=1).strip()
+            else:
+                cur += ' ' + x.strip()
+        items.append(cur)
+        tag = 'ol' if re.match(r'^\s*\d+[.)]', b[0]) else 'ul'
+        return out + [f'<{tag}>' + ''.join(f'<li>{e(i)}</li>' for i in items) + f'</{tag}>']
+    defs = [x for x in b if not x.startswith((' ', '\t')) and _DEF.match(x.strip())]
+    if len(b) >= 2 and len(defs) >= max(2, len(b) // 2):
+        items = []
+        for x in b:
+            m = _DEF.match(x.strip()) if not x.startswith((' ', '\t')) else None
+            if m:
+                items.append([m.group(1), m.group(2)])
+            elif items:
+                items[-1][1] += ' ' + x.strip()
+            else:
+                items.append(['', x.strip()])
+        return out + ['<ul class="defs">' + ''.join(f'<li><strong>{e(k)}</strong> : {e(v)}</li>' if k else f'<li>{e(v)}</li>' for k, v in items) + '</ul>']
+    indented = sum(1 for x in b if x.startswith(('  ', '\t')))
+    if b and (indented >= max(2, len(b) // 2) or any(re.search(r'\S {3,}\S', x) for x in b)):
+        return out + ['<pre>' + e('\n'.join(b)) + '</pre>']
+    return out + (['<p>' + e(' '.join(x.strip() for x in b)) + '</p>'] if b else [])
 
 
-def store(lang,items,packs):
-    t=C[lang]
-    metrics=f'<div class="metric-row"><div class="metric-card"><strong>379</strong><span>{e(t["store_manifest"])}</span><small>Version 69 · 169 {e(t["count_providers"]).lower()}</small></div><div class="metric-card"><strong>{len(items)}</strong><span>{e(t["store_qualified"])}</span><small>{e(t["count_download"])}</small></div><div class="metric-card"><strong>500</strong><span>{e(t["store_target"])}</span><small>{e(t["status_planned"])}</small></div></div>'
-    packhtml=''
+def manual_parse(text: str):
+    lines = [_clean(x.rstrip()) for x in text.replace('\r\n', '\n').split('\n')]
+    lines = [x for x in lines if not _DROP.match(x)]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    banner = []
+    if lines and lines[0].strip().upper() == 'WORKSPACE / LIVE':
+        # A shared notice is prepended to some topics; the real title follows it.
+        i = 1
+        while i < len(lines) and lines[i].strip():
+            banner.append(lines[i].strip())
+            i += 1
+        lines = lines[i:]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+    title = lines[0].strip() if lines else ''
+    blocks, cur = [], []
+    for ln in lines[1:]:
+        if ln.strip() and _SEP.match(ln):
+            if cur:
+                blocks.append(cur)
+                cur = []
+            continue
+        if not ln.strip():
+            if cur:
+                blocks.append(cur)
+                cur = []
+        else:
+            cur.append(ln)
+    if cur:
+        blocks.append(cur)
+    html = []
+    if banner:
+        html.append('<div class="note info"><p>' + e(' '.join(banner)) + '</p></div>')
+    for b in blocks:
+        html.extend(_render_block(b))
+    return title, '\n'.join(html)
+
+
+# Two help files share the same title in every language; the UI window name tells them apart.
+TOPIC_HINT = {'query_params': 'Query', 'params_query': 'Params'}
+
+
+def manual_topics():
+    out = {}
+    for lang in LANGS:
+        out[lang] = {}
+        for f in sorted((TOOLS / 'help_source' / lang).glob('*.txt')):
+            title, html = manual_parse(f.read_text(encoding='utf8', errors='replace'))
+            if f.stem in TOPIC_HINT:
+                title = f'{title} ({TOPIC_HINT[f.stem]})'
+            out[lang][f.stem] = (title, html)
+    return out
+
+
+def p_manual(lang, topic, title, html, gkey):
+    crumbs = f'<p class="crumbs"><a href="../../../{fn("docs", lang)}">{e(tr("nav_docs", lang))}</a> / {e(tr("doc_groups", lang)[gkey] if False else S["doc_groups"][gkey][lang])}</p>'
+    return intro(tr("manual_note", lang), title, "", crumbs).replace('class="intro paper"', 'class="intro paper manual-h1"') + f'<section class="section"><div class="wrap"><article class="prose">{html}</article><p style="margin-top:34px"><a href="../../../{fn("docs", lang)}#manual">{e(tr("manual_back", lang))}</a></p></div></section>'
+
+
+def p_docs(lang, topics):
+    secs = []
+    for gkey, names in MANUAL_GROUPS:
+        lis = ''.join(f'<li><a href="{fn("manual:" + n, lang)}">{e(topics[lang][n][0])}</a></li>' for n in names if n in topics[lang])
+        secs.append(f'<section><h3>{e(S["doc_groups"][gkey][lang])}</h3><ul>{lis}</ul></section>')
+    res = ''.join(f'<li><a href="{path.format(lang=lang)}">{e(lbl[lang])}</a></li>' for path, lbl in S['doc_res'] if (ROOT / path.format(lang=lang)).exists())
+    res += ''.join(f'<li><a href="{fn(k, lang)}">{e(tr(lbl, lang))}</a></li>' for k, lbl in [('changes', 'nav_changes'), ('papers', 'nav_papers'), ('videos', 'nav_videos'), ('benchmarks', 'nav_bench'), ('store', 'nav_store')])
+    return intro(tr('nav_docs', lang), tr('doc_h1', lang), tr('doc_lead', lang)) + f'''
+<section class="section" id="manual"><div class="wrap"><div class="section-head"><h2>{e(tr('doc_manual', lang))}</h2></div><div class="manual-index">{''.join(secs)}</div></div></section>
+<section class="section band"><div class="wrap"><div class="groups"><section><h3>{e(tr('doc_more', lang))}</h3><ul>{res}</ul></section></div></div></section>'''
+
+
+# ── kept pages (store, changes, papers, videos, benchmarks) ─────────────────
+REGIONS = {'fr': {'fr': 'France', 'en': 'France', 'de': 'Frankreich', 'es': 'Francia', 'it': 'Francia'},
+           'eu': {'fr': 'Europe', 'en': 'Europe', 'de': 'Europa', 'es': 'Europa', 'it': 'Europa'},
+           'us': {'fr': 'États-Unis', 'en': 'United States', 'de': 'USA', 'es': 'Estados Unidos', 'it': 'Stati Uniti'},
+           'global': {'fr': 'Monde', 'en': 'Global', 'de': 'Weltweit', 'es': 'Global', 'it': 'Globale'}}
+SECTORS = {'energy': {'fr': 'Énergie', 'en': 'Energy', 'de': 'Energie', 'es': 'Energía', 'it': 'Energia'},
+           'weather': {'fr': 'Météo / climat', 'en': 'Weather / Climate', 'de': 'Wetter / Klima', 'es': 'Meteorología / clima', 'it': 'Meteo / clima'},
+           'economy': {'fr': 'Économie', 'en': 'Economy', 'de': 'Wirtschaft', 'es': 'Economía', 'it': 'Economia'},
+           'pensions': {'fr': 'Retraites', 'en': 'Pensions', 'de': 'Renten', 'es': 'Pensiones', 'it': 'Pensioni'},
+           'environment': {'fr': 'Environnement', 'en': 'Environment', 'de': 'Umwelt', 'es': 'Medioambiente', 'it': 'Ambiente'},
+           'finance': {'fr': 'Finance', 'en': 'Finance', 'de': 'Finanzen', 'es': 'Finanzas', 'it': 'Finanza'},
+           'science': {'fr': 'Sciences', 'en': 'Science', 'de': 'Wissenschaft', 'es': 'Ciencia', 'it': 'Scienza'}}
+PROVIDER_REGION = {'odre_eco2mix': 'fr', 'entsoe': 'eu', 'open_meteo': 'global', 'nasa_power': 'us', 'insee': 'fr', 'eurostat': 'eu',
+                   'cnav_pensions': 'fr', 'drees_pensions': 'fr', 'usgs_earthquakes': 'us', 'frankfurter_fx': 'eu', 'owid': 'global',
+                   'hubeau_hydrometry': 'fr', 'world_bank': 'global', 'noaa_space_weather': 'us'}
+CATEGORY_SECTOR = {'Energy': 'energy', 'Weather': 'weather', 'Economy': 'economy', 'Pensions': 'pensions', 'Environment': 'environment', 'Finance': 'finance', 'Science': 'science'}
+PACK_LABEL = {'france': REGIONS['fr'], 'europe': REGIONS['eu'], 'usa': REGIONS['us'], 'world': REGIONS['global'],
+              'energy': SECTORS['energy'], 'economy': SECTORS['economy'], 'environment': SECTORS['environment'], 'pensions': SECTORS['pensions']}
+
+
+def store_data():
+    items = load_json('data/www-addons.json')['items']
+    for it in items:
+        if hashlib.sha256((ROOT / it['path']).read_bytes()).hexdigest() != it['sha256']:
+            raise SystemExit('Checksum mismatch: ' + it['path'])
+    packs = load_json('data/store-packs.json')['packs']
     for p in packs:
-        packhtml+=f'<article class="pack-card"><span class="pack-qty">{p["count"]} JSON</span><h3>{e(PACK_LABELS[p["id"]][lang])}</h3><p>{e(t["store_packs_desc"].split(".")[0])}.</p><a href="{e(p["path"])}" download>{e(t["store_pack"])} ↗</a></article>'
-    options_region=''.join(f'<option value="{r}">{e(names[lang])}</option>' for r,names in REGIONS.items())
-    options_sector=''.join(f'<option value="{s}">{e(names[lang])}</option>' for s,names in SECTORS.items())
-    cards=[]
+        f = ROOT / p['path']
+        if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != p['sha256']:
+            raise SystemExit('Pack missing or changed: ' + p['path'])
+    return items, packs
+
+
+def p_store(lang, items, packs):
+    t = C[lang]
+    ph = ''.join(f'<article class="tpl"><span class="prov">{p["count"]} JSON</span><h3>{e(PACK_LABEL[p["id"]][lang])}</h3><a class="btn btn-secondary btn-small" href="{e(p["path"])}" download>{e(t["store_pack"])}</a></article>' for p in packs)
+    oreg = ''.join(f'<option value="{k}">{e(v[lang])}</option>' for k, v in REGIONS.items())
+    osec = ''.join(f'<option value="{k}">{e(v[lang])}</option>' for k, v in SECTORS.items())
+    cards = []
+    colon = '\u202f: ' if lang == 'fr' else ': '
     for x in items:
-        reg=PROVIDER_REGION[x['provider']];sect=CATEGORY_SECTOR[x['category_en']]
-        name=x['name_fr'] if lang=='fr' else x['name_en']
-        cards.append(f'<article class="store-card" data-region="{reg}" data-sector="{sect}" data-search="{e(x["provider"]+" "+x["resource"]+" "+x["name_en"]+" "+x["name_fr"]+" "+REGIONS[reg][lang]+" "+SECTORS[sect][lang])}">'
-        f'<span class="provider">{e(x["provider"])}</span><h3>{e(name)}</h3><p class="meta">{e(t["store_country"])}: {e(REGIONS[reg][lang])} · {e(t["store_sectorlabel"])}: {e(SECTORS[sect][lang])}</p>'
-        f'<p class="meta">{e(x["resource"])} · JSON · {x["bytes"]} B</p>'
-        f'<a class="btn outline compact" download href="{e(x["path"])}">{e(t["store_download"])}</a></article>')
-    return intro(lang,'WysiQ World / WWW',t['store_title'],t['store_lead'],('Global V3','API / JSON','Worldwide Data')) + f'''
-<section class="content-section"><div class="wrap"><h2>{e(t['store_status'])}</h2>{metrics}<div class="notice"><p>{e(t['store_qualify'])}</p></div></div></section>
-<section class="content-section" style="background:#0c202a"><div class="wrap"><div class="section-head"><h2>{e(t['store_packs_title'])}</h2><p>{e(t['store_packs_desc'])}</p></div><div class="pack-grid">{packhtml}</div></div></section>
-<section class="content-section"><div class="wrap"><div class="panel"><div class="eyebrow">Roadmap</div><h3 style="margin:10px 0">{e(t['store_future_title'])}</h3><p>{e(t['store_future_regions'])}</p><p>{e(t['store_future_sectors'])}</p><p class="note">{e(t['store_future_facets'])}</p></div></div></section>
-<section class="content-section"><div class="wrap"><div class="section-head"><h2>{e(t['store_browse'])}</h2><p>{e(t['store_import'])}</p></div>
-<div class="filters"><label class="visually-hidden" for="store-search">{e(t['store_search'])}</label><input id="store-search" type="search" autocomplete="off" placeholder="{e(t['store_search'])}"><label class="visually-hidden" for="store-region">{e(t['store_region'])}</label><select id="store-region"><option value="all">{e(t['store_region'])}</option>{options_region}</select><label class="visually-hidden" for="store-sector">{e(t['store_sector'])}</label><select id="store-sector"><option value="all">{e(t['store_sector'])}</option>{options_sector}</select></div>
-<p class="note" aria-live="polite" id="store-count">{len(items)} {e(t['store_results'])}</p><div class="store-grid" id="store-grid" style="margin-top:20px">{''.join(cards)}</div><p class="empty" id="store-empty" hidden>{e(t['store_no'])}</p></div></section>'''
+        reg, sec = PROVIDER_REGION[x['provider']], CATEGORY_SECTOR[x['category_en']]
+        name = x['name_fr'] if lang == 'fr' else x['name_en']
+        srch = ' '.join([x['provider'], x['resource'], x['name_en'], x['name_fr'], REGIONS[reg][lang], SECTORS[sec][lang]])
+        cards.append(f'<article class="tpl" data-region="{reg}" data-sector="{sec}" data-search="{e(srch)}"><span class="prov">{e(x["provider"])}</span><h3>{e(name)}</h3>'
+                     f'<span class="meta">{e(t["store_country"])}{colon}{e(REGIONS[reg][lang])} | {e(t["store_sectorlabel"])}{colon}{e(SECTORS[sec][lang])}</span>'
+                     f'<a class="btn btn-secondary btn-small" download href="{e(x["path"])}">{e(t["store_download"])}</a></article>')
+    return intro(tr('nav_catalog', lang), tr('store_h1', lang), tr('store_lead', lang)) + f'''
+<section class="section"><div class="wrap"><div class="note"><p>{e(tr('store_qualify', lang))}</p></div>
+<div class="section-head" style="margin-top:40px"><h2>{e(t['store_packs_title'])}</h2><p>{e(t['store_import'])}</p></div><div class="tpl-grid">{ph}</div></div></section>
+<section class="section band"><div class="wrap"><div class="section-head"><h2>{e(t['store_browse'])}</h2></div>
+<div class="filters"><label class="visually-hidden" for="tpl-search" hidden>{e(t['store_search'])}</label><input id="tpl-search" type="search" autocomplete="off" placeholder="{e(t['store_search'])}" aria-label="{e(t['store_search'])}">
+<select id="tpl-region" aria-label="{e(t['store_region'])}"><option value="all">{e(t['store_region'])}</option>{oreg}</select>
+<select id="tpl-sector" aria-label="{e(t['store_sector'])}"><option value="all">{e(t['store_sector'])}</option>{osec}</select></div>
+<p class="fineprint" aria-live="polite" id="tpl-count">{len(items)} {e(t['store_results'])}</p>
+<div class="tpl-grid" style="margin-top:16px">{''.join(cards)}</div><p class="empty-state" id="tpl-empty" hidden>{e(t['store_no'])}</p>
+<p style="margin-top:28px"><a href="{fn('catalog', lang)}">{e(tr('cta_catalog', lang))}</a></p></div></section>'''
 
 
-def benchmarks(lang):
-    t=C[lang]
-    stats=''.join(f'<div class="metric-card"><strong>{n}</strong><span>{e(l)}</span></div>' for n,l in [('14',t['bench_years']),('250k',t['bench_dates']),('2.5M',t['bench_values'])])
-    videos=''.join(f'<article class="roadmap-card"><span class="index">{i:02d} / {e(t["bench_pending"])}</span><h3>{e(title)}</h3><p>{e(t["bench_descriptions"][i-1])}</p></article>' for i,title in enumerate(t['bench_slots'],1))
-    rules=''.join(f'<li>{e(r)}</li>' for r in t['bench_rules'])
-    return intro(lang,'Every Point Matters · Real Data',t['benchmark_title'],t['benchmark_lead'],('Dell Precision 5770','RTE 2012–2025','4K'))+f'''
-<section class="content-section"><div class="wrap"><div class="section-head"><h2>{e(t['bench_spec'])}</h2><p>{e(t['bench_warning'])}</p></div><div class="metric-row">{stats}</div><div class="benchmark-card"><div><span class="eyebrow">RTE / 2012–2025</span><h3>Every Point Matters</h3><p>{e(t['feature_third_desc'])}</p><p style="margin-top:16px" class="note">{e(t['bench_noresults'])}</p></div><figure class="feature-visual">{image('assets/world-hero.webp',t['screen_caption'],w=1600)}<figcaption>{e(t['screen_caption'])}</figcaption></figure></div></div></section>
-<section class="content-section" style="background:#0c202a"><div class="wrap"><div class="section-head"><h2>{e(t['bench_video'])}</h2><p>{e(t['bench_noresults'])}</p></div><div class="roadmap-grid">{videos}</div></div></section>
-<section class="content-section"><div class="wrap"><h2>{e(t['bench_protocol'])}</h2><div class="panel" style="margin-top:20px"><ul class="checks">{rules}</ul></div><div class="btn-row" style="margin-top:26px">{link('videos',lang,t['nav_videos'],'btn primary')}{link('downloads',lang,t['nav_download'],'btn outline')}</div></div></section>'''
-
-
-def video_page(lang):
-    t=C[lang]
-    return intro(lang,t['nav_videos'],t['bench_video'],t['benchmark_lead']) + f'<section class="content-section"><div class="wrap"><div class="notice"><p>{e(t["bench_noresults"])}</p></div><div id="videos" style="margin-top:30px" class="video-collection"></div><div class="btn-row" style="margin-top:24px">{link("benchmarks",lang,t["nav_bench"],"btn primary")}</div></div></section>'
-
-
-def changes(lang,releases):
-    t=C[lang]
-    filteropts=''.join(f'<option value="{e(a["version"])}">{e(a["version"])}</option>' for a in releases)
-    blocks=[];cnt=0
+def p_changes(lang, releases):
+    t = C[lang]
+    opts = ''.join(f'<option value="{e(r["version"])}">{e(r["version"])}</option>' for r in releases)
+    blocks, cnt = [], 0
     for r in releases:
-        rows=[]
-        for typ,cat,frtxt,entxt,*_ in r['items']:
-            if any(term in (frtxt + ' ' + entxt).casefold() for term in ('standard', 'free /', 'expert /', 'enterprise', 'lite /')):
+        rows = []
+        for typ, cat, frtxt, entxt, *_ in r['items']:
+            if any(w in (frtxt + ' ' + entxt).casefold() for w in ('standard', 'free /', 'expert /', 'enterprise', 'lite /')):
                 continue
-            txt=frtxt if lang=='fr' else entxt
-            kind=t['changes_fix'] if typ=='Fix' else t['changes_improvement']
-            rows.append(f'<li data-change-type="{e(typ)}"><span class="kind {"fix" if typ=="Fix" else ""}">{e(kind)}</span><span class="category">{e(cat)}</span><span>{e(txt)}</span></li>')
-            cnt+=1
-        note=' · PROVISIONAL' if r['certainty']!='source' else ''
-        title=t['release_113_title'] if r['version']=='1.1.3' else (r['fr'] if lang=='fr' else r['en'])
-        blocks.append(f'<section class="release" data-version="{e(r["version"])}"><div class="release-head"><h2>WysiQ {e(r["version"])}</h2><small>{e(r["date"])}{note} · {e(title)}</small></div><ul class="release-list">{"".join(rows)}</ul></section>')
-    fallback = '' if lang in ('fr','en') else '<p class="footnote">Historical detailed release-note descriptions remain in English while localization is being completed.</p>'
-    return intro(lang,'Release history · WysiQ',t['changes_title'],t['changes_lead'],('1.1.0 → 1.1.3',)) + f'''
-<section class="content-section"><div class="wrap"><div class="notice"><p>{e(t['changes_note'])}</p></div>{fallback}<div class="filters"><label class="visually-hidden" for="change-version">{e(t['changes_filter'])}</label><select id="change-version"><option value="all">{e(t['changes_filter'])}</option>{filteropts}</select><label class="visually-hidden" for="change-type">{e(t['changes_alltypes'])}</label><select id="change-type"><option value="all">{e(t['changes_alltypes'])}</option><option value="Fix">{e(t['changes_fix'])}</option><option value="Improvement">{e(t['changes_improvement'])}</option></select></div><p class="note" aria-live="polite" id="change-count">{cnt} {e(t['changes_count'])}</p>{''.join(blocks)}</div></section>'''
+            txt = frtxt if lang == 'fr' else entxt
+            kind = t['changes_fix'] if typ == 'Fix' else t['changes_improvement']
+            rows.append(f'<li data-change-type="{e(typ)}"><span class="kind{" fix" if typ == "Fix" else ""}">{e(kind)}</span><span class="category">{e(cat)}</span><span>{e(txt)}</span></li>')
+            cnt += 1
+        note = ' (provisional)' if r['certainty'] != 'source' else ''
+        title = t['release_113_title'] if r['version'] == '1.1.3' else (r['fr'] if lang == 'fr' else r['en'])
+        blocks.append(f'<section class="release" data-version="{e(r["version"])}"><div class="release-head"><h2>WysiQ {e(r["version"])}</h2><small>{e(r["date"])}{note}. {e(title)}</small></div><ul class="release-list">{"".join(rows)}</ul></section>')
+    fallback = '' if lang in ('fr', 'en') else '<p class="fineprint">Historical detailed release-note descriptions remain in English while localization is being completed.</p>'
+    return intro(tr('nav_changes', lang), t['changes_title'], t['changes_lead']) + f'''
+<section class="section"><div class="wrap"><div class="note"><p>{e(t['changes_note'])}</p></div>{fallback}
+<div class="filters"><select id="change-version" aria-label="{e(t['changes_filter'])}"><option value="all">{e(t['changes_filter'])}</option>{opts}</select>
+<select id="change-type" aria-label="{e(t['changes_alltypes'])}"><option value="all">{e(t['changes_alltypes'])}</option><option value="Fix">{e(t['changes_fix'])}</option><option value="Improvement">{e(t['changes_improvement'])}</option></select></div>
+<p class="fineprint" aria-live="polite" id="change-count">{cnt} {e(t['changes_count'])}</p>{''.join(blocks)}</div></section>'''
 
 
-def papers(lang):
-    t=C[lang]
-    return intro(lang,t['nav_papers'],t['papers_title'],t['papers_lead'])+f'''
-<section class="content-section"><div class="wrap"><div class="two-cards"><article class="edition-card featured"><span class="tag aqua">WysiQ World</span><h3>{e(t['vision_title'])}</h3><p>{e(t['vision_intro'])}</p>{link('vision',lang,t['papers_read'],'btn primary')}</article><article class="edition-card"><span class="tag warm">{e(t['paper_pending'])}</span><h3>{e(t['papers_old'])}</h3><p>{e(t['papers_old_warn'])}</p></article></div></div></section>'''
+def p_papers(lang):
+    return intro(tr('nav_papers', lang), tr('pap_h1', lang), tr('pap_lead', lang)) + f'''
+<section class="section"><div class="wrap"><div class="editions">
+<article class="edition lead-edition"><h3>{e(tr('decp_title', lang))}</h3><p>{e(tr('dec_lead', lang))}</p><div class="btn-row">{btn(lang, 'decision', 'nav_decision')}</div></article>
+<article class="edition"><span class="badge planned">{e(tr('pap_inprep', lang))}</span><h3 style="margin-top:12px">WysiQ World 1000 / WysiQ Enterprise</h3><p>{e(tr('pap_next', lang))}</p></article>
+</div></div></section>'''
 
 
-def vision(lang):
-    t=C[lang]
-    parts=''.join(f'<section><h2>{e(h)}</h2><p>{e(txt)}</p></section>' for h,txt in t['vision_sections'])
-    return intro(lang,t['papers_new'],t['vision_title'],t['vision_intro'],('World','Every Point Matters','2026-11-27'))+f'''
-<section class="content-section"><div class="wrap"><article class="article"><blockquote>Connect · Explore · Combine · Analyze · Understand · Simulate · Visualize</blockquote>{parts}<div class="notice" style="margin-top:32px"><p>{e(t['catalog_warning'])}</p></div><div class="btn-row" style="margin-top:25px">{link('store',lang,t['nav_store'],'btn primary')}{link('papers',lang,t['nav_papers'],'btn outline')}</div></article></div></section>'''
-
-HELP_FILES=['docs/installation.html','docs/graph-workspace.html','docs/wysiquery.html','docs/metrics.html','docs/tests.html','docs/signals.html','docs/scenarios.html','docs/workspaces.html']
+def p_videos(lang):
+    t = C[lang]
+    return intro(tr('nav_videos', lang), t['bench_video'], t['benchmark_lead']) + f'''
+<section class="section"><div class="wrap"><div class="note"><p>{e(t['bench_noresults'])}</p></div><div id="videos" style="margin-top:30px"></div>
+<div class="btn-row">{btn(lang, 'benchmarks', 'nav_bench', 'btn-secondary')}</div></div></section>'''
 
 
-def help_page(lang):
-    t=C[lang]
-    rows=''.join(f'<a href="{f}" hreflang="en">{e(t["help_sections"][i])} · EN ↗</a>' for i,f in enumerate(HELP_FILES))
-    # Existing narrow help in 5 languages can continue to serve WWW-specific information.
-    additional=f'<a href="help/index-{lang}.html">WWW Connection · {lang.upper()} ↗</a>' if (ROOT/f'help/index-{lang}.html').exists() else ''
-    return intro(lang,t['nav_docs'],t['help_title'],t['help_lead'])+f'<section class="content-section"><div class="wrap"><div class="notice"><p>{e(t["help_old"])}</p></div><div class="content-grid" style="margin-top:30px"><article class="info-card"><h3>WWW / World</h3><p>{e(t["feature_first_desc"])}</p><div class="links-list" style="margin-top:16px">{additional}{link("store",lang,t["store_title"])}</div></article><article class="info-card"><h3>WysiQ · Reference</h3><div class="links-list">{rows}</div></article><article class="info-card"><h3>{e(t["nav_papers"])}</h3><p>{e(t["vision_intro"])}</p>{link("papers",lang,t["papers_title"],"btn outline")}</article></div></div></section>'
+def p_bench(lang):
+    t = C[lang]
+    stats = ''.join(f'<div><strong>{n}</strong><span>{e(l)}</span></div>' for n, l in [('14', t['bench_years']), ('250k', t['bench_dates']), ('2.5M', t['bench_values'])])
+    vids = ''.join(f'<li><h3>{e(title)}</h3><p>{e(t["bench_descriptions"][i])}</p></li>' for i, title in enumerate(t['bench_slots']))
+    rules = ''.join(f'<li>{e(r)}</li>' for r in t['bench_rules'])
+    return intro(tr('nav_bench', lang), t['benchmark_title'], t['benchmark_lead']) + f'''
+<section class="section"><div class="wrap"><div class="section-head"><h2>{e(t['bench_spec'])}</h2><p>{e(t['bench_warning'])}</p></div><div class="metrics">{stats}</div>
+<div class="note"><p>{e(t['bench_noresults'])}</p></div></div></section>
+<section class="section band"><div class="wrap"><div class="section-head"><h2>{e(t['bench_video'])}</h2></div><ol class="steps light">{vids}</ol></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><h2>{e(t['bench_protocol'])}</h2></div><ul class="checklist">{rules}</ul>
+<div class="btn-row">{btn(lang, 'videos', 'nav_videos', 'btn-secondary')}</div></div></section>'''
 
 
-def write_page(name,txt):
-    (ROOT/name).write_text(txt,encoding='utf8')
+def p_legal(lang):
+    cfg = load_json('site-config.json')
+    pub = cfg.get('publisher') or {}
+    if pub.get('name'):
+        lines = [pub.get('name'), pub.get('address'), pub.get('contact'), pub.get('registration')]
+        publisher = '<p>' + '<br>'.join(e(x) for x in lines if x) + '</p>'
+    else:
+        publisher = f'<p>{e(tr("leg_publisher_pending", lang))}</p>'
+    rows = ''.join(
+        f'<tr><td><strong>{e(p["name"])}</strong></td><td>{e(p.get("licence", ""))}</td><td>' +
+        (f'<a href="{e(p["homepage"])}" rel="noopener">{e(re.sub(r"^https?://(www[.])?", "", p["homepage"]).rstrip("/"))}</a>' if p.get('homepage', '').startswith(('https://', 'http://')) else '') +
+        '</td></tr>' for p in sorted(PROVIDERS, key=lambda p: p['name'].lower()))
+    return intro(tr('footer_info', lang), tr('leg_h1', lang), '') + f'''
+<section class="section"><div class="wrap split">
+ <div><h2>{e(tr('leg_publisher', lang))}</h2><div style="margin-top:12px">{publisher}</div>
+  <h2 style="margin-top:34px">{e(tr('leg_hosting', lang))}</h2><p style="margin-top:12px">{e(tr('leg_hosting_text', lang))}</p>
+  <p style="margin-top:12px" class="muted">{e(tr('footer_domains', lang))}</p></div>
+ <div><h2>{e(tr('leg_software', lang))}</h2><p style="margin-top:12px">{e(tr('leg_software_text', lang))}</p>
+  <h2 style="margin-top:34px">{e(tr('leg_privacy', lang))}</h2><p style="margin-top:12px">{e(tr('leg_privacy_text', lang))}</p>
+  <p style="margin-top:12px" class="muted">{e(tr('leg_fonts', lang))}</p></div>
+</div></section>
+<section class="section band" id="producers"><div class="wrap">
+ <div class="section-head"><h2>{e(tr('nav_producers', lang))}</h2><p>{e(tr('leg_producers_text', lang))}</p></div>
+ <div class="table-wrap"><table><thead><tr><th>{e(tr('th_col_name', lang))}</th><th>{e(tr('th_col_lic', lang))}</th><th>{e(tr('th_visit', lang))}</th></tr></thead><tbody>{rows}</tbody></table></div>
+ <p class="fineprint">{e(tr('th_providers_note', lang).format(v=CATV))}</p>
+</div></section>'''
 
 
-def redirect_legacy_alias(lang):
-    target=filename('store',lang)
-    old=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WysiQ WWW Connectors — Global Data Store</title><link rel="canonical" href="{e(PUBLIC_BASE+target)}"><meta http-equiv="refresh" content="0;url={target}"></head><body><p><a href="{target}">WysiQ Global Data Store</a></p></body></html>'''
-    write_page(f'connectors-{lang}.html',old)
+# ── redirects, index, sitemap, config ───────────────────────────────────────
+def redirect(path, target, lang):
+    html = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{e(PUBLIC_BASE + target)}"><meta http-equiv="refresh" content="0;url={e(target)}"><title>WysiQ</title></head>
+<body><p><a href="{e(target)}">WysiQ</a></p></body></html>'''
+    (ROOT / path).write_text(html, encoding='utf8')
 
 
-def retired_editions_redirect(lang):
-    target = filename('versions',lang) + '#world'
-    old=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
-<meta name="robots" content="noindex,follow"><link rel="canonical" href="{e(PUBLIC_BASE+target)}">
-<meta http-equiv="refresh" content="0;url={e(target)}"><title>WysiQ World</title></head>
-<body><p><a href="{e(target)}">WysiQ World</a></p></body></html>'''
-    write_page(f'editions-{lang}.html',old)
+def write(rel, html):
+    f = ROOT / rel
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(html, encoding='utf8')
 
 
 def do_index():
-    links=''.join(f'<a href="{filename("home",l)}" lang="{l}">{e(C[l]["langname"])}</a> · ' for l in LANGS)
-    # navigator.languages preference first; .fr/.eu/.org domains do NOT force language (all redirect to .net later).
-    text='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WysiQ — Explore, Analyze and Simulate Data</title><meta name="description" content="Worldwide data exploration, full-screen graphs, statistics, rules and scenario simulation."><link rel="icon" href="assets/favicon.ico"><script>(function(){var list=navigator.languages||[navigator.language||"en"];var codes=["fr","en","de","es","it"];var chosen="en";for(var i=0;i<list.length;i++){var k=String(list[i]).split("-")[0].toLowerCase();if(codes.indexOf(k)>=0){chosen=k;break}}location.replace(chosen+".html"+location.search+location.hash)})();</script><noscript><meta http-equiv="refresh" content="0;url=en.html"></noscript><style>body{background:#07131c;color:#eef7f5;font:1.2rem system-ui;margin:12vh auto;padding:20px;max-width:680px}a{color:#8ce8d8}</style></head><body><h1>WysiQ</h1><p>Connect · Explore · Analyze · Simulate</p><p>'''+links+'</p></body></html>'
-    write_page('index.html',text)
+    links = ' | '.join(f'<a href="{fn("home", l)}" lang="{l}">{e(tr("langname", l))}</a>' for l in LANGS)
+    html = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WysiQ — The world generates data. WysiQ helps you understand it.</title>
+<meta name="description" content="Explore the world's data, combine your own, analyse, visualise and simulate. WysiQ World 1000 and WysiQ Enterprise.">
+<link rel="icon" href="assets/favicon.ico">
+<script>(function(){var l=navigator.languages||[navigator.language||"en"],c=["fr","en","de","es","it"],k="en";for(var i=0;i<l.length;i++){var x=String(l[i]).split("-")[0].toLowerCase();if(c.indexOf(x)>=0){k=x;break}}location.replace(k+".html"+location.search+location.hash)})();</script>
+<noscript><meta http-equiv="refresh" content="0;url=en.html"></noscript>
+<style>body{background:#f4f7f9;color:#13212d;font:1.1rem/1.6 system-ui,sans-serif;margin:14vh auto;padding:20px;max-width:640px}a{color:#123f8c}</style></head>
+<body><h1>WysiQ</h1><p>The world generates data. WysiQ helps you understand it.</p><p>''' + links + '</p></body></html>'
+    write('index.html', html)
 
 
 def do_config():
-    f=ROOT/'site-config.json'
-    old=json.loads(f.read_text(encoding='utf8'))
-    legacy=ROOT/'data/site-config-legacy-20261120.json'
-    if not legacy.exists():
-        legacy.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-    statuses={}
-    for edition in ('world',):
-        for plat,_,_,planned in PLATFORMS:
-            key=f'{edition}_{plat}'
-            previously=old.get('downloads',{}).get(key,{})
-            # Publish World only after validating each native binary for its architecture.
-            if previously.get('status')=='published':
-                statuses[key]=previously
-            else:
-                statuses[key]={'version':'','status':'planned' if planned else 'unpublished', 'url':'','sha256':'','size':'','published_at':''}
-    new={
-       'site_repo':'wysiq-org/wysiq-site','site_branch':'main','product_name':'WysiQ World','product_family':'WysiQ',
-       'public_base':PUBLIC_BASE,'planned_primary_domain':'www.wysiq.net',
-       'secondary_domains':['wysiq.fr','wysiq.eu','wysiq.org'],
-       'current_source_version':'1.1.3','world_public_license':'pending_decision',
-       'site_revision':'2026-11-28',
-       'release_policy':'No installed binary was supplied; every link stays disabled until manually published, qualified and hashed.',
-       'downloads':statuses,'legacy_config_archive':'data/site-config-legacy-20261120.json'
-    }
-    f.write_text(json.dumps(new,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+    f = ROOT / 'site-config.json'
+    cfg = json.loads(f.read_text(encoding='utf8'))
+    dl = cfg.get('downloads', {})
+    for ed in ('world', 'enterprise'):
+        for key, _, _, planned in PLATFORMS:
+            k = f'{ed}_{key}'
+            if dl.get(k, {}).get('status') != 'published':
+                dl[k] = {'version': '', 'status': 'planned' if planned else 'unpublished', 'url': '', 'sha256': '', 'size': '', 'published_at': ''}
+    cfg['downloads'] = dl
+    cfg['product_name'] = 'WysiQ World 1000 / WysiQ Enterprise'
+    cfg['public_base'] = PUBLIC_BASE
+    cfg['site_revision'] = LASTMOD
+    cfg.setdefault('publisher', {'name': '', 'address': '', 'contact': '', 'registration': ''})
+    cfg['release_policy'] = 'No executable supplied; every link stays disabled until status=published with an https URL and a full SHA-256.'
+    f.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
 
 
-def do_metadata():
-    status={'catalogue':'Global V3', 'manifest_version':69,'definitions_listed':379,'providers_listed':169,'target_for_launch':500,
-       'source':'user-supplied WysiQ Global V3 recap, 2026-11-27','qualification':'in_progress',
-       'list_of_379_templates_included':False,'downloadable_starter_templates':14,
-       'note':'The Global V3 manifest was not in the supplied website and 2026-11-20 source archives. Counts are project-provided, not audited against all 379 JSON files.'}
-    (ROOT/'data/catalog-status.json').write_text(json.dumps(status,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
-
-
-def do_sitemap():
+def do_sitemap(keys):
     import xml.sax.saxutils as sx
-    entries=[]
-    for key in FILE_SLUGS:
-        for lang in LANGS:
-            url=PUBLIC_BASE+filename(key,lang)
-            alts=''.join(f'<xhtml:link rel="alternate" hreflang="{ll}" href="{sx.escape(PUBLIC_BASE+filename(key,ll))}" />' for ll in LANGS)
-            entries.append(f'<url><loc>{sx.escape(url)}</loc><lastmod>2026-11-27</lastmod>{alts}</url>')
-    xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(entries)+'\n</urlset>\n'
-    (ROOT/'sitemap.xml').write_text(xml,encoding='utf8')
-    (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+PUBLIC_BASE+'sitemap.xml\n',encoding='utf8')
+    ent = []
+    for k in keys:
+        for l in LANGS:
+            alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{ll}" href="{sx.escape(PUBLIC_BASE + fn(k, ll))}"/>' for ll in LANGS)
+            ent.append(f'<url><loc>{sx.escape(PUBLIC_BASE + fn(k, l))}</loc><lastmod>{LASTMOD}</lastmod>{alts}</url>')
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(ent) + '\n</urlset>\n'
+    write('sitemap.xml', xml)
+    write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + PUBLIC_BASE + 'sitemap.xml\n')
 
 
 def build():
-    items=get_items()
-    packs=build_packs(items)
-    releases=json.loads((ROOT/'data/release-history.json').read_text(encoding='utf8'))['releases']
-    do_config();do_metadata();do_index()
+    items, packs = store_data()
+    releases = load_json('data/release-history.json')['releases']
+    topics = manual_topics()
+    do_config()
+    do_index()
+    keys = []
     for lang in LANGS:
-        t=C[lang]
-        specs=[
-          ('home',t['home_headline'],t['home_intro'],home(lang),'home'),
-          ('versions',t['versions_title'],t['versions_lead'],versions(lang),'versions'),
-          ('downloads',t['downloads_title'],t['downloads_lead'],downloads(lang),'downloads'),
-          ('store',t['store_title'],t['store_lead'],store(lang,items,packs),'store'),
-          ('benchmarks',t['benchmark_title'],t['benchmark_lead'],benchmarks(lang),'benchmarks'),
-          ('videos',t['bench_video'],t['benchmark_lead'],video_page(lang),'benchmarks'),
-          ('changes',t['changes_title'],t['changes_lead'],changes(lang,releases),'changes'),
-          ('papers',t['papers_title'],t['papers_lead'],papers(lang),'papers'),
-          ('vision',t['vision_title'],t['vision_intro'],vision(lang),'papers'),
-          ('help',t['help_title'],t['help_lead'],help_page(lang),'help'),
+        pages = [
+            ('home', tr('home_title', lang), tr('home_sub', lang), p_home(lang), 'home'),
+            ('world', tr('world_title', lang), tr('world_lead', lang), p_world(lang), 'world'),
+            ('enterprise', tr('ent_title', lang), tr('ent_lead', lang), p_enterprise(lang), 'enterprise'),
+            ('catalog', tr('cat_title', lang), tr('cat_lead', lang), p_catalog(lang), 'catalog'),
+            ('features', tr('feat_title', lang), tr('feat_lead', lang), p_features(lang), 'features'),
+            ('examples', tr('nav_examples', lang) + ' — WysiQ', tr('ex_lead', lang), p_examples(lang), 'examples'),
+            ('docs', tr('doc_title', lang), tr('doc_lead', lang), p_docs(lang, topics), 'docs'),
+            ('downloads', tr('dl_title', lang), tr('dl_lead', lang), p_downloads(lang), 'downloads'),
+            ('decision', tr('decp_title', lang) + ' — WysiQ', tr('dec_lead', lang), p_decision(lang), None),
+            ('ai', tr('aip_title', lang) + ' — WysiQ', tr('aip_lead', lang), p_ai(lang), None),
+            ('ecosystem', tr('eco_title', lang) + ' — WysiQ', tr('eco_lead', lang), p_ecosystem(lang), 'catalog'),
+            ('legal', tr('leg_h1', lang) + ' — WysiQ', tr('leg_privacy_text', lang), p_legal(lang), None),
+            ('store', tr('nav_store', lang) + ' — WysiQ', tr('store_lead', lang), p_store(lang, items, packs), 'catalog'),
+            ('changes', C[lang]['changes_title'] + ' — WysiQ', C[lang]['changes_lead'], p_changes(lang, releases), 'docs'),
+            ('papers', tr('pap_h1', lang) + ' — WysiQ', tr('pap_lead', lang), p_papers(lang), 'docs'),
+            ('videos', tr('nav_videos', lang) + ' — WysiQ', C[lang]['benchmark_lead'], p_videos(lang), 'docs'),
+            ('benchmarks', C[lang]['benchmark_title'] + ' — WysiQ', C[lang]['benchmark_lead'], p_bench(lang), 'docs'),
         ]
-        for key,title,desc,body,active in specs:
-            write_page(filename(key,lang),page(lang,key,title,desc,body,active))
-        redirect_legacy_alias(lang)
-        retired_editions_redirect(lang)
-    do_sitemap()
-    print(f'Generated {len(FILE_SLUGS)*len(LANGS)} WysiQ pages (World only in Versions) + index + legacy redirects; {len(items)} JSON templates; {len(packs)} real starter ZIPs.')
-    print('Canonical base:',PUBLIC_BASE)
+        for key, title, desc, body, active in pages:
+            write(fn(key, lang), shell(lang, key, title, desc, body, active=active))
+        for t in THEMES:
+            k = 'theme:' + t['id']
+            write(fn(k, lang), shell(lang, k, t['label'][lang] + ' — ' + tr('nav_catalog', lang) + ' WysiQ', t['scope'][lang], p_theme(lang, t), active='catalog'))
+        for gkey, names in MANUAL_GROUPS:
+            for n in names:
+                if n not in topics[lang]:
+                    continue
+                title, html = topics[lang][n]
+                k = 'manual:' + n
+                write(fn(k, lang), shell(lang, k, title + ' — WysiQ', title, p_manual(lang, n, title, html, gkey), active='docs', depth=3))
+        # legacy URLs kept alive
+        redirect(f'versions-{lang}.html', fn('world', lang), lang)
+        redirect(f'editions-{lang}.html', fn('world', lang) + '#compare', lang)
+        redirect(f'connectors-{lang}.html', fn('catalog', lang), lang)
+        redirect(f'vision-{lang}.html', fn('decision', lang), lang)
+    keys = list(SLUG) + ['theme:' + t['id'] for t in THEMES] + ['manual:' + n for _, ns in MANUAL_GROUPS for n in ns if all(n in topics[l] for l in LANGS)]
+    do_sitemap(keys)
+    n_manual = sum(1 for k in keys if k.startswith('manual:'))
+    print(f'{len(keys) * len(LANGS)} pages = ({len(SLUG)} sections + {len(THEMES)} themes + {n_manual} manual topics) x {len(LANGS)} languages, plus redirects; base {PUBLIC_BASE}')
 
-if __name__=='__main__':
+
+if __name__ == '__main__':
     build()

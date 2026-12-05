@@ -1,0 +1,57 @@
+WysiQ - Tabellenkatalog
+=========================
+
+ZWECK
+Der Katalog zeigt Tabellen und Spalten des Workspace. In WysiQ
+bietet Host lokale Tabellen, WysiQ Folders und externe Datenbanken.
+WWW-Tabellen liegen im Workspace und sind keine eigenen Internet-SQL-Hosts.
+
+LINKE LISTE
+Type: Herkunftscode, z. B. WWP fuer eine WWW-Quelle.
+Source name: Tabellenname. Tooltip beim Ueberfahren erklaert Rechtsklick.
+See: O = Owner/privat, W = World/geteilt, — = technisch. Rechtsklick auf
+Tabellennamen fuer Rechte und Aktionen. Leertaste: Auswahl in Main;
+Strg+Leertaste: lokale Quellen gemeinsam. Spaltenkoepfe sortieren.
+
+RECHTE SEITE
+WysiQ name, Rows, Cols, Owner, Created und Modified sind Metadaten.
+Policy: REUSABLE oder ANALYSIS ONLY. Import source nennt Datei, SQL-Host
+oder WWW-Connector. Spalten koennen sichtbar/unsichtbar und O/W sein.
+Das Ausblenden loescht keine DuckDB-Daten.
+
+BEFEHLE
+Drop: bestaetigte Loeschung; Rename: erlaubte Umbenennung.
+Erfassung gestoppt, aus den Tabs offener Abfragen entfernt, dann geloescht.
+Eine WWW-Tabelle, die noch laedt oder Live ist, wird zuerst gestoppt.
+Abgelehnt nur fuer die Haupttabelle einer offenen Abfrage.
+Refresh liest Liste und Details der gewaehlten Tabelle neu: Rows einer
+Live-Tabelle (L, WL, RL) zeigt die aktuelle Zeilenzahl.
+Refresh liest Liste/Definitionen neu, nicht die Daten. Close schliesst,
+? oeffnet die Hilfe. Tabellen werden beim WysiQ-Start geladen; daher ist
+kein separates Reload DuckDB erforderlich. SQL-Recipes gehoeren in
+SQL Assistant und nicht in den Tabellenkatalog.
+
+WWW UND LIVE
+WWW Connection > WWW tables verwaltet WWW-Tabellen, Von/Bis, Polling
+und den Wechsel Static / Live. Im Baum Site > Connector >
+Tabelle waehlen, Parameter aendern und Save klicken. Ein Button zeigt
+Start live oder Stop live. Automatic startet mit WysiQ; On demand laeuft
+nur, solange eine Query die Tabelle benutzt. Session only bedeutet,
+dass diese Nachfrage-Regel nicht fuer spaetere Sitzungen gilt.
+Fuer entfernte SQL-Quellen DB Connection / Live Sources verwenden.
+
+SPALTENSICHTBARKEIT
+Show / Hide und Show all / Hide all aendern nur die Anzeige
+der Spalten, ohne Daten zu loeschen.
+
+Dateien: workspace/tables/*.json; WWW-Connectoren in
+workspace/WWW/connectors/*.json; Live in workspace/live/live_tables.json.
+
+
+
+RECHTSKLICK-HILFE UND ECHTE LIVE-QUELLEN
+Ueber eine Tabellenzeile fahren: Tooltip fuer Rechtsklick-Aktionen.
+Im Kontextmenue zeigt der Hover eine Hilfe, sonst in der Statuszeile.
+LO/lokale historische Tabellen koennen nicht in Live umgewandelt werden.
+Create DB Live gibt es nur fuer verbundene externe SQL-Datenbanken.
+WWW Live wird durch seinen echten Connector in WWW Connection aktualisiert.

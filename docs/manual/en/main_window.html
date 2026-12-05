@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WysiQ — Main Window — WysiQ</title>
+<meta name="description" content="WysiQ — Main Window">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/main_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/main_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/main_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/main_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/main_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/main_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="WysiQ — Main Window — WysiQ"><meta property="og:description" content="WysiQ — Main Window"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/main_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "WysiQ — Main Window — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/main_window.html"}</script>
+</head>
+<body data-page="manual:main_window">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/main_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/main_window.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/main_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/main_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/main_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Getting started</p><p class="product">WysiQ built-in help</p><h1>WysiQ — Main Window</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>WysiQ — At a glance</h2>
+<p>WysiQ is a portable, no-code data analysis workstation for Windows, macOS and Linux, built on one idea: the graph is the workspace. Open a table, see its series, then query, transform and measure them on the graph itself. What You See is What you Query: every real data point is plotted, with no sampling or imposed aggregation.</p>
+<pre>WysiQ includes:
+  • Files: CSV, Excel (one table per sheet), Parquet and DuckDB, with
+    detection of column types and dates.
+  • Local storage: tables saved in the workspace use DuckDB files with
+    their JSON metadata. The workspace is a folder that can be copied
+    and backed up, locally or on a network drive. Remote database data
+    stays on its server unless acquired or saved locally.
+  • DB Connections: access WysiQ Folders and remote databases such as
+    PostgreSQL, MySQL, SQL Server, Oracle and MongoDB, using connection
+    profiles, the Table Catalog and SQL Assistant.
+  • Graphical Queries: overlay or chain tables, align their axes, or
+    use a series from another table as the X axis. Queries are saved
+    as readable JSON and can be exported as ZIP bundles with data.
+  • Graph instruments: Metrics, Scenarios, Areas, signal indicators,
+    statistical tests, probability distributions and curve models,
+    principal component analysis and polar views.
+  • WWW Connections: acquire data from online sources such as ENTSO-E,
+    Open-Meteo, ECB (European Central Bank), World Bank and Yahoo Finance.
+    Depending on the connector, acquisitions are one-off (Static) or
+    automatically refreshed (Live).</pre>
+<p>Local data remains under your control. Configured DB or WWW connections exchange the requests and data needed with their servers; they do not publish your workspace.</p>
+<p>The main window is the entry point of WysiQ. It lists all data sources (tables, Queries) in the current workspace and gives access to all features through the toolbar menus described first below.</p>
+<p>Text zoom (help): Ctrl + mouse wheel or A− / A+ buttons.</p>
+<h2>TOOLBAR — MENUS</h2>
+<h2>Data ▸ Import</h2>
+<pre>  Data file…                Import CSV, Excel, Parquet or DuckDB files.
+                            Bulk load handles multiple files; Fine load opens
+                            Check file to validate and clean rows and columns
+                            and save the cleaning mask.
+  Objects from workspace…   Import tables, Queries, Metrics, Scenarios, Masks,
+                            Recipes and DB profiles from another workspace.
+                            To restore a whole workspace, copy its directory.</pre>
+<h2>Data ▸ Export selected…</h2>
+<pre>  Export the row selected in the list:
+  - a table: Save As (CSV, XLSX…);
+  - a Query: same as Query ▸ Export query… (ZIP bundle or JSON).</pre>
+<h2>Data ▸ Open workspace folder</h2>
+<p>Open the workspace root folder in the system explorer.</p>
+<h2>Data ▸ Database</h2>
+<pre>  Table / View…          Open SQL Assistant for DuckDB tables and views.
+  Catalog…               Browse local and remote tables in Table Catalog.
+  WWW Connection…        Manage WWW providers, Static downloads, saved tables
+                         and their Live refresh schedules.
+  DB Connection…         Set up WysiQ Folders and remote SQL, REST, OData
+                         and MongoDB data sources.</pre>
+<h2>Metric</h2>
+<pre>  Catalog                Open the Metrics window (catalogue, creation, search,
+                         import/export of metrics).
+  Import…                Import metrics from a ZIP or JSON file into
+                         workspace/metrics/. Metrics already present are
+                         skipped.
+  Export…                Export all .json files from workspace/metrics/ to a
+                         ZIP.</pre>
+<h2>Query</h2>
+<pre>  Catalog                Open the Query Catalog (browse all saved Queries).</pre>
+<pre>  History                Show the version history of the selected Query
+                         (dated autosaved files).</pre>
+<pre>  Autosave / SOS         Open the file picker on workspace/autosave/ to recover
+                         a query.json saved automatically after a crash or an
+                         unsaved exit.</pre>
+<pre>  Import query…          Choose &quot;File&quot; to load a .zip bundle or a query.json
+                         from disk.
+                         Choose &quot;Database&quot; to import from the remote catalog
+                         (WYSIQ_QUERY).
+  Export query…          Save the selected Query as a .zip bundle at the chosen
+                         location. Data: Data (DuckDB), checked by default
+                         (native Workspace tables); Parquet copy and Excel
+                         copy (XLSX) for other software. On import: DuckDB,
+                         else Parquet; an XLSX is loaded with Data → Import → Data file….</pre>
+<pre>  Graphs                 Open the workspace/graphs/ folder in the system
+                         explorer (PNG graph captures).
+  Records                Open the workspace/presentations/ folder in the system
+                         explorer (PPTX/PDF recordings).</pre>
+<h2>Settings</h2>
+<pre>  Manual…                Open the Help Folder (all help topics, browsable
+                         and searchable, 5 languages).
+  Parameters…            Open the global parameters window.
+  Clean workspace…       Automatically remove orphan links (source files
+                         missing from disk).</pre>
+<pre>Automatic refresh
+  The list refreshes itself every second; the selected row stays
+  selected. Right-click in the empty area &gt; Refresh rescans at once.</pre>
+<p>?  (top right button) Open this help window.</p>
+<h2>MAIN LIST</h2>
+<p>The list shows all elements in the current workspace. Six columns:</p>
+<pre>  TYPE          Element sub-type (see below).
+  DB            Numeric identifier of the associated remote connection.
+                0 = Local DuckDB.
+                1, 2, 3… = connection profile number in creation order
+                (defined in Data Sources).
+                Empty for QUERY.
+  ✓             DuckDB memory load state:
+                  ●  Table loaded and available for Queries.
+                  ○  Table registered but not yet loaded. Click its TYPE
+                     cell to load it.
+                  (empty) Not applicable for QUERY.
+  NAME          Table or Query name.
+  LAST MODIFIED Last modification date and time of the source file or
+                query.json.
+  OWNER         Owner tag defined at import or in the Query.</pre>
+<p>Click a column header to sort. Click again to reverse the order.</p>
+<h2>CLICK BEHAVIOUR</h2>
+<pre>Single click on a TABLE or QUERY name
+  Only selects the row, so the Data menu (Export…) and the other menus act
+  on it. The selection is kept while the list refreshes itself every
+  second. It never opens a graph window.</pre>
+<pre>Double-click on TABLE
+  Opens a new graph window on this table, once. The first two data
+  columns are drawn (Graph, Table and Area); choose other series in the
+  Series palette.</pre>
+<pre>Double-click on QUERY
+  Loads the referenced table if needed, then opens the graph window with
+  all series and parameters restored.</pre>
+<p>Enter on a selected row Same as a double-click.</p>
+<pre>Click on TYPE column of a table (LWT, LFI, WWP, LWF… ○)
+  Silently loads the table into DuckDB in the background. The ✓ indicator
+  changes from ○ to ● when loading is complete.</pre>
+<h2>RIGHT-CLICK MENU</h2>
+<pre>On a TABLE row
+  Load in Workspace      Load the table into the DuckDB session.
+  Clear from Workspace   Unload the table from DuckDB (keeps files and
+                         registry).</pre>
+<pre>On a QUERY row
+  Open                   Open the graph window with saved settings.
+  Export query…          Save the query JSON to a chosen location.
+  Copy…                  Duplicate the query under a new name.
+  Rename…                Rename the saved query (updates the JSON file and
+                         folder).
+  Delete                 Delete the query file after confirmation.</pre>
+<pre>In the empty area (no row selected)
+  Refresh                Rescan the workspace and refresh the list.
+  Clean workspace…       Remove all orphans.</pre>
+<h2>ROW COLOURS</h2>
+<pre>  Dark green   Table loaded in DuckDB (●).
+  Grey         Table registered but not loaded (○).</pre>
+<h2>STATUS BAR</h2>
+<p>Shows: X TABLE, X QUERY. Updated after each operation. In WysiQ, WWW N running shows how many WWW acquisitions are active (one-time downloads or Live updates). Click to open WWW tables. Other editions also show indicators for their additional acquisition sources.</p>
+<h2>TABLE TYPES (TYPE COLUMN)</h2>
+<p>TYPE indicates the origin of a table&#x27;s data. It is independent of Static or Live acquisition and of the running state.</p>
+<pre>  LWT  Workspace table created with DuckDB, SQL Assistant or a copy.
+  LFI  Imported local file (CSV, Excel, Parquet…).
+  RFI  File imported from a remote folder or server.
+  DWT  Derived table produced by a Query, analysis or scenario.
+  LWF  Local WysiQ Folder table, read without copying.
+  RWF  Remote WysiQ Folder table, read without copying.
+  RDB  Remote SQL or NoSQL database.
+  CDB  Cloud database.
+  WWP  Public WWW data provider queried over HTTPS.
+  WOT  WWW station measurements, such as openSenseMap.
+  QUERY  Saved workspace Query.</pre>
+<p>TABLE ACQUISITION: STATIC AND LIVE</p>
+<p>TYPE identifies where the data comes from (file, WWW provider, database, etc.). Static and Live describe HOW the table receives data; they are not table types.</p>
+<pre>  Static (one-time acquisition)
+    WysiQ imports or downloads data once and saves it. The data remains
+    available. To obtain a more recent period, rerun the import or the
+    acquisition from its connector.</pre>
+<pre>  Live (ongoing acquisition)
+    A configured source feeds the table over time: periodic polling of a
+    WWW service, reading a connected database, or receiving sensor
+    measurements, depending on your edition. Frequency and update rules
+    depend on the connector. Running means acquisition is active; Pause
+    or Stop suspends it without deleting data already saved in the table.</pre>
+<p>Example: a weather table downloaded once is Static; the same source polled automatically every 10 minutes is Live. Its TYPE is unchanged: it still identifies the WWW origin.</p>
+<h2>USING A STATIC OR LIVE TABLE</h2>
+<p>Double-click any table in Main to open its graph, regardless of its acquisition mode. Its columns also appear in the Table list of the Series palette. Saved data remains available for graphs, Queries and analysis even if acquisition has stopped. If the connection is not supported by your edition, locally saved data or data in an accessible folder can still be opened; merely opening the table does not restart an unsupported acquisition.</p>
+<p>To configure WWW updates, open Data &gt; Database &gt; WWW Connection and then WWW tables: schedule, dates, Start and Stop. WysiQ supports both one-time WWW downloads AND periodic WWW Live updates. Other acquisition sources depend on the connectors available in your edition.</p>
+<h2>IMPORT FILES</h2>
+<pre>Data → Import → Data file… opens the Import files window:
+  Bulk load   Direct import of multiple files without going through
+              Check file.
+  Fine load   Guided import via Check file: cleaning, typing, shrink, mask.</pre>
+<h2>MANAGE METRICS</h2>
+<p>Metric → Catalog opens the Metrics window. Metric → Import… imports metrics from a ZIP or .json file. Metric → Export… exports all workspace metrics to a ZIP.</p>
+<h2>WORKSPACE CHANGE</h2>
+<pre>In Settings → Parameters…, Globals tab:
+  Browse…   Select an existing WysiQ workspace.
+  New…      Create a new workspace in a parent folder.</pre>
+<p>When changing workspace, choose Switch Workspace (open without transfer) or Transfer / Update Workspace (merge portable objects and then open). The previous workspace is closed and its objects are not kept in memory. The source workspace remains unchanged.</p>
+<h2>CLEAN WORKSPACE</h2>
+<p>Removes TABLE registry entries whose source file is missing from disk. Access: Settings → Clean workspace…</p>
+<h2>DROP TABLE</h2>
+<pre>To permanently delete a table (DuckDB + .parquet file + JSON + registry):
+  → Open the Table Catalog (Data → Database → Catalog…)
+  → Select the table
+  → Click Drop Table (top left button)</pre>
+<p>This action is intentionally absent from the main window right-click menu to prevent accidental deletions.</p>
+<h2>RENAME A TABLE</h2>
+<p>Use the Table Catalog (Data → Database → Catalog… → Rename…). If queries reference the table, WysiQ offers to update their JSON files automatically.</p>
+<h2>AUTOSAVE / SOS RECOVERY</h2>
+<h2>WysiQ automatically saves open queries every 3 minutes into</h2>
+<p>workspace/autosave/.</p>
+<pre>After a crash or unsaved exit:
+  → Menu Query → Autosave / SOS
+  → Select the .json file of the query to recover
+  → The query opens as usual</pre>
+<p>Autosave files are named with the query name and a unique session suffix. When in doubt, pick the most recently modified file.</p>
+<h2>WYSIQ FOLDERS AND ACCESS RIGHTS</h2>
+<p>Workspace tables have Owner (O) or All / World (W) access rights. A WysiQ Folder connection reads DuckDB tables in an accessible folder without copying them. A remote database connection uses the source configured in DB Connection.</p>
+<h2>WYSIQ IN THE CLOUD</h2>
+<p>Two cases, both supported:</p>
+<ol><li>wysiq.exe in a synchronised folder (OneDrive, Google Drive, Dropbox, iCloud, Box…), started on your PC. WysiQ runs on the PC, exactly as locally. The first start can be slower if the sync client must first download the exe; Windows may show a SmartScreen warning the first time. The default workspace is created NEXT TO the exe: an exe in OneDrive also puts tables and queries in OneDrive. This is not recommended: the sync client briefly locks files WysiQ is saving and creates &quot;conflict&quot; copies when two PCs open the same workspace. WysiQ waits for these short locks before saving a query or a table, but cannot merge two workspaces changed in parallel. → Keep the workspace on a local disk (first launch: Workspace ▸ Browse…; later Settings ▸ Parameters… ▸ Globals ▸ Core). → To share tables between PCs: a DB Connection of type WysiQ Folder on a shared folder (read without copying). An orange note says so in First launch and in Params ▸ Core, and the status bar recalls it at startup.</li></ol>
+<ol><li>WysiQ running on a Windows machine in the cloud (Azure / AWS VM, Windows 365, Azure Virtual Desktop, Citrix), through a remote desktop. Everything works as a local Windows application, but &quot;local&quot; means the remote machine:</li><li>files and workspace: those of the VM (or a share it can reach);</li><li>Screen2 and PrtScr follow the screens of the remote session;</li><li>memory and CPUs (DuckDB, Detach graph): those of the VM. Params ▸ Core shows the session type (Remote Desktop / Citrix) and the machine name.</li></ol></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

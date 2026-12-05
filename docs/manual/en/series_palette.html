@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SERIES PALETTE — Help — WysiQ</title>
+<meta name="description" content="SERIES PALETTE — Help">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/series_palette.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/series_palette.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/series_palette.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/series_palette.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/series_palette.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/series_palette.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="SERIES PALETTE — Help — WysiQ"><meta property="og:description" content="SERIES PALETTE — Help"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/series_palette.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SERIES PALETTE — Help — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/series_palette.html"}</script>
+</head>
+<body data-page="manual:series_palette">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/series_palette.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/series_palette.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/series_palette.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/series_palette.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/series_palette.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Queries and series</p><p class="product">WysiQ built-in help</p><h1>SERIES PALETTE — Help</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>The Series palette drives the graph: tables and X axis, axis ranges, visibility of each series (graph, table, Area), point styles, metrics (computed series) and threshold alerts.</p>
+<p>Search keywords: sort → Sort X · yr, right axis, twin → Yr · alert, threshold, blink → ALERTS · style, marker, below, above → SERIES STYLE · multi-table, tab, propagate → TABLE TABS.</p>
+<p>TOP BAR</p>
+<pre>  Scroll the series list with the mouse wheel or two-finger touchpad gesture
+  over series rows and checkboxes.</pre>
+<pre>SaveQuery  Save the query (series, Normal / Below / Above styles, metrics,
+           tabs, palette settings).
+Params     Open global settings (Globals ▸ Core).
+≡ / ─      Full list (≡) or Mini (─): the compact list hides series whose
+           In, G, T and A are all off (metrics stay visible).
+Auto / Man Auto: the graph replots as soon as a row changes (In, G, T, A,
+           *X, Yr). Man: those changes wait for PLOT (the Table still
+           updates). X / Y Min-Max, ticks, X axis, styles and metrics always
+           replot. Saved with the query.
+△ ⚠ ⚠•     Threshold alerts of THIS graph (all its tables), click = next
+           mode: △ off · ⚠ alert points shown · ⚠• alert points only, the
+           others dimmed, and Area computes on the alerts. Display only (no
+           replot, axes do not move). See ALERTS.
+PLOT       Recompute and redraw the graph.</pre>
+<p>TABLE AND X AXIS</p>
+<pre>Table      Combo of the workspace tables. Choosing a table adds it as a tab
+           (multi-table query); choosing it again while it is already a tab
+           creates a 2nd instance (RTE2023_2, renamable), a view on the same
+           table without copying data, with its own series, coeff and
+           offsets. Remove a table: right-click its tab ▸ Remove table.
+           Right-click (or Shift+click) « Table » or the combo: table menu
+           (✓ = in the query; a click adds or removes).
+rows: N    Row count of the active table.
+X Axis     Horizontal axis: date / numeric column, or metric (virtual
+           series). Right-click the combo: X metrics catalog. A tab can have
+           its own date metric (e.g. JourHeure + 1096 days → 2026 dates):
+           its rows are placed on those dates.
+           Secondary tab: shows the main table&#x27;s X by default (e.g.
+           RTE_2012_2025.Date); each table is aligned on its own dates.
+           The list offers every series of every table (Table.Series):
+           a series of another table becomes the graph X for all tabs;
+           choosing the main X again returns to the default.
+Sort X     Multi-key ordering of the points along X (X metric inputs +
+           composed X value). Modes: Settings ▸ Globals ▸ List values ▸
+           Sort X; week start: Globals ▸ Core.
+?          Open this help.</pre>
+<p>VIEW CONTROLS</p>
+<p>Empty fields = automatic scale. Enter or leaving the field = replot. Click a Min / Max label: calendar (for X when the axis is a date; for Y / Yr when the field holds a date).</p>
+<pre>X Min / Max      Visible X range.
+Y Min / Max      Left Y axis range.
+Yr Min / Max     Right Y axis range (series with Yr on).
+Tick X / Tick Y  Ticks: « auto » or a number.
+                 Polar Yg/Yr: manual Tick Y targets this many rings using
+                 readable Yg values; Yr follows the same radii.
+                 Auto chooses its own tick density.
+Tx / Ty          Minor X / Y grid: checkbox + number of subdivisions.
+X0: ↔            Overlay: all tables start at the same X0 (calendar
+                 overlay).
+X0: ↔↔↔          Sequential: tables follow each other in tab order. The
+                 active mode is green; offsets are recomputed on every tab
+                 add, removal or move.</pre>
+<p>TABLE TABS (multi-table query)</p>
+<pre>One tab per table; the main table is the 1st tab. The grid shows the
+series of the active tab.
+Green / grey dot  Table drawn or not in the current graph. Click the dot:
+                  toggle without changing tab. Remembered per graph
+                  (Graph 1, Graph 2…) and in the query. Table and Area are
+                  not affected.
+◀ ▶ / wheel       Scroll the tabs when wider than the palette.
+Right-click (or Ctrl+click) a tab:
+  Set as main           Make it the main table: the graph switches to it
+                        (Table, rows), its date becomes the X axis and
+                        X Min / Max follow its calendar.
+  Propagate UI          (main tab) copies In/G/T/A, Yr, coeff and style of
+                        its series to the same-name series of the other
+                        tables; metric copies follow too.
+  Propagate metrics     copies its metrics into every other table
+                        (« RTE2023.&lt;metric&gt; », ingredients repointed; a table
+                        missing a used column is skipped).
+  Propagate thresholds  copies its alert rules and Below / Above styles.
+  Propagate All         all three at once.
+  Shown in this graph   same as the green / grey dot.
+  &lt;&lt; Move left / &gt;&gt; Move right, Rename…, Remove table.</pre>
+<p>COLUMN HEADERS</p>
+<ul class="defs"><li><strong>Create Metric from &quot;In&quot;  Click</strong> : new metric from the series checked In. Right-click: import a metric (catalog).</li><li><strong>@                        Click</strong> : save all metrics. Right-click: ❄ freeze / ⚠ unfreeze all metrics.</li><li><strong>In / G / T / A           Click</strong> : whole column ON / OFF. *X                       Multiplier coefficient of each series.</li><li><strong>Yr                       Click</strong> : all series on the right / left Y axis.</li></ul>
+<p>SERIES ROWS</p>
+<pre>Name         Color = series color (grey when G is off). Hover: full name.
+             Click: Style window. Right-click: menu.
+@            (metrics) @ live · ❄ frozen · ⚠ stale cache. Click:
+             composition editor; right-click: freeze / unfreeze this
+             metric; hover: ingredients.
+In           Source for a new metric (does not plot by itself).
+G            Draw in the graph (remembered per graph).
+T            Show in the Table window.
+A            Show in the Area palette.
+*X           Coefficient (e.g. -1 to invert, 1.2 for +20 %).
+Yr           Use the right Y axis.</pre>
+<pre>Right-click menu on the name
+  Set alert thresholds…  Variables catalog in threshold mode for this
+                         series: select a variable, then Set Low, then
+                         Set High.
+  Duplicate              Virtual copy of the series, on the same table.
+                         Proposed name: short name + _2 (e.g.
+                         Achat_import_2), without the table prefix.
+  Rename…                Metric: rename; multi-table series: short alias
+                         (legend, tooltip).
+  Composition…           (metric) ingredients, WHERE, windowing.
+  Delete                 (virtual series only).</pre>
+<p>SERIES STYLE (click the name)</p>
+<p>Several Style windows can be open (one per series); the new one opens on top, slightly offset, and each moves independently. Changes apply live.</p>
+<pre>Point state  Normal  the series style;
+             Below   points under the low threshold;
+             Above   points over the high threshold (and inside mode).
+Color        Palette or More… .
+Depth (z)    Drawing depth (front / back).
+Position     Normal: order of the series in the list. Below / Above:
+             front / back offset of the alert points.
+Type         Inherit, Line, Point, Both, Fill, Bar.
+             Bar: vertical bars in line mode, filled sectors in polar.
+             Move a window by dragging any free area or static label.
+Marker       Inherit, Circle, Square, Tri ▲, Tri ▼, Diamond, X, Plus.
+Size         Normal: line width or marker area. Below / Above: multiplier
+             of the series size (1 = same).
+Alpha        Opacity 0 – 1. 0 hides the series (a hole on a transparent graph).
+Blink        (Below / Above) only the alert points flash.
+Below / Above defaults: Inherit, size 1, Blink on, orange (Below), red
+(Above). The 3 states are saved with the query.</pre>
+<p>METRICS</p>
+<p>A metric is a series computed from several columns, with optional WHERE and X windowing; saved as JSON, reusable between queries, usable in Y or as the X axis. • Metrics and committed scenarios at the top of the list, columns below. • Global filtering: Table palette (WHERE), like a real series. • Freeze (❄): cache not recomputed; editing a source turns dependent frozen metrics ⚠ (Apply in the editor to refreeze).</p>
+<p>ALERTS (thresholds)</p>
+<p>Workspace-global rules (workspace_alerts.json), identified by Table + Series; Low / High = number, variable (&amp;1.4) or formula variable using [Series]. No data, SQL or metric is changed: only a graph overlay is added.</p>
+<ul class="defs"><li><strong>Set a threshold</strong> : right-click the name ▸ Set alert thresholds…, pick a variable, Set Low then Set High (one threshold is enough); the graph</li><li><strong>switches to ⚠. Manage all rules</strong> : Variables ▸ Thresholds.</li></ul>
+<p>Multi-table: the △ ⚠ ⚠• button acts on the whole graph, whatever the active tab. A series without its own rule uses the rule of the same-name series of another table (active tab, then main table), with its Below / Above style if it has none. A table&#x27;s own rule (Propagate thresholds, Thresholds window) wins.</p>
+<p>Evaluation: real values (coefficient included); markers drawn on the displayed curve (Cum / Norm, Yr axis). Exact series identity (« Solaire » ≠ « SolaireThermique »). [Consommation] is the series of the SAME table as the tested series, even when not plotted; [RTE2023.Consommation] is always that table. Missing reference value = no alert at that X. Only plotted series (G) are evaluated. Graph status bar: « Alerts …: N points (series: n…) ».</p>
+<p>Table in ⚠•: the Table keeps only the alert instants (rows where a series of the same table is in alert, all columns); header stats and Export use those rows. Changing the mode refreshes the Table.</p>
+<ul class="defs"><li><strong>Area in ⚠•</strong> : series in alert join the Area (even with A off) and count their alert points only; the other A series are computed at the alert instants of their table. Changing the mode refreshes Area. The Area rectangle may start</li><li><strong>/ end on the axis scales</strong> : it is snapped to the edge (X0, Y0…).</li></ul>
+<p>MULTIPLE GRAPHS</p>
+<p>G and Yr checks, Y Min / Max, Yr Min / Max and tab dots are remembered per graph (Graph combo of the graph window): switching graph restores them, editing them only affects the selected graph.</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

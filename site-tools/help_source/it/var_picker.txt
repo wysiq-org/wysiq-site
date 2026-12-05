@@ -1,0 +1,132 @@
+Selettore variabili — Guida
+WysiQ
+
+Elenco compatto aperto dai campi numerici delle metriche (tasto destro su k,
++/-, Min, Max, Δ, Fill, Lag, valore WHERE…).
+
+
+APRI / INSERISCI
+================
+
+Tasto destro su campo collegato → apre questo selettore.
+Clic su una riga → inserisce &ref nel campo attivo.
+« Stay open » mantiene la finestra aperta durante la modifica del campo.
+
+Filtri Theme / Variable restringono l'elenco (memoria sessione).
+
+
+CREARE UNA VARIABILE
+====================
+
+New… crea una variabile senza passare dal Variables Catalog: tema, nome,
+valore, unità, descrizione. Un nome di tema inesistente crea il tema.
+Se un campo è selezionato (metrica, valore WHERE…), vi viene inserito il
+riferimento della nuova variabile. Aperto da Rules & params ▸ Rules & Vars…
+(senza campo destinazione), la variabile viene solo creata e selezionata.
+Clic destro su una riga: Create / Duplicate / Rename / Delete.
+
+
+SOGLIE E QUERY
+Thresholds accanto a Catalog apre le soglie. Dal grafico mostra prima le
+regole della Query corrente; All workspace mostra tutte le soglie.
+Il filtro di visualizzazione non modifica le regole salvate.
+
+IN QUERY / SHOW / VARS SERIES
+==============================
+
+IN
+  ✓ = variabile usata da almeno una metrica della query aperta
+      (combo k/+/−/Min/Max/Δ/Fill, WHERE, WHERE tabella…).
+
+Show  (solo variabili IN)
+  Attiva/disattiva la variabile nell'anteprima.
+  Clic sull'intestazione Show → tutti ON / tutti OFF.
+  I flag G/T/A della palette Series restano; l'anteprima filtra solo.
+
+Vars series
+  • Elenco limitato alle variabili IN.
+  • Colonna Description sostituita da slider (intervallo tra valore JSON
+    e valore simulato corrente).
+  • Altre metriche nascoste nell'anteprima finché Vars series è attivo.
+  • Hover/click destro sul nome Variable mostra ancora l'elenco metriche.
+  • La finestra si riduce ai cursori e riprende la sua dimensione
+    togliendo la spunta a Vars series.
+
+PLOT
+  Aggiorna il grafico (come PLOT palette Series) dopo modifiche ai valori.
+
+
+METRICHE CHE USANO QUESTA VARIABILE
+====================================
+
+Hover colonna Variable (modo normale) o nome Variable (Vars series):
+  tooltip « Uses: … » (ref dirette) e « Depends: … » (catena combo/alias).
+
+Click destro sul nome Variable:
+  elenco metriche (sola lettura), poi Insert ref / Duplicate / Rename / Delete.
+
+
+VALORE — SIMULARE vs SALVARE
+=============================
+
+Clic sulla cella Value (o etichetta in modalità Vars series) → modifica diretta.
+
+Valore simulato
+  Applicato subito a metriche e anteprima (Min/Max seguono la simulazione).
+  Mostrato con * finale (non salvato).
+
+Save
+  Scrive i valori simulati nel JSON del tema su disco.
+  Attivo solo se esiste almeno un valore *.
+  Dialogo di conferma prima della scrittura.
+
+Close senza Save
+  Annulla valori simulati (*) e ripristina valori JSON.
+  Cancella anteprima variabili sul grafico.
+
+
+FINESTRA
+========
+
+Dimensione predefinita più larga per mantenere visibili PLOT e ?.
+Posizione e dimensione salvate per query (come palette Series / Table).
+
+Ridimensionare o spostare la finestra — la geometria viene ripristinata alla
+riapertura di questa query.
+
+
+CAMPI DELLE METRICHE (&x.y)
+===========================
+
+Nell'editor Composition una variabile è mostrata in forma compatta &x.y
+(x = n. tema, y = n. variabile), es. &1.4.
+Passando il mouse sul campo → tooltip con tema, nome, valore, unità e
+descrizione, es. « &1.4 = energie.min_nucl = 35000 MW ».
+Clic destro sul campo → apre questo selettore.
+I numeri &x.y sono locali al workspace: la query salva la forma per nome
+(&theme.variable), portabile tra workspace.
+
+
+ORDINAMENTO
+===========
+
+Clic su un'intestazione (IN, Ref, Theme, Variable, Value, Description):
+ordine crescente; nuovo clic: decrescente. Nessun indicatore nell'intestazione.
+
+
+?
+  Questa guida (lingua da Params applicazione).
+
+
+DISPLAY NEL GRAFICO / STILE
+===========================
+
+Show mantiene il comportamento attuale dell'anteprima della query.
+Display e' indipendente: mostra la variabile direttamente sul grafico.
+Un valore numerico crea una linea orizzontale con nome e valore;
+un'espressione con serie crea una curva se le sorgenti sono disponibili.
+Display e' disattivo per impostazione predefinita e non cambia metriche o WHERE.
+Style apre il popup SENZA Position: colore, profondita, tipo, simbolo,
+dimensione, trasparenza e Blink. Normal / Below / Above sono disponibili;
+Below e Above ereditano inizialmente i valori di Normal. Display e stili
+sono salvati nel JSON del tema. Blink funziona anche con le serie Normal.

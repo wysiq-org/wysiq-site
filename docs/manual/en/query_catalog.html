@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Query Catalog — WysiQ</title>
+<meta name="description" content="Query Catalog">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/query_catalog.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/query_catalog.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/query_catalog.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/query_catalog.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/query_catalog.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/query_catalog.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="Query Catalog — WysiQ"><meta property="og:description" content="Query Catalog"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/query_catalog.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Query Catalog — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/query_catalog.html"}</script>
+</head>
+<body data-page="manual:query_catalog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/query_catalog.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/query_catalog.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/query_catalog.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/query_catalog.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/query_catalog.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Queries and series</p><p class="product">WysiQ built-in help</p><h1>Query Catalog</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>The Query Catalog lists all saved queries in the current workspace. It lets you browse, filter, open, rename and delete queries without going through the main window tree.</p>
+<p>Zoom text: Ctrl + mouse wheel.</p>
+<h2>TOOLBAR</h2>
+<pre>Refresh
+  Reloads the query list from disk. Use this if queries were saved or
+  deleted while the catalog was already open.</pre>
+<pre>Open
+  Opens the selected query in a Graph window. Equivalent to double-clicking
+  the query name.</pre>
+<pre>Rename
+  Opens a dialog to rename the selected query. The JSON file is renamed
+  and its internal query_name field updated accordingly.</pre>
+<pre>Delete
+  Permanently deletes the selected query. A confirmation dialog is shown
+  before any action.</pre>
+<pre>JSON
+  Opens the raw JSON of the selected query in a read-only text viewer window.
+  Useful for inspecting the full query definition without opening a Graph window.
+  The viewer supports Ctrl + mouse wheel zoom and horizontal scroll.
+  Search (bottom left): type a word, &lt;&lt; / &gt;&gt; (or Enter / Shift+Enter) jump to
+  the previous / next match, counter n/N. Ctrl+F: search field, Esc: clear.</pre>
+<p>? Opens this help window.</p>
+<p>LEFT PANEL: FILTERS AND QUERY LIST</p>
+<h2>Catalog filters</h2>
+<pre>  Query like
+    Filters the query list on a substring of the query name.</pre>
+<pre>  Table like
+    Filters the query list to queries referencing a table whose name
+    contains the typed text.</pre>
+<p>Both filters can be combined.</p>
+<h2>Queries list</h2>
+<pre>  See column (Owner / World)
+    O = Owner: the query is private (default on save).
+    W = World: the query is shared in this workspace.
+    Right-click a query to choose Owner or World; only its owner can change it.
+    Click the See header to choose All Owner or All World for your queries.
+    Sharing a query also shares its related Rules &amp; Vars where authorised,
+    but NEVER changes the visibility of tables.
+    Personal Main-tree selection is separate: right-click &gt; Hide/Show in Main,
+    or press Space; stored in params.json, not in the O/W field.</pre>
+<pre>  Sort
+    Click the &quot;Queries [A-Z ▲]&quot; header label to cycle through four
+    sort modes: A-Z, Z-A, Date ascending, Date descending.</pre>
+<h2>Table list (right of Queries)</h2>
+<pre>  Lists all distinct tables referenced by the loaded queries.
+  Click a table name to filter the Queries list to that table only.
+  Click &quot;(all)&quot; to remove the table filter.</pre>
+<p>Click the &quot;Table ▲&quot; header to sort the table list ascending or descending.</p>
+<h2>CONTEXT MENU ON QUERY (right-click)</h2>
+<p>Right-clicking on a query row opens a context menu:</p>
+<pre>  Open
+    Opens the query in a Graph window.</pre>
+<pre>  Rename…
+    Renames the query.</pre>
+<pre>  Save metrics to catalog
+    Scans the query JSON for virtual series (metrics / combo).
+    Any found metric that does not yet exist in the metrics catalog
+    is created there (workspace/metrics/).
+    Already-existing metrics are skipped to avoid overwriting.
+    A summary dialog reports how many metrics were created or skipped.
+    Use this when a query contains metrics that were never explicitly
+    saved to the catalog.</pre>
+<pre>  Delete
+    Deletes the query permanently.</pre>
+<p>RIGHT PANEL: QUERY DETAIL</p>
+<h2>Query header</h2>
+<pre>  Query     Name of the selected query.
+  Owner     Owner field stored in the query JSON (if present).
+  Table     Reference table of the query.
+  Modified  Last modification timestamp stored in the JSON.</pre>
+<h2>Series list</h2>
+<p>Shows the series (columns) defined in the selected query.</p>
+<pre>  Columns:
+    @      Metric marker. Displayed only for virtual series (expr_type
+           non-empty): @ for a regular metric, ❄ for a frozen metric.
+    Serie  Column or metric name.
+    Axe    Axis: X for the X axis, Yl or Yr for left/right Y axis.
+           Yl/Yr is shown only for series that have G (Graph) active.
+    G      ✓ if the series is plotted in the graph view.
+    T      ✓ if the series appears in the table view.
+    A      ✓ if the series is active in the area view.
+    Coeff  Scale coefficient applied to the series.</pre>
+<pre>  Only series with at least one active flag (G, T or A) are shown,
+  plus all metric series regardless of flags.</pre>
+<pre>  Click the &quot;Serie ▲&quot; header to sort series ascending or descending.
+  The X row is always kept first.</pre>
+<pre>  Double-clicking a metric series (@ or ❄ marker) opens the Combo Editor
+  for that metric directly, without having to open the query in a Graph
+  window. Pressing Enter on a focused metric row has the same effect.</pre>
+<h2>JSON viewer</h2>
+<pre>  Shows the raw JSON of the selected query. Read-only; use Open to
+  edit the query through the Graph window.
+  Ctrl + mouse wheel to zoom the text.</pre>
+<h2>MAIN-WINDOW SELECTION (PERSONAL)</h2>
+<p>The O/W marker is a shared access permission, not a Main-tree checkbox. Use right-click &gt; Hide/Show in Main, or Space, to control whether your Query appears in the main window. Your preference is stored under hidden_queries in your own params.json. It does not change visibility for other users.</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

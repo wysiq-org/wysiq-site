@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PALETTE SCÉNARIO — Courbes cibles manuelles — WysiQ</title>
+<meta name="description" content="PALETTE SCÉNARIO — Courbes cibles manuelles">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/scenario_palette.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/scenario_palette.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/scenario_palette.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/scenario_palette.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/scenario_palette.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/scenario_palette.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="PALETTE SCÉNARIO — Courbes cibles manuelles — WysiQ"><meta property="og:description" content="PALETTE SCÉNARIO — Courbes cibles manuelles"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/scenario_palette.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PALETTE SCÉNARIO — Courbes cibles manuelles — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/scenario_palette.html"}</script>
+</head>
+<body data-page="manual:scenario_palette">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/scenario_palette.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/scenario_palette.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/scenario_palette.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/scenario_palette.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/scenario_palette.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Analyse et simulation</p><p class="product">Aide intégrée de WysiQ</p><h1>PALETTE SCÉNARIO — Courbes cibles manuelles</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>Contrôles du haut</h2>
+<ul class="defs"><li><strong>Nom du scénario</strong> : nom du scénario actif.</li><li><strong>New/Rename/Duplicate/Delete</strong> : gestion des scénarios.</li><li><strong>Style</strong> : choix de la couleur et de la taille du scénario. La taille grossit le trait ET les points de contrôle. Quand une vraie série est créée ensuite, elle peut hériter du style du scénario, mais la série reste modifiable dans la palette Series.</li><li><strong>Import</strong> : ouvre le catalogue de scénarios.</li><li><strong>JSON</strong> : édition/copie/import/export du JSON du scénario.</li><li><strong>Save</strong> : sauvegarde les scénarios dans la Query.</li><li><strong>Vars</strong> : ouvre la fenêtre Variables de la query active — poussez les refs à l&#x27;extrême pendant que DRAW/MOVE reste actif ; laissez le picker ouvert (Stay open) pour comparer l&#x27;hypothèse sur tout le graphe.</li></ul>
+<h2>Liste des scénarios et SUM</h2>
+<p>La liste sélectionne le scénario actif. Seul le scénario actif reçoit les éditions DRAW/MOVE. SUM affiche le total vivant des Y du scénario interpolé sur les X du graphique courant. Le total applique le même Unit factor que les SUM de la palette Table. Si les X du graphique ne sont pas disponibles, WysiQ utilise en secours la somme des points de contrôle.</p>
+<h2>Sample from et Select points</h2>
+<p>Sample from choisit une série tracée, de base ou virtuelle, utilisée par Select points et par SNAP_TO_TREND. Select points échantillonne la série de référence et remplace les points du scénario par ces points échantillonnés. C&#x27;est pratique pour partir d&#x27;une série réelle, puis modifier manuellement l&#x27;hypothèse. Changer de Curve après un Select points est normal : les mêmes points échantillonnés peuvent être interprétés en STEP, BEZIER, LEGENDRE, etc.</p>
+<h2>Toggles</h2>
+<ul class="defs"><li><strong>DISPLAY</strong> : affiche/masque les overlays de scénarios.</li><li><strong>DRAW</strong> : ajoute/édite des points par dessin sur le graphique.</li><li><strong>MOVE</strong> : déplace les points existants du scénario.</li><li><strong>Snap X</strong> : cale les positions X des points sur le X du graphique le plus proche. Y reste la valeur cliquée/glissée.</li><li><strong>Monotone</strong> : force les points/la courbe à rester globalement croissants ou décroissants, pour limiter les oscillations non voulues.</li></ul>
+<h2>Types de Curve et paramètre</h2>
+<p>Le slider change de nom selon la Curve sélectionnée. Pour la plupart des courbes c&#x27;est un paramètre continu (0..1) ; pour LEGENDRE c&#x27;est Degree (1..12).</p>
+<p>LINEAR — paramètre : Smoothing Interpolation linéaire entre les points de contrôle. Smoothing &gt; 0 applique un lissage mobile sur la courbe calculée. Utile pour les cibles simples et les esquisses rapides.</p>
+<p>BEZIER — paramètre : Tension Spline lisse passant par tous les points de contrôle. Tension 0 donne un rendu presque linéaire entre les points ; Tension 1 donne une courbe plus ronde. La courbe passe toujours par les points. Utile pour les cibles continues naturelles.</p>
+<h2>STEP — paramètre désactivé</h2>
+<p>Interpolation en paliers. La valeur reste constante jusqu&#x27;au point suivant. Utile pour seuils, capacités, tarifs, dates réglementaires ou changements on/off. Le slider est désactivé car STEP n&#x27;a pas de paramètre continu.</p>
+<p>EASE_INOUT — paramètre : Tension Départ et arrivée adoucis entre les points, avec une vitesse réduite près des bornes du segment. Utile pour des transitions progressives, ramp-up/ramp-down et cibles sans rupture brutale.</p>
+<p>SCURVE — paramètre : Steepness Transition logistique en S entre les points. Steepness faible se rapproche du linéaire ; Steepness fort concentre le changement au milieu du segment. Utile pour les scénarios d&#x27;adoption/diffusion.</p>
+<p>EXPONENTIAL — paramètre : Exponent Transition de forme exponentielle entre les points. Exponent faible est proche du linéaire ; Exponent fort produit une accélération ou décélération plus marquée en fin de segment. Utile pour les hypothèses de croissance ou de décroissance.</p>
+<p>SNAP_TO_TREND — paramètre : Trend Commence en suivant la pente locale de la série Sample from près du premier point de contrôle, puis rejoint progressivement le scénario dessiné. Trend 0 donne peu d&#x27;influence à la tendance réelle ; Trend 1 conserve cette influence plus longtemps. Nécessite une série Sample from.</p>
+<p>LEGENDRE — paramètre : Degree Ajuste un modèle polynomial de Legendre par moindres carrés sur les points de contrôle, sur la plage X du premier au dernier point. Degree (1..12) fixe l&#x27;ordre du polynôme : valeurs basses = tendance lisse globale, valeurs hautes = plus de détail mais risque d&#x27;oscillations si peu de points. Hors de la plage X des points de contrôle : NaN (pas d&#x27;extrapolation). Utile pour des courbes d&#x27;hypothèse polynomiales lisses avec peu de poignées.</p>
+<h2>Conseils</h2>
+<p>Utiliser Select points pour partir du réel, puis DRAW/MOVE pour construire l&#x27;hypothèse cible. Utiliser BEZIER ou EASE_INOUT pour les cibles continues visuelles. Utiliser LEGENDRE pour des tendances polynomiales lisses avec peu de points. Utiliser STEP pour les seuils administratifs ou de capacité. Utiliser SCURVE pour les scénarios d&#x27;adoption. Utiliser EXPONENTIAL pour les scénarios d&#x27;accélération/décroissance. Utiliser SNAP_TO_TREND quand le scénario doit démarrer de façon cohérente avec la tendance réelle actuelle.</p>
+<h2>Performance DRAW/MOVE</h2>
+<p>Pendant le dessin et le déplacement, WysiQ reste sur le chemin rapide overlay/blit : le graphique complet n&#x27;est pas recalculé à chaque mouvement de souris. Le plot complet est conservé pour les scénarios déjà convertis en vraie série, car il faut alors resynchroniser la table de travail.</p>
+<p>Select points ouvre la sélection des points de contrôle de la courbe, sans rapport avec les feeds IA. Evenly spaced propose environ 1 % des points valides, avec un minimum de 100 (si disponibles) et un maximum proposé de 10 000, modifiable. Les points sont répartis sur toute la série, y compris ses extrémités. First / Last sélectionnent les premiers / derniers points valides, Every un point sur N, All valid points tous les points valides. Limit selected points est facultatif et ne concerne que First / Last / Every. Le nombre de points de contrôle est distinct du nombre de positions X de sortie du graphique (output X) : la courbe est évaluée sur ces positions, sans limiter la série produite au nombre de points de contrôle. Certaines valeurs hors du domaine peuvent être absentes. Compute scenario recalcule la courbe à partir des points actuels avec le mode d’attente choisi dans Output. → AI reste réservé aux feeds IA.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

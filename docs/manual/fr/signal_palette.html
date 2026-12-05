@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PALETTE SIGNAL — Dynamique / rugosité du signal — WysiQ</title>
+<meta name="description" content="PALETTE SIGNAL — Dynamique / rugosité du signal">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/signal_palette.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/signal_palette.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/signal_palette.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/signal_palette.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/signal_palette.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/signal_palette.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="PALETTE SIGNAL — Dynamique / rugosité du signal — WysiQ"><meta property="og:description" content="PALETTE SIGNAL — Dynamique / rugosité du signal"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/signal_palette.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PALETTE SIGNAL — Dynamique / rugosité du signal — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/signal_palette.html"}</script>
+</head>
+<body data-page="manual:signal_palette">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/signal_palette.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/signal_palette.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/signal_palette.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/signal_palette.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/signal_palette.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Analyse et simulation</p><p class="product">Aide intégrée de WysiQ</p><h1>PALETTE SIGNAL — Dynamique / rugosité du signal</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>Rôle</h2>
+<p>La palette Signal mesure les mouvements internes d&#x27;une série sur une plage X. Elle complète Area/Stats quand le graphe montre une courbe plus hachée, plus oscillante ou plus pilotée, alors que AVG, SUM, DELTA ou RANGE restent proches.</p>
+<p>Exemple WysiQ : comparer la variabilité de la production nucléaire pendant les périodes avec solaire et sans solaire.</p>
+<h2>Séries analysées</h2>
+<p>La palette utilise les séries cochées en A : séries de table, Metric / séries virtuelles, et séries A même quand elles sont aussi tracées en G.</p>
+<h2>Sélection X</h2>
+<ul class="defs"><li><strong>Use Area ON</strong> : si un rectangle Area valide existe, Xmin/Xmax viennent du rectangle. S&#x27;il n&#x27;y a pas de rectangle valide, Signal affiche les bornes X visibles complètes et analyse tous les points.</li><li><strong>Use Area OFF</strong> : mode manuel. Xmin/Xmax sont éditables et servent de plage de filtre. Les dates affichées dans Xmin/Xmax suivent Params &gt; Core &gt; &quot;Date format (tables)&quot;. X peut être le temps, une série brute, une Metric ou une série calculée.</li></ul>
+<h2>Colonnes affichées</h2>
+<p>Settings &gt; Signal contient le catalogue des métriques (28 métriques au total). Cliquez une ligne pour afficher/masquer la colonne. Cliquez l&#x27;entête Signal pour basculer all on / all off. Le bouton Signals... de la palette Signal ouvre directement cet onglet.</p>
+<h2>Post-it / copie</h2>
+<p>Post-it crée une copie jaune figée de la table Signal. Hide/Show masque ou réaffiche les post-it Signal. CTRL+C copie les lignes sélectionnées avec l&#x27;entête des colonnes.</p>
+<h2>Formules principales</h2>
+<ul class="defs"><li><strong>Points valides</strong> : y0, y1, ..., yn</li><li><strong>Différences</strong> : dy[i] = y[i+1] - y[i]</li></ul>
+<h2>nb            = nombre de points valides</h2>
+<pre>trans         = nombre de transitions = len(dy)
+TVAR          = Σ |dy[i]|
+TVAR2         = Σ dy[i]^2
+NTVAR         = TVAR / trans
+NTVAR2        = TVAR2 / trans
+SIGN_CHG      = count(sign(dy[i]) != sign(dy[i-1])) après filtrage eps
+PEAKS         = passages pente positive → pente négative (maxima locaux)
+VALLEYS       = passages pente négative → pente positive (minima locaux)
+ZERO_X        = passages de y autour de zéro
+ABS_SLOPE_AVG = mean(|dy/dx|)
+ABS_SLOPE_MAX = max(|dy/dx|)</pre>
+<h2>Métriques avancées</h2>
+<pre>AUTOCORR_LAG1
+  corr(y[:-1], y[1:])
+  Mesure l&#x27;inertie : proche de +1 = signal très persistant, proche de 0 = bruit blanc.</pre>
+<pre>HF_ENERGY
+  smooth = moving_average(y, fenêtre)   [fenêtre configurable dans Params &gt; Signal]
+  HF_ENERGY = Σ (y - smooth)^2
+  Mesure l&#x27;énergie haute fréquence : bruit, oscillations rapides ou pilotage court terme.</pre>
+<pre>SMOOTHNESS
+  1 / (1 + NTVAR)
+  Score inverse de rugosité dans [0, 1]. Plus élevé = signal plus lisse.</pre>
+<pre>OSC_PERIOD
+  Moyenne des distances X entre pics consécutifs ou entre vallées consécutives.
+  Période complète en unités X ; nan sans deux extrema de même type.</pre>
+<p>Nouvelles métriques : DIRECTIONALITY = ΔT/TVAR (−1 à +1, indéfini si TVAR=0) TREND_SLOPE = pente signée de régression linéaire par unité X TREND_R2 = R² de cette régression (indéfini pour Y constant) CAGR = 100 × ((Last/First)^(1/durée en années) − 1), uniquement pour X date et extrémités positives MAX_DRAWDOWN = minimum de Y − maximum courant (signé, ≤0) MAX_RUNUP = maximum de Y − minimum courant (≥0). X date en jours, X numérique en unités natives. Les points finis sont triés chronologiquement, sans modifier la série source. Les égalités de X conservent leur ordre d&#x27;entrée. OSC_PERIOD mesure désormais un cycle complet, pic à pic ou vallée à vallée, et non une demi-période.</p>
+<h2>Métriques FFT — scalaires spectraux</h2>
+<p>WysiQ calcule 4 scalaires à partir de la Transformée de Fourier Rapide (FFT).</p>
+<p>La FFT décompose un signal en somme de sinusoïdes et produit un spectre complet (graphique fréquence → amplitude). Afficher ce spectre brut nécessite une formation en traitement du signal. WysiQ extrait à la place les 4 valeurs les plus utiles.</p>
+<p>La série est d&#x27;abord rééchantillonnée sur une grille X uniforme (interpolation linéaire) pour que les métriques fonctionnent même quand le pas X est irrégulier (trous, dates manquantes). Nécessite au moins 8 points valides ; retourne nan sinon.</p>
+<pre>FFT_FREQ1
+  argmax(|rfft(y)|, hors DC) * fs / n
+  Fréquence dominante : bin de plus forte énergie spectrale, composante DC exclue.
+  Unité : cycles par unité X.
+  Exemple : 0.1 -&gt; 1 cycle toutes les 10 unités X.</pre>
+<pre>FFT_PERIOD1
+  1 / FFT_FREQ1
+  Période dominante dans la même unité que X.
+  Exemple : 365.0 (X en jours) -&gt; cycle annuel détecté.
+  À comparer avec OSC_PERIOD pour validation croisée.</pre>
+<pre>FFT_POWER_HF
+  Σ|FFT[f &gt; fréquence médiane]|² / Σ|FFT[f &gt; 0]|²
+  Part de l&#x27;énergie spectrale portée par les hautes fréquences. Plage [0, 1].
+  -&gt; 1 : signal dominé par le bruit ou les oscillations rapides.
+  -&gt; 0 : signal dominé par les tendances lentes ou les cycles longs.</pre>
+<pre>FFT_POWER_LF
+  1 - FFT_POWER_HF
+  Part de l&#x27;énergie spectrale basse fréquence. Plage [0, 1].
+  FFT_POWER_HF + FFT_POWER_LF = 1 toujours.
+  -&gt; 1 : tendance lente ou cycle long dominant confirmé.</pre>
+<h2>Pseudo-code</h2>
+<h2>```python</h2>
+<p>x = np.asarray(x, dtype=float) y = np.asarray(y, dtype=float) mask = np.isfinite(x) &amp; np.isfinite(y) x, y = x[mask], y[mask]</p>
+<h2># filtre X facultatif</h2>
+<p>mask = (x &gt;= min(X0, X1)) &amp; (x &lt;= max(X0, X1)) x, y = x[mask], y[mask]</p>
+<h2>dy = np.diff(y)</h2>
+<pre>TVAR          = np.nansum(np.abs(dy))
+TVAR2         = np.nansum(dy ** 2)
+NTVAR         = TVAR / len(dy)
+NTVAR2        = TVAR2 / len(dy)
+SPIKE_RATIO   = NTVAR2 / NTVAR**2     # sans unités, &gt;= 1 ; 1=mouvements uniformes, &gt;&gt;1=spikes dominants
+RAMP_CONC     = sqrt(TVAR2) / TVAR    # [0-1] ; haut = mouvement concentré en peu d&#x27;événements
+AUTOCORR_LAG1 = np.corrcoef(y[:-1], y[1:])[0, 1]
+smooth        = moving_average(y, window=7)
+HF_ENERGY     = np.nansum((y - smooth) ** 2)
+SMOOTHNESS    = 1 / (1 + NTVAR)
+OSC_PERIOD    = mean(diff(x_peaks) and diff(x_valleys))</pre>
+<h2># Scalaires FFT (n &gt;= 8 requis)</h2>
+<pre>n             = len(y)
+fs            = (n - 1) / (x[-1] - x[0])        # échantillons par unité X
+x_u           = np.linspace(x[0], x[-1], n)
+y_u           = np.interp(x_u, x, y)             # rééchantillonnage uniforme
+spectrum      = np.fft.rfft(y_u)
+freqs         = np.fft.rfftfreq(n, d=1.0/fs)
+power         = np.abs(spectrum) ** 2
+idx           = np.argmax(power[1:]) + 1          # ignorer la composante DC
+FFT_FREQ1     = freqs[idx]
+FFT_PERIOD1   = 1.0 / FFT_FREQ1
+mid           = max(1, len(freqs) // 2)
+FFT_POWER_HF  = np.sum(power[mid:]) / np.sum(power[1:])
+FFT_POWER_LF  = 1.0 - FFT_POWER_HF
+```</pre>
+<h2>Indicateurs de concentration du mouvement</h2>
+<pre>SPIKE_RATIO = NTVAR2 / NTVAR²  (sans unités, toujours ≥ 1)
+  = 1   : tous les mouvements sont de taille comparable — signal uniforme ou bruit blanc.
+  &gt; 1   : les grands mouvements dominent — plus la valeur est haute, plus les spikes ou rampes
+           sont rares mais intenses.
+  Comparable entre séries de toute échelle (MW, °C, €…).</pre>
+<pre>RAMP_CONC = sqrt(TVAR2) / TVAR  (adimensionnel, borné dans (0, 1])
+  → 1/sqrt(n) : mouvements tous égaux — mouvement totalement diffus.
+  → 1         : un seul mouvement concentre toute l&#x27;énergie.
+  Mesure la concentration géométrique du mouvement — complémentaire de SPIKE_RATIO.</pre>
+<p>Seuls les signaux convertibles apparaissent dans le menu. Les métriques purement scalaires (ex. fréquence dominante FFT, entropie globale) en sont volontairement exclues : elles ne peuvent pas devenir une courbe pertinente.</p>
+<pre>Conversions disponibles (libellés d&#x27;interface en anglais) :
+  Rolling mean         moyenne glissante centrée sur la fenêtre.
+  Local variance       variance glissante centrée.
+  Local energy         somme glissante des résidus au carré après lissage court.
+  Derivative           dy/dx (np.gradient) ; aucune fenêtre requise.
+  Acceleration         dérivée seconde d²y/dx².
+  Rolling correlation  corrélation glissante centrée entre deux séries.
+  Local fractality     longueur du chemin / span (rugosité) sur la fenêtre.</pre>
+<p>Série ciblée : celle sous la cellule cliquée — en vue normale l&#x27;en-tête de colonne cliqué, en vue transposée la ligne. Une conversion par clic droit ; répétez pour d&#x27;autres signaux/séries. Rolling correlation ouvre un sous-menu pour choisir la seconde série.</p>
+<p>Fenêtre : reprise du champ HF window — aucun paramètre supplémentaire à saisir. Les sorties glissantes portent la fenêtre dans leur nom, ex. « Consommation · rolling mean (w=7) ».</p>
+<p>La série produite est une série de session : alignée sur le vecteur source complet et NON sauvegardée dans la query (même comportement que PCA → Series). Relancez la conversion après avoir changé le filtre X. Les séries produites sont nommées comme les séries PCA, ex. Nucleaire_rolling_mean_w7.</p>
+<p>Nommage : la création via un signal de la colonne S inclut son code : Source_SIGNAL_transformation_wN (ex. AUT_CAGR_rolling_growth_w7). La conversion directe sans signal armé conserve Source_transformation_wN. Les 28 indicateurs sont cochés dans les paramètres usine ; les préférences utilisateur existantes sont conservées.</p>
+<h2>Paramètres Signal</h2>
+<ul><li>Fenêtre moyenne mobile HF : utilisée par HF_ENERGY. Calcul : y - MA(y,w), puis somme des carrés des résidus. Valeur par défaut : 7. Valeurs impaires recommandées.</li><li>eps : seuil local pour ignorer les micro-variations dans SIGN_CHG, PEAKS et VALLEYS.</li><li>Utiliser rectangle X : limite l&#x27;analyse à la zone X du rectangle Area ; sans zone valide, tout X est analysé.</li></ul>
+<h2>Barre d’outils et création de courbes</h2>
+<p>ReCalc : recalcule les métriques scalaires. Transpose : inverse lignes et colonnes. Signals... : ouvre Settings &gt; Signal (28 métriques et fenêtre HF). Export stats : exporte les résultats scalaires visibles. Post-it : fige un instantané. → AI (si disponible) : prépare les résultats pour l’IA, ne crée pas de courbes. ? ouvre l’aide.</p>
+<p>Create Series : en vue normale, cliquer sur un point S pour armer sa transformation par défaut (◉) ; clic droit pour les alternatives. Cliquer sur les en-têtes des séries sources pour les cocher/décocher (✓), puis sur Create Series pour générer les courbes. Clear efface la sélection sans supprimer les courbes. La ligne d’état indique la transformation, le nombre sélectionné et le résultat ; aucune boîte de sélection des sources ni de résultat. Pour Rolling correlation choisir une autre série dans le combo intégré. Les courbes utilisent le vecteur source complet et apparaissent dans Series avec ∿ et G/T/A activés. Elles restent temporaires, non sauvegardées dans query.json. Clic droit sur une cellule pour une conversion directe.</p>
+<h2>Transformations supplémentaires</h2>
+<ul class="defs"><li><strong>Rolling slope</strong> : pente locale de régression.</li><li><strong>Rolling growth</strong> : variation relative en %, non annualisée.</li><li><strong>Drawdown</strong> : écart signé sous le maximum courant.</li><li><strong>Run-up</strong> : écart au-dessus du minimum courant.</li></ul>
+<p>Signal → Series : Rolling slope (régression glissante), Rolling growth (variation relative en %, non annualisée), Drawdown (écart au sommet courant), Run-up (écart au creux courant). Les fenêtres glissantes sont centrées, tronquées aux bords ; les valeurs absentes restent absentes dans les nouvelles courbes. Drawdown et Run-up sont en unités Y, pas en %. Les signaux centrés utilisent des observations futures : ne pas les interpréter comme des alertes causales en temps réel.</p>
+<p>Export stats exporte le tableau statistique affiché (toutes les lignes et colonnes actives, précision affichée) en CSV ou XLSX. En XLSX, les valeurs sont de vrais nombres (utilisables dans les formules) avec la précision affichée ; noms, dates et textes WHERE restent du texte. L’export des données brutes reste distinct.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

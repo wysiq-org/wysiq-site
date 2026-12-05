@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palette Table — Aide — WysiQ</title>
+<meta name="description" content="Palette Table — Aide">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/table_palette.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/table_palette.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/table_palette.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/table_palette.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/table_palette.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/table_palette.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="Palette Table — Aide — WysiQ"><meta property="og:description" content="Palette Table — Aide"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/table_palette.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Palette Table — Aide — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/table_palette.html"}</script>
+</head>
+<body data-page="manual:table_palette">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/table_palette.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/table_palette.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/table_palette.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/table_palette.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/table_palette.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Tables et fichiers</p><p class="product">Aide intégrée de WysiQ</p><h1>Palette Table — Aide</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre>La palette Table affiche vos données sous forme tabulaire avec des
+  agrégats
+par série (Somme, Moy, Min, Max, Delta) et un tableau de détail
+  défilant.</pre>
+<ol><li>Barre d&#x27;outils</li></ol>
+<ul><li>rows / total Nombre de lignes affichées dans le tableau de détail. Modifier et appuyer sur Entrée pour appliquer. Le total (après filtres WHERE) s&#x27;affiche à droite du &quot;/&quot;.</li></ul>
+<ul><li>Dec Nombre de décimales affichées dans les cellules du tableau de détail. Appuyer sur Entrée ou quitter le champ pour rafraîchir.</li></ul>
+<ul><li>UF  (Facteur Unité) Multiplie toutes les valeurs avant affichage. Utile pour les conversions d&#x27;unité (ex. 0,001 pour passer de Wh à kWh).</li></ul>
+<ul><li>Adj  (Appliquer UF sur les agrégats) Si coché, le facteur UF est aussi appliqué aux agrégats (Somme/Moy/Min/Max/Delta de la zone du haut).</li></ul>
+<ul><li>Sort Ouvre le popup de tri : choisir une ou plusieurs colonnes, ordre croissant ou décroissant.</li></ul>
+<ul><li>SQL Prévisualiser la requête SQL utilisée pour construire le tableau.</li></ul>
+<ul><li>Save Exporter le tableau dans un fichier (CSV, Excel…).</li></ul>
+<ul><li>WHERE  (toggle GLOBAL WHERE) Active/désactive le filtre de lignes combinant toutes les conditions WHERE par série (voir section 3).</li></ul>
+<ul><li>Row#  (toggle) Affiche ou masque une colonne de numéro de ligne dans le tableau de détail.</li></ul>
+<ul><li>PLOT Re-tracer le graphe depuis les données du tableau. Équivalent au bouton PLOT de la palette Séries.</li></ul>
+<ul><li>?   (cette aide) Ouvre cette fenêtre d&#x27;aide.</li></ul>
+<ol><li>Zone d&#x27;agrégats (haut)</li></ol>
+<p>Une ligne par série visible affichant les agrégats calculés sur les données visibles (en respectant le zoom et les filtres WHERE).</p>
+<p>Colonnes : Nom de la série | Somme | Moy | Min | Max | Δ (Delta = Max−Min)</p>
+<ul class="defs"><li><strong>First</strong> : première valeur valide dans l’ordre croissant de X.</li><li><strong>Last</strong> : dernière valeur valide dans l’ordre croissant de X.</li><li><strong>ΔT</strong> : évolution signée, Last − First.</li><li><strong>ΔT %</strong> : évolution relative, 100 × ΔT / |First| (indéfinie si First = 0).</li></ul>
+<ul><li>Cliquer sur un nom de série pour ouvrir l&#x27;éditeur de filtre WHERE de cette série.</li><li>Cliquer sur un en-tête de colonne pour trier selon cette colonne (n&#x27;importe où dans la case d&#x27;en-tête, pas seulement sur le titre ; glisser un séparateur redimensionne).</li><li>Le toggle WHERE active/désactive le filtre de ligne par série.</li></ul>
+<ol><li>Toggle GLOBAL WHERE</li></ol>
+<pre>Quand activé, toutes les conditions WHERE par série actives sont
+  combinées
+(ET) et appliquées comme filtre de lignes sur le tableau de détail. Les
+  lignes
+ne correspondant à aucune condition de série sont masquées.</pre>
+<ol><li>Tableau de détail (bas)</li></ol>
+<p>Le Treeview défilant affiche les lignes de données brutes.</p>
+<ul><li>Cliquer sur un en-tête de colonne pour trier en ordre croissant ; recliquer pour l&#x27;ordre décroissant.</li><li>Faire glisser les séparateurs de colonnes pour les redimensionner.</li><li>Ctrl+C  copie les lignes sélectionnées dans le presse-papier (séparées par des tabulations).</li><li>Molette pour défilement vertical ; Maj+molette pour défilement horizontal.</li></ul>
+<ol><li>Éditeur de filtre WHERE (popup)</li></ol>
+<p>Cliquer sur un nom de série dans la zone du haut pour ouvrir l&#x27;éditeur WHERE de cette colonne.</p>
+<ul><li>Opérateur : =  !=  &lt;  &lt;=  &gt;  &gt;=  ~ (contient)  ^ (commence par)  $ (finit par)</li><li>Valeur : seuil ou motif à comparer.</li><li>Le filtre s&#x27;applique aux valeurs brutes de la colonne, avant facteur d&#x27;unité.</li><li>Plusieurs filtres (un par série) sont combinés par ET lorsque GLOBAL WHERE est activé.</li></ul>
+<pre>Note métriques :
+• Une métrique (série calculée) est traitée comme une série normale ici :
+  son filtre WHERE global se règle dans cette palette Table.
+• Les WHERE du Metric Editor s&#x27;appliquent aux séries qui composent la métrique
+  et à sa portée sur l&#x27;axe X.</pre>
+<h2>Conseils</h2>
+<ul><li>Garder Dec=0 pour les données entières, augmenter pour la précision float.</li><li>Utiliser UF=0,001 pour afficher des kWh quand les données sont en Wh.</li><li>Sort + Save permettent d&#x27;exporter rapidement un sous-ensemble trié.</li></ul>
+<p>MODE ALERTES ⚠•</p>
+<p>Quand le bouton d&#x27;alerte de la palette Séries est sur ⚠•, la Table ne garde que les instants d&#x27;alerte : les lignes où une série de la même table est en alerte (toutes les colonnes de cette table restent, y compris les séries sans alerte). Les statistiques d&#x27;en-tête (nb, sum, avg, min, max, Δ) et l&#x27;Export portent sur ces lignes. Repasser en △ ou ⚠ restaure toutes les lignes.</p>
+<pre>Filtrage des valeurs absentes
+  Entrez NaN comme valeur du WHERE et choisissez = pour les valeurs manquantes
+  (NaN, NULL ou NaT), ou != pour les valeurs presentes, y compris zero.
+  Une valeur NaN n&#x27;est pas egale a 0. Les lignes physiques absentes ne sont pas
+  inventees : seul un enregistrement existant peut etre filtre.
+  La traduction SQL DuckDB reconnait NULL et les NaN des colonnes numeriques.</pre>
+<p>Évolution temporelle — First et Last : premières et dernières valeurs valides dans l&#x27;ordre croissant de X, après filtrage. ΔT = Last − First (signé) ; ΔT % = 100 × ΔT / |First|, indéfini si First = 0. Le Δ existant reste Max − Min. Les données manquantes ne sont pas remplacées par zéro. Deux observations sont nécessaires pour une évolution ; le tri de la liste n&#x27;affecte pas les calculs.</p>
+<p>Export stats exporte le tableau statistique affiché (toutes les lignes et colonnes actives, précision affichée) en CSV ou XLSX. En XLSX, les valeurs sont de vrais nombres (utilisables dans les formules) avec la précision affichée ; noms, dates et textes WHERE restent du texte. L’export des données brutes reste distinct.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

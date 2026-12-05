@@ -1,0 +1,88 @@
+Check file window
+
+This window prepares a file before import into WysiQ.
+
+Top area
+--------
+- File path shown at top — the source file being prepared.
+- Separator: choose the CSV reading separator (Auto, ; , Tab, Pipe).
+- Auto is selected when WysiQ detected a likely separator.
+- First N: limit the number of rows read from the file.
+- Mask: apply a previously saved column/type configuration.
+- Reload: re-read the file with current separator and First N settings.
+
+Raw preview
+-----------
+Shows up to First N rows from the raw file as read from disk.
+Top / Prev / Next / Bottom navigate the raw preview only.
+These buttons do not affect trims or cleaning parameters.
+
+Cleaning parameters
+-------------------
+- Top: rows removed from the top of the raw file.
+- Bottom: rows removed from the bottom.
+- Left: columns removed from the left.
+- Right: columns removed from the right.
+- Header: row index (within the trimmed area) used as the column header row.
+- Shrink: optional row reduction applied at export (Every N or Auto target).
+- Transpose: swap rows and columns. Click again to revert.
+- Apply: rebuild the cleaned preview with current settings.
+
+Cleaned preview
+---------------
+Shows the result after trimming, header detection, column selection,
+type conversion, and optional transpose.
+
+Column names (bottom grid)
+--------------------------
+Lists all columns found after cleaning. Four columns:
+
+  #         Column position (original order).
+  Sel       Check/uncheck to include or exclude the column from export.
+            Click the Sel header to select all / deselect all.
+  Name      Click the cell to rename the column.
+            Renamed columns are used in the cleaned CSV, JSON file,
+            file export, and copy-to-table.
+  Type      Per-column type applied at load. Click the cell to choose:
+              Auto              — WysiQ detects the best type.
+              Text              — keep as string.
+              Integer (nullable)— convert to nullable integer.
+              Decimal           — convert to float.
+              Time HH:MM → h    — parse HH:MM strings to decimal hours
+                                  (e.g. "10:30" → 10.5). Blank/NaN
+                                  cells become NaN.
+              Date/time         — parse to datetime.
+            The Type choice is applied in the cleaned preview, file
+            export, copy-to-table, and saved in masks.
+  Inferred  Read-only. Shows the type WysiQ would auto-detect for this
+            column based on a sample of up to 200 values. Useful to
+            decide whether to keep Auto or force a specific type.
+  Empty/NaN Per-column policy for blank or NaN values after type
+            conversion. Click the cell to choose:
+              (keep)    — leave NaN/blank as-is (default).
+              "" empty  — replace NaN with an empty string.
+              NaN       — force float NaN.
+              0         — replace NaN with integer 0.
+              0.0       — replace NaN with float 0.0.
+
+Bottom buttons
+--------------
+Save mask   Save the current column names, types, and empty policies
+            as a reusable mask for this file.
+>> File     Export the cleaned table to a file (CSV or XLSX).
+            The Parquet option is not available from Check file
+            (no pyarrow required).
+>> Table    Copy the cleaned table directly into the WysiQ workspace
+            as a DuckDB table. The shrink is applied before the copy.
+            The source file is recorded in the Import files list.
+Cancel      Close without saving.
+
+SELECT / REMOVE SOURCE ROWS
+
+In Raw preview, select one or more rows (Ctrl/Shift) and right-click → Delete selected row(s). Removed rows remain marked in the raw source view but disappear from Cleaned preview and export, including rows selected on other preview pages. Right-click any marked row (displayed as "row x" in Raw preview) and choose Restore selected row(s) to include it again immediately. You can restore one or several excluded rows, even after loading a saved mask, without affecting the other excluded rows. Delete also works from the keyboard; Ctrl+Z (Cmd+Z on macOS) undoes the last deletion. After restoring, click Save mask again to persist the revised exclusion list. The source file is never modified. Save mask saves the original 1-based row numbers under "excluded_rows"; applying the same mask repeats the removals on files with the same structure.
+
+Excel import: XLS (97-2003) and XLSX; XLS export is not provided.
+
+Import formats: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT and Parquet. The initial WysiQ explorer filter shows all supported formats. For ODT and DOCX, select a table like a sheet; only tables are imported, not the entire document. Nested tables and merged Word cells are rejected. Macros are never executed.
+
+Parquet files: column names come from the file schema. Header is disabled unless the table is transposed. The first row remains an observation; use Top to intentionally remove rows. Review and resave old masks that used first-observation values as column names.

@@ -1,0 +1,91 @@
+METRIC SCOPE — Help
+===================
+
+Metric Scope defines the filters and restrictions applied when computing a
+metric. The parameters are independent and cumulative.
+
+
+☑ Where Series  (scope bar in the Metric Editor)
+------------------------------------------------
+When checked (ON by default), WHERE clauses defined on source series are
+propagated to the metric computation.
+
+Numeric example: if a source series is filtered with "<= 0" or "< -15000",
+the metric is computed only on the points kept by that filter. Excluded
+points become intentional NaN values.
+
+Uncheck to get raw values across all rows, ignoring component-level filters.
+
+A condition value is not limited to a number. It accepts a variable
+(&energie.seuil) or a series formula, the same bracket syntax as a composite
+variable. The left side remains the row's own series.
+
+  Consumption when Solar + Wind <= Consumption * 0.1:
+  on Consumption, operator >= and value ([Solar]+[Wind])/0.1
+
+  [Series] = a column of the same table. [Table.Series] = any table or year.
+  Operators: + - * / ** //    Functions: abs() min() max()
+
+While that component's Where popup is open, the editor Add combo inserts the
+chosen series into the value (in brackets, parenthesized when an operator
+precedes it) instead of adding it to the metric. Details are in the Metric
+help, section "Value = series expression".
+
+
+NaN Policy  (next to Where Series)
+----------------------------------
+This option defines how NaN values produced by filters are handled in combo
+calculations.
+
+  NaN+0=0
+    Flexible mode: NaN values are ignored when other values exist. Useful for
+    ordinary sums of partially empty series.
+
+  NaN+0=NaN
+    Strict mode: if a condition series filters out a point, the final result
+    stays absent. Useful for event searches with several conditions, for
+    example:
+      PROD-CONSO < -15000
+      AND Solar <= 0
+    A zero-coefficient series can then be used as a condition without creating
+    a false horizontal line at 0.
+
+
+Metric Scope on X  (bottom button in the Metric Editor)
+--------------------------------------------------------
+Standard WHERE popup (c1 / c2 / c3 operators) applied to the X axis.
+
+Examples:
+  c1 :  >=  2020-01-01
+  join: AND
+  c2 :  <=  2023-12-31
+  → Metric is computed only over the 2020–2023 range.
+
+  c1 :  >=  0
+  join: AND
+  c2 :  <=  120000
+  → Numeric restriction on X.
+
+📅 button on each value field: opens the date picker and inserts the ISO date
+YYYY-MM-DD. The filter is auto-enabled as soon as a value is typed.
+
+
+Metric Where  (bottom button in the Metric Editor)
+---------------------------------------------------
+Standard WHERE popup (c1 / c2 / c3 operators) applied to table rows when
+evaluating the metric.
+
+Used to restrict source data BEFORE aggregation, for example:
+  c1 :  <  -15000
+  → Compute the metric only on rows where the numeric value is below the
+    chosen threshold.
+
+This filter is distinct from the X filter: Metric Where acts on data columns,
+Metric Scope on X acts on the temporal or numeric axis.
+
+
+Combination
+-----------
+Where Series + NaN Policy + Metric Scope on X + Metric Where can all be
+active at the same time. The summary "Scope: X + S + M" indicates which
+filters are active (X = X axis, S = series where, M = metric where).

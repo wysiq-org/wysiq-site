@@ -1,0 +1,164 @@
+GLOBALI — Impostazioni WysiQ
+============================
+
+Sotto-schede: Core | Display | Output | Style | List values | Screens | Logs | Help
+
+Queste impostazioni valgono per l'intero workspace (params.json).
+Scr2 sposta solo la finestra grafico; palette e tabelle restano sul monitor principale.
+
+Chiudere con [X] — i valori vengono salvati automaticamente.
+
+
+CORE
+====
+
+Workspace
+---------
+  Directory radice (WysiQuery)
+    Cartella radice di tutti i dati WysiQ. Si chiama sempre WysiQ.
+
+    Browse…   Selezionare un workspace esistente.
+    New…      Creare una sottocartella WysiQ/ con struttura completa.
+
+    Nota arancione: workspace in una cartella sincronizzata (OneDrive,
+    Google Drive, Dropbox…) o sessione desktop remoto (VM cloud, Citrix):
+    vedere l'aiuto della finestra principale, sezione WYSIQ NEL CLOUD.
+
+    Cambio workspace: Switch Workspace senza trasferimento oppure Transfer /
+    Update Workspace con fusione. Nessun oggetto del workspace precedente
+    viene mantenuto in memoria. Le acquisizioni Live / WWW in corso vengono
+    prima arrestate (le righe acquisite sono conservate).
+
+Date e numeri
+-------------
+  Date format (Min Max)    Campi X Min / X Max in Series, Area, Signal e nelle
+                           finestre dove si inserisce un limite data.
+  Date format (cursor)     Tooltip del cursore sul grafico: data/ora mostrata
+                           con i valori delle serie.
+  Date format (X axis)     Etichette dell'asse X dei grafici. Le soglie di zoom
+                           data possono usare formati più fini secondo il range
+                           visibile.
+  Date format (tables)     Celle data nelle Table windows, Main window
+                           (LAST MODIFIED per tabelle/query caricate e non),
+                           Area, Signal, cataloghi e anteprime/export table.
+  Week 1st day             Lun=0 … Dom=6 (tick settimanali).
+  Decimals (default)       Decimali Table / Area per i numeri grandi.
+  Small number             Decimali per i valori inferiori a 1 (PCA, area, segnali, test). Diverso dal campo Dec.
+
+Table
+-----
+  Table display rows       Righe max in palette Table (numero o ALL).
+
+Lingua help
+-----------
+  Help language            EN / FR / DE / ES / IT.
+  Help text size           Dimensione testo (anche A− / A+).
+
+
+DISPLAY
+=======
+
+Plot defaults
+-------------
+  Graph type, Render, Line width, Marker size, Marker, Alpha — default nuovi grafici.
+  In polare, bar crea settori angolari pieni con raggio Y, senza conversione in percentuali.
+  Valori Render: line, point, both, fill, bar. "bar" traccia una barra per X da Y=0 al valore; Line width ne regola lo spessore. "fill" riempie da 0 fino a ogni
+  valore usando lo spessore e il colore della linea come contorno (il render
+  per singola serie può comunque sovrascriverlo nel popup di stile serie).
+
+Linked, transparent & large graphs
+---------------------------
+  Link delay (ms)  ritardo prima di propagare pan, zoom o rotazione polare ai
+                   grafici LINKED e per la ripetizione tenendo premuto
+                   « << X » / « X >> ». 0 = immediato; predefinito = 50 ms.
+  Hide when transparent  cosa nasconde un grafico quando il suo sfondo è
+                   trasparente (pulsante ▧ della finestra grafico): Grid
+                   (attivo per default), Legend (legenda, titolo, commento),
+                   Scale (valori degli assi, date, cornice / cerchio polare).
+                   Valori di default per tutti i grafici; ogni grafico può
+                   avere la propria impostazione (clic destro su ▧), salvata
+                   nella query. Le modifiche si applicano subito.
+  Keep on top      un grafico trasparente resta davanti ai grafici pieni, anche
+                   senza focus (attivo per default). Le tavolozze e le altre
+                   finestre restano davanti. Le sue zone trasparenti
+                   lasciano vedere e cliccare ciò che sta sotto.
+  Large graphs     Fast drawing (attivo per default): una nuvola di diverse
+                   migliaia di punti disegna solo i punti visibili nella
+                   vista, uno per cella dello schermo della dimensione del
+                   marcatore. Pan, zoom e ridimensionamento sono più veloci;
+                   l'immagine resta la stessa. Dati, cursore, Table, Area e
+                   statistiche usano sempre tutti i punti. Disattivare per
+                   disegnare ogni punto.
+
+Graph margins
+-------------
+  left / right / bottom / top — posizione assi matplotlib (0–1).
+
+Zoom date thresholds
+--------------------
+  Sei zone in base alla span visibile (giorni): threshold, Auto switch,
+  format, X ticks, X minor, else format.
+  Guida completa: pulsante ? sul pannello (topic params_zoom_display).
+
+
+SCREENS (Scr2)
+=============
+
+Sotto-scheda secondaria di Globals, dopo List values e prima di Help.
+Per gli screenshot usa PrtScr nel grafico; qui si configura solo il posizionamento delle finestre.
+
+Sposta solo la finestra grafico attiva su un secondo display (HDMI, Miracast, desktop esteso).
+Palette, tabelle, Parametri e altre finestre restano sul monitor principale.
+
+  Mode
+    auto     Primo monitor non primario rilevato da Windows.
+    monitor  Scegliere dalla lista (Refresh).
+    custom   Geometria WxH+X+Y (inserimento o pulsanti sotto).
+
+  Monitor → geom — copia dimensioni e posizione del monitor selezionato.
+  Graph → geom   — copia dimensioni e posizione del grafico attivo;
+                   non crea un'immagine. Disattivare "Maximise on target"
+                   per conservare le dimensioni esatte.
+
+  Maximise on target
+    Massimizza il grafico sul display di destinazione.
+
+  Refresh
+    Nuova scansione monitor. Windows: modalità Estendi (Win+P), non solo Duplica.
+
+  Test Scr2
+    Sposta il grafico attivo sulla destinazione configurata.
+
+Barra grafico: checkbox Scr2 = stesso comportamento.
+
+
+OUTPUT
+======
+
+Export graph — Width, Height, DPI, Text scale, sfondo trasparente.
+Snapshot — dimensioni cattura rapida.
+Overlay size — export overlay.
+PPT record — slide PowerPoint automatiche dopo SHOT.
+
+PrtScr — Scegliere l’applicazione per aprire le immagini PNG acquisite. Windows default mantiene l’associazione Windows esistente. L’elenco mostra le applicazioni registrate per i PNG; Refresh aggiorna e Browse… seleziona un .exe. L’associazione Windows e la cartella snapshots/ non cambiano. Il clic destro su PrtScr acquisisce ancora l’intero desktop.
+
+
+STYLE
+=====
+
+Color panel — griglia 4×8 campioni (clic, More…, Reset colors).
+Axes — font, grassetto/corsivo, colori X/Y, visibilità.
+Grid line colors — colori/spessore/opacità griglia X/Y major/minor.
+UI — sfondo, pulsanti, tema ttk, stile modern/classic.
+
+
+LIST VALUES
+===========
+
+Polar step menus (CSV)
+  Passi per popup polar X / X360 (token datetime: 1y, 7d, 1h …).
+
+Sort X — mode dropdown (CSV)
+  Modalità Sort X in palette serie (raw, dow, dom, month, year …).
+
+Salvati globalmente; applicati alla creazione UI polar / Sort X.

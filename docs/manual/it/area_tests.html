@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AREA — PANNELLO TEST — WysiQ</title>
+<meta name="description" content="AREA — PANNELLO TEST">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/area_tests.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/area_tests.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/area_tests.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_tests.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/area_tests.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/area_tests.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="AREA — PANNELLO TEST — WysiQ"><meta property="og:description" content="AREA — PANNELLO TEST"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/area_tests.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AREA — PANNELLO TEST — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/area_tests.html"}</script>
+</head>
+<body data-page="manual:area_tests">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/area_tests.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/area_tests.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/area_tests.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/area_tests.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/area_tests.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-it.html">Documentazione</a> / Analisi e simulazione</p><p class="product">Guida integrata di WysiQ</p><h1>AREA — PANNELLO TEST</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>Scopo</h2>
+<p>Eseguire test statistici sulle serie selezionate nella tavolozza Area (quelle con interruttore A = ATTIVO). I test vengono calcolati sulla selezione rettangolare corrente o sull&#x27;intera serie (Scope: All).</p>
+<h2>Controlli</h2>
+<pre>Area / All     Ambito dei dati utilizzati per i test.
+               • Area  : solo punti all&#x27;interno del rettangolo corrente.
+               • All   : serie completa indipendentemente dal rettangolo.</pre>
+<pre>Max            Numero massimo di confronti a coppie calcolati.
+               Aumentare questo valore se ci sono molte serie A.</pre>
+<pre>pAdj           Metodo di correzione per test multipli applicato a tutti i
+               p-valori nelle colonne Pair e p_adj:
+               • BH    Benjamini–Hochberg (FDR). Predefinito raccomandato.
+               • Holm  Holm–Bonferroni a passi. Più conservativo.
+               • Bonf  Bonferroni. Il più conservativo.</pre>
+<pre>Mode           Quale famiglia di test calcolare:
+               • Pairwise  Test per ogni coppia di serie A.
+               • Group     ANOVA / Kruskal / Tukey / Dunn (≥ 3 serie).
+               • Both      Eseguire entrambe le famiglie.</pre>
+<pre>ReCalc         Avviare il calcolo. I test NON vengono eseguiti automaticamente
+               per evitare rallentamenti su grandi dataset.
+               Cliccare sempre ReCalc dopo aver cambiato scope, mode o
+               selezione delle serie.</pre>
+<h2>Tabella dei risultati</h2>
+<pre>Test     Nome del test o della metrica.
+Pair     Serie coinvolte (es. &quot;S1 vs S2&quot;).
+stat     Statistica del test (r, t, W, F, H …).
+p        p-valore grezzo.
+p_adj    p-valore aggiustato (metodo scelto nel campo pAdj).
+n        Dimensione del campione (numero di punti corrispondenti).
+note     Informazioni aggiuntive (es. &quot;paired&quot;, &quot;non-param&quot;).</pre>
+<h2>Test a coppie (Mode = Pairwise o Both)</h2>
+<pre>Pearson r     Coefficiente di correlazione lineare + p-valore bilaterale.
+Spearman r    Correlazione di rango + p-valore.
+t-test        t-test accoppiato su X allineato.
+Wilcoxon      Test dei ranghi con segno di Wilcoxon (accoppiato, non parametrico).
+MAE           Errore assoluto medio (nessun p-valore).
+RMSE          Radice dell&#x27;errore quadratico medio (nessun p-valore).
+Cohen d       Dimensione dell&#x27;effetto per la differenza accoppiata (nessun p-valore).</pre>
+<h2>Test di gruppo (Mode = Group o Both, ≥ 3 serie A)</h2>
+<pre>Levene / Bartlett   Test di uguaglianza delle varianze.
+ANOVA (una via)     Test parametrico per medie uguali tra tutti i gruppi.
+Kruskal             Alternativa non parametrica ad ANOVA.</pre>
+<h2>Suggerimenti</h2>
+<ul><li>Selezionare righe specifiche nella tabella statistica prima di cliccare ReCalc.</li><li>Usare Scope = Area per confrontare serie in una finestra temporale specifica.</li><li>La colonna p_adj è sempre mostrata; usare BH per analisi esplorative.</li></ul></article><p style="margin-top:34px"><a href="../../../help-it.html#manual">Torna alla documentazione</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../world-it.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">IA locale e cloud</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

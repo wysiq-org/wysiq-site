@@ -1,0 +1,79 @@
+Fenêtre Check file — Préparer un fichier avant import
+
+Cette fenêtre prépare un fichier (CSV, XLS, XLSX, TXT…) avant son import dans WysiQ. Elle permet de nettoyer, recadrer, typer et sous-échantillonner les données, puis de les exporter vers une table DuckDB ou un fichier.
+
+BARRE SUPÉRIEURE
+
+File…        Sélectionner ou changer le fichier source.
+Separator    Choix du séparateur de lecture CSV : Auto, ; , Tab, Pipe. Auto est coché quand WysiQ a détecté un séparateur probable.
+Sheet        (XLS/XLSX uniquement) Sélectionner la feuille à traiter.
+First N      Limite le nombre de lignes lues dans le fichier (utile sur les très grands fichiers pour l'aperçu).
+Mask         Appliquer une configuration colonnes/types sauvegardée.
+Reload       Relit le fichier avec le séparateur et le First N courants.
+
+APERÇU BRUT (Raw preview)
+
+Affiche jusqu'à First N lignes du fichier brut tel que lu sur disque. Les boutons Top / Prev / Next / Bottom déplacent uniquement cet aperçu. Ils ne modifient pas les paramètres de nettoyage.
+
+PARAMÈTRES DE NETTOYAGE (Cleaning parameters)
+
+Top        Lignes supprimées en haut du fichier brut.
+Bottom     Lignes supprimées en bas.
+Left       Colonnes supprimées à gauche.
+Right      Colonnes supprimées à droite.
+Header     Index de la ligne d'en-tête dans la zone déjà nettoyée.
+Transpose  Permute lignes et colonnes. Re-cliquer pour revenir.
+Apply      Reconstruit l'aperçu nettoyé avec les paramètres courants.
+
+SHRINK (réduction du nombre de lignes)
+
+Enable shrink   Active le sous-échantillonnage.
+Auto to N rows  Calcule automatiquement le pas de saut pour obtenir environ N lignes depuis la table source.
+Every N row(s)  Garde 1 ligne toutes les N lignes, quelle que soit la taille de la table.
+Auto et Every sont exclusifs. Laisser désactivé pour conserver toutes les lignes.
+
+APERÇU NETTOYÉ (Cleaned preview)
+
+Affiche le résultat après nettoyage, détection d'en-tête, sélection de colonnes, conversion de types et éventuelle transposition.
+
+COLONNES DE SORTIE (Output columns)
+
+Liste toutes les colonnes trouvées après nettoyage.
+
+  Sel       Cocher/décocher pour inclure ou exclure la colonne à l'export. Clic sur l'en-tête Sel pour tout sélectionner / tout désélectionner.
+  Name      Clic sur la cellule pour renommer la colonne. Les renommages sont repris dans le CSV nettoyé, le JSON, l'export fichier et la copie vers table.
+  Type      Type par colonne appliqué au chargement. Clic pour choisir :
+              Auto              — WysiQ détecte le meilleur type.
+              Text              — conserver comme chaîne.
+              Integer (nullable)— convertir en entier nullable.
+              Decimal           — convertir en flottant.
+              Time HH:MM → h    — convertir les chaînes HH:MM en heures décimales (ex. "10:30" → 10,5). Les cellules vides/NaN deviennent NaN.
+              Date/time         — convertir en datetime.
+            Le choix de Type est appliqué dans l'aperçu nettoyé, l'export fichier, la copie vers table, et sauvegardé dans les masques.
+  Inferred  Lecture seule. Indique le type que WysiQ détecterait automatiquement pour cette colonne, sur un échantillon de 200 valeurs au plus.
+  Empty/NaN Politique par colonne pour les valeurs vides ou NaN après conversion de type. Clic pour choisir :
+              (keep)    — laisser NaN/vide tel quel (défaut).
+              "" empty  — remplacer NaN par une chaîne vide.
+              NaN       — forcer float NaN.
+              0         — remplacer NaN par l'entier 0.
+              0.0       — remplacer NaN par le flottant 0,0.
+  Format    Pour les colonnes datetime : format strptime de lecture de la date source. Une liste de préréglages est proposée (DD/MM/YYYY, YYYY-MM-DD, etc.). Saisie libre possible (format strptime Python, ex. %d/%m/%Y %H:%M).
+  Custom (strptime)   Champ de saisie libre du format datetime si le préréglage ne correspond pas.
+
+BOUTONS DU BAS
+
+Save mask   Sauvegarde les noms de colonnes, types, politiques vides et formats datetime comme masque réutilisable pour ce fichier.
+Preview     Affiche un aperçu des données nettoyées avec les paramètres courants (sans exporter).
+>> File     Exporte le tableau nettoyé vers un fichier (CSV ou XLSX). L'option Parquet n'est pas disponible depuis Check file.
+>> Table    Copie le tableau nettoyé directement dans le workspace WysiQ comme table DuckDB. Le shrink est appliqué avant la copie. Le fichier source est enregistré dans la liste Import files.
+Cancel      Ferme sans sauvegarder.
+
+SÉLECTION / SUPPRESSION DE LIGNES
+
+Dans Raw preview, sélectionner une ou plusieurs lignes (Ctrl/Maj), puis clic droit → Delete selected row(s). Les lignes sont marquées comme exclues et disparaissent de Cleaned preview et des imports, même si elles se trouvent sur une autre page d’aperçu. Pour rétablir une ligne exclue (marquée « numéro x » en rouge dans Raw preview), la sélectionner, puis clic droit → Restore selected row(s). La restauration fonctionne sur plusieurs lignes, même après rechargement du mask, sans rétablir les autres lignes exclues. La touche Suppr supprime ; Ctrl+Z (Cmd+Z sur macOS) annule la dernière suppression. Après une restauration, cliquer de nouveau sur Save mask pour enregistrer le mask corrigé. La suppression ne modifie jamais le CSV source. Save mask enregistre les numéros de lignes source dans « excluded_rows » : recharger ce mask reproduit la suppression sur les fichiers de même structure.
+
+Import Excel : XLS (97-2003) et XLSX ; export XLS inchangé (non proposé).
+
+Formats d'import : XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT et Parquet. Le filtre initial de l'explorateur WysiQ affiche tous les formats pris en charge. Pour ODT et DOCX, choisir le tableau comme une feuille ; seules les tables sont importees, pas le document entier. Les tableaux imbriques et les cellules fusionnees Word sont refuses. Les macros ne sont jamais executees.
+
+Fichiers Parquet : les noms de colonnes proviennent du schéma du fichier. Header est désactivé tant que la table n’est pas transposée. La première ligne reste une observation ; Top permet de retirer volontairement des lignes. Les anciens masks créés avec des noms issus de la première observation doivent être vérifiés et enregistrés à nouveau.

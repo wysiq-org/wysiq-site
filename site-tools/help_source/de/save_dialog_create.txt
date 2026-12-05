@@ -1,0 +1,24 @@
+WORKSPACE / LIVE
+SICHTBARKEIT: Neue Workspace-Objekte sind zuerst Owner (O).
+World (W) wird im See-Feld der Kataloge gesetzt. Query-/Metric-Freigaben
+aendern Tabellenberechtigungen nie automatisch.
+
+TABELLE SPEICHERN / ERSTELLEN — Hilfe
+
+Dieser Dialog erstellt eine neue Tabelle im lokalen DuckDB-Workspace.
+
+FELDER
+Tabellenname     Name der zu erstellenden Tabelle.
+                 Nur alphanumerische Zeichen und Unterstriche erlaubt.
+                 Muss im Workspace eindeutig sein.
+Owner            Eigentümer-Tag (optional, für Filterung im Hauptfenster).
+Ersetzen         Bestehende Tabelle desselben Namens ersetzen.
+
+SCHALTFLÄCHEN
+Create / Save    Tabelle erstellen und schließen.
+Cancel           Abbrechen ohne Erstellen.
+
+HINWEISE
+• Wenn Ersetzen nicht aktiviert und Name bereits vorhanden → Fehler.
+• Der Eigentümer wird im Tabellen-JSON für spätere Filterung gespeichert.
+• Nach dem Erstellen erscheint die Tabelle im Hauptfenster.

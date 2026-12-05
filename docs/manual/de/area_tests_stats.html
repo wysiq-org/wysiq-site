@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STATISTISCHE TESTS — Referenzhandbuch — WysiQ</title>
+<meta name="description" content="STATISTISCHE TESTS — Referenzhandbuch">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_tests_stats.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/area_tests_stats.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/area_tests_stats.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_tests_stats.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/area_tests_stats.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/area_tests_stats.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="STATISTISCHE TESTS — Referenzhandbuch — WysiQ"><meta property="og:description" content="STATISTISCHE TESTS — Referenzhandbuch"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_tests_stats.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "STATISTISCHE TESTS — Referenzhandbuch — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_tests_stats.html"}</script>
+</head>
+<body data-page="manual:area_tests_stats">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../world-de.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-de.html">WysiQ Enterprise</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../help-de.html" aria-current="page">Dokumentation</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/area_tests_stats.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/area_tests_stats.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/area_tests_stats.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/area_tests_stats.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/area_tests_stats.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../world-de.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-de.html">WysiQ Enterprise</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../help-de.html" aria-current="page">Dokumentation</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-de.html">Dokumentation</a> / Analyse und Simulation</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>STATISTISCHE TESTS — Referenzhandbuch</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Diese Hilfe behandelt die statistischen Tests im Tests-Panel der Area-Palette. Für Schnittstellensteuerungen (Scope, pAdj, Mode, ReCalc…) siehe die Area-Palette-Hilfe (?).</p>
+<h2>GELTUNGSBEREICH &amp; AUSRICHTUNG</h2>
+<pre>Scope Area / All
+  Tests können auf der Rechteckauswahl (Area) oder auf der vollständigen
+  Serie (All) laufen.
+  • Area : verwendet nur Punkte innerhalb des Rechtecks (Xmin..Xmax).
+  • All  : verwendet die gesamte Serie.
+  Tipp: Area vs All vergleichen, um zu sehen, ob ein Effekt lokal oder global ist.</pre>
+<pre>Tol (X-Abgleich)
+  Tol ist die X-Abgleichstoleranz für paarweise Tests (S1 vs S2).
+  Formel: bucket(x) = round(x/tol)*tol  (ca.)
+  • tol=0 : strenge Ausrichtung (fällt oft auf Index-Ausrichtung zurück).
+  • tol&gt;0 : gleicht nahe X-Werte ab — nützlich wenn Zeitstempel leicht abweichen.
+  Immer n (übereinstimmende Punkte) in der Teststabelle prüfen.</pre>
+<h2>PAARWEISE TESTS</h2>
+<pre>Pearson  (lineare Korrelation)
+  Misst lineare Beziehung zwischen zwei abgeglichenen Serien.
+  r ∈ [-1, +1]
+  r nahe +1 → starke positive lineare Korrelation.
+  r nahe  0 → keine lineare Beziehung.
+  r nahe -1 → starke negative lineare Korrelation.</pre>
+<pre>Spearman  (Rangkorrelation)
+  Misst monotone Beziehung mittels Rängen (nicht notwendigerweise linear).
+  ρ ∈ [-1, +1]
+  Robuster gegenüber Ausreißern und nicht-linearen monotonen Beziehungen.</pre>
+<pre>t-Test  (gepaart)
+  Parametrischer Test auf den Mittelwert der Differenzen d = S1 − S2.
+  H0: mean(d) = 0
+  Kleines p → signifikanter Mittelwertunterschied zwischen den beiden Serien.</pre>
+<pre>Wilcoxon  (gepaart)
+  Nicht-parametrische Alternative zum gepaarten t-Test (auf Rängen der Deltas).
+  H0: median(d) = 0
+  Robuster wenn Deltas nicht normalverteilt sind oder starke Ausreißer vorliegen.</pre>
+<pre>MAE / RMSE
+  Fehlermetriken zwischen S1 und S2 auf abgeglichenen Punkten.
+  MAE  = mean(|d|)
+  RMSE = sqrt(mean(d²))
+  RMSE bestraft große Fehler stärker (ausreißerempfindlich).</pre>
+<pre>Cohen d  (gepaarte Effektgröße)
+  Effektgröße auf Deltas in Einheiten der Standardabweichung.
+  d = mean(deltas) / std(deltas)
+  ≈ 0.2 klein  |  0.5 mittel  |  0.8 groß  (Daumenregel)</pre>
+<h2>GRUPPENTEST  (≥ 3 Serien)</h2>
+<pre>ANOVA  (einfaktorig)
+  Globaler parametrischer Test (k Serien) für Mittelwertgleichheit.
+  H0: mean(S1) = mean(S2) = … = mean(Sk)
+  Kleines p → mindestens eine Serie unterscheidet sich von den anderen.
+  Mit Tukey HSD für paarweise Identifikation nachverfolgen.</pre>
+<pre>Kruskal-Wallis
+  Globaler nicht-parametrischer Test (k Serien) für Verteilungsgleichheit.
+  H0: identische Verteilungen
+  Kleines p → mindestens eine Serie unterscheidet sich von den anderen.
+  Mit Dunn für paarweise Identifikation nachverfolgen.</pre>
+<h2>POST-HOC TESTS</h2>
+<pre>Tukey HSD  (post-hoc nach ANOVA)
+  Paarweise Vergleiche nach ANOVA; kontrolliert familiären Fehler über alle Paare.
+  Workflow:
+    1. Zuerst ANOVA ausführen.
+    2. Wenn ANOVA signifikant, Tukey-Zeilen lesen.
+    3. p_adj &lt; alpha → signifikanter Unterschied für dieses Paar.</pre>
+<pre>Dunn  (post-hoc nach Kruskal)
+  Rangbasierte paarweise Vergleiche nach Kruskal-Wallis.
+  p_adj &lt; alpha → signifikanter Unterschied (nicht-parametrisch).</pre>
+<h2>MEHRFACHTEST-KORREKTUR</h2>
+<pre>p_adj
+  Korrigiert p-Werte bei mehreren Vergleichen zur Kontrolle der Falschpositivrate.
+  • Bonf (Bonferroni) : sehr konservativ.
+  • Holm : schrittweise, weniger streng als Bonferroni.
+  • BH (Benjamini-Hochberg) : kontrolliert FDR — empfohlener Standard.</pre>
+<h2>EFFEKTGRÖSSEN</h2>
+<pre>eta²  (ANOVA-Effektgröße)
+  Anteil der Gesamtvarianz, der durch den Faktor erklärt wird.
+  eta² = SS_between / SS_total</pre>
+<h2>GLOSSAR</h2>
+<pre>paired      Test auf denselben X-Punkten; vergleicht d = S1 − S2.
+one-way     ANOVA mit einem Faktor (k Gruppen = k Serien).
+post-hoc    Tests nach einem globalen Test zur Identifikation unterschiedlicher Paare.
+HSD         Honestly Significant Difference (Tukey).
+FDR         False Discovery Rate — Anteil falscher Positive.
+eta²        ANOVA-Effektgröße (erklärter Varianzanteil).
+n           Anzahl abgeglichener (gepaarter) Punkte im Test.
+stat        Teststatistikwert (r, t, W, F, H, z je nach Test).
+p           Roher (unkorrigierter) p-Wert.
+p_adj       Korrigierter p-Wert nach Mehrfachtest-Korrektur.
+note        Zusatz-Tag: &quot;paired&quot;, &quot;non-param&quot;, &quot;post-hoc&quot;, etc.</pre></article><p style="margin-top:34px"><a href="../../../help-de.html#manual">Zurück zur Dokumentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../world-de.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Lokale und Cloud-KI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

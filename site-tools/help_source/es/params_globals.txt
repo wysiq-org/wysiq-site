@@ -1,0 +1,108 @@
+GLOBALS — Ajustes WysiQ
+=======================
+
+Subpestañas: Core | Display | Output | Style | List values | Screens | Logs | Help
+
+Ajustes del workspace (params.json). Scr2 mueve solo la ventana del gráfico.
+
+
+CORE
+====
+
+Cambiar workspace: Switch Workspace (sin transferencia) o Transfer / Update
+Workspace (fusionar objetos y abrir el destino). Se cierra el anterior y no se
+conservan sus objetos en memoria. Las adquisiciones Live / WWW en curso se
+detienen antes (las filas adquiridas se conservan).
+
+Workspace, formatos de fecha, filas de tabla, idioma de ayuda.
+Nota naranja: workspace en una carpeta sincronizada (OneDrive, Google
+Drive, Dropbox…) o sesión de escritorio remoto (VM en la nube, Citrix):
+ver la ayuda de la ventana principal, sección WYSIQ EN LA NUBE.
+
+Dates & numbers
+---------------
+  Date format (Min Max)    Campos X Min / X Max en Series, Area, Signal y
+                           otras ventanas donde se escribe un límite de fecha.
+  Date format (cursor)     Tooltip del cursor en el gráfico: fecha/hora con
+                           los valores de las series.
+  Date format (X axis)     Etiquetas del eje X. Los umbrales de zoom de fecha
+                           pueden usar formatos más finos según el rango
+                           visible.
+  Date format (tables)     Celdas de fecha en Table windows, Main window
+                           (LAST MODIFIED para tablas/queries cargadas y no
+                           cargadas), Area, Signal, catálogos y previews/export.
+  Week 1st day             Mon=0 … Sun=6.
+  Decimals (default)       Decimales Table / Area para los números grandes.
+  Small number             Decimales para valores inferiores a 1 (PCA, area, señales, tests). Distinto de Dec.
+
+
+DISPLAY
+
+  Linked, transparent & large graphs
+  Link delay (ms)  retardo antes de propagar desplazamiento, zoom o rotación
+                   polar a los gráficos LINKED y para repetir manteniendo
+                   « << X » / « X >> ». 0 = inmediato; predeterminado = 50 ms.
+  Hide when transparent  lo que oculta un gráfico cuando su fondo es
+                   transparente (botón ▧ de la ventana del gráfico): Grid
+                   (marcado por defecto), Legend (leyenda, título,
+                   comentario), Scale (valores de ejes, fechas, marco / círculo
+                   polar). Valores por defecto de todos los gráficos; cada
+                   gráfico puede tener su propio ajuste (clic derecho en ▧),
+                   guardado en la query. Los cambios se aplican de inmediato.
+  Keep on top      un gráfico transparente permanece delante de los gráficos
+                   opacos, incluso sin el foco (marcado por defecto). Las
+                   paletas y las demás ventanas quedan delante de él. Sus zonas
+                   transparentes dejan ver y pulsar lo que hay debajo.
+  Large graphs     Fast drawing (marcado por defecto): una nube de varios
+                   miles de puntos solo dibuja los puntos visibles en la
+                   vista, uno por celda de pantalla del tamaño del marcador.
+                   Pan, zoom y redimensionado son más rápidos; la imagen es
+                   la misma. Datos, cursor, Table, Area y estadísticas usan
+                   siempre todos los puntos. Desmarcar para dibujar cada
+                   punto.
+=======
+Valores predeterminados del gráfico, márgenes.
+  Valores de render: line, point, both, fill, bar. "bar" dibuja una barra por X desde Y=0 hasta el valor; Line width regula el grosor. "fill" rellena desde 0 hasta cada
+  En polar, bar crea sectores angulares rellenos con radio Y, sin normalizar a porcentajes.
+  valor usando el grosor y el color de la línea como contorno (el render por
+  serie sigue siendo modificable en el popup de estilo de serie).
+
+Umbrales de zoom de fecha
+-------------------------
+  Seis zonas según el span visible (días): threshold, Auto switch,
+  format, X ticks, X minor, else format.
+  Guía completa: botón ? en ese panel (topic params_zoom_display).
+
+
+SCREENS (Scr2)
+=============
+
+Subpestaña secundaria de Globals, después de List values y antes de Help.
+Para capturas usa PrtScr en el gráfico; aquí solo se configura la posición de las ventanas.
+Solo la ventana del gráfico activo al 2.º monitor (HDMI, Miracast, escritorio extendido).
+Paletas y tablas permanecen en la pantalla principal.
+
+  auto / monitor / custom (WxH+X+Y)
+  Monitor → geom — copiar tamaño y posición del monitor seleccionado.
+  Graph → geom — copiar tamaño y posición del gráfico activo;
+                  no crea ninguna imagen. Desactivar "Maximise on target"
+                  para conservar el tamaño exacto.
+  Refresh displays — Windows: Extender (Win+P), no solo Duplicar.
+  Test Scr2 — probar con el gráfico activo.
+
+
+OUTPUT
+======
+Exportación, snapshot, overlay, registro PPT.
+
+PrtScr — Seleccione la aplicación para abrir los PNG capturados. Windows default mantiene la asociación existente de Windows. La lista muestra aplicaciones registradas para PNG; Refresh la actualiza y Browse… permite elegir un .exe. No se modifica la asociación de Windows ni la carpeta snapshots/. El clic derecho en PrtScr sigue capturando todo el escritorio.
+
+
+STYLE
+=====
+Panel de colores, ejes, rejilla, colores de interfaz.
+
+
+LIST VALUES
+===========
+Menús de paso polar (CSV) y modos Sort X (CSV).

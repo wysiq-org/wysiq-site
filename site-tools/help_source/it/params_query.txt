@@ -1,0 +1,63 @@
+QUERY - ASSI E DISPOSIZIONE TABELLE
+===================================
+
+Settings > Query mostra assi e disposizione delle tabelle insieme su
+UN'UNICA pagina. Senza un grafico attivo usa i valori di base degli assi.
+
+AXES / Y AXIS
+  Unit label      Etichetta dell'unità Y (MW, EUR, ecc.).
+  Scale (x)      Moltiplicatore delle unità Y; 1 = invariato.
+  Decimal        Decimali visualizzati.
+  Period factor  Fattore per i calcoli dipendenti dal periodo.
+  X min / X max    Limiti visibili dell'asse X globale, NON filtro di
+                 una tabella. Vuoto = automatico.
+  Y min / Y max    Limiti visibili Y. Vuoto = automatico.
+  X/Y ticks      Tacche principali; auto = automatico.
+  x/y minor      Suddivisioni minori (0 = nessuna).
+Fare clic sull'etichetta X min/X max per scegliere la data.
+Confermare con Invio o lasciando il campo.
+
+
+X AXIS - BOUNDS BY TABLE
+  X min / X max  Periodo di ogni ISTANZA della query.
+  Rows           Righe selezionate prima del ricampionamento.
+  Start / End    Posizioni di inizio/fine sull'asse X composto.
+  La stessa origine può avere due istanze (spot2225_2) con periodi
+  distinti, senza modificare la tabella DuckDB fisica.
+
+ALIGN SERIES ACROSS TABLES
+  X place (rows) Dove iniziano le serie di questa tabella sull'asse X comune.
+                 0 = stesso inizio della tabella principale.
+                 Auto (calendar) propone il posto dalle date reali.
+  Y shift        Valore aggiunto a ogni serie di questa tabella.
+  Y scale        Moltiplicatore di ogni serie (1 = invariato).
+  Align mode     Come si allineano le serie: Keep series as is, Shrink AVG,
+                 Expand — Step (last), Match dates → <tabella>. Clic per scegliere;
+                 si possono combinare uno Shrink e un Expand.
+  Point count    Punti conservati di QUESTA tabella; vuoto = passo principale.
+                 Match dates mostra « on dates ».
+  Step           2 = con Expand, N punti per riga sorgente, altrimenti 1 punto su N;
+                 30mn / 1h = passo temporale (servono uno Shrink e un Expand).
+  Exec           Applica e ridisegna; con Match dates mostra anche il rapporto
+                 (operazione per intervallo di date).
+  Placement      ↔↔↔ le serie si seguono, secondo le date reali.
+                 ↔ le serie partono insieme; un X place digitato usa la riga.
+  Reset          Ripristina un placement, oppure azzera Y shift / Y scale / Align mode.
+
+Il ? del blocco di allineamento apre table_layout: placement, Align mode, RTE/SPOT.
+SaveQuery conserva le impostazioni della query.
+
+VISIBILITA E CONTEGGIO DELLE RIGHE
+  Settings riapre l'ultima scheda usata (nella sessione corrente).
+  Nascondere una tabella nel grafico non la toglie da Query: limiti,
+  offset e parametri di campionamento restano modificabili.
+  Rows = righe origine selezionate / totali PRIMA di Adjust.
+  Start/End sono indici inclusivi da zero: 0..70127 significa
+  70128 posizioni, non 70127 righe.
+  Nb in Table/Metric conta solo i valori validi dopo l'allineamento.
+  Every = 2 tiene una riga ogni due (con Expand: 2 righe per riga
+  sorgente); 30mn attiva Adjust temporale.
+  In disposizione sequenziale ogni tabella secondaria datata e posizionata
+  secondo le date reali (As is, Every, Shrink, Expand, Align to); solo la
+  sovrapposizione e gli offset manuali posizionano per numero di riga, e
+  due istanze possono allora differire.

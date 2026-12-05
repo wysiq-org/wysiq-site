@@ -1,0 +1,218 @@
+PALETTE AREA — Statistiques de sélection, post-its, PCA et Identify
+══════════════════════════════════════
+
+Rôle
+──────────────────────────────────────
+Calcule les statistiques des séries dont la bascule A = ON, sur un
+rectangle de sélection tracé sur le graphique. La palette Area sert aussi
+de point d'entrée à l'analyse PCA et à l'exploration de forme Identify /
+Fit. Les tests statistiques ne sont plus intégrés ici : ils ont été
+déplacés dans la fenêtre Statistical Tests (voir l'aide stats_tests_window).
+
+Les séries d'entrée sont celles sélectionnées par la bascule A dans la
+palette Series. Area utilise donc les mêmes séries pour les calculs de
+zone, pour la PCA et pour Identify.
+
+BARRE D'OUTILS (première ligne)
+──────────────────────────────────────
+Settings  Bouton : ouvre un arbre de choix. Aucun champ supplémentaire n'est
+          ajouté dans la barre.
+          Decimals     Nombre de décimales affichées dans le tableau (0–12).
+                       Saisir la valeur puis Entrée.
+          Tolerance    Tolérance X pour apparier deux séries. Saisir la
+                       valeur puis Entrée.
+          Adjust       Apply active ou non le facteur d'unité.
+                       Unit factor multiplie la colonne sum quand Apply
+                       est coché.
+          Stats        Colonnes étendues (σ, NA, NA%, IQR, MAD, skew, kurt).
+          Percentile   Show affiche les colonnes. List donne les niveaux,
+                       par exemple 10,25,50,75,90.
+          PCA          Composantes principales sur la portée X de l'Area.
+          Identify     Colonnes de forme. Distribution ou Curve choisit
+                       le mode. Fit est un interrupteur : laissé actif, il
+                       suit l'Area suivante.
+<<  >>    Area sauvegardée précédente ou suivante (A1, A2, …).
+Graph     Ajoute une vue nommée Area 1, Area 2, … à côté du graphe courant.
+          Le graphe de base reste dans la liste Graph. La nouvelle vue
+          affiche les séries incluses dans l'Area (bascule A), cadrées sur
+          les bornes courantes.
+Zoom In / Out, Edit, Save
+          Voir plus bas. Edit déplace ou redimensionne l'Area courante sur le
+          graphe. Save enregistre cette modification dans l'Area courante.
+
+Settings — colonnes d’évolution
+──────────────────────────────────────
+First / Last  Affiche ou masque les deux valeurs extrêmes temporelles (désactivé par défaut).
+Variations   Affiche ou masque Δ+, Δ−, Duration et Rate.
+Time unit    Choisir s, min, h, day ou year dans Settings.
+EN-TÊTE DES BORNES (deuxième ligne)
+──────────────────────────────────────
+Area          Liste des Areas (A1, A2…). Chaque rectangle tracé à la souris
+              sur le graphe crée aussitôt une nouvelle Area. Choisir une Area
+              dans la liste en fait l'Area courante. Vide tant qu'aucune Area
+              n'a été tracée.
+Xmin / Xmax   Plage X éditable. Appuyer sur Entrée ou quitter le champ
+              pour appliquer. Ce sont des combos : sélectionner une aire
+              enregistrée (ex. « A2 | valeur ») restaure ses quatre bornes.
+ΔX            Largeur de la sélection sur l'axe X.
+Ymin / Ymax   Plage Y du rectangle.
+ΔY            Hauteur de la sélection sur l'axe Y.
+
+Zoom In / Out et Save
+──────────────────────────────────────
+Edit       Active l'édition visuelle du rectangle Area sur le graphe (voir
+           aussi la barre d'outils). Glisser l'intérieur pour déplacer ;
+           tirer les bords ou les coins pour redimensionner.
+Zoom In    Pousse les bornes de l'aire sélectionnée dans les bornes X/Y de
+           la palette Series et force un Plot. Tant que Zoom In est actif,
+           sélectionner une autre aire enregistrée l'applique au graphe.
+Zoom Out   Restaure les bornes plein cadre précédentes.
+Save       Enregistre dans l'Area courante (celle de la liste Area) ses
+           bornes modifiées par Edit ou saisies. Un rectangle tracé à la
+           souris est enregistré aussitôt comme nouvelle Area (A1, A2…).
+           Clic droit sur un combo de borne (Xmin, Xmax, Ymin, Ymax) :
+           - combo fermé : « Delete Area A2 » supprime l'aire enregistrée
+             affichée, même si le graphe a reformaté ses bornes (07/01/24
+             pour 07/01/24 00:00) ; grisé si aucune aire enregistrée
+             n'est affichée ;
+           - liste ouverte : clic droit sur un élément « A3 | ... » : la
+             liste se ferme et « Delete Area A3 » supprime cette aire.
+           Les quatre combos sont mis à jour aussitôt ; les bornes
+           affichées restent.
+
+BARRE D'ACTIONS (à droite)
+──────────────────────────────────────
+Refresh    Clic gauche : réapplique les bornes et rafraîchit les statistiques.
+           Clic droit : Auto. Live recalcule dès qu'une variable de calcul
+           change ou que la table Live gagne des lignes. 1 sec et 5 sec
+           relisent à cet intervalle. Manual revient au Refresh simple.
+PCA→Series Crée les séries lambda temporaires correspondant aux PC (voir
+           section PCA).
+Actions    Combo regroupant les actions annexes :
+             • Post-it     Fige un instantané des stats en post-it flottant.
+             • Hide/Show   Masque / restaure tous les post-its ouverts.
+             • Add Fit     (Identify, mode Curve) publie la courbe ajustée.
+             • → Scenario  (Identify, mode Curve) échantillonne la courbe
+                           vers des points de contrôle Scenario.
+           Cliquer le texte visible « Post-it » crée directement un
+           post-it ; la flèche déroule les autres actions.
+?          Ouvre cette aide.
+
+COLONNES DU TABLEAU DE STATS
+──────────────────────────────────────
+#      Numéro de ligne.
+Serie  Nom de la série (coloré comme sur le graphique).
+nb     Nombre de points dans le rectangle.
+sum    Somme des valeurs Y (multipliée par UF si Adj est ON).
+avg    Moyenne arithmétique.
+min    Valeur Y minimale.
+max    Valeur Y maximale.
+Range  Étendue : max − min.
+σ      Écart-type (bascule Stats).
+NA     Nombre de valeurs manquantes / NaN (bascule Stats).
+NA%    Pourcentage de valeurs NaN (bascule Stats).
+IQR    Étendue interquartile Q75 − Q25 (bascule Stats).
+MAD    Déviation absolue médiane (bascule Stats).
+skew   Asymétrie (bascule Stats).
+kurt   Kurtosis excédentaire (bascule Stats).
+Pxx    Percentile au niveau xx (bascule Pct ; ex. P10, P75).
+
+ΔT et ΔT % sont toujours affichés. Copier le tableau par Ctrl+C ou Post-it.
+
+
+First / Last (ON)
+First      Première valeur Y valide dans l’ordre croissant de X.
+Last       Dernière valeur Y valide dans l’ordre croissant de X.
+
+ΔT         Évolution nette signée : Last − First.
+ΔT %       Évolution relative : 100 × (Last − First) / |First| ; indéfinie si First = 0.
+
+Variations (ON)
+Δ+         Somme des variations successives positives.
+Δ−         Somme des variations successives négatives (négative ou nulle).
+Duration   Dernier X valide moins premier X valide, dans l’unité choisie.
+Rate       Évolution nette divisée par Duration ; indéfinie si la durée est nulle.
+
+Deux observations valides au minimum sont nécessaires pour les variations et la durée ; une suffit pour First et Last.
+First / Last affiche les deux valeurs ; ΔT et ΔT % sont toujours visibles. Variations affiche Δ+ (somme des hausses successives), Δ− (somme négative des baisses), Duration (X de la dernière valeur valide moins X de la première) et Rate = ΔT / Duration. ΔT = Δ+ + Δ−. Les calculs utilisent les points retenus dans le rectangle et par les filtres ; ils relient les observations valides successives même en présence de lacunes. Pour X temporel, choisir s, min, h, day ou year (365,2425 jours) ; pour X numérique, unité X native. Rate est indéfini si Duration = 0. Les deux groupes et l'unité sont enregistrés avec le graphe.
+
+
+Quand exactement deux séries A sont actives, trois lignes supplémentaires
+apparaissent :
+  S1>S2 : Δ   Deltas positifs (S1 − S2 > 0).
+  S1<S2 : Δ   Deltas négatifs (S1 − S2 < 0).
+  Δ (S1-S2)   Tous les deltas S1 − S2.
+
+
+PCA DANS AREA
+──────────────────────────────────────
+La bascule PCA calcule les composantes principales sur la portée X de
+l'Area : Xmin / Xmax sélectionnent les lignes utilisées. Les Ymin / Ymax
+de l'Area ne filtrent pas les données PCA ; ce sont les Ymin / Ymax plein
+graphe qui bornent les valeurs, pour éviter un nombre de points différent
+par série avant le calcul.
+
+Le nombre de PC provient de Réglages > Axes > Dimensions. Area ajoute au
+tableau les lignes AXIS_PC1, AXIS_PC2, …, AXIS_RECONSTRUCTION_ERROR et
+AXIS_DIST_PCA. AXIS_DIST_PCA = sqrt(somme(PCi²)) agit comme score de
+distance global dans l'espace PCA. λ% est la variance expliquée par chaque
+composante, cumλ% la variance cumulée.
+
+Le bouton PCA→Series crée les séries lambda temporaires correspondantes
+(scores PC, erreur de reconstruction, distance PCA) dans la palette Series.
+Elles servent à l'exploration et au tracé rapides mais ne sont pas
+enregistrées dans query.json. Pour les conserver, créez une table de
+travail contenant les vraies séries et les PC, puis ouvrez-la comme query.
+
+IDENTIFY / FIT (recherche de forme exploratoire)
+──────────────────────────────────────
+Explore quelle forme mathématique décrit le mieux chaque série A dans le
+rectangle Area courant. C'est une aide Graph First — pas un test
+statistique formel. Fit % mesure la qualité du modèle, pas « la
+probabilité que les données suivent cette loi ».
+
+Distribution / Curve (combo de mode)
+  Distribution — ajuste seulement les valeurs Y dans l'Area. X est ignoré.
+                 C'est exploratoire, pas un test d'adéquation formel.
+                 Pour résidus, bruit ou dispersion. Pour un profil le long
+                 de l'âge, du temps ou d'un axe ordonné, préférez Curve.
+  Curve        — ajuste Y = f(X) en utilisant l'axe X de la série (temps,
+                 âge, index…).
+
+Fit          Interrupteur. Activé : le meilleur modèle est calculé pour
+             chaque série A, puis recalculé quand l'Area change (<< >>,
+             une autre Area enregistrée, de nouvelles bornes ou de
+             nouvelles données). Désactivé : les colonnes restent et
+             affichent « (Fit off) ».
+
+Colonnes Identify (quand Identify est ON)
+  IdType       « dist » ou « curve ».
+  Best model   Nom du meilleur candidat classé.
+  Fit %        Score de qualité (basé R² pour Curve, basé KS pour
+               Distribution).
+  Param 1..3   Jusqu'à trois paramètres ajustés (label=valeur).
+
+Actions Add Fit / → Scenario (combo Actions, mode Curve uniquement)
+  Add Fit      Publie la meilleure courbe ajustée comme nouvelle série.
+               Le modèle est évalué sur TOUT le X de la série — les valeurs
+               hors du rectangle Area peuvent être extrapolées.
+  → Scenario   Échantillonne la meilleure courbe en points de contrôle
+               Scenario et ouvre la palette Scenario.
+  Ces deux actions sont masquées quand le mode Distribution est choisi.
+
+RACCOURCIS CLAVIER
+──────────────────────────────────────
+Ctrl+C     Copie les lignes sélectionnées (ou toutes) du tableau Stats en
+           TSV.
+
+
+SELECTION HORS CADRE (plusieurs graphes)
+──────────────────────────────────────
+Area filtre les points simultanément sur X et Y : une valeur Y située hors
+des bornes est exclue du compte « nb », même si sa date est sélectionnée.
+En dessinant l'Area, prolonger le geste AU-DESSUS ou AU-DESSOUS du cadre
+étend Ymin/Ymax aux extrêmes des séries A et des séries des autres graphes
+de la même query. Un geste à GAUCHE ou à DROITE du cadre étend Xmin/Xmax.
+L'axe non dépassé conserve la sélection dessinée (par exemple, le pic
+temporel sur X). Les graphes et leur zoom ne sont pas modifiés ; seul le
+rectangle Area prend ces bornes après relâchement de la souris.

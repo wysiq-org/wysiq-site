@@ -1,0 +1,68 @@
+WysiQ - Catalogue des tables
+=============================
+
+RÔLE
+Le Catalogue des tables présente les tables du workspace et leurs colonnes.
+Dans WysiQ, Host permet de choisir les tables locales,
+les WysiQ Folders et les connexions à des bases de données distantes.
+Les tables téléchargées depuis WWW Connection figurent dans le workspace :
+les sites Internet ne sont pas des Hosts SQL.
+
+LISTE DE GAUCHE
+Type : code d'origine de la table (WWP pour un fournisseur WWW, etc.).
+Source name : nom de la table. Survolez ce nom pour voir l'aide au clic droit.
+See : O = Owner (privé), W = World (partagé), — = technique. Le clic droit
+sur le nom permet de changer les droits si vous êtes propriétaire.
+Espace : sélectionner/masquer dans la fenêtre principale ; Ctrl+Espace :
+agissement sur l'ensemble des sources locales.
+Les en-têtes de colonne permettent le tri ; celui de See permet de modifier
+les droits de vos tables en une seule opération.
+
+PANNEAU DE DROITE
+WysiQ name, Rows, Cols, Owner, Created, Modified : métadonnées de la table.
+Policy : REUSABLE ou ANALYSIS ONLY selon le propriétaire.
+Import source : origine réelle (fichier, connexion SQL ou connecteur WWW).
+Le tableau des colonnes permet de gérer leur visibilité et leurs droits O/W.
+Masquer une colonne ne supprime jamais ses données DuckDB.
+
+COMMANDES
+Drop : suppression avec confirmation ; Rename : changement de nom permis.
+DB) : arrêt de l'acquisition, retrait des onglets des queries ouvertes, puis
+suppression. Une table WWW en cours de chargement ou de Live est d'abord arrêtée.
+Refusé seulement pour la table principale d'une query ouverte.
+Refresh relit la liste et le détail de la table sélectionnée : Rows d'une
+table Live (L, WL, RL) donne le nombre réel de lignes à cet instant.
+Refresh : relit la liste et les définitions, sans recharger les données.
+Close : ferme la fenêtre ; ? : affiche cette aide.
+Les tables du workspace sont déjà chargées lors de l'ouverture de WysiQ ;
+aucun bouton Reload DuckDB supplémentaire n'est nécessaire.
+Les recettes de transformation et les commandes SQL sont gérées dans
+SQL Assistant, et non dans le Catalogue des tables.
+
+GÉRER LES TABLES WWW ET LE LIVE
+Pour créer une table WWW, modifier ses dates, son polling ou passer de
+Static à Live, ouvrir « WWW Connection » puis « WWW tables ».
+L'arbre Sites > Connecteurs > Tables permet de sélectionner la table,
+modifier From / Live until et le mode d'acquisition, puis Save.
+Start live / Stop live utilise un seul bouton selon l'état.
+Les scénarios se distinguent par le déclenchement (automatique ou quand une
+Query utilise la table) et par une option « Session uniquement » pour
+la demande : non cochée, la règle est conservée au prochain démarrage.
+Pour les sources SQL distantes, utiliser DB Connection / Live Sources.
+
+VISIBILITÉ DES COLONNES
+Les options Show / Hide et Show all / Hide all contrôlent uniquement
+l’affichage des colonnes. Elles ne suppriment pas les données.
+
+Fichiers : definitions dans workspace/tables/*.json ; fournisseurs WWW dans
+workspace/WWW/connectors/*.json ; acquis Live dans workspace/live/live_tables.json.
+
+
+
+CLIC DROIT ET SOURCES LIVE
+Survolez une ligne de table (Type, Source name ou See) pour voir les actions.
+Le menu contextuel affiche l'aide de chaque commande au survol; un rappel
+apparait dans la zone d'etat si le systeme masque la bulle native.
+Une table LO / locale statique ne peut plus creer un DB Live simule.
+Create DB Live n'apparait que pour une base SQL externe connectee.
+Une table WWW Live s'actualise par son vrai connecteur WWW Connection.

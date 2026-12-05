@@ -1,0 +1,41 @@
+DATEIEN IMPORTIEREN — Hilfe
+
+Das Import-Fenster verwaltet Quelldateien und startet Importe in den WysiQ-Workspace.
+
+IMPORTMODI
+
+Bulk load
+  Direkter Import mehrerer Dateien ohne Check file-Schritt.
+  Geeignet für saubere, bereits korrekt formatierte Dateien.
+  Unterstützte Formate: CSV, TSV, TXT, XLS, XLSX, Parquet.
+
+Fine load
+  Geführter Import über Check file: Bereinigung, Typisierung, Shrink, Maske.
+  Empfohlen für neue oder unbekannte Dateien.
+
+DATEILISTE
+
+  Zeigt alle registrierten Quelldateien des Workspace.
+  Spalten: Name | Typ | Größe | Zuletzt geändert | Status
+
+Schaltflächen
+Add file(s)    Einen oder mehrere Dateipfade zur Liste hinzufügen.
+Remove         Ausgewählte Datei aus der Liste entfernen (löscht keine Datei).
+Check file     Check file-Fenster für die ausgewählte Datei öffnen.
+Bulk load      Direkte Importfunktion für alle ausgewählten Dateien starten.
+Refresh        Dateiliste aktualisieren.
+
+STATUS-SPALTE
+  OK        Datei erfolgreich importiert und Tabelle im Workspace vorhanden.
+  Missing   Quelldatei nicht mehr auf dem Datenträger vorhanden.
+  Pending   Datei registriert, aber noch nicht importiert.
+
+TIPPS
+• Für regelmäßig aktualisierte Dateien: dieselbe Datei neu importieren,
+  dann die bestehende Tabelle mit Reload ersetzen.
+• Masken in Check file speichern, um konsistente Typkonvertierungen
+  bei wiederholten Importen zu gewährleisten.
+
+Excel-Import: XLS (97-2003) und XLSX; kein XLS-Export.
+
+Importformate: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT und Parquet. Der Standardfilter des WysiQ-Dateiexplorers zeigt alle unterstuetzten Formate. Bei ODT und DOCX eine Tabelle wie ein Tabellenblatt auswaehlen; nur Tabellen werden importiert. Verschachtelte Tabellen und verbundene Word-Zellen werden abgelehnt. Makros werden nie ausgefuehrt.

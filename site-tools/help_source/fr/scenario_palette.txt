@@ -1,0 +1,72 @@
+PALETTE SCÉNARIO — Courbes cibles manuelles
+
+
+Contrôles du haut
+Nom du scénario : nom du scénario actif.
+New/Rename/Duplicate/Delete : gestion des scénarios.
+Style : choix de la couleur et de la taille du scénario. La taille grossit le trait ET les points de contrôle. Quand une vraie série est créée ensuite, elle peut hériter du style du scénario, mais la série reste modifiable dans la palette Series.
+Import : ouvre le catalogue de scénarios.
+JSON : édition/copie/import/export du JSON du scénario.
+Save : sauvegarde les scénarios dans la Query.
+Vars : ouvre la fenêtre Variables de la query active — poussez les refs à l'extrême
+pendant que DRAW/MOVE reste actif ; laissez le picker ouvert (Stay open) pour comparer
+l'hypothèse sur tout le graphe.
+
+Liste des scénarios et SUM
+La liste sélectionne le scénario actif. Seul le scénario actif reçoit les éditions DRAW/MOVE.
+SUM affiche le total vivant des Y du scénario interpolé sur les X du graphique courant. Le total applique le même Unit factor que les SUM de la palette Table. Si les X du graphique ne sont pas disponibles, WysiQ utilise en secours la somme des points de contrôle.
+
+Sample from et Select points
+Sample from choisit une série tracée, de base ou virtuelle, utilisée par Select points et par SNAP_TO_TREND.
+Select points échantillonne la série de référence et remplace les points du scénario par ces points échantillonnés. C'est pratique pour partir d'une série réelle, puis modifier manuellement l'hypothèse.
+Changer de Curve après un Select points est normal : les mêmes points échantillonnés peuvent être interprétés en STEP, BEZIER, LEGENDRE, etc.
+
+Toggles
+DISPLAY : affiche/masque les overlays de scénarios.
+DRAW : ajoute/édite des points par dessin sur le graphique.
+MOVE : déplace les points existants du scénario.
+Snap X : cale les positions X des points sur le X du graphique le plus proche. Y reste la valeur cliquée/glissée.
+Monotone : force les points/la courbe à rester globalement croissants ou décroissants, pour limiter les oscillations non voulues.
+
+Types de Curve et paramètre
+Le slider change de nom selon la Curve sélectionnée. Pour la plupart des courbes c'est un paramètre continu (0..1) ; pour LEGENDRE c'est Degree (1..12).
+
+LINEAR — paramètre : Smoothing
+Interpolation linéaire entre les points de contrôle. Smoothing > 0 applique un lissage mobile sur la courbe calculée. Utile pour les cibles simples et les esquisses rapides.
+
+BEZIER — paramètre : Tension
+Spline lisse passant par tous les points de contrôle. Tension 0 donne un rendu presque linéaire entre les points ; Tension 1 donne une courbe plus ronde. La courbe passe toujours par les points. Utile pour les cibles continues naturelles.
+
+STEP — paramètre désactivé
+Interpolation en paliers. La valeur reste constante jusqu'au point suivant. Utile pour seuils, capacités, tarifs, dates réglementaires ou changements on/off. Le slider est désactivé car STEP n'a pas de paramètre continu.
+
+EASE_INOUT — paramètre : Tension
+Départ et arrivée adoucis entre les points, avec une vitesse réduite près des bornes du segment. Utile pour des transitions progressives, ramp-up/ramp-down et cibles sans rupture brutale.
+
+SCURVE — paramètre : Steepness
+Transition logistique en S entre les points. Steepness faible se rapproche du linéaire ; Steepness fort concentre le changement au milieu du segment. Utile pour les scénarios d'adoption/diffusion.
+
+EXPONENTIAL — paramètre : Exponent
+Transition de forme exponentielle entre les points. Exponent faible est proche du linéaire ; Exponent fort produit une accélération ou décélération plus marquée en fin de segment. Utile pour les hypothèses de croissance ou de décroissance.
+
+SNAP_TO_TREND — paramètre : Trend
+Commence en suivant la pente locale de la série Sample from près du premier point de contrôle, puis rejoint progressivement le scénario dessiné. Trend 0 donne peu d'influence à la tendance réelle ; Trend 1 conserve cette influence plus longtemps. Nécessite une série Sample from.
+
+LEGENDRE — paramètre : Degree
+Ajuste un modèle polynomial de Legendre par moindres carrés sur les points de contrôle, sur la plage X du premier au dernier point. Degree (1..12) fixe l'ordre du polynôme : valeurs basses = tendance lisse globale, valeurs hautes = plus de détail mais risque d'oscillations si peu de points. Hors de la plage X des points de contrôle : NaN (pas d'extrapolation). Utile pour des courbes d'hypothèse polynomiales lisses avec peu de poignées.
+
+
+Conseils
+Utiliser Select points pour partir du réel, puis DRAW/MOVE pour construire l'hypothèse cible.
+Utiliser BEZIER ou EASE_INOUT pour les cibles continues visuelles.
+Utiliser LEGENDRE pour des tendances polynomiales lisses avec peu de points.
+Utiliser STEP pour les seuils administratifs ou de capacité.
+Utiliser SCURVE pour les scénarios d'adoption.
+Utiliser EXPONENTIAL pour les scénarios d'accélération/décroissance.
+Utiliser SNAP_TO_TREND quand le scénario doit démarrer de façon cohérente avec la tendance réelle actuelle.
+
+Performance DRAW/MOVE
+Pendant le dessin et le déplacement, WysiQ reste sur le chemin rapide overlay/blit : le graphique complet n'est pas recalculé à chaque mouvement de souris. Le plot complet est conservé pour les scénarios déjà convertis en vraie série, car il faut alors resynchroniser la table de travail.
+
+
+Select points ouvre la sélection des points de contrôle de la courbe, sans rapport avec les feeds IA. Evenly spaced propose environ 1 % des points valides, avec un minimum de 100 (si disponibles) et un maximum proposé de 10 000, modifiable. Les points sont répartis sur toute la série, y compris ses extrémités. First / Last sélectionnent les premiers / derniers points valides, Every un point sur N, All valid points tous les points valides. Limit selected points est facultatif et ne concerne que First / Last / Every. Le nombre de points de contrôle est distinct du nombre de positions X de sortie du graphique (output X) : la courbe est évaluée sur ces positions, sans limiter la série produite au nombre de points de contrôle. Certaines valeurs hors du domaine peuvent être absentes. Compute scenario recalcule la courbe à partir des points actuels avec le mode d’attente choisi dans Output. → AI reste réservé aux feeds IA.

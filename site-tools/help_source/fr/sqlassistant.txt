@@ -1,0 +1,254 @@
+SQL Assistant — Aide
+
+Le SQL Assistant construit des tables de travail sans écrire de SQL :
+sélectionner, renommer, filtrer, formater, calculer, trier, joindre ou
+réunir des colonnes, puis enregistrer le résultat comme nouvelle TABLE
+DuckDB du workspace.
+
+Tout résultat est MATÉRIALISÉ en TABLE. La création de VIEW n'est plus
+proposée : les métriques, les colonnes calculées en Python et les résultats
+multi-tables doivent être stockés pour rester reproductibles. Les vues
+créées par d'anciennes versions restent visibles dans le Table Catalog, où
+on peut les supprimer.
+
+Selon l'édition de WysiQ, les connexions aux bases externes peuvent ne pas
+être disponibles : la liste Connection propose alors seulement
+Local (DuckDB) et les WysiQ Folders partagés.
+
+
+ORGANISATION DE LA FENÊTRE
+
+Barre du haut
+  Mode         Single table, ou GRID JOIN / UNION (plusieurs tables).
+  Connection   Où les tables sont lues (voir CONNEXIONS).
+  ●            État : vert = Local ou connecté, gris = profil non connecté
+               dans cette session.
+  n tables     Nombre de tables proposées par la connexion choisie.
+  ↺            Recharge la liste des connexions et des tables.
+  ?            Cette aide.
+
+Panneau Table (Single table)
+  Table          Table travaillée.
+  Sort…          Niveaux de tri du résultat (ASC / DESC par colonne).
+  GLOBAL WHERE   Applique les filtres de colonnes (voir GLOBAL WHERE).
+  Add row nb     Ajoute une colonne numéro de ligne.
+  Colonnes       Une ligne par colonne : cocher pour la garder, double-clic
+                 (ou clic droit) pour Column properties (nom de sortie,
+                 format de date), filtre WHERE par colonne.
+  + Add Serie    Colonne calculée (voir ADD SERIE).
+  Recipes        Configurations enregistrées (voir RECETTES).
+
+SQL / Preview
+  Rows           Nombre de lignes du dernier résultat.
+  Shrink to      Auto / Every : réduit le nombre de lignes (voir SHRINK).
+  Rows max       Lignes affichées dans la grille d'aperçu (valeur de
+                 Settings, pour cette session).
+  Edit SQL       Voir, copier ou modifier le SQL généré.
+  ◄ 100 / 100 ►  Déplace la fenêtre visible dans le résultat complet.
+
+Barre du bas
+  EXEC        Génère le SQL et lance l'aperçu.
+  ■           Arrête un aperçu en cours (requêtes distantes longues).
+  CREATE      Ouvre la fenêtre Save : nouvelle TABLE du workspace (ou export
+              fichier). Le nom par défaut vient de Output.
+  Show Table  GRID seulement : ouvre le résultat combiné dans la vue Single
+              table (toutes colonnes cochées) pour l'affiner ; ← Grid
+              revient au GRID.
+  Output      Toujours « table » ; le champ voisin est le nom proposé.
+  Close       Ferme la fenêtre et supprime la table temporaire d'aperçu.
+
+
+CONNEXIONS
+
+La liste Connection décide où le SQL Assistant lit ses tables.
+
+Local (DuckDB)
+  Toutes les tables du workspace : tables chargées en mémoire, tables
+  enregistrées avec un fichier de données local (imports, téléchargements
+  WWW, snapshots de tables distantes, anciens résultats du SQL Assistant…)
+  et les tables des WysiQ Folders (dossier partagé ou autre workspace, codes
+  LWF / RWF). Une table de WysiQ Folder est lue en mémoire à l'utilisation et
+  jamais recopiée dans le workspace. EXEC et CREATE s'exécutent sur le
+  moteur DuckDB local.
+
+Une connexion base de données (profil de Data ▸ Database ▸ DB Connection)
+  Seuls les profils CONNECTÉS dans la session sont listés : connectez-les
+  d'abord dans DB Connection (mot de passe de session si demandé). La liste
+  des tables vient du serveur en direct ; si le profil a une liste de tables
+  SQL Assistant enregistrée (connections/<profil>/tables/), seules ces
+  tables sont proposées. Oracle exige cette liste (OWNER.TABLE). Si le
+  serveur ne répond pas, la dernière liste en cache est utilisée.
+  EXEC exécute le SQL SUR LE SERVEUR, dans son dialecte (MySQL, SQL Server,
+  PostgreSQL, Oracle, SAP HANA…). Le bloc « SQL before SELECT » du profil
+  est exécuté d'abord. Sur de grosses tables distantes, utilisez Shrink ou
+  des filtres WHERE avant EXEC : l'aperçu charge tout le résultat filtré.
+  CREATE enregistre toujours le résultat comme table DuckDB LOCALE du
+  workspace (lignes rapatriées du serveur). La fenêtre Save peut en plus
+  l'envoyer vers une table cible distante.
+
+La connexion choisie vaut pour toute la fenêtre : en mode GRID, toutes les
+tables de la liste appartiennent à cette connexion.
+
+
+MODES
+
+Single table
+  Une table : choix des colonnes, filtres WHERE, noms de sortie, formats de
+  date, tri, numéro de ligne, séries calculées.
+
+GRID JOIN / UNION
+  Plusieurs tables combinées en un seul résultat.
+  1. Sélectionner des tables dans la liste Tables (sélection multiple) puis
+     Add →. Chaque table a son onglet ; ← Remove la retire.
+  2. Dans chaque onglet, cocher Sel pour les colonnes de sortie et Join pour
+     les clés de jointure. Les coches et filtres WHERE déjà posés sont
+     recopiés sur les tables ajoutées ensuite quand elles ont des colonnes
+     de même nom.
+  3. Choisir l'Operation :
+       JOIN   Join type LEFT ou FULL, et la table Base.
+       UNION  Lignes de toutes les tables mises bout à bout (Join type et
+              Base désactivés).
+
+  LEFT   garde toutes les lignes de la table Base et ajoute les valeurs
+         correspondantes des autres tables. Chaque table se joint
+         directement à la clé de la Base — pas de COALESCE en cascade.
+  FULL   garde toutes les lignes de toutes les tables. Les clés sont
+         fusionnées par COALESCE sur toutes les tables.
+
+  Sans colonne de jointure commune, l'aperçu avertit d'un PRODUIT
+  CARTÉSIEN avant de s'exécuter.
+
+  Le SQL généré utilise un CTE par table (TABLE_j) qui préfixe les colonnes
+  par le nom de la table (RTE13_Consommation, …), puis un SELECT avec des
+  JOIN explicites. Edit SQL l'affiche.
+
+
+TABLES MULTI-SOURCES EN GRID
+
+Le GRID envoie UNE requête SQL à UN moteur : la connexion choisie en haut de
+la fenêtre. Il n'ouvre pas une connexion par table et ne lance pas de
+SELECT distant séparé pour chaque table de la jointure.
+
+Avec Connection = Local (DuckDB), toute table de la liste est une table
+DuckDB locale, quel que soit son code TYPE, donc un GRID JOIN ou UNION peut
+mélanger par exemple :
+  LFI / RFI   fichiers CSV ou XLSX importés,
+  WWP         téléchargements de fournisseurs WWW,
+  RDB / CDB   tables de connexions base de données, via leur snapshot local,
+  LWF / RWF   tables de WysiQ Folders (lues en mémoire, non copiées),
+  LWT / DWT   anciens résultats du SQL Assistant ou tables dérivées.
+Le JOIN ou l'UNION s'exécute dans DuckDB sur ces données locales, jamais sur
+un serveur.
+
+Une table d'une connexion base de données n'est listée en Local que si elle
+a des données locales (chargée en mémoire ou fichier snapshot). Une
+définition sans données locales n'est pas listée. Pour faire entrer une
+table serveur, ou la mettre à jour :
+  - Table RS déjà dans le workspace : clic droit dans l'arbre du workspace
+    ▸ RS — Load / Refresh snapshot. Elle est relue depuis sa propre
+    DB Connection.
+  - Table qui n'existe que sur le serveur : Connection = ce profil, Single
+    table, choisir la table, filtrer ou Shrink, puis CREATE : une table
+    locale est créée.
+Ensuite Connection = Local (DuckDB), GRID : l'ajouter avec les autres
+tables.
+
+Avec une connexion base de données choisie, le GRID ne joint que des tables
+de ce serveur : le JOIN ou l'UNION s'exécute sur le serveur, dans son
+dialecte.
+
+Les requêtes multi-tables d'un graphe sont différentes : à l'ouverture
+d'une requête, chacune de ses tables est chargée par sa propre connexion
+(snapshot local d'abord, ou SELECT sur son serveur quand sa connexion est
+réglée pour se connecter quand une requête utilise ses tables).
+
+Conseils pour joindre des sources différentes
+  - Même pas de temps : aligner la colonne de jointure (format de date, ou
+    année de référence commune — voir FORMATS) pour que les clés
+    correspondent vraiment.
+  - Types numériques différents de la même famille (BIGINT / DOUBLE) :
+    conversion automatique (voir HARMONISATION DES TYPES).
+  - Équilibrer des tailles très différentes avec Shrink en mode UNION.
+
+
+FORMATS ET RENOMMAGE
+
+Double-clic sur une colonne (ou clic droit) : Column properties, nom de
+sortie et format de date dans une seule fenêtre. Format vide = valeur
+d'origine ; sinon un motif strftime (%d/%m, %H:%M…).
+
+Pour comparer plusieurs années sur un axe calendaire commun, ramener les
+dates à une année de référence :
+
+  Format : %d/%m/2000 %H:%M
+  Effet  : 2013-07-15 08:30  →  2000-07-15 08:30
+           2024-07-15 08:30  →  2000-07-15 08:30
+
+L'année 2000 garde un TIMESTAMP valide, utilisable comme axe X date.
+Appliqué à la colonne de jointure d'un GRID JOIN, il superpose plusieurs
+années sur un même axe X. Un format posé sur une colonne se propage à la
+même colonne dans tous les panneaux.
+
+
+HARMONISATION DES TYPES
+
+En GRID JOIN, si une colonne numérique est BIGINT dans la table Base et
+DOUBLE dans une autre table (même famille), le SQL ajoute un CAST vers le
+type de la Base. Les colonnes de types vraiment différents (INTEGER contre
+VARCHAR) ne sont pas modifiées.
+
+
+ADD SERIE
+
++ Add Serie ouvre l'éditeur de composition : colonne calculée à partir de
+colonnes numériques (somme, différence, ratio, combinaison pondérée,
+coefficients…). En GRID, elle est propagée à tous les panneaux. Les séries
+calculées le sont dans WysiQ : c'est pourquoi les résultats sont stockés en
+TABLE.
+
+
+SHRINK
+
+  Auto N    garde environ N lignes (une ligne toutes les k).
+  Every N   garde exactement une ligne toutes les N.
+En GRID, chaque panneau a son propre Shrink, pour équilibrer en UNION des
+tables de tailles très différentes. Avec une connexion distante, Shrink
+réduit aussi ce qui est transféré depuis le serveur.
+
+
+GLOBAL WHERE
+
+Cocher GLOBAL WHERE applique les filtres de colonnes. En GRID, chaque table
+garde sa propre définition WHERE ; la case les active ou désactive toutes
+ensemble. Shrink et GLOBAL WHERE sont inclus dans le SQL enregistré par
+CREATE.
+
+
+RECETTES
+
+Les recettes enregistrent et restaurent toute la configuration du SQL
+Assistant en fichiers JSON dans le dossier recipes/ du workspace (cliquer
+sur « Recipes: » pour ouvrir n'importe quel fichier de recette). Le SQL
+n'est pas stocké : il est régénéré à partir des définitions de tables
+actuelles quand on applique une recette.
+
+  Create   enregistre la configuration courante comme nouvelle recette.
+  Delete   supprime la recette sélectionnée.
+  Load     recharge la liste des recettes depuis le disque.
+  Apply    restaure la recette sélectionnée et régénère le SQL.
+Double-clic sur une recette : l'applique. Clic droit : Apply, Rename…,
+Duplicate…, Delete. L'infobulle montre mode, tables et dernière
+modification. À l'Apply, le nom Output prend le nom de la recette. Les
+colonnes absentes sont ignorées à la restauration.
+
+JSON d'une recette (mode GRID, version 2) : mode, operation, join_type,
+base_table, global_where, tables[] (selected_cols, join_cols, formats,
+aliases, where, computed_cols, shrink), restore_policy, output
+(suggested_name, default_kind = table).
+
+
+EDIT SQL
+
+Edit SQL ouvre le SQL complet dans une fenêtre modifiable : copier, coller
+ou modifier, puis Apply & Run. Seules les requêtes SELECT / WITH sont
+acceptées.

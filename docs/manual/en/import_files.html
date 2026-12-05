@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import files window — Help — WysiQ</title>
+<meta name="description" content="Import files window — Help">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/import_files.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/import_files.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/import_files.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/import_files.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/import_files.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/import_files.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="Import files window — Help — WysiQ"><meta property="og:description" content="Import files window — Help"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/import_files.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Import files window — Help — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/import_files.html"}</script>
+</head>
+<body data-page="manual:import_files">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/import_files.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/import_files.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/import_files.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/import_files.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/import_files.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Tables and files</p><p class="product">WysiQ built-in help</p><h1>Import files window — Help</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>The Import files window lists all source files that have already been imported into WysiQ. For each file it shows the modification date, row count, the DuckDB table created and the mask used. This is also where you launch new file imports.</p>
+<h2>LIST COLUMNS</h2>
+<pre>Full path     Full path of the source file on disk.
+Modified      Last modification date and time of the source file.
+Rows          Row count recorded at the last import of this file.
+Table(s)      Name of the DuckDB table(s) created from this file. A file can produce several tables (e.g. multiple imports with different names).
+Mask          Name of the cleaning mask saved and used for this file.</pre>
+<p>Click a column header to sort by that column. Click again to reverse the order.</p>
+<h2>TOP BUTTONS (top right)</h2>
+<p>Bulk load Opens a multi-file selector (CSV, XLS, XLSX, Parquet). Selected files are imported directly into DuckDB without going through the Check file window. The table name is derived automatically from the filename. Use when files are already clean and need no adjustment.</p>
+<p>Fine load Opens the Check file window for a guided import: raw file preview, cleaning (trimming, transposition), column typing, sub-sampling (shrink), mask. Use when the file needs trimming or type adjustments before import.</p>
+<p>? (this help) Opens this help window.</p>
+<h2>BOTTOM BUTTONS</h2>
+<p>Reload selected Reloads the selected file(s) into DuckDB. Useful after the source file has been updated on disk so DuckDB sees the new data. Select one or more rows before clicking. Double-clicking a row is equivalent to Reload selected.</p>
+<p>Refresh Re-reads the imported files registry and updates the list. Use if an import was done outside this window (e.g. from the SQL Assistant or Check file).</p>
+<p>Close Close the Import files window.</p>
+<h2>RIGHT-CLICK MENU</h2>
+<p>Right-clicking a row shows a context menu:</p>
+<p>Remove entry: &lt;filename&gt; Removes the entry from the imported files registry for this source file. This removes the row from the list and detaches the file from the table, but does not delete the DuckDB table or the file on disk.</p>
+<h2>DOUBLE-CLICK</h2>
+<p>Double-clicking a row is a shortcut for Reload selected on that row.</p>
+<h2>HOW THE TWO IMPORT MODES WORK</h2>
+<p>Bulk load — direct import Select multiple files at once. Each file is read in full and loaded into DuckDB immediately. The table name is the filename without extension. No manual intervention on columns or types. Convenient for quickly importing a batch of homogeneous, already-clean files.</p>
+<pre>Fine load — import via Check file
+  One file at a time, with access to all Check file options:
+  raw preview, trimming (Top / Bottom / Left / Right / Header), transposition, column selection and renaming, per-column typing, custom datetime format, empty/NaN policy, shrink (sub-sampling), reusable mask.
+  The table is created in DuckDB with the name and types chosen in Check file.</pre>
+<h2>TIPS</h2>
+<p>To update a table after the source file has changed: select the row in the list, then click Reload selected. If you don&#x27;t see a file you just imported: click Refresh. Bulk load is faster for CSV/XLS/XLSX files that are already well-structured with no extra rows. Fine load is recommended for files with multi-line headers, unwanted columns, non-standard date formats, or when you want to reduce the number of rows imported. The saved mask (Mask column) allows re-importing the same file with exactly the same cleaning parameters without going back through the Check file window.</p>
+<p>Excel import: XLS (97-2003) and XLSX; XLS export is not provided.</p>
+<p>Import formats: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT and Parquet. The initial WysiQ explorer filter shows all supported formats. For ODT and DOCX, select a table like a sheet; only tables are imported, not the entire document. Nested tables and merged Word cells are rejected. Macros are never executed.</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

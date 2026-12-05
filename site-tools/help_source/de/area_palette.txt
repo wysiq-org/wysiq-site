@@ -1,0 +1,197 @@
+AREA-PALETTE — Auswahlstatistiken, Post-its und Tests
+
+Zweck
+Berechnet Statistiken für Serien mit Schalter A = EIN über eine auf dem
+Graphen gezeichnete Rechteckauswahl. Statistische Tests liegen in einem eigenen Fenster.
+
+Werkzeugleiste (oberste Zeile)
+Settings  Button: öffnet einen Auswahlbaum. Die Leiste bekommt keine weiteren Felder.
+          Decimals (angezeigte Dezimalstellen 0–12), Tolerance, Adjust (Apply und Unit factor), Stats, Percentile
+          (Show und List), PCA, Identify (Show, Distribution, Curve, Fit-Schalter).
+<<  >>    Vorherige oder nächste gespeicherte Area.
+Graph     Fügt eine Ansicht Area 1, Area 2, … neben dem aktuellen Graphen
+          hinzu. Der Basisgraph bleibt in der Graph-Liste. Die neue Ansicht
+          zeigt die Serien der Area (Schalter A), im aktuellen Rechteck.
+Refresh   Linksklick: Grenzen neu anwenden. Rechtsklick: Auto — Live bei
+          Datenänderung, oder alle 1 s / 5 s. Manual ist wieder ein Einzelrefresh.
+Post-it / Hide/Show  Schnappschuss, bzw. alle Post-its ein- oder ausblenden.
+?         Dieses Hilfefenster.
+
+Settings — Entwicklungsspalten
+──────────────────────────────────────
+First / Last  Erste und letzte Werte ein- oder ausblenden (standardmäßig aus).
+Variations   Δ+, Δ−, Duration und Rate ein- oder ausblenden.
+Time unit    s, min, h, day oder year in Settings wählen.
+Grenzen-Kopfzeile (zweite Zeile)
+Area          Liste der Areas (A1, A2…). Jedes mit der Maus auf dem Graphen
+              gezeichnete Rechteck erzeugt sofort eine neue Area. Die Wahl einer
+              Area in der Liste macht sie zur aktuellen Area. Leer, solange noch
+              keine Area gezeichnet wurde.
+Xmin / Xmax   Bearbeitbarer X-Bereich. Enter drücken oder Feld verlassen zum Anwenden.
+ΔX            Breite der Auswahl auf der X-Achse.
+Ymin / Ymax   Y-Bereich des Rechtecks.
+ΔY            Höhe der Auswahl auf der Y-Achse.
+
+Statistiktabellen-Spalten
+#      Zeilennummer.
+Serie  Serienname (farblich passend zur Plotfarbe).
+nb     Anzahl der Punkte innerhalb des Rechtecks.
+sum    Summe der Y-Werte (mit UF multipliziert, wenn Adj EIN ist).
+avg    Arithmetisches Mittel.
+min    Minimaler Y-Wert.
+max    Maximaler Y-Wert.
+Range  Spanne: max − min.
+σ      Standardabweichung (angezeigt wenn Stats-Schalter EIN ist).
+NA     Anzahl fehlender/NaN-Werte (Stats-Schalter).
+NA%    Prozentsatz der NaN-Werte (Stats-Schalter).
+IQR    Interquartilsabstand Q75 − Q25 (Stats-Schalter).
+MAD    Medianer absoluter Abweichung (Stats-Schalter).
+skew   Schiefe (Stats-Schalter).
+kurt   Überschuss-Kurtosis (Stats-Schalter).
+Pxx    Perzentil auf Niveau xx (Pct-Schalter; z.B. P10, P75).
+
+ΔT und ΔT % sind immer sichtbar. Tabelle mit Ctrl+C oder Post-it kopieren.
+
+
+First / Last (ON)
+First      Erster gültiger Y-Wert in aufsteigender X-Reihenfolge.
+Last       Letzter gültiger Y-Wert in aufsteigender X-Reihenfolge.
+
+ΔT         Nettoänderung: Last − First.
+ΔT %       Relative Änderung: 100 × (Last − First) / |First|; bei First = 0 undefiniert.
+
+Variations (ON)
+Δ+         Summe der positiven aufeinanderfolgenden Änderungen.
+Δ−         Summe der negativen Änderungen (negativ oder null).
+Duration   Letztes gültiges X minus erstes gültiges X in der gewählten Einheit.
+Rate       Nettoänderung geteilt durch Duration; bei Dauer null undefiniert.
+
+Änderungen und Dauer benötigen mindestens zwei gültige Werte; für First und Last genügt einer.
+First / Last steuert die Endwerte; ΔT und ΔT % sind immer sichtbar. Variations zeigt Δ+ (Summe der Anstiege), Δ− (negative Summe der Rückgänge), Duration (letztes minus erstes gültiges X) und Rate = ΔT / Duration. ΔT = Δ+ + Δ−. Verwendet werden die Punkte im Rechteck nach Filterung; gültige Beobachtungen werden auch über Lücken hinweg verbunden. Für Datums-X: s, min, h, day oder year (365,2425 Tage); numerisches X in seiner eigenen Einheit. Rate ist bei Dauer Null undefiniert. Gruppen und Einheit werden mit dem Graphen gespeichert.
+
+
+Wenn genau zwei A-Serien aktiv sind, erscheinen drei zusätzliche Zeilen:
+  S1>S2 : Δ   Positive Deltas (S1 − S2 > 0).
+  S1<S2 : Δ   Negative Deltas (S1 − S2 < 0).
+  Δ (S1-S2)   Alle Deltas S1 − S2.
+
+Tests
+Statistische Tests sind nicht mehr in dieser Palette. Fenster Statistical
+Tests (Hilfe stats_tests_window). Tolerance steht unter Settings.
+
+Post-its
+Post-it    Erstellt einen rahmenlosen schwebenden Schnappschuss der aktuellen Tabelle.
+           Post-its aktualisieren sich nicht, wenn das Rechteck bewegt wird.
+           Am Kopf ziehen; von rechten/unteren Kanten vergrößern.
+           Einzeln mit ✕ schließen.
+Hide/Show  Blendet alle offenen Post-its gleichzeitig aus oder ein.
+           Klick auf "Copy" in einem Post-it-Kopf kopiert alle Daten als TSV.
+
+Tastatur
+Ctrl+C     Ausgewählte Zeilen (oder alle Zeilen) der Statistiktabelle als TSV kopieren.
+
+Tipps
+• Neues Rechteck mit rechter Maustaste auf dem Graphen zeichnen: es erzeugt
+  eine neue Area (A1, A2…).
+• Zum Verschieben/Größenändern eines bestehenden Rechtecks Edit klicken und
+  das Rechteck auf dem Graphen ziehen.
+• Zoom-Grenzpunkte in den Einstellungen steuern, wie ΔX Kalendertagen zugeordnet wird.
+• Konsistente Xmin/Xmax über Post-its verwenden, um Zeiträume zu vergleichen.
+• Unter Settings Tolerance auf den X-Schritt setzen (z.B. 1.0 für Tagesdaten),
+  damit zwei Serien mit denselben Daten gepaart werden.
+
+PCA / ACP in Area
+-----------------
+Die Eingangsserien werden mit dem A-Schalter in der Series-Palette gewählt. Area verwendet daher dieselben Serien wie die Zonenberechnungen.
+
+Der PCA-Schalter berechnet die Hauptkomponenten auf dem aktuellen X-Bereich der Area: Xmin / Xmax wählen die verwendeten Zeilen. Ymin / Ymax der Area filtern die PCA-Daten nicht; verwendet werden die Ymin / Ymax des gesamten Graphen. So wird vermieden, dass vor der PCA-Berechnung je Serie eine unterschiedliche Punktzahl entsteht.
+
+Die Anzahl der PCs kommt aus Settings > Axes > Dimensions. Area fügt AXIS_PC1, AXIS_PC2, ..., AXIS_RECONSTRUCTION_ERROR und AXIS_DIST_PCA als Zeilen in die Area-Tabelle ein. AXIS_DIST_PCA = sqrt(sum(PCi^2)) dient als globaler Distanzwert im PCA-Raum. λ% zeigt die erklärte Varianz jeder Komponente, cumλ% die kumulierte Varianz.
+
+Create PCA erzeugt die passenden temporären Lambda-Serien in der Series-Palette: PC-Scores, Rekonstruktionsfehler und PCA-Distanz. Sie dienen der schnellen Exploration und Darstellung, werden aber nicht in query.json gespeichert. Um diese Spalten dauerhaft zu behalten, eine Arbeitstabelle mit den realen Serien und den PCs erstellen und diese Tabelle als neue Query öffnen.
+
+GESPEICHERTE AREAS UND ZOOM IN
+==============================
+Die Area-Palette kann mehrere benannte Areas im Query-JSON speichern. Jede Area
+behält nur vier Grenzen: Xmin, Xmax, Ymin und Ymax.
+
+Save
+  Speichert in der aktuellen Area (in der Liste Area angezeigt) die mit Edit
+  geänderten oder eingegebenen Grenzen. Ein auf dem Graphen gezeichnetes
+  Rechteck wird sofort als neue Area gespeichert (A1, A2, A3…).
+
+Xmin / Xmax / Ymin / Ymax Combos
+  Die Felder sind editierbare Combos. Die Auswahl eines gespeicherten Eintrags,
+  z.B. A2 | Wert, stellt alle vier Grenzen dieser Area wieder her. Danach kann
+  ein Wert geändert und mit Save diese Area aktualisiert werden.
+
+Rechtsklick auf ein Grenzen-Combo (Xmin, Xmax, Ymin, Ymax)
+  Geschlossenes Combo: « Delete Area A2 » entfernt die angezeigte gespeicherte
+  Area, auch wenn der Graph ihre Grenzen umformatiert hat (07/01/24 statt
+  07/01/24 00:00). Ausgegraut, wenn keine gespeicherte Area angezeigt wird.
+  Offene Liste: Rechtsklick auf einen Eintrag « A3 | ... »: die Liste schließt
+  sich und « Delete Area A3 » entfernt diese Area.
+  Die vier Combos werden sofort aktualisiert; die angezeigten Grenzen bleiben.
+  Save ist als sichtbarer Button vorhanden und steht nicht im Kontextmenü.
+
+Zoom IN / Zoom Out
+  Zoom IN überträgt die Area-Grenzen in die X/Y-Grenzen der Series-Palette und
+  erzwingt einen Plot. Solange Zoom IN aktiv ist, wird eine andere ausgewählte
+  Area auf den Graphen angewendet. Zoom Out stellt die vorherigen vollen
+  Graphgrenzen wieder her.
+
+Edit
+  Visuelles Verschieben/Größenändern des Area-Rechtecks auf dem Graphen.
+  Eine Area muss bereits existieren (mit rechter Maustaste gezeichnet oder
+  aus einem Grenzen-Combo geladen).  Innen ziehen zum Verschieben; Ränder
+  oder Ecken ziehen zum Skalieren.  Grenzfelder und Statistiktabelle
+  synchronisieren sich während der Bearbeitung.  Danach Save für eine neue
+  benannte Area; Refresh aktualisiert die Statistiken.
+
+Signals, PCA und Tests verwenden nach Refresh die aktuell ausgewählte Area.
+
+
+IDENTIFY / FIT (explorative Formfindung)
+══════════════════════════════════════
+
+Zweck
+──────────────────────────────────────
+Erkunden, welche mathematische Form jede A-Serie im aktuellen Area-Rechteck
+am besten beschreibt.  Graph-First-Hilfe — kein formeller Statistiktest.
+Fit % misst Modellgüte, nicht „Wahrscheinlichkeit dieser Verteilung“.
+
+Symbolleiste
+──────────────────────────────────────
+Identify     Sechs Identify-Spalten im Statistiktableau anzeigen.
+Distribution / Curve
+             Distribution — passt nur Y in der Area an und ignoriert X.
+             Erkundung, kein formaler Anpassungstest. Für Residuen, Rauschen
+             oder Streuung. Für Profile entlang Alter, Zeit oder einer
+             geordneten Achse Curve nehmen.
+             Curve — passt Y = f(X) mit der X-Achse der Serie.
+Fit          Schalter. An: bestes Modell, neu bei Area-Wechsel
+             (<< >>, andere Area, neue Grenzen, neue Daten). Aus: „(Fit off)“.
+
+Aktionen-Menü (rechte Leiste)
+──────────────────────────────────────
+Add Fit      (nur Curve) Beste Kurve als neue Serie veröffentlichen.
+             Modell über die gesamte X-Serie — Extrapolation außerhalb Area möglich.
+→ Scenario   (nur Curve) Kurve in Scenario-Kontrollpunkte umwandeln.
+
+Identify-Spalten (Identify AN)
+──────────────────────────────────────
+IdType       „dist“ oder „curve“.
+Best model   Name des besten Kandidaten.
+Fit %        Qualitätswert (R² bei Curve, KS bei Distribution).
+Param 1..3   Bis zu drei Parameter (label=Wert).
+
+
+AUSWAHL AUSSERHALB DES DIAGRAMMS (mehrere Graphen)
+──────────────────────────────────────
+Area filtert Punkte nach X UND Y. Y-Werte außerhalb der Area-Grenzen zählen
+nicht zu « nb », auch wenn ihr Zeitstempel innerhalb des X-Bereichs liegt.
+Beim Zeichnen der Area: Ziehen OBERHALB oder UNTERHALB des Diagramms erweitert
+Ymin/Ymax auf die Datenextrema der A-Serien und aller Graphansichten derselben
+Query. Ziehen LINKS oder RECHTS erweitert entsprechend Xmin/Xmax.
+Die jeweils andere Achse behält den gewählten Ausschnitt. Der Zoom der
+Graphen bleibt unverändert; nur die Area-Grenzen werden beim Loslassen erweitert.

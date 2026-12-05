@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THRESHOLDS / ALERTS — WysiQ</title>
+<meta name="description" content="THRESHOLDS / ALERTS">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/thresholds.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/thresholds.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/thresholds.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/thresholds.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/thresholds.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/thresholds.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="THRESHOLDS / ALERTS — WysiQ"><meta property="og:description" content="THRESHOLDS / ALERTS"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/thresholds.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "THRESHOLDS / ALERTS — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/thresholds.html"}</script>
+</head>
+<body data-page="manual:thresholds">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/thresholds.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/thresholds.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/thresholds.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/thresholds.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/thresholds.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Analysis and simulation</p><p class="product">WysiQ built-in help</p><h1>THRESHOLDS / ALERTS</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Thresholds are workspace-global rules applied to graph series.</p>
+<h2>DIRECT ACCESS FROM RULES &amp; VARS</h2>
+<p>The Thresholds button next to Catalog opens thresholds for the active graph. Current Query initially shows only rules for the series used by the current Query, including secondary tables. Tick All workspace to show every workspace threshold. This is a view filter only: stored rules are never changed. Create, Edit and Delete still operate on the global rules.</p>
+<h2>CREATE A RULE</h2>
+<ul><li>Table: choose a table from the query.</li><li>Series: choose a series from that table.</li><li>Low: optional lower threshold.</li><li>High: optional upper threshold.</li><li>Mode: outside, above, below, or inside.</li></ul>
+<p>Low and High may contain: • a numeric value; • a variable reference such as &amp;1.4; • a calculated variable based on a formula.</p>
+<h2>VARIABLES AND SERIES</h2>
+<p>A variable formula may use a series. [Consumption] means the Consumption series from the current table. [RTE2023.Consumption] always means the Consumption series from table RTE2023. If the reference series has no value for an X position, no threshold is applied to that point.</p>
+<h2>DISPLAY</h2>
+<p>Alert point styling is defined in the series Style window: • Normal • Below • Above Each state can have its own color, type, marker, size, alpha, depth, position, and Blink setting.</p>
+<p>The alert button in the Series palette cycles through: △  alerts off ⚠  alerts displayed ⚠• alert points only; other points remain faded for context.</p>
+<p>In ⚠• mode, Area uses only alert instants: the series&#x27; own alert points, otherwise the alert X of a series of the same table.</p>
+<h2>CATALOG</h2>
+<p>The Catalog button opens the full workspace Variables Catalog to create or edit variables used by thresholds.</p>
+<h2>RIGHT-CLICK ON A SERIES (Series palette)</h2>
+<p>Set alert thresholds… opens the catalog in threshold mode: select one variable, then Set Low / Set High. In a multi-table query, turning alerts on (△ ⚠ ⚠•) from one table turns them on for every table of the graph: a series without its own rule uses the rule of the same-name series of another table (active tab, then main table). Main tab ▸ Propagate thresholds copies all rules and Below / Above styles of the main table. Type / Marker « Inherit » in Below / Above use the series&#x27; own; size is a multiplier of the series&#x27; size (default: Inherit, size 1, Blink, orange / red).</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

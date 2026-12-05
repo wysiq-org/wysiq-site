@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOBALS — Paramètres WysiQ — WysiQ</title>
+<meta name="description" content="GLOBALS — Paramètres WysiQ">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/params_globals.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/params_globals.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/params_globals.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_globals.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/params_globals.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_globals.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="GLOBALS — Paramètres WysiQ — WysiQ"><meta property="og:description" content="GLOBALS — Paramètres WysiQ"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/params_globals.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "GLOBALS — Paramètres WysiQ — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/params_globals.html"}</script>
+</head>
+<body data-page="manual:params_globals">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/params_globals.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/params_globals.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/params_globals.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/params_globals.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/params_globals.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Prise en main</p><p class="product">Aide intégrée de WysiQ</p><h1>GLOBALS — Paramètres WysiQ</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Sous-onglets : Core | Display | Output | Style | List values | Screens | Logs | Help</p>
+<p>Ces réglages s&#x27;appliquent à tout le workspace (params.json). Scr2 ne déplace que le graphe — palettes et tables restent sur l&#x27;écran principal.</p>
+<p>Fermez avec [X] — sauvegarde automatique.</p>
+<h2>CORE</h2>
+<h2>Workspace (Espace de travail)</h2>
+<pre>  Root directory   Dossier racine WysiQ (toujours nommé WysiQ).
+  Browse… / New…   Ouvrir ou créer un workspace.
+  Change Workspace  Switch Workspace ou Transfer / Update ; aucun objet
+                    de l&#x27;ancien workspace conserve en memoire. Les
+                    acquisitions Live / WWW en cours sont d&#x27;abord arretees
+                    (les lignes acquises sont conservees).
+  Note orange      Workspace dans un dossier synchronisé (OneDrive, Google
+                   Drive, Dropbox…) ou session bureau à distance (VM cloud,
+                   Citrix) : voir l&#x27;aide de la fenêtre principale,
+                   section WYSIQ DANS LE CLOUD.</pre>
+<h2>Dates &amp; numbers</h2>
+<pre>  Date format (Min Max)    Champs X Min / X Max des palettes Series, Area,
+                           Signal et fenêtres qui saisissent une limite date.
+  Date format (cursor)     Bulle du curseur sur le graphe : date/heure affichée
+                           avec les valeurs des séries.
+  Date format (X axis)     Graduations de l&#x27;axe X des graphes. Les seuils de
+                           zoom date peuvent choisir un format plus fin selon
+                           la plage visible.
+  Date format (tables)     Cellules date des Table windows, Main window
+                           (LAST MODIFIED, tables et queries chargées ou non),
+                           Area, Signal, catalogues et previews/export tables.
+  Week 1st day             Lun=0 … Dim=6.
+  Decimals (default)       Décimales Table / Area pour les grands nombres.
+  Small number             Décimales des nombres inférieurs à 1 (PCA, area, signaux, tests). Distinct du champ Dec.</pre>
+<h2>Table</h2>
+<pre>  Table display rows       Lignes max dans la palette Table (nombre ou ALL).</pre>
+<h2>Help language</h2>
+<pre>  Langue d&#x27;aide            EN / FR / DE / ES / IT.
+  Taille texte aide        Police des onglets Help (A− / A+).</pre>
+<h2>DISPLAY</h2>
+<pre>Plot defaults — type, render, line width, marker, alpha pour nouveaux graphes.
+  En polaire, bar forme des secteurs angulaires remplis de rayon Y, sans transformer les données en pourcentages.
+  Valeurs render : line, point, both, fill, bar. « bar » trace une barre depuis Y=0 jusqu&#x27;à chaque valeur, d&#x27;épaisseur réglable par Line width. « fill » remplit de 0 jusqu&#x27;à
+  chaque valeur en gardant l&#x27;épaisseur et la couleur de la ligne comme
+  contour (le render par série reste modifiable dans le popup de style série).
+Linked, transparent &amp; large graphs — réglages des graphes superposés.
+  Link delay (ms)  délai de synchronisation des graphes LINKED après pan, zoom
+                   ou rotation polaire, également utilisé pour la répétition
+                   par maintien de « &lt;&lt; X » / « X &gt;&gt; ». 0 = immédiat ; défaut = 50 ms.
+  Hide when transparent  ce qu&#x27;un graphe masque quand son fond est
+                   transparent (bouton ▧ de la fenêtre graphe) :
+                   Grid (grille, coché par défaut), Legend (légende, titre,
+                   commentaire), Scale (valeurs d&#x27;axes, dates, cadre / cercle
+                   polaire). Valeurs par défaut de tous les graphes ; chaque
+                   graphe peut avoir son propre réglage (clic droit sur ▧),
+                   enregistré dans la query. Un changement s&#x27;applique tout de
+                   suite aux graphes transparents.
+  Keep on top      un graphe transparent reste devant les graphes pleins,
+                   même sans le focus (coché par défaut). Les palettes et
+                   les autres fenêtres restent devant lui. Ses zones
+                   transparentes laissent voir et cliquer ce qui est dessous.
+  Large graphs     Fast drawing (coché par défaut) : un nuage de plusieurs
+                   milliers de points ne dessine que les points visibles dans
+                   la vue, un par case d&#x27;écran de la taille du marqueur. Pan,
+                   zoom et redimensionnement deviennent plus rapides ; l&#x27;image
+                   reste la même. Données, curseur, Table, Area et
+                   statistiques utilisent toujours tous les points. Décocher
+                   pour dessiner chaque point.
+Graph margins — marges matplotlib (left/right/bottom/top).</pre>
+<h2>Zoom date thresholds</h2>
+<pre>  Six zones selon la plage visible (jours) : threshold, Auto switch,
+  format, X ticks, X minor, else format.
+  Guide complet : bouton ? sur ce panneau (topic params_zoom_display).</pre>
+<h2>SCREENS (Scr2)</h2>
+<p>Sous-onglet secondaire de Globals, à droite de List values et juste avant Help. La capture d’image s’effectue via PrtScr dans le graphe ; ici, seul le placement des fenêtres est configuré.</p>
+<p>Déplace uniquement la fenêtre graphe active vers un 2ᵉ écran (HDMI, Miracast, bureau étendu). Palettes, tables, Paramètres et autres fenêtres restent sur l&#x27;écran principal.</p>
+<pre>  Mode
+    auto     Premier moniteur secondaire détecté par Windows.
+    monitor  Choisir dans la liste (Refresh displays).
+    custom   Géométrie WxH+X+Y (saisie directe ou boutons ci-dessous).</pre>
+<pre>  Monitor → geom — reprend la taille et la position du moniteur choisi.
+  Graph → geom   — reprend la taille et la position du graphe actif ;
+                   ne produit aucune image. Positionner d’abord le graphe
+                   à l’endroit souhaité. En mode Custom, décocher « Maximise
+                   on target » pour conserver exactement sa taille.</pre>
+<pre>  Maximise graph on target screen
+    Maximise le graphe sur la cible.</pre>
+<pre>  Refresh displays
+    Re-scanne les écrans. Windows doit être en mode Étendre (Win+P), pas Dupliquer seul.</pre>
+<pre>  Test Scr2 — teste sur le graphe actif.
+  Barre du graphe : case Scr2 = même bascule.</pre>
+<h2>OUTPUT</h2>
+<p>Export graph, Snapshot, Overlay size, PPT record (slides PowerPoint après SHOT).</p>
+<p>PrtScr — Choisir l’application qui ouvre automatiquement les PNG des captures. Windows default conserve l’association Windows actuelle. La liste détecte les logiciels déclarés compatibles PNG ; Refresh actualise la liste, Browse… permet de choisir un .exe. Le choix est enregistré dans les paramètres, sans modifier l’association Windows ni le dossier snapshots/. Le clic droit PrtScr capture toujours tout le bureau.</p>
+<h2>STYLE</h2>
+<p>Color panel — grille 4×8 de couleurs. Axes — police, gras/italique, couleurs et visibilité X/Y. Grid line colors — grilles majeures/mineures X/Y. UI — fond, boutons, thème ttk, style modern/classic.</p>
+<h2>LIST VALUES</h2>
+<p>Polar step menus (CSV) — pas X / X360 polaire (1y, 7d, 1h …). Sort X — modes CSV pour le tri X (raw, dow, dom, month, year …).</p>
+<p>Enregistré globalement dans params.json.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

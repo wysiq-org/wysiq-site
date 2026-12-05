@@ -1,0 +1,63 @@
+QUERY - GRAPHACHSEN UND TABELLENANORDNUNG
+========================================
+
+Settings > Query zeigt Achsen und Tabellenanordnung auf EINER Seite.
+Ohne aktiven Graphen werden die allgemeinen Achsen-Standardwerte genutzt.
+
+AXES / Y AXIS
+  Unit label      Beschriftung der Y-Einheit (MW, EUR usw.).
+  Scale (x)      Umrechnungsfaktor für Y, 1 = unverändert.
+  Decimal        Angezeigte Dezimalstellen.
+  Period factor  Faktor für periodenabhängige Berechnungen.
+  X min / X max    Sichtbare Grenzen der gesamten X-Achse, KEIN
+                 Tabellenfilter. Leer = automatisch.
+  Y min / Y max    Sichtbare Grenzen der Y-Achse. Leer = automatisch.
+  X/Y ticks      Anzahl Hauptmarkierungen; auto = automatisch.
+  x/y minor      Unterteilungen zwischen Hauptmarkierungen (0 = keine).
+Mit Klick auf X min oder X max wird die Datumsauswahl geöffnet.
+Änderungen mit Enter oder Verlassen des Feldes bestätigen.
+
+
+X AXIS - BOUNDS BY TABLE
+  X min / X max  Zeitfenster je TABELLENINSTANZ dieser Query.
+  Rows           Quellzeilen vor der Resampling-Methode.
+  Start / End    Start/Ende auf der gemeinsamen X-Achse.
+  Eine zweite Instanz (spot2225_2) darf ein anderes Zeitfenster
+  auswählen, ohne die physische Quelltabelle zu ändern.
+
+ALIGN SERIES ACROSS TABLES
+  X place (rows) Wo die Serien dieser Tabelle auf der gemeinsamen X-Achse beginnen.
+                 0 = gleicher Start wie die Haupttabelle.
+                 Auto (calendar) schlägt den Platz aus den echten Daten vor.
+  Y shift        Wert, der zu jeder Serie dieser Tabelle addiert wird.
+  Y scale        Multiplikator jeder Serie (1 = unverändert).
+  Align mode     Wie die Serien zueinander stehen: Keep series as is, Shrink AVG,
+                 Expand — Step (last), Match dates → <Tabelle>. Klick zum Wählen;
+                 ein Shrink und ein Expand können kombiniert werden.
+  Point count    Behaltene Punkte DIESER Tabelle; leer = Haupttakt.
+                 Match dates zeigt « on dates ».
+  Step           2 = mit Expand N Punkte pro Quellzeile, sonst jeder N-te Punkt;
+                 30mn / 1h = Zeitschritt (ein Shrink und ein Expand nötig).
+  Exec           Anwenden und neu zeichnen; bei Match dates auch der Bericht
+                 (Operation je Datumsbereich).
+  Placement      ↔↔↔ Serien folgen aufeinander, nach echten Daten.
+                 ↔ Serien starten zusammen; ein getippter X place nutzt die Zeile.
+  Reset          Ein Placement wiederherstellen, oder Y shift / Y scale / Align mode leeren.
+
+Das ? im Ausrichtungsblock öffnet table_layout: Placement, Align mode, RTE/SPOT.
+Alle querybezogenen Einstellungen mit SaveQuery sichern.
+
+SICHTBARKEIT UND ZEILENANZAHL
+  Settings oeffnet den zuletzt benutzten Reiter (in dieser Sitzung).
+  Ausgeblendete Graph-Tabellen bleiben in Query mit bearbeitbaren
+  Zeitgrenzen, Offsets und Sampling-Einstellungen sichtbar.
+  Rows = ausgewaehlte / urspruengliche Quellzeilen VOR Adjust.
+  Start/End sind inklusive nullbasierte Indizes: 0..70127 sind
+  70128 Positionen, nicht 70127 Zeilen.
+  Nb in Table/Metric zaehlt nur gueltige Werte nach der Ausrichtung.
+  Every = 2 waehlt jede zweite Zeile (mit Expand: 2 Zeilen pro
+  Quellzeile); 30mn aktiviert Zeit-Adjust.
+  Im sequenziellen Layout wird jede datierte Sekundaertabelle nach ihren
+  echten Daten platziert (As is, Every, Shrink, Expand, Align to); nur
+  Ueberlagerung und manuelle Offsets platzieren nach Zeilennummer, dann
+  koennen zwei Instanzen abweichen.

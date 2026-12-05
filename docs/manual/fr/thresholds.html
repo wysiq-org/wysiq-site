@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEUILS / ALERTES — WysiQ</title>
+<meta name="description" content="SEUILS / ALERTES">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/thresholds.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/thresholds.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/thresholds.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/thresholds.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/thresholds.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/thresholds.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="SEUILS / ALERTES — WysiQ"><meta property="og:description" content="SEUILS / ALERTES"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/thresholds.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SEUILS / ALERTES — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/thresholds.html"}</script>
+</head>
+<body data-page="manual:thresholds">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/thresholds.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/thresholds.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/thresholds.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/thresholds.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/thresholds.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Analyse et simulation</p><p class="product">Aide intégrée de WysiQ</p><h1>SEUILS / ALERTES</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Les seuils sont des règles globales du workspace qui s&#x27;appliquent aux séries des graphes.</p>
+<h2>ACCES DIRECT DEPUIS RULES &amp; VARS</h2>
+<p>Le bouton Thresholds (à côté de Catalog) ouvre les seuils du graphe actif. Current Query affiche uniquement les règles liées aux séries utilisées par la Query courante, y compris ses tables secondaires. Cochez All workspace pour afficher toutes les règles du workspace. Ce filtre modifie uniquement l&#x27;affichage, jamais les règles enregistrées. Les boutons Create, Edit et Delete agissent toujours sur les règles globales.</p>
+<h2>CREER UNE REGLE</h2>
+<ul><li>Table : choisissez la table de la query.</li><li>Series : choisissez une série de cette table.</li><li>Low : seuil bas, facultatif.</li><li>High : seuil haut, facultatif.</li><li>Mode : outside, above, below ou inside.</li></ul>
+<p>Low et High peuvent contenir : • une valeur numérique ; • une référence de variable, par exemple &amp;1.4 ; • une variable calculée à partir d&#x27;une formule.</p>
+<h2>VARIABLES ET SERIES</h2>
+<p>Une variable peut contenir une formule utilisant une série. [Consommation] désigne la série Consommation de la table courante. [RTE2023.Consommation] désigne toujours la série Consommation de la table RTE2023. Si une valeur de la série de référence manque pour un X, aucun seuil n&#x27;est appliqué à ce point.</p>
+<h2>AFFICHAGE</h2>
+<p>Le style des points d&#x27;alerte est défini dans Style de la série : • Normal • Below • Above Chaque état peut avoir sa couleur, son type, son marker, sa taille, son alpha, sa profondeur, sa position et Blink.</p>
+<p>Le bouton alerte de la palette Series parcourt les modes : △  alertes désactivées ⚠  alertes affichées ⚠• uniquement les points en alerte ; les autres restent atténués pour le contexte.</p>
+<p>En mode ⚠•, Area travaille uniquement sur les instants en alerte : les points en alerte propres de la série, sinon les X en alerte d&#x27;une série de la même table.</p>
+<h2>CATALOG</h2>
+<p>Le bouton Catalog ouvre le catalogue complet des variables du workspace afin de créer ou modifier les variables utilisées par les seuils.</p>
+<h2>CLIC DROIT SUR UNE SERIE (palette Series)</h2>
+<p>Set alert thresholds… ouvre le catalogue en mode seuil : sélectionnez une variable puis Set Low / Set High. En query multi-tables, activer les alertes (△ ⚠ ⚠•) depuis une table les active pour toutes les tables du graphe : une série sans règle propre utilise la règle de la série homonyme d&#x27;une autre table (onglet actif, puis table principale). Onglet principal ▸ Propagate thresholds recopie toutes les règles et styles Below / Above de la table principale. Type / Marker « Inherit » dans Below / Above reprend ceux de la série ; la taille est un multiplicateur de celle de la série (défaut : Inherit, taille 1, Blink, orange / rouge).</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

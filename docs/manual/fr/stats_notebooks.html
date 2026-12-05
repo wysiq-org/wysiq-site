@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notebooks de tests — Aide — WysiQ</title>
+<meta name="description" content="Notebooks de tests — Aide">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_notebooks.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_notebooks.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/stats_notebooks.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/stats_notebooks.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/stats_notebooks.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/stats_notebooks.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="Notebooks de tests — Aide — WysiQ"><meta property="og:description" content="Notebooks de tests — Aide"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_notebooks.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Notebooks de tests — Aide — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_notebooks.html"}</script>
+</head>
+<body data-page="manual:stats_notebooks">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/stats_notebooks.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/stats_notebooks.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/stats_notebooks.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/stats_notebooks.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/stats_notebooks.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Analyse et simulation</p><p class="product">Aide intégrée de WysiQ</p><h1>Notebooks de tests — Aide</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Les notebooks sont des tests statistiques autonomes, écrits en Python pur dans stats/notebooks/. Chaque fichier est lisible et auditable : formule, dépendances, conditions minimales et notes de résultat sont directement dans le code — aucune boîte noire.</p>
+<p>Accès : bouton &quot;Params&quot; dans l&#x27;écran Statistical Tests → onglet Stats notebooks.</p>
+<ol><li>CONCEPT</li></ol>
+<pre>  Un notebook est un module Python avec deux éléments :
+    META  dict décrivant le test (clé, titre, description).
+    run(context)  fonction recevant les données et
+                  renvoyant {test, stat, p, effect, note}.</pre>
+<pre>  Les notebooks sont intégrés dans le moteur de tests :
+  ils apparaissent dans la grille de résultats exactement
+  comme les tests natifs, avec les mêmes colonnes.</pre>
+<pre>  context reçu par run() :
+    &quot;A&quot;      liste de valeurs (série A sélectionnée)
+    &quot;B&quot;      liste de valeurs (série B sélectionnée)
+    &quot;params&quot; dict des paramètres configurés dans Params</pre>
+<ol><li>NOTEBOOKS DISPONIBLES</li></ol>
+<pre>── Pearson
+  Corrélation linéaire entre deux séries alignées.
+  Fichier : notebooks/pearson.py
+  Entrée  : A et B (au moins 3 points communs finis).
+  Sortie  : r (stat), p-value (SciPy ou vide), r (effect).
+  Dépend  : NumPy. SciPy pour la p-value.</pre>
+<pre>── ADF (Augmented Dickey-Fuller)
+  Test de stationnarité / racine unitaire sur la série A.
+  Fichier : notebooks/adf.py
+  Entrée  : A (au moins 8 points finis).
+  Sortie  : stat t, p-value, note &quot;lag=X method=...&quot;.
+  Dépend  : statsmodels (méthode principale).
+            Fallback NumPy si statsmodels absent
+            (régression manuelle sur les différences).
+  Params  : Autolag (AIC/BIC/t-stat/none),
+            Regression (c/ct/ctt/n),
+            Max lag.
+  Interpréter : p faible → rejet de la racine unitaire
+                → série probablement stationnaire.</pre>
+<pre>── Granger causality
+  Test si les valeurs passées de B améliorent la
+  prédiction de A (causalité au sens de Granger).
+  Fichier : notebooks/granger.py
+  Entrée  : A et B (au moins 12 points communs finis).
+  Sortie  : F-stat, p-value, note &quot;best lag=X method=...&quot;.
+  Dépend  : statsmodels (requis — pas de fallback complet).
+  Params  : Max lag (défaut 5, max 8).
+  Important : &quot;Granger causality&quot; est une causalité
+              prédictive, pas causale au sens strict.
+              Résultat sensible au lag choisi.</pre>
+<pre>── Change point
+  Détecte un changement de moyenne dans la série A par
+  scan de toutes les coupures possibles.
+  Fichier : notebooks/change_point.py
+  Entrée  : A (au moins 18 points finis).
+  Sortie  : t-stat à la meilleure coupure, Cohen d
+            (effect), note &quot;idx=X mean_before=... after=...&quot;.
+  Dépend  : NumPy uniquement.
+  Params  : Min size (taille minimale de chaque segment,
+            défaut 8).
+  Pas de p-value calculée.</pre>
+<pre>── Mutual information
+  Mesure de dépendance non linéaire entre A et B.
+  Fichier : notebooks/mutual_info.py
+  Entrée  : A et B (au moins 8 points communs finis).
+  Sortie  : MI brute (stat), MI normalisée (effect),
+            note &quot;normalized=X method=...&quot;.
+  Dépend  : scikit-learn pour la méthode principale.
+            Fallback histogram 2D si sklearn absent.
+  Params  : Bins (défaut auto = sqrt(n), max 24).
+  0 = indépendance totale. Pas de p-value.</pre>
+<ol><li>PARAMÈTRES FINS (Params)</li></ol>
+<pre>  L&#x27;onglet Stats notebooks dans la fenêtre Params permet
+  de configurer les paramètres de chaque test :</pre>
+<pre>  ADF       Autolag, Regression, Max lag
+  KPSS      Regression, N lags
+  Granger   Max lag
+  Change pt Min size
+  Mutual info  Bins
+  ACF       Max lag
+  Rolling corr  Rolling window
+  Chi2      Bins
+  Shapiro   Warn above N (seuil d&#x27;avertissement)
+  Mann-Kendall  Alpha</pre>
+<pre>  Ces paramètres sont persistés dans le workspace et
+  s&#x27;appliquent à tous les runs suivants.</pre>
+<ol><li>TRANSPARENCE ET AUDIT</li></ol>
+<pre>  Chaque fichier notebook est autonome et court
+  (&lt; 60 lignes en général). Il est conçu pour être lu
+  et vérifié sans outillage particulier.</pre>
+<pre>  Pour auditer un test :
+  1. Ouvrir stats/notebooks/&lt;nom&gt;.py
+  2. Lire la fonction run(context) ligne par ligne
+  3. Vérifier META pour les métadonnées du test
+  4. Comparer avec la documentation de référence
+     (SciPy, statsmodels, sklearn selon le cas)</pre>
+<pre>  En cas d&#x27;absence de dépendance (statsmodels, sklearn) :
+  - Granger et ADF (statsmodels) : résultat absent ou
+    fallback NumPy avec note &quot;method=fallback&quot;.
+  - Mutual info (sklearn) : fallback histogram 2D
+    avec note &quot;method=hist2d&quot;.
+  - Dans tous les cas, la note indique la méthode
+    effectivement utilisée.</pre>
+<ol><li>DÉPENDANCES REQUISES</li></ol>
+<pre>  NumPy      Requis pour tous les notebooks.
+  SciPy      p-values Pearson, certains fallbacks.
+  statsmodels  ADF (méthode principale), Granger (requis).
+  scikit-learn  Mutual info (méthode principale).</pre>
+<pre>  Sans statsmodels : Granger ne produit pas de résultat.
+  Sans scikit-learn : Mutual info passe en fallback hist2d.</pre></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

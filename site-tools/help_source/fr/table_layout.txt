@@ -1,0 +1,209 @@
+DISPOSITION DES TABLES - SETTINGS > QUERY
+=========================================
+
+Les axes du graphe et la disposition des tables partagent UNE seule page
+Query. Les réglages appartiennent à la query en cours ; ils ne modifient jamais
+les tables DuckDB physiques. Deux instances d'une même table source peuvent
+avoir des réglages indépendants.
+
+La table PRINCIPALE (premier onglet Series) est la référence : sa colonne date
+est l'horloge X du graphe, et le graphe lui est lié (liste Table, compteur
+rows). Clic droit sur un onglet > Set as main : le graphe passe sur cette
+table, sa date devient l'axe X, X min / X max suivent son calendrier et le
+rééchantillonnage qu'elle avait comme table secondaire est retiré (un ajustement
+temporel du type 30mn est conservé).
+
+
+1. X AXIS - BOUNDS BY TABLE
+---------------------------
+Table    Nom de l'instance dans la query. Ajouter deux fois la même source
+         crée deux instances, par exemple spot2225 et spot2225_2.
+X min    Première date/heure retenue pour cette instance.
+X max    Dernière date/heure retenue pour cette instance.
+         Format JJ/MM/AAAA [HH:MM] ou date ISO. Une borne haute sans heure
+         inclut TOUTE la dernière journée. Vide = pas de borne.
+Rows     Lignes source retenues AVANT Shrink / Expand ; une sélection
+         partielle s'affiche retenues/total.
+Step     Écart habituel entre deux dates de cette table (30mn, 1h...).
+Start    Première position obtenue sur l'axe X composite.
+End      Dernière position obtenue sur l'axe X composite.
+         Start et End sont des indices inclusifs COMMENÇANT À 0 : 0..70127
+         = 70128 positions. Pour les tables placées selon leurs dates (voir 4),
+         ce sont les lignes de leur première et dernière date sur l'horloge
+         principale.
+
+Valider une borne avec Entrée, ou quitter les DEUX champs X.
+Les bornes de query ne modifient jamais la table physique. Les offsets
+calendaires automatiques peuvent être recalculés ; les offsets saisis à la
+main restent inchangés.
+
+
+2. ALIGNEMENT DES SÉRIES
+-----------------------
+Une ligne par table (table principale en premier). Elle règle comment les
+séries de cette table s'alignent avec les autres.
+
+X place (rows)   Où les séries de cette table commencent sur le X commun,
+                 en LIGNES. 0 = même départ que la table principale.
+                 Auto (calendar) = place calculée d'après les dates réelles.
+                 Un préréglage place les séries après la table nommée.
+                 On peut saisir un nombre de lignes puis Entrée.
+Y shift          Valeur ajoutée à chaque série de cette table.
+Y scale          Multiplicateur de chaque série (1 = inchangé).
+Align mode       Façon d'aligner les séries. Exemples : « Keep series as is »,
+                 « Expand — Step (last) », « Match dates → RTE_2012_2025 ».
+                 Un clic ouvre Align mode (voir 3).
+Point count      Nombre de points gardés après Shrink / Expand pour CETTE
+                 table. Grisé quand Step est rempli. Match dates affiche
+                 « on dates ».
+Step             2 / 3...   : avec Expand, N points par point source ; sinon
+                              un point sur N.
+                 30mn, 1h... : pas de temps. Demande un Shrink ET un Expand
+                              dans Align mode.
+                 Vide = inactif.
+Exec             Applique la ligne et retrace en vue complète. Avec Match dates,
+                 Exec ouvre aussi le rapport d'alignement (voir 5).
+
+
+3. ALIGN MODE
+-------------
+Un clic sur Align mode ouvre une fenêtre déplaçable qui ne bloque pas
+Settings. Un clic simple sélectionne ou retire une méthode ; une deuxième
+méthode de la même famille remplace la première. Les choix actifs sont en gras.
+OK applique. Un Shrink et un Expand peuvent être actifs ensemble (utilisés par
+Match dates et par une durée dans Step). Un tel couple choisi avant de saisir
+Step est conservé même si la fenêtre Settings est reconstruite entre-temps.
+
+MATCH DATES            Place chaque point de cette table sur les dates d'une
+                       autre table de la query (voir 5). Pas pour la table
+                       principale.
+Keep series as is      Points inchangés.
+Shrink                 Sous-échantillonnage par sélection de lignes.
+Shrink AVG             Moyenne des valeurs de chaque intervalle cible.
+Shrink SUM             Somme (quantités additives, ex. énergie).
+Shrink MIN / MAX       Minimum / maximum de chaque intervalle.
+Drop empty X           Supprime une date, ou une valeur de X, quand toutes
+                       les séries de la ligne sont NaN. Case sur la barre Align.
+Expand - Interpolate   Interpolation linéaire dans le temps entre deux mesures.
+Expand - Step (last)   Dernière valeur connue maintenue jusqu'à la suivante.
+Expand - Next          Valeur connue suivante.
+Expand - Smooth        Interpolation puis lissage.
+Expand - Spline        Interpolation spline si assez de valeurs.
+Expand - Zero-fill     Les positions ajoutées valent zéro.
+Expand - NaN-fill      Les positions ajoutées restent vides (NaN).
+
+AVG/SUM/MIN/MAX utilisent toutes les mesures retenues et de vrais intervalles
+de temps quand les dates sont valides. Un intervalle vide reste NaN, jamais
+un zéro inventé. Pour des prix (EUR/MWh), préférer AVG à SUM.
+
+
+4. OÙ LES SÉRIES SE PLACENT SUR L'AXE X
+---------------------------------------
+Align on choisit le X commun, et règle le X0 de la palette série sur le même choix :
+  Real dates       chaque série garde ses dates.
+  Sequence         les tables se suivent. Les dates sont ignorées (pas de date,
+                   suite numérique, ou années qu'il ne faut pas comparer).
+  Drop year        même mois, jour et heure, sur l'année de référence.
+  Drop month       même jour du mois et heure, sur le mois de référence.
+  Same weekday     même jour de semaine et heure, sur la semaine de référence.
+  Same time of day même heure, sur le jour de référence.
+Un X place saisi à la main reste une position en lignes et l'emporte pour cette table.
+
+Placement ↔↔↔ (les séries se suivent ; X place non saisi à la main) :
+  Une table secondaire dont le X est une date est placée selon ses DATES
+  RÉELLES sur l'horloge principale, quel que soit son Align mode :
+    Keep series as is  chaque valeur sur la ligne du même instant ; un instant
+                       absent reste NaN et ne décale jamais les suivantes.
+    Expand / Shrink    calculés au pas de la table principale (ex. prix horaires
+                       maintenus sur deux lignes de 30mn ; quarts d'heure
+                       moyennés par 30mn).
+    Shrink + Point count  N intervalles sur la période de la table, chaque
+                       valeur tracée à la date de son intervalle.
+    Step N             un point sur N, chacun à sa propre date.
+  Si la secondaire continue après la dernière date de la table principale,
+  l'horloge principale continue au même pas (X max est prolongé d'autant).
+  Une table entièrement ANTÉRIEURE au début de la table principale n'est pas
+  affichée : mettre la table la plus ancienne en principale, ou faire
+  démarrer les séries ensemble.
+
+Placement ↔ (les séries démarrent ensemble) et un X place saisi à la main :
+  Les points sont placés par POSITION à partir de X place (voulu, par ex.
+  pour superposer plusieurs années). Shrink / Expand portent alors sur des
+  nombres de points : vérifier les dates si les cadences diffèrent.
+
+Axe X d'un onglet secondaire :
+  Un nouvel onglet secondaire affiche le X de la table principale (ex.
+  RTE_2012_2025.Date) : chaque table s'aligne sur ses propres dates. La liste
+  X Axis propose toujours toutes les séries de toutes les tables
+  (Table.Série) ; rechoisir le X principal sur un onglet secondaire revient
+  simplement au défaut. Une série d'une autre table choisie en X (ex. éolien
+  FR en fonction de l'éolien DE) est le X du graphe pour tous les onglets.
+
+
+5. MATCH DATES - ALIGNER LES SÉRIES SUR LES DATES RÉELLES, ET LE RAPPORT
+-----------------------------------------------------------------------
+Align mode > MATCH DATES > Match dates → <table> rééchantillonne les séries
+de cette table sur les dates réelles de la table choisie, même si LES DEUX
+changent de cadence (pas de multiplicateur, pas de Point count). Step est
+désactivé ; Point count affiche « on dates ». Méthodes par défaut : Shrink AVG
+et Expand Step (last) ; en cliquer d'autres dans Align mode pour les changer.
+  Source plus grossière que la référence -> EXPAND (ex. 1 prix horaire -> 2
+                                            lignes de 30mn)
+  Source plus fine que la référence      -> SHRINK (ex. 2 quarts d'heure -> 1
+                                            ligne de 30mn)
+  Même pas                               -> copie 1:1
+Les instants répétés au passage à l'heure d'hiver (02:00-02:59 deux fois en
+heure locale) gardent leur première ligne ; l'heure répétée reste NaN au lieu
+d'arrêter l'alignement. Les intervalles source manquants restent NaN.
+
+Rapport « Align to — what was done » : s'ouvre quand Match dates est choisi ou
+modifié, et sur Exec. Pour chaque tranche de dates il donne le pas de la
+source et de la référence (avec les pas irréguliers : trous, heure d'été),
+l'opération appliquée (EXPAND, SHRINK ou 1:1 avec le rapport), les tranches
+sans donnée source (NaN) et, si la référence est la table principale, la
+prolongation de son horloge après sa fin. La fenêtre ne bloque pas Settings ;
+Close la ferme.
+
+
+6. RESET ET PLACEMENT
+--------------------
+Reset > les séries se suivent       Restaure ce placement mémorisé.
+Reset > les séries démarrent ensemble  Restaure ce placement mémorisé.
+Reset > Y shift / Y scale           Y shift = 0, Y scale = 1.
+Reset > Align mode                  Keep series as is, et Step vidé.
+Reset > X min/max                   Utilise toute la table physique.
+Reset all                           Placement séquentiel et les autres défauts,
+                                    bornes X comprises.
+Placement: custom                   Au moins un X place a été saisi à la main.
+
+Changer de placement restaure les X place manuels, l'Align mode de chaque
+table, Step, Point count et les bornes X. Chaque placement mémorise ses
+réglages. Seuls Reset > Align mode et Reset all effacent les méthodes
+d'alignement. SaveQuery enregistre les deux placements, dont celui en cours.
+
+
+7. EXEMPLE : RTE 30mn + SPOT 1h PUIS 15mn
+-----------------------------------------
+RTE_2012_2025 : table principale, une valeur toutes les 30 minutes, 2012 à 2025.
+SPOT20_26 : prix horaires depuis le 31/12/2019, au quart d'heure depuis
+  10/2025, jusqu'en 10/2026.
+Conseillé : Align mode de SPOT = Match dates → RTE_2012_2025
+  (Shrink AVG + Expand Step).
+  Rapport : tranche horaire -> EXPAND 1 -> 2 lignes ; tranche 15mn -> SHRINK
+  2 -> 1 ligne ; après le 31/12/2025 l'horloge 30mn continue jusqu'à la fin de
+  SPOT.
+Aussi correct quand les séries se suivent : Expand - Step (last), Step 1 ou 2.
+Une métrique RTE x SPOT n'existe qu'à partir du 31/12/2019 (les deux valeurs
+sont nécessaires).
+
+
+8. À SAVOIR
+-----------
+Rows = lignes source retenues / lignes d'origine AVANT rééchantillonnage.
+Nb dans Table / Metric compte les valeurs non NaN après alignement.
+Masquer une table du graphe (pastille grise) ne la retire pas des réglages
+Query : bornes, X place et Align mode restent modifiables.
+Settings rouvre le dernier onglet utilisé pendant la session.
+Un pas de temps dans Step (30mn) exige un X date ; préférer des dates UTC.
+SaveQuery enregistre bornes, X place, Align mode (dont Match dates et Step)
+et les deux placements de chaque instance.

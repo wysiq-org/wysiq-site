@@ -1,0 +1,93 @@
+PRUEBAS ESTADÍSTICAS — Guía de referencia
+
+Esta ayuda cubre las pruebas estadísticas disponibles en el panel Tests
+de la paleta de Área. Para controles de interfaz ver la ayuda de la paleta (?).
+
+ÁMBITO Y ALINEACIÓN
+
+Scope Area / All
+  Las pruebas pueden ejecutarse sobre la selección rectangular (Area) o
+  sobre la serie completa (All).
+  • Area : usa solo puntos dentro del rectángulo (Xmin..Xmax).
+  • All  : usa toda la serie.
+  Consejo: comparar Area vs All para ver si un efecto es local o global.
+
+Tol (coincidencia X)
+  Tol es la tolerancia de coincidencia X para pruebas por pares (S1 vs S2).
+  fórmula: bucket(x) = round(x/tol)*tol  (aprox.)
+  • tol=0 : alineación estricta.
+  • tol>0 : coincide valores X cercanos — útil cuando las marcas temporales
+            difieren ligeramente entre series.
+
+PRUEBAS POR PARES
+
+Pearson  (correlación lineal)
+  Mide la relación lineal entre dos series coincidentes.
+  r ∈ [-1, +1]
+  r cercano a +1 → correlación lineal positiva fuerte.
+  r cercano a  0 → sin relación lineal.
+  r cercano a -1 → correlación lineal negativa fuerte.
+
+Spearman  (correlación de rangos)
+  Mide la relación monótona usando rangos.
+  ρ ∈ [-1, +1]
+  Más robusto ante valores atípicos y relaciones monótonas no lineales.
+
+t-test  (pareado)
+  Prueba paramétrica sobre la media de diferencias d = S1 − S2.
+  H0: mean(d) = 0
+  p pequeño → diferencia media significativa entre las dos series.
+
+Wilcoxon  (pareado)
+  Alternativa no paramétrica al t-test pareado.
+  H0: median(d) = 0
+  Más robusto cuando los deltas no tienen distribución normal.
+
+MAE / RMSE
+  Métricas de error entre S1 y S2 en puntos coincidentes.
+  MAE  = mean(|d|)
+  RMSE = sqrt(mean(d²))
+  RMSE penaliza más los errores grandes.
+
+Cohen d  (tamaño del efecto pareado)
+  Tamaño del efecto en unidades de desviación estándar.
+  d = mean(deltas) / std(deltas)
+  ≈ 0.2 pequeño  |  0.5 mediano  |  0.8 grande
+
+PRUEBAS DE GRUPO  (≥ 3 series)
+
+ANOVA  (una vía)
+  Prueba paramétrica global para igualdad de medias.
+  H0: mean(S1) = mean(S2) = … = mean(Sk)
+  Seguir con Tukey HSD para identificación por pares.
+
+Kruskal-Wallis
+  Prueba no paramétrica global para igualdad de distribuciones.
+  H0: distribuciones idénticas
+  Seguir con Dunn para identificación por pares.
+
+PRUEBAS POST-HOC
+
+Tukey HSD  (post-hoc después de ANOVA)
+  Comparaciones por pares después de ANOVA.
+
+Dunn  (post-hoc después de Kruskal)
+  Comparaciones por pares basadas en rangos después de Kruskal-Wallis.
+
+CORRECCIÓN DE PRUEBAS MÚLTIPLES
+
+p_adj
+  • Bonf (Bonferroni) : muy conservador.
+  • Holm : paso a paso, menos severo que Bonferroni.
+  • BH (Benjamini-Hochberg) : controla FDR — predeterminado recomendado.
+
+GLOSARIO
+
+paired      Prueba en los mismos puntos X; compara d = S1 − S2.
+one-way     ANOVA con un factor (k grupos = k series).
+post-hoc    Pruebas después de una prueba global para identificar qué pares difieren.
+FDR         Tasa de falsos descubrimientos.
+eta²        Tamaño del efecto ANOVA (proporción de varianza explicada).
+n           Número de puntos coincidentes usados en la prueba.
+p           p-valor bruto (sin ajustar).
+p_adj       p-valor ajustado después de la corrección de pruebas múltiples.

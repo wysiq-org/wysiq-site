@@ -1,0 +1,45 @@
+SDMX worldwide directory — Ayuda
+================================
+
+OBJETIVO
+Encontrar un conjunto de datos estadísticos publicado en SDMX por un
+organismo oficial (Eurostat, BCE, OCDE, FMI, OIT, BPI, institutos
+nacionales de estadística…) y añadirlo a WWW Connection. La ventana lee
+el registro oficial SDMX Global Discovery Service (GDS): descubre, nunca
+descarga datos.
+
+PASOS
+1. Los organismos aparecen al abrir (Refresh agencies vuelve a leer el
+   registro).
+2. Seleccione un organismo: sus servicios SDMX (puntos de acceso)
+   aparecen debajo.
+3. Seleccione un servicio y luego Explore dataflows (o doble clic en el
+   servicio): se listan sus dataflows (conjuntos de datos publicados).
+4. Filter flows conserva los dataflows cuyo nombre o código contiene el
+   texto.
+5. Seleccione un dataflow y luego Add selected dataset (o doble clic).
+   El conjunto se añade a WWW Connection como BETA, sin probar.
+6. En WWW Connection: elija dimensiones / clave de serie, ejecute Test y
+   luego Load (tabla WS) o Live (tabla WL).
+
+SELECTED ITEM
+Nombre completo, tipo, código, organismo / servicio y la descripción
+publicada por el registro para la fila seleccionada.
+
+BOTONES
+Refresh agencies   Vuelve a leer los organismos del registro.
+Explore dataflows  Lista los dataflows del servicio seleccionado.
+Fit names          Ensancha la columna Name a la etiqueta más larga.
+?                  Esta ayuda.
+Copy service URL   Copia la dirección del servicio SDMX seleccionado.
+Add selected dataset
+                   Añade el dataflow seleccionado a WWW Connection.
+Close              Cierra la ventana (no se carga nada).
+
+NOTAS
+Un dataflow describe datos; no es un conjunto de observaciones. No se
+carga nada antes de Test y Load en WWW Connection.
+Si el registro solo anuncia la API STRUCTURE de un servicio (no su API
+DATA), WysiQ pregunta antes de crear el conjunto: el dataflow existe,
+pero las observaciones numéricas pueden no estar disponibles.
+Los derechos de uso son los del proveedor de los datos.

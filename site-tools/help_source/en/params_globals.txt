@@ -1,0 +1,163 @@
+GLOBALS — WysiQ Settings
+========================
+
+Sub-tabs: Core | Display | Output | Style | List values | Screens | Logs | Help
+
+These settings apply to the whole workspace (params.json).
+Graph-only display (Scr2) never moves palettes or tables off the primary screen.
+
+Close Settings with [X] — values are saved automatically.
+
+
+CORE
+====
+
+Workspace
+---------
+  Root directory (WysiQuery)
+    Root folder of all WysiQ data. The folder is always called WysiQ.
+
+    Browse…   Select an existing workspace.
+    New…      Create a new WysiQ/ sub-folder with full structure.
+
+    Orange note: workspace in a synchronised folder (OneDrive, Google
+    Drive, Dropbox…) or remote desktop session (cloud VM, Citrix): see the
+    main window help, section WYSIQ IN THE CLOUD.
+
+    Change Workspace: Switch Workspace (no transfer) or Transfer / Update
+    Workspace (merge into destination, then open). No old objects kept in RAM.
+    Running Live / WWW acquisitions are stopped first (acquired rows kept).
+
+Dates & numbers
+---------------
+  Date format (Min Max)    X Min / X Max fields in Series, Area, Signal and
+                           other windows where a date limit is typed.
+  Date format (cursor)     Graph cursor tooltip: date/time displayed with the
+                           series values.
+  Date format (X axis)     Graph X-axis tick labels. Date zoom thresholds may
+                           switch to a finer format depending on the visible
+                           time range.
+  Date format (tables)     Date cells in Table windows, Main window
+                           (LAST MODIFIED for loaded and non-loaded tables /
+                           queries), Area, Signal, catalogs and export previews.
+  Week 1st day             Mon=0 … Sun=6 (weekly ticks).
+  Decimals (default)       Table / Area decimal places for large numbers.
+  Small number             Decimals for numbers below 1 (PCA, area, signals, tests). Not the Area Dec field.
+
+Table
+-----
+  Table display rows       Max rows in Table palette (number or ALL).
+
+Help language
+-------------
+  Help language            EN / FR / DE / ES / IT.
+  Help text size           Font size for help tabs (also A− / A+).
+
+
+DISPLAY
+=======
+
+Plot defaults
+-------------
+  Graph type, Render, Line width, Marker size, Marker, Alpha — defaults for new graphs.
+  In polar mode, bar creates filled angular sectors with radius Y; values are not normalized to percentages.
+  Render values: line, point, both, fill, bar. "bar" draws one stroke per X from Y=0 to its value; Line width controls its thickness. "fill" fills from 0 up to each
+  value using the line thickness and color as the outline (per-series render
+  can still override this in the Series style popup).
+
+Linked, transparent & large graphs
+---------------------------
+  Link delay (ms)  debounce before propagating pan, zoom or polar rotation to
+                   LINKED graphs; also used by hold-to-repeat on « << X » and
+                   « X >> ». 0 = immediate; default = 50 ms.
+  Hide when transparent  what a graph hides when its background is
+                   transparent (▧ button of the graph window): Grid (checked
+                   by default), Legend (legend, title, comment), Scale (axis
+                   values, dates, axis frame / polar circle). Defaults for
+                   every graph; each graph can have its own setting
+                   (right-click on ▧), saved in the query. Changes apply
+                   immediately to transparent graphs.
+  Keep on top      a transparent graph stays in front of the full graphs,
+                   even without focus (checked by default). Palettes and the
+                   other windows stay in front of it. Its transparent areas
+                   still show and let you click what is underneath.
+  Large graphs     Fast drawing (checked by default): a cloud of several
+                   thousand points only draws the points inside the view,
+                   one per screen cell of the marker size. Pan, zoom and
+                   resize get faster; the picture stays the same. Data,
+                   cursor, Table, Area and statistics always use every
+                   point. Uncheck to draw every point.
+
+Graph margins
+-------------
+  left / right / bottom / top — matplotlib axes position (0–1).
+
+Zoom date thresholds
+--------------------
+  Six zones by visible span (days): threshold, Auto switch, format,
+  X ticks, X minor, else format.
+  Full guide: click ? on that panel (topic params_zoom_display).
+
+
+SCREENS (Scr2)
+=============
+
+Secondary Globals sub-tab, after List values and immediately before Help.
+Use PrtScr in the graph for screenshots; this tab only configures window placement.
+
+Moves only the active graph window to a secondary display (HDMI, Miracast, extended desktop).
+Palettes, tables, Params and other windows stay on the primary monitor.
+
+  Mode
+    auto     First non-primary monitor detected by Windows.
+    monitor  Pick a monitor from the list (Refresh displays).
+    custom   WxH+X+Y geometry (enter manually or use the buttons below).
+
+  Monitor → geom — copy the selected monitor's dimensions and position.
+  Graph → geom   — copy the active graph's dimensions and position;
+                   does not take a screenshot. Place and resize the graph
+                   first. In Custom mode, clear "Maximise on target" to
+                   preserve the exact captured dimensions.
+
+  Maximise graph on target screen
+    Full-screen the graph on the target (Windows zoomed state).
+
+  Refresh displays
+    Re-scan monitors. Windows must use Extend (Win+P), not Duplicate-only.
+
+  Test Scr2
+    Moves the active graph to the configured target.
+
+Graph toolbar: Scr2 checkbox toggles the same behaviour.
+
+
+OUTPUT
+======
+
+Export graph — Width, Height, DPI, Text scale, Transparent bg.
+Snapshot — quick capture dimensions.
+Overlay size — overlay export dimensions.
+PPT record — automatic PowerPoint slides after SHOT (owner, rows, header/footer).
+
+PrtScr — Choose the application opened after saving a PNG capture. Windows default uses the existing Windows PNG association. The list shows PNG handlers registered on this computer; Refresh rescans and Browse… lets you select an .exe. WysiQ stores this choice without changing the Windows association or the snapshots/ folder. Right-click PrtScr still captures the entire desktop.
+
+
+STYLE
+=====
+
+Color panel — 4×8 swatch grid (click to edit, More…, Reset colors).
+Axes — font, bold/italic, X/Y colors and visibility.
+Grid line colors — X/Y major/minor color, size, alpha.
+UI — background, button colors, ttk theme, style (modern/classic).
+
+
+LIST VALUES
+===========
+
+Polar step menus (CSV)
+  Comma-separated steps for polar X / X360 popups (datetime tokens: 1y, 7d, 1h …).
+
+Sort X — mode dropdown (CSV)
+  Modes for Sort X in series palette (raw, dow, dom, month, year …).
+
+Saved globally; applied when polar palette or Sort X UI is created.

@@ -1,0 +1,68 @@
+Import files window — Help
+
+The Import files window lists all source files that have already been imported into WysiQ. For each file it shows the modification date, row count, the DuckDB table created and the mask used. This is also where you launch new file imports.
+
+LIST COLUMNS
+
+Full path     Full path of the source file on disk.
+Modified      Last modification date and time of the source file.
+Rows          Row count recorded at the last import of this file.
+Table(s)      Name of the DuckDB table(s) created from this file. A file can produce several tables (e.g. multiple imports with different names).
+Mask          Name of the cleaning mask saved and used for this file.
+
+Click a column header to sort by that column. Click again to reverse the order.
+
+TOP BUTTONS (top right)
+
+Bulk load
+  Opens a multi-file selector (CSV, XLS, XLSX, Parquet). Selected files are imported directly into DuckDB without going through the Check file window. The table name is derived automatically from the filename. Use when files are already clean and need no adjustment.
+
+Fine load
+  Opens the Check file window for a guided import: raw file preview, cleaning (trimming, transposition), column typing, sub-sampling (shrink), mask. Use when the file needs trimming or type adjustments before import.
+
+? (this help)
+  Opens this help window.
+
+BOTTOM BUTTONS
+
+Reload selected
+  Reloads the selected file(s) into DuckDB. Useful after the source file has been updated on disk so DuckDB sees the new data. Select one or more rows before clicking. Double-clicking a row is equivalent to Reload selected.
+
+Refresh
+  Re-reads the imported files registry and updates the list. Use if an import was done outside this window (e.g. from the SQL Assistant or Check file).
+
+Close
+  Close the Import files window.
+
+RIGHT-CLICK MENU
+
+Right-clicking a row shows a context menu:
+
+Remove entry: <filename>
+  Removes the entry from the imported files registry for this source file. This removes the row from the list and detaches the file from the table, but does not delete the DuckDB table or the file on disk.
+
+DOUBLE-CLICK
+
+Double-clicking a row is a shortcut for Reload selected on that row.
+
+HOW THE TWO IMPORT MODES WORK
+
+Bulk load — direct import
+  Select multiple files at once. Each file is read in full and loaded into DuckDB immediately. The table name is the filename without extension. No manual intervention on columns or types. Convenient for quickly importing a batch of homogeneous, already-clean files.
+
+Fine load — import via Check file
+  One file at a time, with access to all Check file options:
+  raw preview, trimming (Top / Bottom / Left / Right / Header), transposition, column selection and renaming, per-column typing, custom datetime format, empty/NaN policy, shrink (sub-sampling), reusable mask.
+  The table is created in DuckDB with the name and types chosen in Check file.
+
+TIPS
+
+To update a table after the source file has changed: select the row in the list, then click Reload selected.
+If you don't see a file you just imported: click Refresh.
+Bulk load is faster for CSV/XLS/XLSX files that are already well-structured with no extra rows.
+Fine load is recommended for files with multi-line headers, unwanted columns, non-standard date formats, or when you want to reduce the number of rows imported.
+The saved mask (Mask column) allows re-importing the same file with exactly the same cleaning parameters without going back through the Check file window.
+
+Excel import: XLS (97-2003) and XLSX; XLS export is not provided.
+
+Import formats: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT and Parquet. The initial WysiQ explorer filter shows all supported formats. For ODT and DOCX, select a table like a sheet; only tables are imported, not the entire document. Nested tables and merged Word cells are rejected. Macros are never executed.

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graph Palette — Remote — WysiQ</title>
+<meta name="description" content="Graph Palette — Remote">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_remote.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/graph_remote.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_remote.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/graph_remote.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_remote.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/graph_remote.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="Graph Palette — Remote — WysiQ"><meta property="og:description" content="Graph Palette — Remote"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_remote.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Graph Palette — Remote — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_remote.html"}</script>
+</head>
+<body data-page="manual:graph_remote">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/graph_remote.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/graph_remote.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/graph_remote.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/graph_remote.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/graph_remote.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Getting started</p><p class="product">WysiQ built-in help</p><h1>Graph Palette — Remote</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>The Graph remote is a single palette shared by all open graph windows. It always acts on the active graph (the last graph clicked). It gathers the palette toggles, LINE / POLAR mode, navigation, captures, background image, axis styles, graph link and the list of open graphs.</p>
+<p>Clicking the remote&#x27;s title bar brings the active graph back to the front (useful when another window hides it). The Graph button in a graph&#x27;s header reopens the remote. To move the remote, drag any non-clickable area (section titles, background): handy when the title bar has gone off-screen. This works for every palette.</p>
+<p>INFO BAR (top of palette)</p>
+<pre>A text strip on the left, the WysiQ logo on the right.
+Its colour shows the message level:
+  • White   → normal information
+  • Orange  → warning
+  • Red     → error or blocking condition</pre>
+<pre>In LINE mode:
+  Shows the visible Xmin and Xmax of the current view.
+  If the X axis is a date, the full table format is used
+  (Params &gt; Core &gt; &quot;Date format (tables)&quot;): even when zoomed in on hours,
+  day, month and year stay visible.
+  The strip updates on every zoom, pan or scroll.</pre>
+<pre>In POLAR mode:
+  Scope   length of the polar window (e.g. 365.0 days)
+  Step    active rotation step (Window = one full window)
+  X000    start of the window (X0)
+  X360    end of the window (X360)
+  If X0 and X360 cover the whole data range, &lt;&lt; X / X &gt;&gt; rotation is
+  impossible → red background &quot;⚠ Adjust X0 &amp; X360 for rotation&quot;.
+  Narrow the polar window to enable rotation again.</pre>
+<p>Short confirmations (Snap, REC, overlay, NewRec, export…) are also shown here for about 4 seconds, then the usual context comes back.</p>
+<p>ROUND BUTTONS — ACTIVE GRAPH PALETTES</p>
+<p>A row of round buttons opens or closes each window of the active graph. Green = open, grey = closed. Click a green button to close the window, a grey one to open it. The state refreshes each time you come back to the remote.</p>
+<pre>  Gr   Header of the current graph (Table / Graph / buttons bar): one click
+       hides it — only the plot remains, e.g. a transparent graph laid over
+       a larger one — a second click shows it again. Green = header shown.
+  Se   Series palette (series, styles, metrics, X/Y axes)
+  PC   PCA workbench (principal component analysis)
+  Ta   Table palette (columns, sort, WHERE filters, export)
+  Ar   Area palette (rectangle, statistics, tests, PCA, Identify/Fit)
+  Te   Statistical tests window
+  Si   Signal palette (roughness, variability dynamics)
+  Sc   Scenario palette (hand-drawn target curves)
+  Le   Legend editor</pre>
+<p>COMMAND ROW</p>
+<pre>LINE / POLAR   Switches the active graph between cartesian and polar mode.
+               The label shows the current mode.
+PLOT           Replots the active graph and resets the view (Series palette
+               bounds, or automatic scale).
+               Right-click: quick contacts / channels toggle.
+?              Opens this help.</pre>
+<p>INTERACTION MODE (LINE mode)</p>
+<ul class="defs"><li><strong>Area   Click-drag on the graph</strong> : draws a zoom / selection rectangle (default). The rectangle also feeds the Area palette.</li><li><strong>Pan    Click-drag</strong> : moves the view.</li><li><strong>Zoom   Mouse wheel</strong> : zoom centred on the cursor. The pressed button shows the active mode.</li></ul>
+<p>POLAR MODE: &lt;&lt; X / X &gt;&gt; / Zoom</p>
+<pre>In polar mode the three buttons become:
+&lt;&lt; X    Moves the polar window back by one step.
+X &gt;&gt;    Moves the polar window forward by one step.
+        Shift+click or right-click on &lt;&lt; X / X &gt;&gt;: choose the step (Window,
+        1 year, 6 months, 3 months, 1 month, 10 days, 7 days, 1 day, hours,
+        minutes, seconds for a date axis; numeric steps otherwise).
+        Window = shift by one full window.
+Zoom    Radial zoom with the wheel or a vertical drag (the minimum radius
+        stays fixed).
+The radial zoom is remembered and reapplied on the following replots.</pre>
+<p>HISTORY — NAVIGATION</p>
+<pre>⌂      Home view: full view with automatic scale
+       (in polar: rotation reset to 0 and radial zoom cleared; the X0/X360
+       window is kept).
+Prev   Goes back in the view history.
+Next   Goes forward in the view history.</pre>
+<p>CAPTURE</p>
+<pre>Print    Opens the PNG/PDF export dialog (resolution, margins, layout).
+Snap     Left-click: captures the graph (+ Area view if an Area rectangle
+         is defined). Right-click: captures the Area only.
+         Files go to the workspace snapshots/ folder. If REC is on, the
+         captures are also added to the PowerPoint presentation.
+NewRec   Creates a new PowerPoint presentation and turns REC on.
+● REC    Click the dot: recording ON / OFF.
+         Red = ON: every PLOT and every Snap adds a slide, including when
+         you switch graph in the Graph combo (the graph name appears in the
+         slide header).
+         Green = OFF.</pre>
+<p>BACKGROUND — IMAGE</p>
+<pre>Overlay ...   Shows / hides the background image settings block:
+              W, H (export size), PNG (file), Zoom, X, Y (position)
+              and α (transparency).
+Save          Saves the MAIN graph&#x27;s curves alone as a PNG in overlays/
+              (reusable as a background on another query).
+Load          Loads a PNG and applies it as the MAIN graph background.
+Clear         Removes the background image from the MAIN graph.</pre>
+<p>AXES — STYLES</p>
+<ul class="defs"><li><strong>X</strong> : Top     Also shows the X axis at the top of the graph.</li><li><strong>X</strong> : Y=0     Draws a horizontal line at Y = 0.</li><li><strong>Y</strong> : right   Also shows the Y tick labels on the right.</li></ul>
+<p>POLAR — SETTINGS (shown in polar mode)</p>
+<pre>Tx / Ty   Minor angular (Tx) and radial (Ty) grids.
+X0        Start of the polar window (slider + entry field).
+X360      End of the polar window.
+          Right-click on the X360 label: sets the window length
+          (1 year, 6 months, 1 month, 7 days, 1 day, hours…).
+Disk      Horizontal position of the disk: Legend editor ▸ Disk
+          (0 = left, 0.5 = centred, 1 = right).
+Ymin      Minimum radius (centre of the graph).
+Ymax      Maximum radius (edge of the graph).
+Synchronised with the Series palette: X0/X360 = X Min/Max and
+Ymin/Ymax = Y Min/Max. Any change in the remote (slider, field, X &gt;&gt;,
+wheel zoom) is shown at once in the Series palette; Return / PLOT in
+the Series palette applies its values to the polar window.
+Clicking the X0 or X360 label opens a calendar when the X axis is a date.
+Ymin / Ymax (radius) are numeric: their label opens a calendar only if the
+field contains a date. The calendar opens beside the remote, at the height of
+the clicked field. Hovering a label shows what it does (📅 = date picker).
+Enter or leaving the field validates the value.</pre>
+<p>GRAPH LINK — VIEW SYNCHRONISATION</p>
+<pre>ON   Turns synchronisation on between the graphs ticked in the list.
+X    Synchronises the X axis.
+Y    Synchronises the Y axis.
+The MAIN graph (green dot) leads: ticked graphs follow its zooms, scrolls, Home
+and replots.
+The propagation delay is configurable in Settings &gt; Globals &gt; Display &gt; Linked &amp; transparent graphs &gt; Link delay (ms). Default: 50 ms; 0 = immediate synchronization.
+In polar mode, hold « &lt;&lt; X » or « X &gt;&gt; » to scroll continuously; auto-repeat uses the same delay.</pre>
+<pre>LINK only works between graphs of the same type:
+  line with line     X and Y synchronise the axes (zoom, scrolling).
+  polar with polar   X synchronises the X0/X360 window, the rotation and the
+                     angular pan; Y synchronises the radial zoom (Ymin/Ymax).
+A line graph and a polar graph are never linked together (the polar X axis
+is an angle and its Y axis a radius). In polar mode the GRAPH LINK section
+is shown below the POLAR section.</pre>
+<ul class="defs"><li><strong>Tip</strong> : right-click on the Graph combo of a graph header ▸ Duplicate graph = same query in a 2nd window on another graph; with LINK X both views move together. ▸ Detach graph = a copy of the displayed graph is computed in parallel in another process (P2 · …); this window keeps its graph. An Area turned into a graph (Area palette ▸ → Graph) is an ordinary</li><li><strong>graph</strong> : select it in the Graph combo, then Detach graph.</li></ul>
+<p>OPEN GRAPHS LIST</p>
+<pre>One row per graph window, showing only its displayed graph (its other views,
+such as an Area turned into a graph, stay in its Graph combo):
+  ☐       LINK box: this graph follows the MAIN graph when LINK is ON
+  name    query name and displayed graph, e.g. &quot;PPE · Graph 2&quot;
+          (click: makes this graph active and expands the list of its
+          plotted series; double-click: makes it active). Long name: the
+          end stays visible, the mouse wheel scrolls the name, hovering
+          shows the full name.
+  nS      number of plotted series
+  ●       green dot = MAIN graph (LINK leader); click a grey dot to make
+          that graph MAIN
+In the expanded list, a click (left or right) on a series opens its style
+window.</pre>
+<p>SCREEN 2</p>
+<ul class="defs"><li>The Screen2 button is in each graph&#x27;s header (no longer in the remote).</li><li><strong>Left-click</strong> : sends the graph to the secondary screen or brings it back.</li><li><strong>Right-click</strong> : recentres all windows.</li><li><strong>Setup</strong> : Params → Globals → Screen.</li></ul>
+<p>TIPS</p>
+<ul><li>The remote stays visible even if the main window is minimised.</li><li>LINK X compares two graphs over the same period while keeping independent Y scales.</li><li>Snap is faster than Print for a capture without a dialog.</li><li>When zoomed in on hours, the info bar still shows the full date.</li></ul></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

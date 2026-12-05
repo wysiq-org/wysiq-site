@@ -1,0 +1,23 @@
+IMPORTA FILE — Guida
+
+La finestra di Importazione gestisce i file sorgente e avvia le importazioni
+nel workspace WysiQ.
+
+MODALITÀ DI IMPORTAZIONE
+
+Bulk load
+  Importazione diretta di più file senza il passaggio Check file.
+  Formati supportati: CSV, TSV, TXT, XLS, XLSX, Parquet.
+
+Fine load
+  Importazione guidata tramite Check file: pulizia, tipizzazione, Shrink, maschera.
+  Consigliato per file nuovi o sconosciuti.
+
+COLONNA STATO
+  OK        File importato con successo e tabella nel workspace.
+  Missing   File sorgente non trovato su disco.
+  Pending   File registrato ma non ancora importato.
+
+Importazione Excel: XLS (97-2003) e XLSX; esportazione XLS non disponibile.
+
+Formati di importazione: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT e Parquet. Il filtro iniziale di Esplora file WysiQ mostra tutti i formati supportati. Per ODT e DOCX, selezionare una tabella come un foglio; vengono importate solo le tabelle. Le tabelle annidate e le celle Word unite vengono rifiutate. Le macro non vengono mai eseguite.

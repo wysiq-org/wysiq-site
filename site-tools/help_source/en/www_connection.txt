@@ -1,0 +1,211 @@
+WWW TABLE SETTINGS — SCREEN GUIDE
+
+OPENING AND HELP
+The ? button beside the dataset name, or next to a parameter, opens
+this guide. Choose English, Français, Deutsch, Español or Italiano in
+the Help window. The same guide covers the four tabs of this dialog.
+
+WWW TABLE — DATA AND PERIOD
+Dataset: exact provider dataset used by this connector. It is not the
+catalogue row you last clicked elsewhere.
+Symbols (tickers): one or more provider identifiers, separated by commas.
+Use the list button to check or uncheck symbols. The suggestions are NOT
+an official index composition. Yahoo groups (NASDAQ, NYSE, CAC 40, DAX 40,
+etc.) are selection aids, not a guarantee of full index coverage; some
+indices are samples. Right-click a group to select/deselect its symbols;
+right-click an individual symbol for its available actions. Hidden
+suggestions can be restored through the dataset's context menu.
+Bar interval (where provided): 1d, 1h, 1m, etc. Short intervals may
+have restricted history. Each dataset defines its supported choices.
+Series values: output columns such as open, high, low, close, volume,
+dividend or split_ratio. Symbols and series values are DIFFERENT choices.
+They are not checked automatically. Select at least one output column;
+if missing, Load opens the selector before starting the download.
+From: first date requested. To / Live until: last date or the end of a
+Live acquisition. Leave To empty for an open-ended Live acquisition;
+a past end date defines a static period. Use the date labels to choose
+from the calendar. Stored dates use a four-digit year (YYYY-MM-DD).
+Time: Local follows the provider's time context; UTC uses UTC.
+
+WWW TABLE — TARGET AND ACQUISITION
+Table: destination table name in the current workspace.
+New table: create/reload this target; check the target carefully because
+existing content may be replaced according to the connection's rules.
+Append table: add observations for missing dates, where supported.
+Polling (min): how often a Live table requests new observations; 0 turns
+periodic polling off. It is NOT the delay between HTTP requests.
+Request gap (s): minimum pause between successive provider requests.
+WysiQ applies the provider's configured minimum and API restrictions.
+Live mode: when acquisition can start or resume (for example automatically
+on application start, on demand or for this session). The exact choices
+are shown in the menu. Session only: do not retain the Live rule.
+API limits: provider-specific rate or quota details; Docs opens the
+provider's published reference, when available.
+Load: create, reload or append a table with the explicit selections.
+Stop load: stop a running download; existing saved rows are preserved.
+Background: download in chunks while keeping the interface responsive.
+Start live / Stop live: control live acquisition without deleting rows.
+Delete: delete the selected table after confirmation, not the connector.
+Messages / trace: detailed progress, warnings and errors; use Copy or
+Clear. Drag the separator if you need a larger message area.
+
+CONNECTOR TAB
+Name: connector's saved name. Site: data provider. Data: dataset.
+Series: inspect/change the connector's explicit selections.
+Account: API keys, authentication and proxy settings for this provider;
+these are shared by its connectors. Available API Docs or Website links
+open the provider's own pages. Duplicate makes a separate connector;
+it does not clone historical rows into a new table.
+
+HISTORY TAB
+View earlier downloads, their periods, table names and row counts.
+Double-click a history line to reuse its dates; review before loading.
+
+HELP TAB AND IMPORTANT NOTES
+Help opens this independent, resizable guide. Change its language,
+zoom the text and close it without changing connector settings.
+WysiQ cannot guarantee unofficial services' availability or quotas.
+An HTTP 200 with no dividend/split can be a valid empty event result;
+it is not the same as a failed request. Live data is acquired only while
+WysiQ's acquisition service is running. Test the connector before a
+large historical import.
+
+WysiQ — WWW Connection | Help
+
+COMPACT WWW INTERFACE
+To create a connector, open Add WWW connector and use its ? button for the three-step guide.
+WYSIQ FOLDERS AND ACCESS RIGHTS
+Workspace tables have Owner (O) or All / World (W) access rights.
+A WysiQ Folder connection reads DuckDB tables in an accessible folder without copying them.
+A remote database connection uses the source configured in DB Connection.
+
+WWW CONNECTIONS — TABLES AND ACQUISITION
+The WWW tables tab lists WS and WL tables as Site → Connector → Table.
+Select a table to view its source, state, rows and most recent load.
+
+Click the Start or End label to open the same calendar used in other
+WysiQ palettes. Dates are stored as YYYY-MM-DD with a full four-digit year.
+Blank means no entered limit. A future or blank End selects Live (WL);
+a past End selects a static table (WS). Polling is in minutes for WL.
+
+Start, End, Polling and Run are saved automatically after editing; there
+is no Save button or reload confirmation popup. One Start / Stop button
+controls acquisition: Start reloads a WS using the last saved download
+settings or resumes polling for a WL; Stop leaves existing observations
+intact. A stopped background download may resume from its saved cursor.
+Archived table (its connector now feeds another table): Start,
+Start / End and Settings stay active. On the first Start or edit, WysiQ
+gives the table its own connector, with the table's parameters, series
+and Xmax, then resumes loading where it stopped (or Live polling).
+The previous connector keeps its current table.
+Settings opens the full connector and data/series configuration.
+Table deletion remains a separate confirmed operation. A status refresh
+must not overwrite text while it is being edited.
+Live polling (min) controls WL updates only; it does not schedule WS downloads.
+WWW in WysiQ acquires data while WysiQ is open.
+
+MULTIPLE SELECTION — TREE AND POPUP
+In Data / resources, check codes directly (☑ / ☐) in the tree or open the parameter popup. All enumerated choices, including Indicator, use independent checkboxes. Both views share the same selection. If an API accepts only one code per request, WysiQ makes separate calls and merges the dated series. No provider is presumed to accept joined codes. Overly large cross-products are blocked before downloading.
+For INSEE BDM, Discover series reads the dataflow DSD and dimensions BEFORE any data sample. A DSD error is not a missing Series key; check the structure endpoint and retry. Choose distinct dataflows separately.
+
+RIGHT-CLICK AND TOOLTIPS — SUB-LISTS
+Right-click a code list (parameter or dimension) or one of its codes: Select all / Deselect all of that list, Keep only this value, Select values…. Every pre-selection can be unchecked, even the last value: Test and Load then refuse an empty list (« No value selected ») instead of falling back to the default value. Column B of the sites list is removed. On Fields / Series: Select all, Keep only this series (Deselect all only for IDBANK series). On a dataset or an empty area: Select all / Deselect all datasets of this site for Download selection (an unfiltered dataflow must still be checked explicitly), Expand all / Collapse all. The same menus exist in the values popup (right-click a list title), in Download selection (whole list or one provider / dataflow), in the SDMX dimension chooser, in Updates… and for openSenseMap sensors.
+Hovering a row shows a tooltip: full name, code, list, description. Same for themes and sites.
+Provider-specific definitions (SDMX GDS directory, URL templates, ENTSO-E labels, update addresses…) are JSON files shipped in assets/www/engine; the Python code only keeps the engine.
+
+PURPOSE
+WWW Connection discovers Internet datasets, lets you choose series, and creates dated WysiQ tables. The tables can then be used by Query, Graph, Table, Metrics, Rules & Vars, Area and Scenario. The source provider's usage rights still apply.
+
+MAIN CATALOG
+Search looks through all known sites and indexed resources. Where AND requires every word; OR matches any word. The search stays local and does not contact APIs while typing.
+Choose a provider and a saved connection. Account manages credentials and Test connection checks that exact selection. In Connection / Test, New creates a new connection using the displayed settings, with a new table name and no table data, history or inherited Ready validation.
+In Data / resources, Show filters the item types. Discover datasets retrieves the provider's dataset catalog; Discover series obtains published dimensions, codes and series for a selected dataset. Neither operation creates a table.
+Check the desired datasets or individual series. Download selection opens a separate preparation screen: review the list, and uncheck anything you no longer want.
+
+ONE TABLE WITH MULTIPLE SERIES
+Download selection shows the chosen series, destination table name, and From / To dates. Download fetches the sources and aligns observations on the Date axis (outer join). Missing dates remain missing, never replaced with zero. Batch downloads produce one static WS table. If a source fails, a partial table is not written.
+Sources can have different frequencies and units: verify they can reasonably be compared before interpreting them together.
+
+THE FOUR CONNECTION-EDITOR TABS
+
+1. SINGLE DATA / LIVE (Download / Live in older versions)
+For a SINGLE saved connection's dataset, loaded in WS or WL mode.
+Set parameters (countries, variables, SDMX keys), From / To, and Local / UTC time. Set Table and Replace / Append, then WS (static snapshot) or WL (incremental WWW acquisition). Live and Polling every only apply to supported data; polling set to 0 disables updates.
+Between requests uses WHOLE SECONDS between HTTP calls. The provider's minimum is always respected; Default restores its recommended value.
+Load downloads, Clear empties rows without dropping the table, Drop removes the table, Cancel stops the current operation, and Background enables progressive loading when supported.
+
+2. CONNECTION / TEST
+Name identifies the connection; Site and Data identify its source. New starts from the displayed parameters, dimensions, dates and series. It does not copy a table or a Ready state. Use Test connection under the connection list to validate actual numeric observations before downloading.
+Series limits a connection's observations. SDMX dataflows generally need a Dimensions code selection: the series key is built from the DSD. Some APIs, including INSEE BDM, allow empty key positions; an entirely unfiltered request may return every series and must be confirmed.
+
+3. HISTORY
+Lists past loads for the selected connection: time, period, rows and mode. Double-click an entry to reuse its dates in Single Data / Live. This is connector history, not the temporary selection basket.
+
+4. HELP
+This is the single help document covering the entire WWW window and its tabs. Language chooses the French, English, German, Spanish or Italian text; A−/A+ adjust font size, and ↺ reloads it. Edit opens the built-in editor: Save writes only the chosen language's www_connection.txt file; Cancel discards the changes.
+
+SDMX WORLDWIDE, INSEE AND OTHER CATALOGS
+SDMX worldwide consults an international provider registry. Discovering a dataflow proves only that metadata exists, not that numeric observations are available. For INSEE BDM, Discover datasets can expose many dataflows; Discover series obtains their structures and codes. For an individual IDBANK series, select its identifier. A dataset, dataflow, series key and WysiQ table are different things.
+
+SAFETY AND PROVENANCE
+A failed test or timeout does not prove the dataset is empty. Check the endpoint and try later rather than forcing Ready. Never share API credentials. Observe source reuse licences and retain series provenance.
+
+WORKFLOW AND SDMX KEYS
+Below the list: Account and Test connection. In Connection / Test: only New. Messages and traces appear in scrollable white fields at the bottom of both windows, even after the Test trace is closed. Right-click the field for Copy all or Clear messages.
+Under Data / resources: Show, Discover datasets, Discover series, Download selection. Check datasets or individual series, then uncheck anything unwanted in the final review before Download. Independent IDBANK series are merged in one dated static WS table, preserving missing values.
+UNData accepts requests without a series key. Series filter is optional: choose DSD codes with Dimensions or explicitly confirm All series. WysiQ omits the key segment in the UNdata URL; INSEE BDM instead uses /all. No unfiltered dataflow is requested by accident. A successful numeric Test is required before downloading a full UNdata dataflow.
+Between requests uses whole seconds. Docs is hidden if no official quota-documentation URL is configured.
+
+STATION SELECTION: with openSenseMap selected, Browse stations… and Choose sensors… open the station browser, never SDMX/DSD metadata. Test and Download on an unconfigured template also open the browser. It starts a bounded 20-station search automatically; refine by name or area. Choose a station and sensors, then Import WS / Import WL fills both technical IDs. Test and Load the imported connection afterwards.
+The provider and connector definitions ship as JSON. Instances and station snapshots are saved in your workspace; user changes survive rediscovery. Reading public data needs no API key; openSenseMap declares PDDL 1.0 for API data.
+
+OPENSENSEMAP — WWW STATION DATA
+Choose the openSenseMap WWW provider to find public stations by name or
+location. Select measurement series, check them with Test, then import as
+a Static table or start Live updates via HTTPS polling. Observation dates
+and values come from the provider; check the API licence, time range and
+quotas before a large acquisition.
+
+LIVE STYLE
+Choose Auto or On demand, optionally Session only. The three former modes remain compatible in saved JSONs; see LIVE MODES at the end.
+
+LIVE TABLE IN GRAPHS
+When a WWW Live poll adds rows, every open graph / query showing the table is re-plotted at once (zoom and X range kept): no PLOT needed. A poll with no new row (e.g. market closed for Yahoo Finance, whose last bar is the close at 20:00 UTC) changes nothing: the table, its snapshot and « Modified » stay as they are; the connector status shows « no new data ».
+This applies to every write: Load (step by step), Download selection, background load and Live. When the graph's Series X Min / X Max are the table's first / last date (filled when the table was opened), they follow the new data ends; X Min / X Max you typed elsewhere are kept. A Load in progress is listed as running (Connections, Running window) and can be stopped there.
+
+CRYPTO — WWW LIVE
+Choose Crypto in the Themes browser: Kraken, Coinbase, Binance, Bitstamp and CoinGecko. Select a trading pair (BTC/EUR, ETH/EUR, BTC/USDT...) or a quote currency, save the connection and use Test connection before enabling a WL table. Prices may differ between exchanges.
+CoinGecko requires a Demo API key in Account (sent as x-cg-demo-api-key). New resources are beta: confirm real numeric values with Test and check rate limits and data licences before commercial use. No trading orders are sent.
+
+WWW TRACE PANES AND INSEE METADATA
+WWW Connection and the Single data / Live dialog automatically clear old traces when you change provider or connector. Clear is available in both windows and clears both trace areas; Copy remains available. Drag the horizontal handle between the resource tree and messages up or down to resize the trace area without changing tree columns.
+For INSEE BDM, Discover series first uses the actual DSD reference published by the dataflow, then the documented structure endpoint. Persistent HTTP 404 errors include the dataflow ID and requested path: run Discover datasets again to select a currently published dataflow. Metadata failures never trigger unfiltered data downloads.
+
+Yahoo Finance groups: directly under the dataset, expand NASDAQ, NYSE or a European exchange and its main index (CAC 40, DAX 40, AEX, FTSE 100, FTSE MIB, IBEX 35, BEL 20, SMI). CAC 40 and DAX 40 list 40 proposed codes; other index lists are examples, not a constantly updated official composition. Only the original ten US technology codes are preselected (ORCL is listed on NYSE). Right-click a group to check/uncheck its own codes. Unchecking does not remove a proposal; right-click a code to remove it from suggestions. User additions and removals survive restarts and catalogue updates. All selected symbols still go to ONE WWW table. The top-right grid shows connectors and tests; table rows and load dates are in WWW tables.
+
+Find symbols searches for a company name or ticker. The compact connector list leaves more room for the data browser.
+
+
+PARAMETER SELECTION AND STATIC LOADING
+WWW parameter JSON can declare min_selected/max_selected. Yahoo Finance requires exactly one Bar interval. While a static WS table fills in batches, open graphs, row counters and Table palettes follow the newly written rows without switching to Live.
+
+
+WWW — selecting output series
+For providers declaring series_selection.enabled in JSON, the catalogue displays a “Series values” group directly beneath the dataset. Choose open, high, low, close, adjusted_close or volume to retain those columns for all selected tickers, regardless of exchange. Ticker selection and output-series selection are independent. Selecting this group and clicking “Select values...” opens its complete checklist.
+“WWW table settings” now contains a dedicated “Series values” field with the same selection, without issuing an HTTP request. Output values are never preselected for a new connector; at least one must be explicitly selected before Test or Load. Choices are saved in the connector JSON (columns); [] means no output series selected. Changing the columns of an existing table requires a confirmed replacement load or a new table. Simply checking values does not overwrite historical observations. The Main “LAST MODIFIED” sort uses the full underlying timestamp even if the chosen date display hides the time.
+
+LIVE MODES (CURRENT INTERFACE)
+- Automatic: starts now and on every WysiQ launch.
+- When a Query uses this table: on demand; the last closing Query stops it.
+- Only this session: works with Auto (start now, no automatic restart)
+  or with Query (run only while the Query is open in this session).
+A single dynamic button provides Start live / Stop live.
+Existing JSON modes now, query and keep_query remain compatible.
+
+RUN OPTIONS AND TABLE BROWSER
+The WWW tables browser reserves more room for the Site / Connector / Table tree.
+Run offers four explicit choices: Auto (now and on restart); Session only
+(now, no automatic restart); While a query displays it (this session);
+and Saved, while a query displays it (restored on future launches).
+The old JSON scenario ids now, query and keep_query keep their original meanings.
+The new session_now id starts immediately but does not auto-start next session.

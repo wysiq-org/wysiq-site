@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AREA-PALETTE — Auswahlstatistiken, Post-its und Tests — WysiQ</title>
+<meta name="description" content="AREA-PALETTE — Auswahlstatistiken, Post-its und Tests">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_palette.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/area_palette.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/area_palette.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_palette.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/area_palette.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/area_palette.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="AREA-PALETTE — Auswahlstatistiken, Post-its und Tests — WysiQ"><meta property="og:description" content="AREA-PALETTE — Auswahlstatistiken, Post-its und Tests"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_palette.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AREA-PALETTE — Auswahlstatistiken, Post-its und Tests — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_palette.html"}</script>
+</head>
+<body data-page="manual:area_palette">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../world-de.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-de.html">WysiQ Enterprise</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../help-de.html" aria-current="page">Dokumentation</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/area_palette.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/area_palette.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/area_palette.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/area_palette.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/area_palette.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../world-de.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-de.html">WysiQ Enterprise</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../help-de.html" aria-current="page">Dokumentation</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-de.html">Dokumentation</a> / Analyse und Simulation</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>AREA-PALETTE — Auswahlstatistiken, Post-its und Tests</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>Zweck</h2>
+<p>Berechnet Statistiken für Serien mit Schalter A = EIN über eine auf dem Graphen gezeichnete Rechteckauswahl. Statistische Tests liegen in einem eigenen Fenster.</p>
+<h2>Werkzeugleiste (oberste Zeile)</h2>
+<pre>Settings  Button: öffnet einen Auswahlbaum. Die Leiste bekommt keine weiteren Felder.
+          Decimals (angezeigte Dezimalstellen 0–12), Tolerance, Adjust (Apply und Unit factor), Stats, Percentile
+          (Show und List), PCA, Identify (Show, Distribution, Curve, Fit-Schalter).
+&lt;&lt;  &gt;&gt;    Vorherige oder nächste gespeicherte Area.
+Graph     Fügt eine Ansicht Area 1, Area 2, … neben dem aktuellen Graphen
+          hinzu. Der Basisgraph bleibt in der Graph-Liste. Die neue Ansicht
+          zeigt die Serien der Area (Schalter A), im aktuellen Rechteck.
+Refresh   Linksklick: Grenzen neu anwenden. Rechtsklick: Auto — Live bei
+          Datenänderung, oder alle 1 s / 5 s. Manual ist wieder ein Einzelrefresh.
+Post-it / Hide/Show  Schnappschuss, bzw. alle Post-its ein- oder ausblenden.
+?         Dieses Hilfefenster.</pre>
+<h2>Settings — Entwicklungsspalten</h2>
+<pre>First / Last  Erste und letzte Werte ein- oder ausblenden (standardmäßig aus).
+Variations   Δ+, Δ−, Duration und Rate ein- oder ausblenden.
+Time unit    s, min, h, day oder year in Settings wählen.
+Grenzen-Kopfzeile (zweite Zeile)
+Area          Liste der Areas (A1, A2…). Jedes mit der Maus auf dem Graphen
+              gezeichnete Rechteck erzeugt sofort eine neue Area. Die Wahl einer
+              Area in der Liste macht sie zur aktuellen Area. Leer, solange noch
+              keine Area gezeichnet wurde.
+Xmin / Xmax   Bearbeitbarer X-Bereich. Enter drücken oder Feld verlassen zum Anwenden.
+ΔX            Breite der Auswahl auf der X-Achse.
+Ymin / Ymax   Y-Bereich des Rechtecks.
+ΔY            Höhe der Auswahl auf der Y-Achse.</pre>
+<h2>Statistiktabellen-Spalten</h2>
+<pre>#      Zeilennummer.
+Serie  Serienname (farblich passend zur Plotfarbe).
+nb     Anzahl der Punkte innerhalb des Rechtecks.
+sum    Summe der Y-Werte (mit UF multipliziert, wenn Adj EIN ist).
+avg    Arithmetisches Mittel.
+min    Minimaler Y-Wert.
+max    Maximaler Y-Wert.
+Range  Spanne: max − min.
+σ      Standardabweichung (angezeigt wenn Stats-Schalter EIN ist).
+NA     Anzahl fehlender/NaN-Werte (Stats-Schalter).
+NA%    Prozentsatz der NaN-Werte (Stats-Schalter).
+IQR    Interquartilsabstand Q75 − Q25 (Stats-Schalter).
+MAD    Medianer absoluter Abweichung (Stats-Schalter).
+skew   Schiefe (Stats-Schalter).
+kurt   Überschuss-Kurtosis (Stats-Schalter).
+Pxx    Perzentil auf Niveau xx (Pct-Schalter; z.B. P10, P75).</pre>
+<p>ΔT und ΔT % sind immer sichtbar. Tabelle mit Ctrl+C oder Post-it kopieren.</p>
+<h2>First / Last (ON)</h2>
+<pre>First      Erster gültiger Y-Wert in aufsteigender X-Reihenfolge.
+Last       Letzter gültiger Y-Wert in aufsteigender X-Reihenfolge.</pre>
+<ul class="defs"><li><strong>ΔT         Nettoänderung</strong> : Last − First.</li><li><strong>ΔT %       Relative Änderung</strong> : 100 × (Last − First) / |First|; bei First = 0 undefiniert.</li></ul>
+<h2>Variations (ON)</h2>
+<pre>Δ+         Summe der positiven aufeinanderfolgenden Änderungen.
+Δ−         Summe der negativen Änderungen (negativ oder null).
+Duration   Letztes gültiges X minus erstes gültiges X in der gewählten Einheit.
+Rate       Nettoänderung geteilt durch Duration; bei Dauer null undefiniert.</pre>
+<p>Änderungen und Dauer benötigen mindestens zwei gültige Werte; für First und Last genügt einer. First / Last steuert die Endwerte; ΔT und ΔT % sind immer sichtbar. Variations zeigt Δ+ (Summe der Anstiege), Δ− (negative Summe der Rückgänge), Duration (letztes minus erstes gültiges X) und Rate = ΔT / Duration. ΔT = Δ+ + Δ−. Verwendet werden die Punkte im Rechteck nach Filterung; gültige Beobachtungen werden auch über Lücken hinweg verbunden. Für Datums-X: s, min, h, day oder year (365,2425 Tage); numerisches X in seiner eigenen Einheit. Rate ist bei Dauer Null undefiniert. Gruppen und Einheit werden mit dem Graphen gespeichert.</p>
+<pre>Wenn genau zwei A-Serien aktiv sind, erscheinen drei zusätzliche Zeilen:
+  S1&gt;S2 : Δ   Positive Deltas (S1 − S2 &gt; 0).
+  S1&lt;S2 : Δ   Negative Deltas (S1 − S2 &lt; 0).
+  Δ (S1-S2)   Alle Deltas S1 − S2.</pre>
+<h2>Tests</h2>
+<p>Statistische Tests sind nicht mehr in dieser Palette. Fenster Statistical Tests (Hilfe stats_tests_window). Tolerance steht unter Settings.</p>
+<h2>Post-its</h2>
+<pre>Post-it    Erstellt einen rahmenlosen schwebenden Schnappschuss der aktuellen Tabelle.
+           Post-its aktualisieren sich nicht, wenn das Rechteck bewegt wird.
+           Am Kopf ziehen; von rechten/unteren Kanten vergrößern.
+           Einzeln mit ✕ schließen.
+Hide/Show  Blendet alle offenen Post-its gleichzeitig aus oder ein.
+           Klick auf &quot;Copy&quot; in einem Post-it-Kopf kopiert alle Daten als TSV.</pre>
+<h2>Tastatur</h2>
+<pre>Ctrl+C     Ausgewählte Zeilen (oder alle Zeilen) der Statistiktabelle als TSV kopieren.</pre>
+<h2>Tipps</h2>
+<ul><li>Neues Rechteck mit rechter Maustaste auf dem Graphen zeichnen: es erzeugt eine neue Area (A1, A2…).</li><li>Zum Verschieben/Größenändern eines bestehenden Rechtecks Edit klicken und das Rechteck auf dem Graphen ziehen.</li><li>Zoom-Grenzpunkte in den Einstellungen steuern, wie ΔX Kalendertagen zugeordnet wird.</li><li>Konsistente Xmin/Xmax über Post-its verwenden, um Zeiträume zu vergleichen.</li><li>Unter Settings Tolerance auf den X-Schritt setzen (z.B. 1.0 für Tagesdaten), damit zwei Serien mit denselben Daten gepaart werden.</li></ul>
+<h2>PCA / ACP in Area</h2>
+<p>Die Eingangsserien werden mit dem A-Schalter in der Series-Palette gewählt. Area verwendet daher dieselben Serien wie die Zonenberechnungen.</p>
+<p>Der PCA-Schalter berechnet die Hauptkomponenten auf dem aktuellen X-Bereich der Area: Xmin / Xmax wählen die verwendeten Zeilen. Ymin / Ymax der Area filtern die PCA-Daten nicht; verwendet werden die Ymin / Ymax des gesamten Graphen. So wird vermieden, dass vor der PCA-Berechnung je Serie eine unterschiedliche Punktzahl entsteht.</p>
+<p>Die Anzahl der PCs kommt aus Settings &gt; Axes &gt; Dimensions. Area fügt AXIS_PC1, AXIS_PC2, ..., AXIS_RECONSTRUCTION_ERROR und AXIS_DIST_PCA als Zeilen in die Area-Tabelle ein. AXIS_DIST_PCA = sqrt(sum(PCi^2)) dient als globaler Distanzwert im PCA-Raum. λ% zeigt die erklärte Varianz jeder Komponente, cumλ% die kumulierte Varianz.</p>
+<p>Create PCA erzeugt die passenden temporären Lambda-Serien in der Series-Palette: PC-Scores, Rekonstruktionsfehler und PCA-Distanz. Sie dienen der schnellen Exploration und Darstellung, werden aber nicht in query.json gespeichert. Um diese Spalten dauerhaft zu behalten, eine Arbeitstabelle mit den realen Serien und den PCs erstellen und diese Tabelle als neue Query öffnen.</p>
+<h2>GESPEICHERTE AREAS UND ZOOM IN</h2>
+<p>Die Area-Palette kann mehrere benannte Areas im Query-JSON speichern. Jede Area behält nur vier Grenzen: Xmin, Xmax, Ymin und Ymax.</p>
+<pre>Save
+  Speichert in der aktuellen Area (in der Liste Area angezeigt) die mit Edit
+  geänderten oder eingegebenen Grenzen. Ein auf dem Graphen gezeichnetes
+  Rechteck wird sofort als neue Area gespeichert (A1, A2, A3…).</pre>
+<pre>Xmin / Xmax / Ymin / Ymax Combos
+  Die Felder sind editierbare Combos. Die Auswahl eines gespeicherten Eintrags,
+  z.B. A2 | Wert, stellt alle vier Grenzen dieser Area wieder her. Danach kann
+  ein Wert geändert und mit Save diese Area aktualisiert werden.</pre>
+<pre>Rechtsklick auf ein Grenzen-Combo (Xmin, Xmax, Ymin, Ymax)
+  Geschlossenes Combo: « Delete Area A2 » entfernt die angezeigte gespeicherte
+  Area, auch wenn der Graph ihre Grenzen umformatiert hat (07/01/24 statt
+  07/01/24 00:00). Ausgegraut, wenn keine gespeicherte Area angezeigt wird.
+  Offene Liste: Rechtsklick auf einen Eintrag « A3 | ... »: die Liste schließt
+  sich und « Delete Area A3 » entfernt diese Area.
+  Die vier Combos werden sofort aktualisiert; die angezeigten Grenzen bleiben.
+  Save ist als sichtbarer Button vorhanden und steht nicht im Kontextmenü.</pre>
+<pre>Zoom IN / Zoom Out
+  Zoom IN überträgt die Area-Grenzen in die X/Y-Grenzen der Series-Palette und
+  erzwingt einen Plot. Solange Zoom IN aktiv ist, wird eine andere ausgewählte
+  Area auf den Graphen angewendet. Zoom Out stellt die vorherigen vollen
+  Graphgrenzen wieder her.</pre>
+<pre>Edit
+  Visuelles Verschieben/Größenändern des Area-Rechtecks auf dem Graphen.
+  Eine Area muss bereits existieren (mit rechter Maustaste gezeichnet oder
+  aus einem Grenzen-Combo geladen).  Innen ziehen zum Verschieben; Ränder
+  oder Ecken ziehen zum Skalieren.  Grenzfelder und Statistiktabelle
+  synchronisieren sich während der Bearbeitung.  Danach Save für eine neue
+  benannte Area; Refresh aktualisiert die Statistiken.</pre>
+<p>Signals, PCA und Tests verwenden nach Refresh die aktuell ausgewählte Area.</p>
+<h2>IDENTIFY / FIT (explorative Formfindung)</h2>
+<h2>Zweck</h2>
+<p>Erkunden, welche mathematische Form jede A-Serie im aktuellen Area-Rechteck am besten beschreibt.  Graph-First-Hilfe — kein formeller Statistiktest. Fit % misst Modellgüte, nicht „Wahrscheinlichkeit dieser Verteilung“.</p>
+<h2>Symbolleiste</h2>
+<pre>Identify     Sechs Identify-Spalten im Statistiktableau anzeigen.
+Distribution / Curve
+             Distribution — passt nur Y in der Area an und ignoriert X.
+             Erkundung, kein formaler Anpassungstest. Für Residuen, Rauschen
+             oder Streuung. Für Profile entlang Alter, Zeit oder einer
+             geordneten Achse Curve nehmen.
+             Curve — passt Y = f(X) mit der X-Achse der Serie.
+Fit          Schalter. An: bestes Modell, neu bei Area-Wechsel
+             (&lt;&lt; &gt;&gt;, andere Area, neue Grenzen, neue Daten). Aus: „(Fit off)“.</pre>
+<h2>Aktionen-Menü (rechte Leiste)</h2>
+<pre>Add Fit      (nur Curve) Beste Kurve als neue Serie veröffentlichen.
+             Modell über die gesamte X-Serie — Extrapolation außerhalb Area möglich.
+→ Scenario   (nur Curve) Kurve in Scenario-Kontrollpunkte umwandeln.</pre>
+<h2>Identify-Spalten (Identify AN)</h2>
+<pre>IdType       „dist“ oder „curve“.
+Best model   Name des besten Kandidaten.
+Fit %        Qualitätswert (R² bei Curve, KS bei Distribution).
+Param 1..3   Bis zu drei Parameter (label=Wert).</pre>
+<h2>AUSWAHL AUSSERHALB DES DIAGRAMMS (mehrere Graphen)</h2>
+<p>Area filtert Punkte nach X UND Y. Y-Werte außerhalb der Area-Grenzen zählen nicht zu « nb », auch wenn ihr Zeitstempel innerhalb des X-Bereichs liegt. Beim Zeichnen der Area: Ziehen OBERHALB oder UNTERHALB des Diagramms erweitert Ymin/Ymax auf die Datenextrema der A-Serien und aller Graphansichten derselben Query. Ziehen LINKS oder RECHTS erweitert entsprechend Xmin/Xmax. Die jeweils andere Achse behält den gewählten Ausschnitt. Der Zoom der Graphen bleibt unverändert; nur die Area-Grenzen werden beim Loslassen erweitert.</p></article><p style="margin-top:34px"><a href="../../../help-de.html#manual">Zurück zur Dokumentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../world-de.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Lokale und Cloud-KI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

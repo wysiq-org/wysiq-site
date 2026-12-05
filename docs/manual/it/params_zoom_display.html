@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOGLIE ZOOM DATA  (Globals → Display) — WysiQ</title>
+<meta name="description" content="SOGLIE ZOOM DATA  (Globals → Display)">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_zoom_display.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/params_zoom_display.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/params_zoom_display.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_zoom_display.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/params_zoom_display.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_zoom_display.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="SOGLIE ZOOM DATA  (Globals → Display) — WysiQ"><meta property="og:description" content="SOGLIE ZOOM DATA  (Globals → Display)"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_zoom_display.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SOGLIE ZOOM DATA  (Globals → Display) — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_zoom_display.html"}</script>
+</head>
+<body data-page="manual:params_zoom_display">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/params_zoom_display.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/params_zoom_display.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/params_zoom_display.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/params_zoom_display.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/params_zoom_display.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-it.html">Documentazione</a> / Primi passi</p><p class="product">Guida integrata di WysiQ</p><h1>SOGLIE ZOOM DATA  (Globals → Display)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Controlla etichette e densità dei tick sull’asse X datetime quando si esegue zoom o pan. Soglie e Auto switch sono sempre in GIORNI.</p>
+<h2>COME FUNZIONANO LE ZONE</h2>
+<p>Sei righe (Zoom 1 … Zoom 6). Lo span visibile sceglie la prima zona in cui:</p>
+<pre>  span ≥ soglia della riga
+  (e sotto la soglia della zona superiore)</pre>
+<pre>Esempi di default:
+  Zoom 1  ≥ 365 g     ~ vista anno
+  Zoom 2  ≥ 30 g      ~ vista mese
+  Zoom 3  ≥ 1 g       ~ vista giorno
+  Zoom 4  ≥ 1/24      ~ 1 ora     (0.041667 g)
+  Zoom 5  ≥ 1/1440    ~ 1 minuto  (0.000694 g)
+  Zoom 6  ≥ 1/86400   ~ 1 secondo (≈ 0.000012 g)
+  else    &lt; Zoom 6    sotto-secondo</pre>
+<h2>COLONNE</h2>
+<pre>threshold
+  Punto di passaggio in giorni. Frazioni per il sotto-giorno
+  (1 h ≈ 0.041667).</pre>
+<pre>Auto switch
+  Sempre in giorni. Solo nella zona CORRENTE: se lo span visibile è
+  PIÙ PICCOLO di questo valore, forza tick sotto-giorno più densi
+  (ore / minuti) prima della soglia successiva.
+  0 = disattivato.
+  Esempi con i default:
+    Zoom 3 Auto switch = 3.0 → vista &lt; 3 giorni → tick stile orario
+    Zoom 4 Auto switch = 0.5 → vista &lt; 12 h   → tick più fini</pre>
+<pre>format
+  strftime per le etichette X della zona.
+  auto = Core → Date format (asse X).
+  I formati possibili sono quelli proposti per le date di base della
+  scheda Core (e relative adattamenti). Vedere l’help Globals /
+  Impostazioni per il riferimento strftime completo.
+  Tipico: %d/%m %H:%M, %H:%M, %H:%M:%S.</pre>
+<pre>X ticks
+  Numero obiettivo di tick MAGGIORI per la zona.
+  0 = « Tick X » della palette Series.
+  Preferire ~10–12 per etichette leggibili e allineate all’orologio
+  (00:00, ore piene). Non lasciare 0 se Tick X è alto (es. 24):
+  lo zoom erediterebbe quella densità e affollerebbe l’asse.</pre>
+<pre>X minor
+  Suddivisioni TRA tick maggiori (griglia minore), usate quando il
+  « Tx » della palette Series vale 0 o 1. Un Tx Series ≥ 2 prevale
+  sempre.
+  0 = auto calendario (default): ogni passo maggiore è diviso in modo
+      naturale — 1 anno → 4 (trimestri), 3 anni → 3 (anni), 1 mese → 4,
+      1 settimana → 7 (giorni), 1 giorno → 4 (6 h), 1 h → 4 (15 min),
+      30 min → 6 (5 min), 1 min → 4 (15 s).
+  7 = modalità settimana (maggiori al lunedì + griglia giornaliera). Con
+      « start X axis » spuntato, 0 significa anche settimana, ma solo per
+      viste da 3 giorni a 1 anno (mai ore/minuti).
+  Zoom ≤ ~4 settimane (o più denso di 7 giorni/tick): etichette su ogni
+  giorno (lun–dom) anche se X minor = 7.</pre>
+<p>else format Formato se span &lt; Zoom 6 (es. %H:%M:%S.%f).</p>
+<h2>ALLINEAMENTO OROLOGIO</h2>
+<p>I maggiori sono su confini calendario/orologio (mezzanotte, ore piene, minuti tondi), non su offset arbitrari (:16, 04:51…).</p>
+<h2>PALETTE SERIES vs QUESTI PARAMETRI</h2>
+<ul class="defs"><li><strong>X ticks</strong> : in zoom, Zoom X ticks (&gt; 0) fissa la densità, con gli stessi tick di calendario sia che il « Tick X » di Series sia auto sia un</li><li><strong>numero. Vista Home</strong> : « Tick X » di Series (o auto).</li><li><strong>X minor</strong> : un « Tx » di Series ≥ 2 prevale sempre; Tx 0/1 → X minor della zona.</li></ul>
+<p>X ticks di default: Zoom 1 → 12, Zoom 2 → 10, Zoom 3 → 7 (una settimana = un tick al giorno), Zoom 4 → 12, Zoom 5 → 10, Zoom 6 → 10. X minor: 0 (auto) ovunque. I workspace esistenti mantengono i loro valori: inserirli, o Restore defaults (ORI) dopo aver aggiornato params_ORI.json.</p>
+<h2>ETICHETTE E CALENDARIO</h2>
+<ul><li>Se il formato della zona (o Core nella vista Home) mostrasse la stessa etichetta su più tick — es. tick orari con %d/%m/%y, tick di 30 s con %H:%M —, si usa un formato più fine solo per quella vista (data + ora, poi secondi, poi millisecondi). L&#x27;ordine giorno/mese del formato è mantenuto.</li><li>I tick giornalieri cadono su giorni fissi del mese (1, 3, 5… / 1, 6, 11…) e quelli pluriennali su anni multipli del passo: non saltano più durante lo spostamento, e i minori seguono i maggiori visualizzati.</li><li>Sotto il secondo, i maggiori scendono al millisecondo (09:00:00.200).</li></ul>
+<h2>SUGGERIMENTI</h2>
+<ul><li>Le impostazioni attive sono in {user}_params.json (root workspace).</li><li>Per condividere le stesse soglie zoom con altri utenti di questo workspace, copiare i valori zoom in params_ORI.json — diventano la base Restore defaults (ORI) per tutti.</li></ul></article><p style="margin-top:34px"><a href="../../../help-it.html#manual">Torna alla documentazione</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../world-it.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">IA locale e cloud</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

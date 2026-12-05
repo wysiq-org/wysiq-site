@@ -1,0 +1,39 @@
+Sort X — Hilfe
+
+Sort X legt die REIHENFOLGE der Punkte (der Zeilen der Query) entlang X fest,
+mit bis zu drei Prioritätsschlüsseln. Geöffnet über die Schaltfläche Sort X der
+Serien-Palette (Zeile Table + X Axis). Die Sortierung wird mit der Query
+gespeichert.
+
+JEDE ZEILE (Sort 1, Sort 2, Sort 3)
+  Spalte   Wonach sortiert wird: „<X> — X-axis value“ (das gezeichnete X, auch
+           eine zusammengesetzte X-Metrik) oder einer der Eingänge der aktiven
+           X-Metrik. Leer = Zeile nicht verwendet. Zuerst gilt Sort 1, dann
+           Sort 2 bei Gleichstand, dann Sort 3.
+  Modus    Wie der Wert gelesen wird:
+             Value               der Wert selbst (Datum oder Zahl)
+             Weekday             Wochentag; die Reihenfolge beginnt mit
+                                 Einstellungen ▸ Globals ▸ Core ▸ Week 1st day
+             Day of month (1–31) fasst alle 1. des Monats, alle 2., … zusammen
+             Week-in-month       Nummer der Woche innerhalb ihres Monats (1–5)
+             Month               Monat des Jahres (Jan … Dez)
+             Year                Kalenderjahr
+           Die angebotenen Modi werden unter Einstellungen ▸ Globals ▸ List
+           values ▸ Sort X festgelegt (kommagetrennte Schlüssel raw, dow, dom,
+           wom, month, year; getrennte Listen für Datums- und numerisches X;
+           alte Polar-Schrittwerte dort werden ignoriert).
+  ASC/DESC Aufsteigend oder absteigend.
+           „<X> — X-axis value“ in DESC mit Modus Value spiegelt die X-Achse
+           (große Werte links; die Teilstriche bleiben linear).
+
+DARSTELLUNG
+  Kalendermodi (Weekday, Month, …) behalten die Sort-X-Reihenfolge der Zeilen.
+  Bei Line / Step / Area werden die Punkte dann nur als Marker gezeichnet
+  (ohne Verbindungslinie), sonst füllte sich der Graph mit Segmenten, die in
+  der Zeit hin und her springen. Scatter- und Polargraphen bleiben unverändert.
+
+SCHALTFLÄCHEN
+  ?        Diese Hilfe.
+  Clear    Entfernt die Sortierung (natürliche X-Reihenfolge) und zeichnet neu.
+  Cancel   Schließt ohne Anwenden.
+  Apply    Wendet an und zeichnet neu; das Fenster bleibt zum Vergleichen offen.

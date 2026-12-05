@@ -1,0 +1,52 @@
+FINESTRA CHECK FILE — Preparare un file prima dell'importazione
+
+Questa finestra prepara un file (CSV, XLS, XLSX, TXT…) prima di importarlo in WysiQ.
+
+BARRA SUPERIORE
+File…        Selezionare o cambiare il file sorgente.
+Separator    Separatore CSV: Auto, ; , Tab, Pipe.
+Sheet        (Solo XLS/XLSX) Selezionare il foglio da elaborare.
+First N      Limitare il numero di righe lette.
+Mask         Applicare una configurazione di colonne/tipi salvata.
+Reload       Rileggere il file con le impostazioni correnti.
+
+COLONNE DI OUTPUT
+
+Sel    Includere/escludere la colonna dall'esportazione.
+Name   Rinominare la colonna cliccando sulla cella.
+Type   Tipo per colonna al caricamento. Cliccare per scegliere:
+  Auto                WysiQ rileva automaticamente il tipo migliore.
+  Text                Mantenere come stringa.
+  Integer (nullable)  Convertire in intero nullable.
+  Decimal             Convertire in float (float64).
+  Time HH:MM → h      Convertire stringhe HH:MM in ore decimali.
+  Date/time           Analizzare come datetime. Popup con formati.
+
+Inferred   Sola lettura. Tipo rilevato automaticamente.
+
+Empty/NaN  Criterio per valori vuoti o NaN:
+  (keep)      Mantenere NaN/vuoto così com'è (predefinito).
+  "" empty    Sostituire NaN con stringa vuota.
+  NaN         Forzare float NaN.
+  0           Sostituire NaN con intero 0.
+  0.0         Sostituire NaN con float 0.0.
+  drop row    Eliminare l'intera riga se questa colonna è vuota/NaN.
+  fill prev   Riempimento in avanti: propagare l'ultimo valore valido.
+  fill next   Riempimento all'indietro: propagare il prossimo valore valido.
+
+PULSANTI INFERIORI
+Save mask   Salvare la configurazione corrente come maschera riutilizzabile.
+Preview     Mostrare anteprima dei dati puliti.
+>> File     Esportare la tabella pulita in file (CSV o XLSX).
+>> Table    Copiare la tabella pulita direttamente in WysiQ come tabella DuckDB.
+Cancel      Chiudere senza salvare.
+
+SELEZIONE E RIMOZIONE DELLE RIGHE
+
+In Raw preview selezionare una o più righe (Ctrl/Maiusc), quindi clic destro → Delete selected row(s). Le righe restano contrassegnate nella vista originale ma sono escluse dall’anteprima pulita e dall’importazione. Per ripristinare una riga esclusa (indicata come "numero x" in Raw preview), selezionarla e scegliere con il clic destro Restore selected row(s). È possibile ripristinare più righe anche dopo aver ricaricato una maschera salvata, senza modificare altre esclusioni. Canc elimina le righe; Ctrl+Z (Cmd+Z su macOS) annulla l’ultima rimozione. Dopo il ripristino, usare di nuovo Save mask per memorizzare la maschera aggiornata. Il file sorgente non viene modificato. Save mask salva gli indici delle righe originali in "excluded_rows" per applicarli a file con la stessa struttura.
+
+Importazione Excel: XLS (97-2003) e XLSX; esportazione XLS non disponibile.
+
+Formati di importazione: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT e Parquet. Il filtro iniziale di Esplora file WysiQ mostra tutti i formati supportati. Per ODT e DOCX, selezionare una tabella come un foglio; vengono importate solo le tabelle. Le tabelle annidate e le celle Word unite vengono rifiutate. Le macro non vengono mai eseguite.
+
+File Parquet: i nomi delle colonne provengono dallo schema del file. Header è disattivato finché la tabella non viene trasposta. La prima riga rimane un dato; Top permette di rimuovere intenzionalmente delle righe. Verificare e salvare di nuovo le vecchie maschere con nomi ricavati dalla prima osservazione.

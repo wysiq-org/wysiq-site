@@ -1,0 +1,30 @@
+STATISTISCHE TESTS — Hilfe
+
+Das Statistik-Tests-Fenster führt statistische Tests auf den ausgewählten
+Serien in der Area-Palette durch.
+
+TABS
+
+Pairwise    Paarweise Tests (Pearson, Spearman, t-Test, Wilcoxon, MAE, RMSE, Cohen d).
+Group       Gruppentest (ANOVA, Kruskal, Tukey, Dunn) für ≥ 3 Serien.
+Notebooks   Interaktive Analyse-Notebooks (ADF, Granger, Mutual Info, Pearson).
+Best Corr   Beste Korrelation finden (alle Serien vs. Ziel).
+
+STEUERELEMENTE
+
+Scope       Area (nur Rechteckauswahl) oder All (vollständige Serie).
+pAdj        Mehrfachtest-Korrektur: BH (Standard) | Holm | Bonferroni.
+Mode        Pairwise | Group | Both.
+ReCalc      Berechnung auslösen (nicht automatisch).
+
+ERGEBNISTABELLE
+Test / Pair / stat / p / p_adj / n / note
+
+Für vollständige Dokumentation der Tests:
+  Siehe area_tests_stats.txt (? neben ReCalc-Button).
+
+TIPPS
+• Bestimmte Zeilen in der Statistiktabelle vor ReCalc auswählen.
+• p_adj immer lesen, nicht nur p.
+• Ergebnisse werden zwischengespeichert bis sich Daten, Scope, Mode oder
+  Rechteck ändern.

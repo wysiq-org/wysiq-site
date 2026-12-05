@@ -1,0 +1,49 @@
+WORKSPACE / LIVE
+VISIBILITY: Newly saved workspace objects default to Owner (O). Sharing
+Queries, Metrics or Tables as World (W) is done via their catalog See column.
+Sharing a Query or Metric never automatically shares a Table.
+
+Save as — what runs before and after CREATE TABLE / CREATE VIEW (local DuckDB)
+================================================================================
+
+See also: help/en/db_connections_json.txt (full JSON + SQL template pipeline:
+db_connection.json, data_sources.json, dialect_lexicon, connections/ overrides).
+
+This dialog never executes DDL on your remote enterprise database. Everything
+below happens in your workspace and in the embedded DuckDB session.
+
+1) Before you click Create (preparation, metadata)
+----------------------------------------------------
+• Connection / Reference table — stored as lineage in the workspace *tables*
+  registry JSON (`tables/_registry.json`): fields such as `db_source` and
+  `ref_table` describe where the business data was browsed from.
+• Data source profiles live in `data_sources.json` (connector settings), including
+  optional `sql_before_select` (DuckDB, runs before the assistant SELECT when that
+  profile is chosen) and `sql_before_create` (prepended to “Copy SQL for DBA”).
+• Optional catalog cache under the workspace may list remote objects
+  (`connexions_cache`); that is read-only discovery, not DDL on the server.
+• Under `connections/<connector>/` you may have SQL templates copied from the
+  application (e.g. `list_tables.sql`, `materialize_ctas.sql.template`). Those
+  files are *not* auto-run when you press Create. They are defaults for DBAs
+  and for the “Copy SQL for DBA” action (enterprise script to clipboard).
+
+2) When you click Create (order of operations)
+----------------------------------------------
+• DROP TABLE / DROP VIEW IF EXISTS — on the *local* DuckDB name you chose.
+• CREATE TABLE … AS … or CREATE VIEW … AS … — same local DuckDB; the SELECT is
+  the one built in SQL Assistant (or a DataFrame path for metric / composed columns).
+• Optional exports: Parquet under `tables/<owner>/`, XLSX/CSV under `files/`.
+• Then the app refreshes registry JSON and may write per-object definition
+  JSON (`table_def` / `view_def` under the workspace) and reload the schema
+  tree.
+
+3) After Create (recipes / scripts)
+-----------------------------------
+• If you saved from SQL Assistant, a recipe JSON may be written under
+  `recipes/` for “Recreate” — that is separate from the DuckDB CREATE above.
+• “Copy SQL for DBA” builds a *target* script from `materialize_ctas.sql.template`
+  (workspace copy wins over bundled). That script is for review on the real
+  server; it is not executed here.
+
+This text is loaded from `help/en/save_dialog_create.txt` (see `help/fr/` for French).
+You can add a copy under your deployment’s help folder to override the packaged text.

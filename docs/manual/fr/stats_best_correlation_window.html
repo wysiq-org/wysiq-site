@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find Best Correlation — Aide — WysiQ</title>
+<meta name="description" content="Find Best Correlation — Aide">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_best_correlation_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_best_correlation_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/stats_best_correlation_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/stats_best_correlation_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/stats_best_correlation_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/stats_best_correlation_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="Find Best Correlation — Aide — WysiQ"><meta property="og:description" content="Find Best Correlation — Aide"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_best_correlation_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Find Best Correlation — Aide — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_best_correlation_window.html"}</script>
+</head>
+<body data-page="manual:stats_best_correlation_window">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/stats_best_correlation_window.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/stats_best_correlation_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/stats_best_correlation_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/stats_best_correlation_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/stats_best_correlation_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Analyse et simulation</p><p class="product">Aide intégrée de WysiQ</p><h1>Find Best Correlation — Aide</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Cette fenêtre recherche, pour deux séries, le décalage (lag) qui maximise la corrélation de Pearson en valeur absolue. Elle calcule aussi la régression linéaire associée et permet d&#x27;en faire une Metric résiduelle éditable dans WysiQ.</p>
+<ol><li>INTERFACE</li></ol>
+<pre>  Target        Choisit la cible y. L&#x27;autre série devient la source x.
+  Scope         Area limite le calcul à la zone ; All prend tous les points.
+  Lag           Décalage maximal. Le scan va de -Lag à +Lag.
+  Run           Lance la recherche.
+  See residual  Charge le résidu dans __COMBO__ et ouvre le Metric Editor.
+  Create Serie  Crée une Metric nommée dans la palette Series et ouvre
+                le Metric Editor pour la vérifier ou la modifier.
+  Clear         Vide les résultats.
+  Export        Copie la grille dans le presse-papiers.</pre>
+<h2>La ligne choisie dans la grille détermine le lag, la pente et</h2>
+<p>l&#x27;intercept utilisés par See residual et Create Serie. Sans sélection, WysiQ utilise le meilleur résultat.</p>
+<ol><li>LECTURE DES RÉSULTATS</li></ol>
+<pre>  lag           Décalage en nombre de points.
+  corr          Corrélation de Pearson r à ce lag.
+  counter_corr  Corrélation obtenue au lag opposé.
+  p             p-value de Pearson (vide si SciPy est indisponible).
+  spearman      Corrélation de rang de Spearman.
+  kendall       Tau de Kendall.
+  slope         Pente de la régression cible ~ source décalée.
+  intercept     Constante de cette régression.
+  n             Nombre de couples valides après alignement.
+  relation      direct si r &gt; 0, inverse si r &lt; 0.</pre>
+<pre>  lag = 0 : séries alignées sans décalage.
+  lag &gt; 0 : la source est décalée de lag points et précède la cible.
+  lag &lt; 0 : décalage dans le sens opposé.</pre>
+<p>Un lag n&#x27;est calculé que si au moins trois couples finis subsistent.</p>
+<ol><li>METRIC RÉSIDUELLE CRÉÉE</li></ol>
+<p>Le modèle ajusté est :</p>
+<p>cible estimée = slope × source décalée + intercept</p>
+<p>La Metric créée représente ce qui n&#x27;est pas expliqué par ce modèle :</p>
+<p>résidu = cible - (slope × source décalée + intercept)</p>
+<p>Dans le Metric Editor, WysiQ construit exactement deux composants :</p>
+<pre>  cible : coeff = 1,        dx = 0,   offset = 0
+  source : coeff = -slope,  dx = lag, offset = -intercept</pre>
+<p>Le nom proposé est de la forme :</p>
+<p>residual_cible_vs_source_lag+N</p>
+<p>Il est rendu unique automatiquement si ce nom existe déjà.</p>
+<ol><li>SEE RESIDUAL OU CREATE SERIE ?</li></ol>
+<p>See residual ouvre la Metric spéciale __COMBO__ dans le Metric Editor. Elle sert à prévisualiser et ajuster le calcul avant de le conserver. Elle peut remplacer le contenu précédent de __COMBO__.</p>
+<p>Create Serie ajoute immédiatement une nouvelle Metric à la palette Series du graphique courant, puis ouvre le Metric Editor. La Metric reste entièrement éditable : nom, coefficients, dx, offsets, activation des composants, style et autres paramètres disponibles dans l&#x27;éditeur. Elle fait partie de la configuration de la query et peut être réutilisée comme toute autre Metric lorsque la query est sauvegardée et rechargée.</p>
+<p>Attention : le bouton porte encore le libellé historique « Create Serie », mais l&#x27;objet créé est bien une Metric (série combinée virtuelle).</p>
+<ol><li>INTERPRÉTATION ET LIMITES</li></ol>
+<ul><li>Corrélation ne signifie pas causalité.</li><li>Le lag est exprimé en points, pas automatiquement en secondes ou jours.</li><li>Un lag élevé réduit n et peut produire un résultat fragile.</li><li>Vérifier le signe du lag, la pente, le graphe et le contexte métier.</li><li>Scope=Area permet d&#x27;étudier un régime ou une période particulière.</li><li>Les coefficients sont calculés sur la zone choisie ; les modifier dans le Metric Editor change la Metric, sans relancer la recherche.</li></ul>
+<p>Code auditable : stats/tests_engine.py, fonction analyze_best_correlation().</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogo variabili — Guida — WysiQ</title>
+<meta name="description" content="Catalogo variabili — Guida">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/variables_catalog.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/variables_catalog.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/variables_catalog.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/variables_catalog.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/variables_catalog.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/variables_catalog.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="Catalogo variabili — Guida — WysiQ"><meta property="og:description" content="Catalogo variabili — Guida"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/variables_catalog.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Catalogo variabili — Guida — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/variables_catalog.html"}</script>
+</head>
+<body data-page="manual:variables_catalog">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/variables_catalog.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/variables_catalog.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/variables_catalog.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/variables_catalog.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/variables_catalog.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-it.html">Documentazione</a> / Query e serie</p><p class="product">Guida integrata di WysiQ</p><h1>Catalogo variabili — Guida</h1></div></section><section class="section"><div class="wrap"><article class="prose"><div class="note info"><p>OWNER / WORLD: Condividere una Query o Metric puo condividere anche le Rules e Variables dipendenti. Le Tables non cambiano mai automaticamente visibilita. Sel qui indica attivazione, non permessi.</p></div>
+<h2>WysiQ</h2>
+<p>Il catalogo variabili elenca i pack di costanti del workspace per tema (energia, finanza, custom…). Nei campi numerici: &amp;theme_id.var_id (es. &amp;1.4).</p>
+<p>Stessa disposizione del catalogo Tables: temi a sinistra, variabili a destra.</p>
+<p>Aprire: Metric → Variables…</p>
+<h2>Barra strumenti</h2>
+<p>Create / Duplicate / Delete Sotto elenchi temi e variabili (click destro: Rename, Edit…).</p>
+<pre>Import / Export
+  JSON portatile (nomi senza ID workspace). Nuovi ID all&#x27;import;
+  nomi stabili nelle metriche (&amp;energie.seuil_kwh).</pre>
+<p>Refresh — Ricarica, assegna ID, svuota cache. JSON — JSON grezzo del tema (con ID). Search theme / Search variable — Filtri. Close / ? — Chiudi o questa guida.</p>
+<p>Pannello sinistro: temi</p>
+<h2>Sel — Include il tema nella risoluzione &amp;…</h2>
+<p>ID — Id numerico del tema (&amp;1.4). Theme — Nome tecnico (stem, es. energie). Description — Testo libero.</p>
+<p>Pannello destro: definizione + variabili</p>
+<p>Definition — Nome, ID, prefisso Ref (&amp;1.), descrizione, modifica. Griglia — Sel, Display, Style, ID, Variable, Value, Unit, Description, Ref. Doppio clic per modificare.</p>
+<h2>Selettore compatto (durante modifica metrica / WHERE)</h2>
+<p>Questo catalogo NON mostra « usate nella query » — compito del selettore compatto Variables (click destro su k, +/-, Min, Max, Δ, Fill, Lag, WHERE…).</p>
+<ul class="defs"><li><strong>Mostra</strong> : ● (sola lettura) · Legend · Display · Vars series con slider · simulazione (* fino a Save).</li><li><strong>Dettagli</strong> : guida (?) del selettore.</li></ul>
+<h2>ID numerici (UI) vs nomi (persistenza)</h2>
+<ul class="defs"><li><strong>UI</strong> : &amp;1.4 · &amp;1.&amp;4 · &amp;4 (unico nel workspace).</li><li><strong>JSON</strong> : nomi stabili &amp;energie.seuil_kwh. Import/export solo nomi.</li></ul>
+<h2>Uso nell&#x27;editor metrica</h2>
+<pre>Campi k, +/-, Min, Max, Δ, Fill (e Lag/Size/Step/X0):
+  • &amp;1.4 diretto o click destro → selettore compatto
+  • « Stay open » · valori simulati (*) subito · Save scrive JSON tema</pre>
+<p>Apply/Save salva &amp;energie.seuil_kwh. Ref mancante → default del campo.</p>
+<h2>Uso nelle clausole WHERE</h2>
+<p>Campo Value: ref singola o espressione (&amp;a.x + &amp;b.y …). Click destro → selettore compatto. Operatori = != &lt; &lt;= &gt; &gt;= ~ ^ $ in · AND/OR tra righe. Modificare un valore qui aggiorna metriche e WHERE dopo refresh.</p>
+<h2>DISPLAY NEL GRAFICO / STILE</h2>
+<p>Legend = testo delle variabili usate nella query, nel pannello Legend. Display = solo riferimento grafico, senza nome, valore o unità nel grafico. Non crea nuove Series o Metrics. Può mostrare una costante anche se nessuna metrica la utilizza.</p>
+<pre>Per una costante numerica, un unico elemento copre TUTTA la larghezza:
+  Line  : linea orizzontale a Y = valore.
+  Fill  : fascia orizzontale sottile intorno alla soglia e linea di livello.
+  Bar   : fascia orizzontale riempita per tutta la larghezza, da Y = 0
+          al valore. Size regola lo spessore del bordo e Alpha l&#x27;opacità.
+  Point : un marcatore; Both : linea intera con un marcatore.
+Un&#x27;espressione dipendente da X può disegnare una curva; Bar riempie
+l&#x27;area continua tra curva e zero, non singole barre per ciascun X.
+Polare: Line = cerchio; Bar = disco trasparente completo a 360 gradi,
+non spicchi di un grafico a torta.</pre>
+<p>Una soglia fuori scala Y resta al suo valore reale e riappare con lo zoom; non vengono mostrati testo o linee artificiali sul bordo. Le scale e le serie rimangono invariate, anche negli export PNG/PDF.</p>
+<ul class="defs"><li><strong>Style come Series tranne Position</strong> : Color, Depth (z), Type, Marker, Size,</li><li><strong>Alpha, Blink. Valori iniziali</strong> : Z = 0, Type = Inherit, Marker = Inherit. Normal / Below / Above regolabili separatamente. Legend, Display e stili si salvano nel JSON del tema.</li></ul></article><p style="margin-top:34px"><a href="../../../help-it.html#manual">Torna alla documentazione</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../world-it.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">IA locale e cloud</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

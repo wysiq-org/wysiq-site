@@ -1,0 +1,43 @@
+WORKSPACE / LIVE
+OWNER FIELD: The legacy OWNER field in Copy Table organizes storage; it
+is not the Owner/World sharing permission. O/W belongs to each object
+metadata and is controlled by See in the Table Catalog. Copy Table
+explicitly creates a new copy.
+
+Copy Table — Help
+
+Copy Table allows you to duplicate a table from its source (local DuckDB or a remote connection)
+to a target destination.
+
+SOURCE
+  Shows where the data comes from: Local (DuckDB) or a named connection profile.
+
+SOURCE TABLE
+  The name of the table in the source connection/DuckDB.
+
+OWNER
+  Owner label used to organise files under workspace/tables/<owner>/.
+
+CONNECTION (target)
+  Select the destination connection:
+  - Local (DuckDB): creates the table in the current workspace session.
+  - A remote profile: also pushes the data to the remote database.
+
+TARGET TABLE
+  Name of the table on the remote server. Defaults to the source table name.
+
+DUCKDB
+  Create table: materialises the result as a persistent DuckDB table.
+  Create view:  creates a virtual view (no data copy in DuckDB).
+  Add row#:     prepends a sequential row number column.
+
+ENTERPRISE DDL
+  Copies a DDL script to the clipboard for manual execution by a DBA.
+
+REMOTE TABLE (when Connection ≠ Local)
+  Create table + load       : CREATE TABLE then INSERT all rows.
+  Drop + recreate           : DROP TABLE IF EXISTS, then CREATE + load (GRANTs lost).
+  Append rows               : INSERT into an existing compatible table.
+  Replace all rows          : DELETE all rows, then INSERT (table structure kept).
+
+Press Copy to execute. Press Cancel to abort.

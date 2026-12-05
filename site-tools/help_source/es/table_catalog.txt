@@ -1,0 +1,56 @@
+WysiQ - Catalogo de tablas
+=============================
+
+FUNCION
+Muestra las tablas y columnas del workspace. En WysiQ, Host
+incluye tablas locales, WysiQ Folders y conexiones a bases de datos remotas.
+Las tablas WWW residen en el workspace y no son Hosts SQL de Internet.
+
+LISTA IZQUIERDA
+Type: codigo del origen, por ejemplo WWP para WWW.
+Source name: nombre de la tabla. Pase el cursor para ver la ayuda del
+clic derecho. See: O = Owner/privado, W = World/compartido, — = tecnico.
+Clic derecho para permisos y acciones. Espacio activa/desactiva la seleccion
+en Main; Ctrl+Espacio actua sobre fuentes locales. Las cabeceras ordenan.
+
+PANEL DERECHO
+WysiQ name, Rows, Cols, Owner, Created, Modified: metadatos.
+Policy: REUSABLE o ANALYSIS ONLY. Import source indica archivo, SQL o WWW.
+Se pueden mostrar/ocultar columnas y modificar los permisos O/W.
+Ocultarlas no borra los datos de DuckDB.
+
+ACCIONES
+Drop elimina tras confirmacion; Rename cambia el nombre autorizado.
+DB): adquisicion detenida, retirada de las pestanas de las consultas abiertas
+y eliminada. Una tabla WWW aun cargando o en Live se detiene antes.
+Rechazado solo para la tabla principal de una consulta abierta.
+Refresh vuelve a leer la lista y el detalle de la tabla seleccionada: Rows
+de una tabla Live (L, WL, RL) da su numero real de filas en ese momento.
+Refresh relee la lista/definiciones; no recarga los datos. Close cierra;
+? muestra la ayuda. WysiQ carga las tablas al iniciar, por lo que no
+se necesita Reload DuckDB. Las recetas SQL se gestionan en SQL Assistant.
+
+TABLAS WWW Y LIVE
+WWW Connection > WWW tables permite ajustar fechas, polling y convertir
+Static a Live. Seleccione la tabla en el arbol y pulse Save.
+Un unico boton alterna Start live / Stop live segun el estado.
+Automatic inicia con WysiQ; On demand solo funciona cuando una Query usa
+la tabla. Session only limita la regla a la sesion actual; desmarcada
+se conserva para las siguientes sesiones.
+Para las fuentes SQL remotas, use DB Connection / Live Sources para SQL remoto.
+
+VISIBILIDAD DE COLUMNAS
+Show / Hide y Show all / Hide all cambian la visualización
+de las columnas sin borrar datos.
+
+Archivos: workspace/tables/*.json; proveedores WWW en
+workspace/WWW/connectors/*.json; Live en workspace/live/live_tables.json.
+
+
+
+AYUDA DEL CLIC DERECHO Y LIVE REAL
+Pase el cursor por una fila (Type, Source name o See) para ver las acciones.
+Cada opcion del menu contextual ofrece ayuda y texto en la barra de estado.
+Las tablas LO/locales estaticas no se convierten a Live simulado.
+Create DB Live solo aparece para bases SQL externas conectadas.
+WWW Live se actualiza mediante el conector real de WWW Connection.

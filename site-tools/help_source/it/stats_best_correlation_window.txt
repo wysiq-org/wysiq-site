@@ -1,0 +1,58 @@
+Find Best Correlation — Guida
+══════════════════════════════════════
+
+Questa finestra cerca, per due serie, il lag che massimizza in valore
+assoluto la correlazione di Pearson. Dalla regressione lineare associata,
+WysiQ può creare una Metric residua modificabile.
+
+1) COMANDI E RISULTATI
+══════════════════════════════════════
+
+  Target        Sceglie il target y; l'altra serie diventa la sorgente x.
+  Scope         Area usa l'area selezionata; All usa tutti i punti.
+  Lag           Ritardo massimo; scansione da -Lag a +Lag.
+  Run           Avvia la ricerca.
+  See residual  Carica il residuo in __COMBO__ e apre Metric Editor.
+  Create Serie  Crea una Metric nominata nella palette Series e apre
+                Metric Editor per controllarla o modificarla.
+  Clear/Export  Cancella la tabella/la copia negli appunti.
+
+La tabella mostra lag, corr Pearson, counter_corr al lag opposto, p Pearson,
+Spearman, Kendall, slope, intercept, n e relation. La riga scelta fornisce lag,
+pendenza e intercetta; senza selezione viene usata la riga migliore.
+Un lag viene calcolato solo se restano almeno tre coppie finite.
+
+2) METRIC RESIDUA CREATA
+══════════════════════════════════════
+
+  target stimato = slope × sorgente traslata + intercept
+  residuo = target - (slope × sorgente traslata + intercept)
+
+Metric Editor contiene esattamente due componenti:
+
+  target:   coeff = 1,       dx = 0,   offset = 0
+  sorgente: coeff = -slope,  dx = lag, offset = -intercept
+
+Il nome univoco proposto è del tipo residual_target_vs_sorgente_lag+N.
+
+See residual usa la Metric di anteprima __COMBO__ e può sostituirne il contenuto
+precedente. Create Serie aggiunge subito una nuova Metric alla palette Series
+del grafico corrente. In Metric Editor restano modificabili nome, coefficienti,
+dx, offset, componenti e stile. La Metric appartiene alla configurazione della
+query e ritorna quando la query viene salvata e ricaricata. «Create Serie» è
+il testo storico del pulsante; l'oggetto creato è una Metric, cioè una serie
+combinata virtuale.
+
+3) USO E LIMITI
+══════════════════════════════════════
+
+
+• Correlazione non significa causalità.
+• Il lag è espresso in punti, non automaticamente in tempo.
+• Un lag elevato riduce n e può produrre un risultato fragile.
+• Controllare insieme segno del lag, pendenza, grafico e contesto applicativo.
+• Scope=Area consente di studiare un periodo o regime specifico.
+• Modificare i parametri cambia la Metric senza ripetere la ricerca.
+
+Codice verificabile: xiquery/stats/tests_engine.py,
+funzione analyze_best_correlation().

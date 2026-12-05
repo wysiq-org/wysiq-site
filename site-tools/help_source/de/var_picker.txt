@@ -1,0 +1,131 @@
+Variablen-Auswahl — Hilfe
+WysiQ
+
+Kompakte Liste aus numerischen Metrikfeldern (Rechtsklick auf k, +/-, Min,
+Max, Δ, Fill, Lag, WHERE-Wert…).
+
+
+ÖFFNEN / EINFÜGEN
+=================
+
+Rechtsklick auf gebundenes Feld → öffnet diese Auswahl.
+Zeile anklicken → &ref ins aktive Feld einfügen.
+« Stay open » lässt das Fenster beim Bearbeiten des Metrikfelds offen.
+
+Filter Theme / Variable schränken die Liste ein (Session-Speicher).
+
+
+VARIABLE ANLEGEN
+================
+
+New… legt eine Variable ohne Variables Catalog an: Theme, Name, Wert,
+Einheit, Beschreibung. Ein unbekannter Theme-Name legt das Theme an.
+Ist ein Feld ausgewählt (Metrik, WHERE-Wert…), wird die Referenz der neuen
+Variable eingefügt. Geöffnet über Rules & params ▸ Rules & Vars… (ohne Zielfeld)
+wird die Variable nur angelegt und ausgewählt.
+Rechtsklick auf eine Zeile: Create / Duplicate / Rename / Delete.
+
+
+SCHWELLWERTE UND QUERY
+Thresholds neben Catalog öffnet die Schwellwerte. Vom Diagramm aus werden
+zuerst die Regeln der aktuellen Query gezeigt; All workspace zeigt alle Regeln.
+Der Anzeigefilter verändert keine gespeicherten Regeln.
+
+IN QUERY / SHOW / VARS SERIES
+==============================
+
+IN
+  ✓ = Variable wird von mindestens einer Metrik der offenen Abfrage genutzt
+      (Combo k/+/−/Min/Max/Δ/Fill, WHERE, Tabellen-WHERE…).
+
+Show  (nur IN-Variablen)
+  Schaltet die Vorschau für diese Variable ein/aus.
+  Klick auf Show-Kopfzeile → alle AN / alle AUS.
+  G/T/A in der Series-Palette bleiben; Vorschau filtert nur Metriken.
+
+Vars series
+  • Liste nur IN-Variablen.
+  • Beschreibungsspalte durch Schieberegler ersetzt (Bereich zwischen
+    JSON-Wert und simuliertem Wert).
+  • Andere Metriken in der Grafikvorschau ausgeblendet, bis Vars series aus.
+  • Hover/Rechtsklick auf Variablenname zeigt weiterhin die Metrikliste.
+  • Das Fenster verkleinert sich auf die Schieberegler und erhält seine
+    Größe zurück, wenn Vars series abgewählt wird.
+
+PLOT
+  Aktualisiert die Grafik (wie Series-Palette PLOT) nach Wertänderungen.
+
+
+METRIKEN MIT DIESER VARIABLE
+=============================
+
+Hover Spalte Variable (Normalmodus) oder Variablenname (Vars series):
+  Tooltip « Uses: … » (direkte Refs) und « Depends: … » (Combo/Alias-Kette).
+
+Rechtsklick auf Variablenname:
+  Metrikliste (nur Lesen), dann Insert ref / Duplicate / Rename / Delete.
+
+
+WERT — SIMULIEREN vs SPEICHERN
+===============================
+
+Klick auf Value-Zelle (oder Wertlabel im Vars-series-Modus) → direkte Bearbeitung.
+
+Simulierter Wert
+  Sofort auf Metriken und Vorschau angewendet (Min/Max folgen Simulation).
+  Mit nachgestelltem * angezeigt (nicht gespeichert).
+
+Save
+  Schreibt simulierte Werte in Theme-JSON auf der Festplatte.
+  Nur aktiv bei mindestens einem *-Wert.
+  Bestätigungsdialog vor dem Schreiben.
+
+Close ohne Save
+  Verwirft simulierte (*) Werte, stellt JSON-Werte wieder her.
+  Löscht Variablenvorschau in der Grafik.
+
+
+FENSTER
+=======
+
+Standardbreite größer — PLOT und ? bleiben sichtbar.
+Position und Größe werden pro Abfrage gespeichert (wie Series-/Table-Paletten).
+
+Größe/Position ändern — Geometrie wird beim nächsten Öffnen dieser Query wiederhergestellt.
+
+
+METRIK-FELDER (&x.y)
+====================
+
+Im Composition-Editor wird eine Variable kompakt als &x.y angezeigt
+(x = Theme-Nr., y = Variablen-Nr.), z. B. &1.4.
+Maus über dem Feld → Tooltip mit Theme, Name, Wert, Einheit und Beschreibung,
+z. B. « &1.4 = energie.min_nucl = 35000 MW ».
+Rechtsklick auf das Feld → öffnet diese Auswahl.
+&x.y-Nummern gelten nur im Workspace: die Query speichert die Namensform
+(&theme.variable), übertragbar zwischen Workspaces.
+
+
+SORTIERUNG
+==========
+
+Klick auf eine Spalte (IN, Ref, Theme, Variable, Value, Description):
+aufsteigend; erneuter Klick: absteigend. Keine Markierung im Spaltenkopf.
+
+
+?
+  Diese Hilfe (Sprache aus Anwendungs-Params).
+
+
+ANZEIGE IM DIAGRAMM / STIL
+==========================
+
+Show behaelt seine bisherige Funktion fuer die Query-Vorschau.
+Display ist unabhaengig: Variable direkt im Diagramm anzeigen.
+Eine Zahl erzeugt eine horizontale Referenzlinie mit Name und Wert;
+ein Ausdruck mit Serien erzeugt eine Kurve, wenn die Quellen vorliegen.
+Display ist standardmaessig AUS; Serien, Metrics und WHERE bleiben unveraendert.
+Style oeffnet den Dialog OHNE Position: Farbe, Tiefe, Typ, Marker,
+Groesse, Transparenz und Blink. Normal / Below / Above sind vorhanden;
+Below und Above erben zuerst die Werte von Normal. Die Einstellungen
+werden in der Theme-JSON gespeichert. Blink gilt auch fuer Normal-Serien.

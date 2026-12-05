@@ -1,0 +1,323 @@
+XIQUERY — AIDE TESTS STATISTIQUES
+Écran : xiquery\stats\ui\tests_window.py
+Sujet : stats_tests_window
+Niveau : audit / aligné implémentation
+
+1. OBJECTIF
+
+Cet écran est un atelier statistique pour des séries numériques
+  sélectionnées depuis le graphe courant.
+Il gère :
+- les tests par paire (A/B),
+- les tests multi-séries (sélection G),
+- les diagnostics de séries temporelles.
+
+Ce fichier documente le comportement réellement implémenté dans :
+- xiquery\stats\ui\tests_window.py
+- xiquery\stats\tests_engine.py
+- xiquery\stats\interpretations.py
+
+2. SÉLECTION DES DONNÉES
+
+2.1 Scope = Area
+- n’utilise que les points restants dans la zone / le rectangle mémorisé
+  ;
+- si la zone est vide, aucune série exploitable n’est renvoyée.
+
+2.2 Scope = All
+- utilise toute la plage de données disponible ;
+- l’éligibilité des séries dépend encore de la liste de séries exposée
+  par le contexte du graphe.
+
+2.3 Nettoyage et alignement
+- conversion en float ;
+- suppression des NaN / +inf / -inf ;
+- les tests par paire alignent A et B sur la même longueur utile ;
+- le n affiché est la taille d’échantillon réellement exploitable après
+  filtrage et alignement.
+
+3. VALEURS PAR DÉFAUT DE L’UI
+
+Au démarrage :
+- Scope : Area
+- p-adjust : BH
+- Decimals : 3
+- max lag envoyé au moteur : 30
+
+Quick tests :
+- sert à une exploration rapide ;
+- les tests lents sont volontairement exclus du preset rapide.
+
+4. AJUSTEMENT DES P-VALUES
+
+Appliqué à toutes les p-values numériques renvoyées.
+Méthodes disponibles :
+- BH   = Benjamini-Hochberg (contrôle FDR)
+- Holm = correction step-down familiale
+- Bonf = correction de Bonferroni
+
+Si un test ne produit pas de p-value, p_adj reste vide.
+
+5. ANNOTATIONS UTILISÉES DANS LE CHAMP NOTE
+
+5.1 p_note(p, n)
+- p <= 0.05 -> Significant
+- p > 0.05  -> Not significant
+- si n >= 1000, suffixe : "large sample"
+
+5.2 effect_strength(d)
+- |d| >= 0.8 -> Large
+- |d| >= 0.5 -> Medium
+- |d| >= 0.2 -> Small
+- sinon       -> Negligible
+
+5.3 eta_strength(eta²)
+- >= 0.14 -> Large
+- >= 0.06 -> Medium
+- >= 0.01 -> Small
+- sinon   -> Negligible
+
+5.4 dw_note(dw)
+- dw < 1.0  -> Strong positive autocorr
+- dw < 1.5  -> Positive autocorr
+- 1.5..2.5  -> No autocorr (OK)
+- 2.5..3.0  -> Negative autocorr
+- > 3.0     -> Strong negative autocorr
+
+6. TESTS PAR PAIRE (A/B)
+
+6.1 Pearson
+- coefficient de corrélation linéaire r dans [-1, 1]
+- SciPy pearsonr si disponible, sinon fallback NumPy corrcoef
+
+6.2 Spearman
+- corrélation monotone sur les rangs
+- plus robuste à la non-linéarité monotone et aux valeurs extrêmes
+
+6.3 Kendall
+- mesure de concordance sur les rangs
+- utile sur petits échantillons ou en présence de nombreux ex aequo
+
+6.4 Régression linéaire
+- modèle : y ~= intercept + slope * x
+- stat affichée = r
+- effect = r²
+- la note contient aussi slope, intercept, stderr si disponible, et R²
+  ajusté
+
+6.5 t-test paired
+- comparaison paramétrique de moyennes appariées
+
+6.6 t-test independent
+- t-test classique pour échantillons indépendants
+
+6.7 Welch t-test
+- t-test indépendant sans hypothèse d’égalité des variances
+
+6.8 Wilcoxon
+- comparaison appariée non paramétrique
+
+6.9 Mann-Whitney
+- comparaison indépendante non paramétrique
+
+6.10 Cohen d
+- taille d’effet poolée pour groupes indépendants
+- formule :
+  d = (mean(A) - mean(B)) / pooled_sd
+
+6.11 Cohen d paired
+- taille d’effet sur les différences appariées
+- formule :
+  d = mean(A - B) / sd(A - B)
+
+6.12 Best lag
+- scanne les retards entiers dans [-max_lag, +max_lag]
+- renvoie le lag avec la relation de Pearson absolue la plus forte
+- la note contient le meilleur lag et le nombre de lags scannés
+
+6.13 Variation corr
+- corrélation sur les différences premières : diff(A), diff(B)
+- utile quand les niveaux dérivent mais que les co-mouvements locaux
+  importent
+- XiQuery calcule :
+  - Variation Pearson
+  - Variation Spearman
+
+6.14 Partial corr
+- corrélation entre A et B en contrôlant une 3e série sélectionnée
+- nécessite au moins 3 séries sélectionnées
+- formule :
+  r_xy.z = (r_xy - r_xz*r_yz) / sqrt((1-r_xz²)(1-r_yz²))
+
+6.15 Chi2 contingency
+- A et B sont discrétisées automatiquement en classes
+- puis un test du chi² d’indépendance est appliqué
+- la note contient le nombre de bins et les degrés de liberté
+
+6.16 Distance corr (dCor)
+- détecte les dépendances linéaires et non linéaires
+- implémentation exacte en O(n²)
+- stat = distance correlation
+- la note rappelle le sens qualitatif
+
+6.17 Mutual information
+- mesure de dépendance basée sur un histogramme joint
+- capture des relations non linéaires même quand Pearson est proche de
+  zéro
+- stat = MI en nats
+- effect = MI normalisée (quand les entropies sont positives)
+- la note contient le nombre de bins et la MI normalisée
+
+6.18 Rolling corr
+- corrélation de Pearson glissante entre A et B
+- stat   = moyenne des corrélations glissantes
+- effect = plus forte corrélation glissante en valeur absolue
+- n      = nombre de fenêtres utilisées
+- la note contient taille de fenêtre, nombre de fenêtres, meilleur |r|
+  glissant, dernier r glissant
+
+6.19 Granger causality
+- criblage de prédictibilité retardée, renvoyé dans les deux sens :
+  - A -> B
+  - B -> A
+- stat   = meilleure statistique F trouvée parmi les lags scannés
+- p      = p-value du test F si SciPy est disponible
+- effect = gain relatif de SSE du modèle non restreint
+- note   = meilleur lag
+- interprétation : c’est un indice de lead/lag prédictif, pas une preuve
+  de causalité réelle
+
+6.20 Durbin-Watson
+- appliqué aux résidus de la régression linéaire A/B
+- formule :
+  DW = sum((e_t - e_{t-1})²) / sum(e_t²)
+- valeur cible proche de 2
+
+7. TESTS GROUPE / MULTI-SÉRIES (G)
+
+7.1 Shapiro
+- test de normalité par série sélectionnée
+- si une série dépasse 5000 points, XiQuery échantillonne 5000 valeurs
+  avec la graine fixe 42
+- la note indique cet échantillonnage quand il a lieu
+
+7.2 Anderson-Darling
+- test de normalité avec valeurs critiques
+- la note contient le niveau de significativité et la valeur critique
+  utilisés
+
+7.3 Jarque-Bera
+- normalité via skewness et kurtosis
+- formule :
+  JB = n/6 * (S² + (K-3)²/4)
+- la note contient la skewness et l’excess kurtosis
+
+7.4 Levene
+- test d’homogénéité des variances, assez robuste à la non-normalité
+
+7.5 Bartlett
+- test d’homogénéité des variances sous hypothèses de normalité plus
+  fortes
+
+7.6 ANOVA
+- test paramétrique multi-groupes
+- effect = eta² calculé à partir des sommes de carrés inter-groupes et
+  totales
+
+7.7 Kruskal-Wallis
+- alternative non paramétrique à l’ANOVA
+
+7.8 Friedman
+- comparaison non paramétrique à mesures répétées
+- XiQuery tronque toutes les séries à la plus petite longueur
+  exploitable
+- la note explicite ce troncage
+
+7.9 KS 2-sample
+- test d’égalité de distribution entre échantillons de type A/B
+- en mode groupe, le moteur reste piloté par les valeurs des séries
+  sélectionnées
+- note : H0 = même distribution
+
+8. TESTS SÉRIE TEMPORELLE SUR CHAQUE SÉRIE
+
+8.1 ACF
+- fonction d’autocorrélation pour les lags 1..min(20, max_lag)
+- stat = plus forte autocorrélation absolue trouvée
+- p    = p-value normale approximative quand disponible
+- effect = meilleur lag
+- n    = nombre de lags évalués
+- la note contient IC95 et les lags significatifs
+
+8.2 Mann-Kendall
+- test de tendance monotone
+- stat = z-score
+- la note contient S et le sens de la tendance
+
+8.3 ADF stationarity
+- implémentation légère de type Augmented Dickey-Fuller
+- H0 : racine unitaire / série non stationnaire
+- stat = statistique t du terme en niveau retardé
+- p    = approximation t bilatérale quand SciPy est disponible
+- la note contient le lag utilisé
+
+8.4 KPSS stationarity
+- test KPSS de stationnarité de niveau
+- H0 : série stationnaire
+- stat = statistique KPSS
+- p    = p-value approximative issue des valeurs critiques KPSS usuelles
+- la note contient le lag Newey-West utilisé
+- usage pratique : complémentaire d’ADF
+
+8.5 Change point
+- scanne un point de rupture unique sur la série
+- stat   = plus fort décalage de moyenne standardisé
+- p      = p-value de coupure de type Welch quand disponible
+- effect = indice de coupure
+- note   = moyennes des segments gauche et droit
+- il s’agit d’un indicateur de rupture dominante unique, pas d’un
+  framework complet de segmentation
+
+9. TESTS LENTS
+
+XiQuery marque ces tests comme lents et les exclut de Quick tests :
+- Best lag
+- Partial corr
+- Chi2 contingency
+- Distance corr
+- Rolling corr
+- Mutual information
+- Granger causality
+- Change point
+
+Raisons principales :
+- scans répétés sur plusieurs lags ;
+- calculs de type distance en O(n²) ;
+- régressions répétées ;
+- grand nombre de coupures candidates.
+
+10. LIMITES ET NOTES D’AUDIT
+
+- corrélation n’est pas causalité ;
+- Granger mesure une causalité prédictive, pas structurelle ;
+- ADF et KPSS sont des implémentations logicielles simplifiées, pas un
+  substitut à un package économétrique complet ;
+- la mutual information dépend du binning automatique ;
+- change-point suppose une rupture dominante unique ;
+- les tests groupe peuvent comparer des séries de natures différentes si
+  l’utilisateur mélange des signaux hétérogènes ;
+- tous les résultats dépendent uniquement des données actuellement
+  filtrées et nettoyées.
+
+11. REPRODUCTIBILITÉ
+
+Les résultats sont déterministes pour les mêmes :
+- données d’entrée,
+- scope,
+- séries sélectionnées,
+- tests cochés,
+- méthode de p-adjust,
+- max lag.
+
+La seule règle d’échantillonnage explicite est Shapiro > 5000, qui reste
+  reproductible car XiQuery utilise une graine RNG fixe.

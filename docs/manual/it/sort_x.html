@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sort X — Guida — WysiQ</title>
+<meta name="description" content="Sort X — Guida">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/sort_x.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/sort_x.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/sort_x.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/sort_x.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/sort_x.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/sort_x.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="Sort X — Guida — WysiQ"><meta property="og:description" content="Sort X — Guida"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/sort_x.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sort X — Guida — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/sort_x.html"}</script>
+</head>
+<body data-page="manual:sort_x">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/sort_x.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/sort_x.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/sort_x.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/sort_x.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/sort_x.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-it.html">Documentazione</a> / Tabelle e file</p><p class="product">Guida integrata di WysiQ</p><h1>Sort X — Guida</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Sort X definisce l&#x27;ORDINE dei punti (le righe della query) lungo X, con fino a tre chiavi di priorità. Si apre dal pulsante Sort X della palette Serie (riga Table + X Axis). L&#x27;ordinamento viene salvato con la query.</p>
+<pre>OGNI RIGA (Sort 1, Sort 2, Sort 3)
+  Colonna  Su cosa si ordina: «&lt;X&gt; — X-axis value» (la X tracciata, compresa
+           una metrica X composta) oppure uno degli input della metrica X
+           attiva. Vuota = riga non usata. Si applica prima Sort 1, poi Sort 2
+           in caso di parità, poi Sort 3.
+  Modalità Come viene letto il valore:
+             Value               il valore stesso (data o numero)
+             Weekday             giorno della settimana; l&#x27;ordine parte da
+                                 Impostazioni ▸ Globals ▸ Core ▸ Week 1st day
+             Day of month (1–31) raggruppa tutti i giorni 1 del mese, tutti i 2, …
+             Week-in-month       numero della settimana nel suo mese (1–5)
+             Month               mese dell&#x27;anno (gen … dic)
+             Year                anno solare
+           Le modalità proposte si impostano in Impostazioni ▸ Globals ▸ List
+           values ▸ Sort X (chiavi separate da virgole raw, dow, dom, wom,
+           month, year; liste distinte per X data e X numerico; i vecchi passi
+           polari inseriti lì vengono ignorati).
+  ASC/DESC Ordine crescente o decrescente.
+           «&lt;X&gt; — X-axis value» in DESC con la modalità Value inverte l&#x27;asse X
+           (valori grandi a sinistra; le tacche restano lineari).</pre>
+<pre>VISUALIZZAZIONE
+  Le modalità calendario (Weekday, Month, …) mantengono l&#x27;ordine Sort X delle
+  righe. Con Line / Step / Area i punti vengono allora disegnati solo come
+  marcatori (senza linea di collegamento), altrimenti il grafico si
+  riempirebbe di segmenti che vanno avanti e indietro nel tempo. I grafici
+  Scatter e polari non cambiano.</pre>
+<pre>PULSANTI
+  ?        Questa guida.
+  Clear    Rimuove l&#x27;ordinamento (ordine naturale di X) e ridisegna.
+  Cancel   Chiude senza applicare.
+  Apply    Applica e ridisegna; la finestra resta aperta per confrontare.</pre></article><p style="margin-top:34px"><a href="../../../help-it.html#manual">Torna alla documentazione</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../world-it.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">IA locale e cloud</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

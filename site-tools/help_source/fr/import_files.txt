@@ -1,0 +1,66 @@
+Fenêtre Import files — Aide
+
+La fenêtre Import files liste tous les fichiers sources qui ont déjà été importés dans WysiQ. Pour chaque fichier, elle indique la date de modification, le nombre de lignes, la table DuckDB créée et le masque utilisé. C'est depuis cette fenêtre que vous lancez les imports de nouveaux fichiers.
+
+COLONNES DE LA LISTE
+
+Full path     Chemin complet du fichier source sur le disque.
+Modified      Date et heure de dernière modification du fichier source.
+Rows          Nombre de lignes enregistré lors du dernier import de ce fichier.
+Table(s)      Nom de la ou des tables DuckDB créées depuis ce fichier. Un fichier peut générer plusieurs tables (ex. plusieurs imports avec des noms différents).
+Mask          Nom du masque de nettoyage sauvegardé et utilisé pour ce fichier.
+
+Cliquer sur un en-tête de colonne pour trier la liste par cette colonne. Re-cliquer pour inverser l'ordre.
+
+BOUTONS PRINCIPAUX (en haut à droite)
+
+Bulk load
+  Ouvre un sélecteur multi-fichiers (CSV, XLS, XLSX, Parquet). Les fichiers sélectionnés sont importés directement dans DuckDB sans passer par la fenêtre Check file. Le nom de la table est déduit automatiquement du nom de fichier. À utiliser quand les fichiers sont déjà propres et ne nécessitent pas de nettoyage.
+
+Fine load
+  Ouvre la fenêtre Check file pour un import guidé : prévisualisation du fichier brut, nettoyage (trimming, transposition), typage des colonnes, sous-échantillonnage (shrink), masque. À utiliser quand le fichier nécessite un recadrage ou un ajustement de types avant import.
+
+? (cette aide)
+  Ouvre cette fenêtre d'aide.
+
+BOUTONS DU BAS
+
+Reload selected
+  Recharge dans DuckDB les fichiers sélectionnés dans la liste. Utile après une mise à jour du fichier source sur le disque pour que DuckDB voie les nouvelles données. Sélectionnez une ou plusieurs lignes avant de cliquer. Double-cliquer sur une ligne est équivalent à Reload selected.
+
+Refresh
+  Relit le registre des fichiers importés et met à jour la liste. À utiliser si un import s'est fait en dehors de cette fenêtre (ex. depuis le SQL Assistant ou Check file).
+
+Close
+  Ferme la fenêtre Import files.
+
+MENU CLIC DROIT
+
+Un clic droit sur une ligne affiche un menu contextuel :
+
+Remove entry: <nom du fichier>
+  Supprime l'entrée du registre des fichiers importés pour ce fichier source. Cela retire la ligne de la liste et désassocie le fichier de la table, mais ne supprime pas la table DuckDB ni le fichier sur le disque.
+
+DOUBLE-CLIC
+
+Double-cliquer sur une ligne est un raccourci pour Reload selected sur cette ligne.
+
+FONCTIONNEMENT DES DEUX MODES D'IMPORT
+
+
+Fine load — import via Check file
+  Un seul fichier à la fois, avec accès à toutes les options de la fenêtre Check file :
+  prévisualisation brute, trimming (Top / Bottom / Left / Right / Header), transposition, sélection et renommage de colonnes, typage par colonne, format datetime personnalisé, politique vide/NaN, shrink (sous-échantillonnage), masque réutilisable.
+  La table est créée dans DuckDB avec le nom et les types choisis dans Check file.
+
+CONSEILS
+
+Pour mettre à jour une table après modification du fichier source : sélectionner la ligne dans la liste, puis cliquer Reload selected.
+Si vous ne voyez pas un fichier que vous venez d'importer : cliquer Refresh.
+Bulk load est plus rapide pour des fichiers CSV/XLS/XLSX déjà bien structurés, sans lignes parasites.
+Fine load est recommandé pour les fichiers avec des en-têtes sur plusieurs lignes, des colonnes inutiles, des formats de dates non standards, ou quand vous souhaitez réduire le nombre de lignes importées.
+Le masque sauvegardé (colonne Mask) permet de réimporter le même fichier avec exactement les mêmes paramètres de nettoyage sans repasser par la fenêtre Check file.
+
+Import Excel : XLS (97-2003) et XLSX ; export XLS inchangé (non proposé).
+
+Formats d'import : XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT et Parquet. Le filtre initial de l'explorateur WysiQ affiche tous les formats pris en charge. Pour ODT et DOCX, choisir le tableau comme une feuille ; seules les tables sont importees, pas le document entier. Les tableaux imbriques et les cellules fusionnees Word sont refuses. Les macros ne sont jamais executees.

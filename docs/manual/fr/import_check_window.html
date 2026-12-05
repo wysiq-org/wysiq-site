@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fenêtre Check file — Préparer un fichier avant import — WysiQ</title>
+<meta name="description" content="Fenêtre Check file — Préparer un fichier avant import">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/import_check_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/import_check_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/import_check_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/import_check_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/import_check_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/import_check_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="Fenêtre Check file — Préparer un fichier avant import — WysiQ"><meta property="og:description" content="Fenêtre Check file — Préparer un fichier avant import"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/import_check_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Fenêtre Check file — Préparer un fichier avant import — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/import_check_window.html"}</script>
+</head>
+<body data-page="manual:import_check_window">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/import_check_window.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/import_check_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/import_check_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/import_check_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/import_check_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Tables et fichiers</p><p class="product">Aide intégrée de WysiQ</p><h1>Fenêtre Check file — Préparer un fichier avant import</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Cette fenêtre prépare un fichier (CSV, XLS, XLSX, TXT…) avant son import dans WysiQ. Elle permet de nettoyer, recadrer, typer et sous-échantillonner les données, puis de les exporter vers une table DuckDB ou un fichier.</p>
+<h2>BARRE SUPÉRIEURE</h2>
+<pre>File…        Sélectionner ou changer le fichier source.
+Separator    Choix du séparateur de lecture CSV : Auto, ; , Tab, Pipe. Auto est coché quand WysiQ a détecté un séparateur probable.
+Sheet        (XLS/XLSX uniquement) Sélectionner la feuille à traiter.
+First N      Limite le nombre de lignes lues dans le fichier (utile sur les très grands fichiers pour l&#x27;aperçu).
+Mask         Appliquer une configuration colonnes/types sauvegardée.
+Reload       Relit le fichier avec le séparateur et le First N courants.</pre>
+<h2>APERÇU BRUT (Raw preview)</h2>
+<p>Affiche jusqu&#x27;à First N lignes du fichier brut tel que lu sur disque. Les boutons Top / Prev / Next / Bottom déplacent uniquement cet aperçu. Ils ne modifient pas les paramètres de nettoyage.</p>
+<h2>PARAMÈTRES DE NETTOYAGE (Cleaning parameters)</h2>
+<pre>Top        Lignes supprimées en haut du fichier brut.
+Bottom     Lignes supprimées en bas.
+Left       Colonnes supprimées à gauche.
+Right      Colonnes supprimées à droite.
+Header     Index de la ligne d&#x27;en-tête dans la zone déjà nettoyée.
+Transpose  Permute lignes et colonnes. Re-cliquer pour revenir.
+Apply      Reconstruit l&#x27;aperçu nettoyé avec les paramètres courants.</pre>
+<h2>SHRINK (réduction du nombre de lignes)</h2>
+<pre>Enable shrink   Active le sous-échantillonnage.
+Auto to N rows  Calcule automatiquement le pas de saut pour obtenir environ N lignes depuis la table source.
+Every N row(s)  Garde 1 ligne toutes les N lignes, quelle que soit la taille de la table.
+Auto et Every sont exclusifs. Laisser désactivé pour conserver toutes les lignes.</pre>
+<h2>APERÇU NETTOYÉ (Cleaned preview)</h2>
+<p>Affiche le résultat après nettoyage, détection d&#x27;en-tête, sélection de colonnes, conversion de types et éventuelle transposition.</p>
+<h2>COLONNES DE SORTIE (Output columns)</h2>
+<p>Liste toutes les colonnes trouvées après nettoyage.</p>
+<pre>  Sel       Cocher/décocher pour inclure ou exclure la colonne à l&#x27;export. Clic sur l&#x27;en-tête Sel pour tout sélectionner / tout désélectionner.
+  Name      Clic sur la cellule pour renommer la colonne. Les renommages sont repris dans le CSV nettoyé, le JSON, l&#x27;export fichier et la copie vers table.
+  Type      Type par colonne appliqué au chargement. Clic pour choisir :
+              Auto              — WysiQ détecte le meilleur type.
+              Text              — conserver comme chaîne.
+              Integer (nullable)— convertir en entier nullable.
+              Decimal           — convertir en flottant.
+              Time HH:MM → h    — convertir les chaînes HH:MM en heures décimales (ex. &quot;10:30&quot; → 10,5). Les cellules vides/NaN deviennent NaN.
+              Date/time         — convertir en datetime.
+            Le choix de Type est appliqué dans l&#x27;aperçu nettoyé, l&#x27;export fichier, la copie vers table, et sauvegardé dans les masques.
+  Inferred  Lecture seule. Indique le type que WysiQ détecterait automatiquement pour cette colonne, sur un échantillon de 200 valeurs au plus.
+  Empty/NaN Politique par colonne pour les valeurs vides ou NaN après conversion de type. Clic pour choisir :
+              (keep)    — laisser NaN/vide tel quel (défaut).
+              &quot;&quot; empty  — remplacer NaN par une chaîne vide.
+              NaN       — forcer float NaN.
+              0         — remplacer NaN par l&#x27;entier 0.
+              0.0       — remplacer NaN par le flottant 0,0.
+  Format    Pour les colonnes datetime : format strptime de lecture de la date source. Une liste de préréglages est proposée (DD/MM/YYYY, YYYY-MM-DD, etc.). Saisie libre possible (format strptime Python, ex. %d/%m/%Y %H:%M).
+  Custom (strptime)   Champ de saisie libre du format datetime si le préréglage ne correspond pas.</pre>
+<h2>BOUTONS DU BAS</h2>
+<pre>Save mask   Sauvegarde les noms de colonnes, types, politiques vides et formats datetime comme masque réutilisable pour ce fichier.
+Preview     Affiche un aperçu des données nettoyées avec les paramètres courants (sans exporter).
+&gt;&gt; File     Exporte le tableau nettoyé vers un fichier (CSV ou XLSX). L&#x27;option Parquet n&#x27;est pas disponible depuis Check file.
+&gt;&gt; Table    Copie le tableau nettoyé directement dans le workspace WysiQ comme table DuckDB. Le shrink est appliqué avant la copie. Le fichier source est enregistré dans la liste Import files.
+Cancel      Ferme sans sauvegarder.</pre>
+<h2>SÉLECTION / SUPPRESSION DE LIGNES</h2>
+<p>Dans Raw preview, sélectionner une ou plusieurs lignes (Ctrl/Maj), puis clic droit → Delete selected row(s). Les lignes sont marquées comme exclues et disparaissent de Cleaned preview et des imports, même si elles se trouvent sur une autre page d’aperçu. Pour rétablir une ligne exclue (marquée « numéro x » en rouge dans Raw preview), la sélectionner, puis clic droit → Restore selected row(s). La restauration fonctionne sur plusieurs lignes, même après rechargement du mask, sans rétablir les autres lignes exclues. La touche Suppr supprime ; Ctrl+Z (Cmd+Z sur macOS) annule la dernière suppression. Après une restauration, cliquer de nouveau sur Save mask pour enregistrer le mask corrigé. La suppression ne modifie jamais le CSV source. Save mask enregistre les numéros de lignes source dans « excluded_rows » : recharger ce mask reproduit la suppression sur les fichiers de même structure.</p>
+<p>Import Excel : XLS (97-2003) et XLSX ; export XLS inchangé (non proposé).</p>
+<p>Formats d&#x27;import : XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT et Parquet. Le filtre initial de l&#x27;explorateur WysiQ affiche tous les formats pris en charge. Pour ODT et DOCX, choisir le tableau comme une feuille ; seules les tables sont importees, pas le document entier. Les tableaux imbriques et les cellules fusionnees Word sont refuses. Les macros ne sont jamais executees.</p>
+<p>Fichiers Parquet : les noms de colonnes proviennent du schéma du fichier. Header est désactivé tant que la table n’est pas transposée. La première ligne reste une observation ; Top permet de retirer volontairement des lignes. Les anciens masks créés avec des noms issus de la première observation doivent être vérifiés et enregistrés à nouveau.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

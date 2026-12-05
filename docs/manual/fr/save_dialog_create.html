@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enregistrer sous — ce qui se passe avant et après CREATE TABLE / CREATE VIEW (DuckDB local) — WysiQ</title>
+<meta name="description" content="Enregistrer sous — ce qui se passe avant et après CREATE TABLE / CREATE VIEW (DuckDB local)">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/save_dialog_create.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/save_dialog_create.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/save_dialog_create.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/save_dialog_create.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/save_dialog_create.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/save_dialog_create.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="Enregistrer sous — ce qui se passe avant et après CREATE TABLE / CREATE VIEW (DuckDB local) — WysiQ"><meta property="og:description" content="Enregistrer sous — ce qui se passe avant et après CREATE TABLE / CREATE VIEW (DuckDB local)"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/save_dialog_create.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Enregistrer sous — ce qui se passe avant et après CREATE TABLE / CREATE VIEW (DuckDB local) — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/save_dialog_create.html"}</script>
+</head>
+<body data-page="manual:save_dialog_create">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/save_dialog_create.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/save_dialog_create.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/save_dialog_create.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/save_dialog_create.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/save_dialog_create.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Prise en main</p><p class="product">Aide intégrée de WysiQ</p><h1>Enregistrer sous — ce qui se passe avant et après CREATE TABLE / CREATE VIEW (DuckDB local)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><div class="note info"><p>VISIBILITE : Tout nouvel objet enregistre dans le workspace est Owner (O) par defaut. Le partage World (W) des Queries, Metrics et Tables se regle dans leurs catalogues, colonne See, sans changer automatiquement les Tables lorsqu&#x27;on partage une Query ou une Metric.</p></div>
+<p>Voir aussi : help/fr/db_connections_json.txt (parcours complet JSON + modèles SQL : db_connection.json, data_sources.json, lexique dialecte, dossier connections/).</p>
+<p>Cette boîte de dialogue n’exécute jamais de DDL sur votre base distante d’entreprise. Tout ce qui suit reste dans l’espace de travail et dans la session DuckDB embarquée.</p>
+<ol><li>Avant le clic sur Create (préparation, métadonnées)</li><li>Connexion / table de référence — conservées comme traçabilité dans le registre JSON des tables du workspace (`tables/_registry.json`) : champs `db_source`, `ref_table`, etc.</li><li>Les profils de sources de données sont dans `data_sources.json`, avec en option `sql_before_select` (DuckDB, exécuté avant le SELECT de l’assistant lorsque ce profil est choisi) et `sql_before_create` (préfixe pour « Copier SQL pour le DBA »).</li><li>Un cache de catalogue peut lister des objets distants (`connexions_cache`) : il sert à la découverte en lecture seule, pas à exécuter du DDL sur le serveur.</li><li>Sous `connections/&lt;connecteur&gt;/` vous pouvez avoir des modèles SQL copiés depuis l’application (ex. `list_tables.sql`, `materialize_ctas.sql.template`). Ces fichiers ne sont *pas* exécutés automatiquement au clic sur Create. Ils servent de base pour les DBA et pour l’action « Copier SQL pour le DBA » (script cible dans le presse-papiers).</li></ol>
+<ol><li>Au clic sur Create (ordre des opérations)</li><li>DROP TABLE / DROP VIEW IF EXISTS — sur le nom *local* DuckDB choisi.</li><li>CREATE TABLE … AS … ou CREATE VIEW … AS … — toujours dans ce DuckDB local ; le SELECT est celui construit dans l’assistant SQL (ou un DataFrame si colonnes combinées).</li><li>Exports éventuels : Parquet sous `tables/&lt;propriétaire&gt;/`, XLSX/CSV sous `files/`.</li><li>Ensuite l’application met à jour le registre JSON et peut écrire des définitions d’objet (`table_def` / `view_def`) et rafraîchir l’arbre.</li></ol>
+<ol><li>Après Create (recettes / scripts)</li><li>Si vous enregistrez depuis l’assistant SQL, un JSON de recette peut être écrit sous `recipes/` pour « Recreate » — indépendant du CREATE DuckDB ci-dessus.</li><li>« Copier SQL pour le DBA » produit un script *cible* à partir de `materialize_ctas.sql.template` (la copie workspace prime sur le paquet). Ce script est à valider sur le vrai moteur ; il n’est pas exécuté ici.</li></ol>
+<p>Texte chargé depuis `help/fr/save_dialog_create.txt` (voir `help/en/` pour l’anglais). Vous pouvez dupliquer ce fichier dans le dossier help de votre déploiement pour le personnaliser.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

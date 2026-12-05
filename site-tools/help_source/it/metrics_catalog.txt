@@ -1,0 +1,93 @@
+FINESTRA METRICHE — Guida
+
+OWNER / WORLD (SEE)
+La lista Metrics mostra solo il prefisso O o W, senza colonna occhio.
+Intestazione See: All Owner / All World per le Metric proprie visualizzate.
+Clic destro sulla Metric: Owner / World per l'oggetto selezionato.
+Le nuove Metrics sono private (Owner) per impostazione predefinita.
+La condivisione puo includere Rules & Vars collegate, MAI le tabelle.
+
+
+La finestra Metriche gestisce il catalogo delle metriche WysiQ.
+Una metrica è una serie virtuale memorizzata come:
+  workspace/metrics/nome_metrica__nome_tabella.json
+
+BARRA DEGLI STRUMENTI
+Refresh       Ricaricare il catalogo dal disco.
+Search        Cercare metriche nei file JSON di query esistenti.
+Create Metric Aprire un Editor Metriche vuoto.
+?             Aprire questa guida.
+
+PANNELLO SINISTRO
+
+Filtri catalogo
+  Metric like    Filtrare la lista metriche per parte del nome.
+  Series like    Filtrare metriche che usano almeno una serie determinata.
+
+Lista metriche
+  Clic singolo      Selezionare e mostrare il dettaglio a destra.
+  Doppio clic       Aprire nell'Editor Metriche.
+  Clic destro       Menu: Rename… | Duplicate | Purge duplicates (keep this one) | Delete.
+
+Ordinamento:
+  Clic sinistro su "Metrics"  → ordine alfabetico (A-Z / Z-A).
+  Clic destro su "Metrics"    → ordine per data (più recente/più vecchio).
+
+Regola purge:
+  I duplicati sono valutati per metric+table (metric__table), non solo per nome.
+  Lo stesso nome metrica su tabelle diverse viene mantenuto.
+
+PANNELLO DESTRO
+
+Find Queries   Cercare query che usano la metrica selezionata.
+Dettaglio metrica   Visualizzazione strutturata del contenuto.
+  Include anche:
+  - riga Group by X (ON/OFF, modalità, finestra, aggregazione, lag/step se presenti)
+  - indicatore Where per componente (● quando un WHERE di serie è attivo).
+JSON   Contenuto JSON grezzo della metrica selezionata.
+
+METRIC EDITOR
+-------------
+Il Metric Editor crea/modifica metriche tramite righe di componenti.
+Ogni componente puo includere:
+  - serie sorgente, coefficiente, offset, shift e aggregazione
+  - filtro WHERE per componente
+  - stato attivo/inattivo
+
+Logica WHERE:
+  - Il WHERE componente si definisce su ogni riga.
+  - «Serie Where» e l'interruttore globale ON/OFF di tutti i WHERE componenti.
+  - «Metric Scope on X» aggiunge condizioni WHERE sull'asse X per il calcolo.
+  - Il filtro globale finale della metrica si applica nel WHERE della palette Table.
+
+ACCESSO DALLA FINESTRA PRINCIPALE
+Metric → Catalog           Aprire questa finestra.
+Metric → Import…           Importare metriche da ZIP o .json.
+Metric → Export…           Esportare tutte le metriche in ZIP.
+
+NUOVE OPZIONI METRIC X0
+=======================
+Il Metric Editor ora salva le impostazioni di posizionamento X0 con ogni metrica.
+
+Default
+  Mantiene la posizione normale della metrica sul grafico.
+
+Table X0
+  Allinea il primo punto non nullo della metrica allo X0 della tabella/query sorgente.
+  Nelle query multi-tabella, le tabelle sequenziali mantengono il proprio offset; le
+  tabelle sovrapposte condividono lo X0 globale.
+
+Free X0
+  Posiziona il primo punto non nullo della metrica alla posizione X inserita.
+  È utile per confrontare trimestri, campagne, scenari o intervalli temporali.
+
+Metric Scope on X definisce ancora l'intervallo temporale selezionato. X0 riposiziona
+solo il risultato di quell'intervallo. Uno scenario può essere spostato usando la sua
+serie in una metrica e applicando le impostazioni X0 della metrica.
+
+METRICA COPIATA IN UNA QUERY MULTI-TABELLA
+
+Da una query, Apply dell'editor copia la metrica nella query e la salva
+nel catalogo (i tooltip lo ricordano). In multi-tabella va nella scheda
+attiva: le sue colonne semplici (« Nucleaire ») diventano quelle della
+scheda (« RTE2023_2.Nucleaire »).

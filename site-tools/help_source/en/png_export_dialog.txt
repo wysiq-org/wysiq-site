@@ -1,0 +1,85 @@
+Export (PNG/PDF/HTML) — Help
+══════════════════════════════════════
+
+Generates high-resolution renders of the current graph as PNG, PDF and/or
+interactive HTML, with full control over resolution, grid style, date format,
+tick count and label placement.
+
+OUTPUT BLOCK
+══════════════════════════════════════
+
+Format
+  PNG      Lossless raster — lightweight, universal.
+  PDF      Vector document, infinite quality — ideal for print/reports.
+  BOTH     Exports PNG and PDF simultaneously.
+  HTML     Interactive HTML file only (zoom/pan).
+  HTML+PNG Interactive HTML file + high-resolution PNG.
+
+HTML Type
+  Print quality (export res., zoom/pan)
+    High-resolution PNG embedded in an HTML page with touch zoom/pan
+    (Panzoom). Pixel-perfect rendering identical to WysiQ screen display.
+    Recommended for mobile sharing and presentations.
+  Plotly hover/zoom (~3.5 MB, offline)
+    Standalone interactive Plotly graph — hover, zoom, pan, series toggle.
+    Includes the full Plotly library (~3.5 MB). Works without internet.
+  Plotly hover/zoom (~500 KB, internet required)
+    Lightweight interactive Plotly graph — library loaded from CDN.
+    Requires an internet connection when opening.
+
+Transparent background
+  Transparent graph background (PNG and HTML+PNG only).
+  Useful for inserting the graph on a colored background (slides, web).
+
+? (this button)  Opens this help window.
+
+GRID TICKS — Style button and color swatches
+──────────────────────────────────────
+
+[Style] button
+  Opens a 2×2 window for the four grid combinations:
+    X major axis  |  X minor axis
+    Y major axis  |  Y minor axis
+  Each panel: Color (swatch + palette), Size, Alpha.
+
+TX  Number of major ticks on X axis
+  "auto" = matplotlib decides. Integer = forced value (e.g. 12 = monthly).
+
+tX  Minor subdivisions X
+  Empty = disabled. Integer = subdivisions per major interval.
+
+TY / tY  Same rules for Y axis.
+
+X AXIS
+──────────────────────────────────────
+
+X axis (date format)
+  Date/time format for X axis labels in the exported file.
+  Independent from the on-screen display format.
+  DD/MM → 31/12     DD/MM HH:MM → 31/12 23:59     YYYY-MM-DD → 2025-12-31
+
+X labels
+  Bottom     Labels below the graph (standard).
+  Zero(Y=0)  Additional labels on the Y=0 line.
+  Top        Second row of labels above the graph.
+
+Minor Grid lines
+  X — vertical minor lines.   Y — horizontal minor lines.
+
+RESOLUTION
+──────────────────────────────────────
+
+Line (cartesian)  W px / H px — dimensions of the cartesian graph.
+Polar             W px / H px — dimensions of the polar graph.
+  Link W & H      Forces width = height (square polar graph).
+DPI               Dots per inch. 150 = standard use. 300 = high-quality print.
+Tight layout      Removes whitespace around the graph.
+
+Status line (colored)
+  Green < 500 MP · Orange 500–2,000 MP (slow) · Red > 2,000 MP (OOM risk).
+
+BUTTONS
+──────────────────────────────────────
+
+Cancel  Closes the dialog — values are saved for next time.
+Export  Starts the export (file save dialog).

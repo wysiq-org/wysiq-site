@@ -1,0 +1,50 @@
+SCHWELLEN / WARNUNGEN
+
+Schwellen sind globale Workspace-Regeln, die auf Diagrammserien angewendet werden.
+
+DIREKTZUGRIFF AUS RULES & VARS
+Thresholds neben Catalog öffnet die Schwellwerte des aktiven Diagramms.
+Current Query zeigt zuerst nur Regeln für die verwendeten Serien der aktuellen Query, einschließlich weiterer Tabellen.
+All workspace zeigt alle Schwellwerte des Workspace.
+Der Filter betrifft nur die Anzeige, nicht die gespeicherten Regeln. Create, Edit und Delete ändern weiterhin die globalen Regeln.
+
+REGEL ERSTELLEN
+• Table: Tabelle der Query auswählen.
+• Series: Serie dieser Tabelle auswählen.
+• Low: optionaler unterer Schwellenwert.
+• High: optionaler oberer Schwellenwert.
+• Mode: outside, above, below oder inside.
+
+Low und High können enthalten:
+• einen numerischen Wert;
+• eine Variablenreferenz wie &1.4;
+• eine berechnete Variable mit Formel.
+
+VARIABLEN UND SERIEN
+Eine Variablenformel kann eine Serie verwenden.
+[Consommation] bezeichnet die Serie Consommation der aktuellen Tabelle.
+[RTE2023.Consommation] bezeichnet immer Consommation aus Tabelle RTE2023.
+Fehlt für einen X-Wert die Referenz, wird für diesen Punkt keine Schwelle angewendet.
+
+ANZEIGE
+Der Stil der Alarm-Punkte wird im Style-Fenster der Serie definiert:
+• Normal
+• Below
+• Above
+Jeder Zustand kann eigene Farbe, Typ, Marker, Größe, Alpha, Tiefe, Position und Blink besitzen.
+
+Der Alarmknopf der Series-Palette wechselt zwischen:
+△  Warnungen aus
+⚠  Warnungen anzeigen
+⚠• nur Alarm-Punkte; andere Punkte bleiben zur Orientierung abgeschwächt.
+
+Im Modus ⚠• verwendet Area nur Alarm-Zeitpunkte: die eigenen Alarmpunkte der Serie, sonst die Alarm-X einer Serie derselben Tabelle.
+
+CATALOG
+Catalog öffnet den vollständigen Variablenkatalog des Workspace zum Erstellen oder Ändern der Schwellen-Variablen.
+
+RECHTSKLICK AUF EINE SERIE (Series-Palette)
+Set alert thresholds… öffnet den Katalog im Schwellwert-Modus: eine Variable wählen, dann Set Low / Set High.
+In einer Multi-Tabellen-Query schaltet das Einschalten der Alarme (△ ⚠ ⚠•) auf einer Tabelle sie für alle Tabellen des Graphen ein: eine Serie ohne eigene Regel verwendet die Regel der gleichnamigen Serie einer anderen Tabelle (aktiver Tab, dann Haupttabelle).
+Haupt-Tab ▸ Propagate thresholds kopiert alle Regeln und Below / Above-Stile der Haupttabelle.
+Typ / Marker « Inherit » in Below / Above übernehmen die der Serie; die Größe ist ein Faktor der Seriengröße (Standard: Inherit, Größe 1, Blink, orange / rot).

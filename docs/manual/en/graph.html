@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graph window – Type &amp; Options — WysiQ</title>
+<meta name="description" content="Graph window – Type &amp; Options">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/graph.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/graph.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/graph.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="Graph window – Type &amp; Options — WysiQ"><meta property="og:description" content="Graph window – Type &amp; Options"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Graph window – Type & Options — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph.html"}</script>
+</head>
+<body data-page="manual:graph">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/graph.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/graph.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/graph.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/graph.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/graph.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Getting started</p><p class="product">WysiQ built-in help</p><h1>Graph window – Type &amp; Options</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Type controls how visible G-series are rendered:</p>
+<ul><li>Line Standard line plot.</li></ul>
+<ul><li>Step Step plot (discrete changes). Uses mid-steps.</li></ul>
+<ul><li>Area Filled area from baseline (0) to Y for each series.</li></ul>
+<ul><li>Bar Vertical bars. Best with moderate number of X points.</li></ul>
+<ul><li>Scatter Points only (no connecting line).</li></ul>
+<ul><li>Polar Polar projection. X is interpreted as an angle (theta).</li><li>If X is datetime, theta is derived from its numeric representation (ordering preserved).</li><li>If X is numeric, it is used directly as theta. Note: Polar ignores cartesian stacking/aggregation modes.</li></ul>
+<p>Options modify the rendering and/or pre-processing:</p>
+<ul><li>Default No extra transform.</li></ul>
+<ul><li>Log Symmetric log scale on Y (symlog). Supports negative values.</li><li>Uses a linear region around 0 (linthresh) to avoid infinite values.</li><li>If all Y are strictly positive and you want pure log, use a positive offset or filter.</li></ul>
+<ul><li>Day / Month / Year Time-bucket aggregation when X is datetime:</li><li>Groups rows by period and plots the mean value per bucket.</li><li>Intended to reduce high-frequency noise and speed up rendering.</li></ul>
+<ul><li>Stack Stacked representation:</li><li>Line/Area: stackplot of all visible G-series.</li><li>Bar: stacked bars using &#x27;bottom&#x27; accumulation.</li></ul>
+<ul><li>Cum Cumulative sum per series along X ordering (running total).</li></ul>
+<ul><li>Norm Normalization per series (0–1): (Y - min) / (max - min), with safe handling for flat series.</li></ul>
+<h2>Notes / behavior</h2>
+<ul><li>Only series with G enabled are plotted.</li><li>Filters (min/max, dx, where, etc.) are applied before rendering.</li><li>Zoom/Pan: preserved across re-plots unless you explicitly use “reset view”.</li><li>Large datasets: prefer Line + Default, or aggregate (Day/Month/Year).</li></ul></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

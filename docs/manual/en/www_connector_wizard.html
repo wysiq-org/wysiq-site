@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADD A WWW CONNECTOR — USER GUIDE — WysiQ</title>
+<meta name="description" content="ADD A WWW CONNECTOR — USER GUIDE">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/www_connector_wizard.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/www_connector_wizard.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/www_connector_wizard.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/www_connector_wizard.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/www_connector_wizard.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/www_connector_wizard.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="ADD A WWW CONNECTOR — USER GUIDE — WysiQ"><meta property="og:description" content="ADD A WWW CONNECTOR — USER GUIDE"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/www_connector_wizard.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ADD A WWW CONNECTOR — USER GUIDE — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/www_connector_wizard.html"}</script>
+</head>
+<body data-page="manual:www_connector_wizard">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/www_connector_wizard.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/www_connector_wizard.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/www_connector_wizard.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/www_connector_wizard.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/www_connector_wizard.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / WWW connectors</p><p class="product">WysiQ built-in help</p><h1>ADD A WWW CONNECTOR — USER GUIDE</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>PURPOSE</h2>
+<p>Create an independent connector from the WysiQ catalogue or a custom HTTPS API. A connector describes the source and selections; its target table is not created until loading. The ? button opens this guide at any step.</p>
+<h2>1 — SOURCE</h2>
+<ul class="defs"><li><strong>WysiQ provider catalogue (recommended)</strong> : Search filters providers and datasets; Theme narrows the catalogue. Select Provider and Dataset. Read the description, access requirements and licence. A previously saved connector is not modified by creating another one.</li><li><strong>Custom HTTPS API</strong> : choose this when the data endpoint is not in the catalogue. Next opens its configuration.</li></ul>
+<h2>2 — CONFIGURATION</h2>
+<p>For a catalogue dataset, enter Connector name and New table name (letters, digits and underscores). Parameters depend on the dataset: for example Dataflow identifies an SDMX dataset and Series key restricts its series. Use Choose… when available to select published options. Do not assume that “all” is a valid key for every API. Choose series… selects output columns when the provider declares them. This is separate from selecting countries, tickers or other parameters. If dynamic output series are not yet known, the button is disabled; select them after Test in the settings window. No selected output columns does not mean all columns are selected. For Custom HTTPS API, enter provider name, dataset name, theme and the actual HTTPS data URL, not a documentation page. Choose the response format and follow its example. Records (objects or rows): identify the date field, optionally a numeric value field and a grouping field (grouping needs a value field: one series of that value per group; with no value field, every numeric field becomes a series); Rows path is a dotted path to the data, or empty for the full answer. Columns: date array plus numeric arrays. Keyed: dates are object keys. SDMX-CSV uses period and observation columns; SDMX-XML uses its own mapping. Files: CSV (separator detected; with &#x27;;&#x27; or tab, a decimal comma is recognised), Excel XLSX/XLSM/XLSB/XLS, OpenDocument ODS, a table of an ODT or DOCX document, XML with repeated rows. They read like a list of objects: the first row gives the field names. For a workbook or document, Rows path becomes the sheet or table name (empty = the first, 2 = the second); for XML the Row element is required (e.g. row or .//record). Macros are never run; legacy XLS needs the optional xlrd package. Disabled fields are not used by the chosen format. Query parameters: one key=value per line, only if required by the API. {start} and {end} are replaced by the period selected in Test. Other URL placeholders become connector parameters. Authentication: choose No key, URL query or header as appropriate; enter the parameter/header name, not the secret. Enter secrets later in Account. Never put a secret in the URL or share it in a connector definition.</p>
+<h2>3 — REVIEW</h2>
+<p>Check Provider, Dataset, Connector, Target table, query parameters and output columns; for a custom API check the URL, mapping and authentication. Back permits corrections. Cancel closes without creating a connector. Create connector saves the definition and opens the settings window; it does not download data or create/replace a table.</p>
+<h2>AFTER CREATION</h2>
+<p>In WWW table settings choose the period and output series, enter credentials in Account if needed, and run Test. Verify dates and numeric values, units, coverage and provider limitations. Load creates or fills the target table; enable Live only if ongoing polling is wanted and supported. A successful creation is not a successful data test. If Test fails, inspect the trace and check the URL, parameters, credentials and provider limits before retrying.</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

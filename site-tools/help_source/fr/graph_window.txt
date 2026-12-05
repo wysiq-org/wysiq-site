@@ -1,0 +1,379 @@
+Fenêtre Graphique — Aide
+══════════════════════════════════════
+
+La Fenêtre Graphique est la zone de tracé principale. Elle affiche une ou
+plusieurs séries Y sur un axe X commun. Une barre d'outils unique en haut
+donne accès à tous les contrôles ; tous les réglages détaillés vivent dans
+des palettes flottantes ouvertes depuis cette barre.
+
+
+══════════════════════════════════════
+ BARRE D'OUTILS (barre supérieure)
+
+Table (côté gauche)
+  Table     Liste déroulante (lecture seule) : table principale de la query,
+            puis les tables secondaires d'une query multi-tables. Elle sert à
+            voir les tables utilisées ; l'affichage revient toujours sur la
+            table principale.
+
+Combo Rules & params  (juste après Table, avant le sélecteur Graph)
+  Regroupe les paramètres de la query dans une liste compacte.
+  Fermé, affiche « Rules & params » (et « · LOG » si l’axe Y est en log).
+  Ouvrir la liste : infobulle « Click an option ».
+  rows      Nombre de lignes actuellement chargées (lecture seule).
+  X axis    Colonne X active (lecture seule ; la modifier dans Series).
+  Y unit    Choisir cette ligne puis saisir l’unité DIRECTEMENT dans le combo.
+  Y scale   Choisir cette ligne puis saisir le facteur DIRECTEMENT dans le combo.
+            Entrée valide, Échap annule. Aucun dialogue secondaire.
+  Log       ON / OFF : choisir cette ligne pour basculer et redessiner.
+  Rules & Vars…  Ouvre la fenêtre Rules & Vars.
+  Thresholds…    Ouvre la fenêtre des seuils.
+
+Sélecteur Graph  (Graph: [combo]  New  Del)
+  Plusieurs graphes par query : chaque graphe mémorise son propre jeu de
+  séries G (voir GRAPHES MULTIPLES ci-dessous).
+  Combo    Choisit le graphe affiché (Graph 1 par défaut). Le nom est
+           modifiable directement dans le combo ; Entrée pour valider.
+  New      Crée un nouveau graphe à partir des réglages du graphe courant.
+  Del      Supprime le graphe courant (confirmation ; le dernier est conservé).
+  Clic droit sur le combo : Duplicate graph / Detach graph
+           (voir ci-dessous).
+
+Boutons d'affichage (à droite de Del)
+  ▧        Fond transparent pour ce graphe (clic = active / désactive,
+           Windows) : courbes et textes restent visibles. Un graphe
+           transparent reste devant les graphes pleins ; les palettes
+           restent devant lui (Params ▸ Keep on top). Clic droit :
+             Bring forward / Send backward  avance / recule ce graphe d'un
+                            cran parmi les graphes transparents.
+             Hide grid / Hide legend / Hide scale  coché = masqué en
+                            transparence. Valeurs par défaut : Settings ▸
+                            Display ▸ Linked & transparent graphs ; chaque
+                            changement est gardé pour ce graphe et enregistré
+                            dans la query.
+  ▯▯       Range toutes les fenêtres graphes côte à côte.
+  ⧉        Aligne exactement cette fenêtre sur le graphe situé dessous
+           (même taille, mêmes échelles) — à utiliser avec ▧ pour superposer.
+
+Boutons palettes (côté droit)
+  PrtScr     Copie d'écran de toutes les fenêtres WysiQ visibles, sur tous
+             les écrans (graphe, palettes, tableaux, légendes, boutons).
+             Le PNG est enregistré dans snapshots/ puis ouvert dans la
+             visionneuse d'images (Photos sous Windows si elle est associée).
+             Clic droit : capture tout le bureau.
+  Graph      Ouvre la télécommande Graph (palettes, LINE / POLAR, navigation,
+             capture, image de fond, axes, lien entre graphes). La
+             télécommande est partagée entre tous les graphes ouverts.
+  Series     Ouvre la palette Séries (séries, styles, métriques, axes).
+  PCA        Ouvre l'atelier PCA (analyse en composantes principales).
+  Table      Ouvre la palette Table (colonnes, tri, filtres, export).
+  Area       Ouvre la palette Area (rectangle, statistiques, tests, PCA,
+             Identify/Fit).
+  Tests      Ouvre la fenêtre Tests statistiques (normalité, corrélation…).
+  Signals    Ouvre la palette Signal (rugosité / dynamique de variabilité).
+  Scenario   Ouvre la palette Scénario (courbes cibles tracées à la main).
+  Legend     Ouvre l'éditeur de légende.
+  Screen2    Envoie le graphe sur l'écran secondaire (clic droit : recentrer
+             toutes les fenêtres).
+  ?          Ouvre cette aide.
+
+
+══════════════════════════════════════
+ MODES D'AFFICHAGE
+
+Line (défaut)
+  Tracé cartésien standard — X horizontal, Y vertical.
+  Les séries sont rendues en polylignes, barres, points de dispersion ou
+  zones remplies selon le style par série défini dans la palette Séries.
+  C'est le mode par défaut à l'ouverture d'une fenêtre graphique.
+
+Polar
+  Tracé circulaire — X est converti en angle (thêta), Y en rayon.
+  Le mode polaire est activé depuis la télécommande Graph
+  (bouton LINE / POLAR).
+  En mode polaire, la télécommande affiche une section POLAR dédiée avec
+  les sliders X0/X360 et les contrôles de rotation.
+  Pour revenir au mode ligne, basculer de nouveau dans la télécommande.
+
+Axe Y logarithmique
+  La bascule Log de la barre d'outils s'applique en modes ligne et polaire.
+  En mode polaire, c'est le rayon qui est mis à l'échelle logarithmique.
+
+Formats de date
+  Les dates suivent Settings ▸ Globals ▸ Core, en LINE comme en POLAR :
+  « Date format (X axis) » pour les graduations X (pourtour du disque en
+  polaire) et « Date format (cursor) » pour le curseur. Un changement dans
+  Params est pris en compte au tracé suivant.
+
+
+══════════════════════════════════════
+ INTERACTIONS SOURIS (mode ligne)
+
+Le mode d'interaction actif se choisit dans la télécommande (boutons Area / Pan / Zoom) :
+  Area    Clic-glisser pour tracer un rectangle de zoom/sélection (défaut).
+  Pan     Clic-glisser pour décaler la vue.
+  Zoom    Molette de la souris pour zoomer centré sur le curseur.
+
+Bulle du curseur
+  X / Y de la souris, puis la valeur de chaque série en ce X : « nom  valeur »,
+  dans l'ordre de la légende. Les séries sans valeur en ce X (NaN, hors de leur
+  table) ne sont pas listées. En multi-tables, les valeurs sont groupées par
+  table ([RTE2023]…) et une série « One per name » prend la valeur de la table
+  présente en ce X.
+  La série directement sous le pointeur apparaît en gras et dans une
+  teinte lisible de sa couleur ; les autres lignes restent inchangées.
+  La même série est mise en évidence dans la légende jusqu'au départ du pointeur.
+
+Clic droit sur le graphe
+  Ouvre un menu contextuel avec des options d'export et d'annotation.
+
+Ctrl + molette
+  Modifie la taille de la police de l'interface.
+
+Clavier ← / →
+  Décale les repères majeurs de l'axe X d'un pas mineur.
+
+
+══════════════════════════════════════
+ GRAPHES MULTIPLES (Graph 1, Graph 2, …)
+
+Une query peut contenir plusieurs graphes. Ce ne sont pas des fenêtres
+séparées : c'est toujours le même graphe principal (pan, zoom, Area,
+recording, Scénario, export restent disponibles) ; seul le jeu de séries
+affichées change.
+
+Mémorisé par graphe
+  G          Séries tracées.
+  Yr         Séries sur l'axe Y droit (une série peut être à gauche dans un
+             graphe et à droite dans un autre).
+  Légende    Séries masquées dans l'éditeur de légende. Les séries non
+             tracées n'apparaissent jamais dans la légende.
+  Y Min/Max  Y Min / Y Max / Yr Min / Yr Max de la palette Séries (vides =
+             échelle automatique).
+  Type       LINE ou POLAR : chaque graphe mémorise son propre type.
+  Disque     Position horizontale et taille du disque polaire (Legend ▸ Disk).
+             En LINE, la même taille réduit le rectangle du graphe (Legend ▸
+             Plot ▸ Size), par ex. pour garder toutes les valeurs visibles.
+  Légende    Position du titre et de la liste des séries (Legend ▸ Position),
+             une pour LINE et une pour POLAR.
+  Tables     Requête multi-tables : mode séquence / superposé (↔↔↔ / ↔),
+             décalages des tables et X Min / X Max qui vont avec.
+  Transparence  Éléments masqués quand le graphe est transparent, s'ils
+             ont été réglés par clic droit sur ▧ (sinon valeurs de Params).
+
+Commun à tous les graphes
+  Style des séries (couleur, marqueur…), X Min / X Max (sauf multi-tables),
+  WHERE, T / A,
+  texte du titre de la légende, Areas.
+
+Fonctionnement
+  • Changer de graphe dans le combo : les coches en cours sont mémorisées
+    dans le graphe quitté, puis le graphe choisi est restitué et retracé
+    comme avec PLOT : les échelles Y et Yr s'ajustent automatiquement à ses
+    séries (sauf Y Min/Max saisis pour ce graphe). Le zoom en cours n'est
+    pas conservé. Son type LINE / POLAR et la position du disque sont aussi
+    restaurés (un graphe enregistré par une version antérieure, sans type,
+    garde le type courant).
+  • Recording PPT (REC) : il continue d'un graphe à l'autre ; chaque
+    changement de graphe ajoute une slide, avec le nom du graphe dans
+    l'en-tête ({graph_name} utilisable dans le modèle d'en-tête).
+  • Cocher / décocher G ou Yr ne modifie que le graphe sélectionné.
+  • New part des coches G / Yr / légende du graphe courant.
+  • Les graphes sont sauvegardés dans query.json avec le graphe actif.
+    Une query avec un seul graphe « Graph 1 » reste inchangée.
+
+Duplicate graph ou Detach graph ?
+  • Duplicate graph : une 2e fenêtre dans le MÊME processus WysiQ. Les deux
+    fenêtres partagent un cœur CPU et la mémoire : un calcul lourd dans
+    l'une ralentit l'autre. Ouverture immédiate (tables déjà chargées).
+    La fenêtre d'origine garde son graphe.
+  • Detach graph : une copie du graphe affiché s'ouvre dans un NOUVEAU processus WysiQ,
+    avec son propre cœur CPU et sa mémoire. Il recharge ses tables (splash),
+    puis calcule en parallèle sans ralentir les autres graphes. La fenêtre
+    d'origine garde son graphe.
+  • Dans les deux cas : on part de l'état en mémoire (même non sauvegardé),
+    la remote Graph unique pilote tout (P1 · …, P2 · …) et LINK X / Y
+    fonctionne.
+  • En pratique : Duplicate pour comparer vite ; Detach pour un graphe lourd
+    (grosses tables, nombreuses métriques) ou qui doit continuer à calculer
+    pendant qu'on travaille sur un autre.
+
+Duplicate graph — comparer deux graphes côte à côte
+  • Clic droit sur le combo Graph ▸ Duplicate graph
+    ouvre la même query (état en mémoire, même non sauvegardé) dans une
+    nouvelle fenêtre qui affiche une copie du graphe courant (lui seul), ou
+    un nouveau « Graph 2 » s'il n'y en a qu'un. La fenêtre d'origine garde
+    tous ses graphes dans son combo.
+  • Pour un pan / zoom synchronisé : télécommande Graph ▸ Link, de préférence
+    en X seul (chaque fenêtre garde son échelle Y). Le LINK ne fonctionne
+    qu'entre graphes de même type (line avec line, polar avec polar).
+  • Pour voir côte à côte un graphe en line et un autre en polar : donner à
+    chaque graphe son type (LINE / POLAR est mémorisé par graphe), puis Duplicate —
+    le clone s'ouvre directement dans le type du graphe qu'il affiche. Deux
+    fenêtres polar peuvent être linkées entre elles.
+  • Le clone est une copie : les données et calculs sont identiques au
+    moment du Duplicate, puis chaque fenêtre évolue séparément (métriques, WHERE…).
+  • Le clone garde le nom de la query ; le titre de chaque fenêtre et la
+    liste de la télécommande indiquent le graphe affiché (« … · Graph 1 »).
+  • Le clone n'est pas enregistré : son Save propose <nom>_G2 (<nom>_G2_2…
+    si ce nom existe déjà) et crée une nouvelle query, sans jamais écraser
+    l'originale.
+
+Superposer deux graphes (transparence)
+  • Duplicate le graphe à superposer, puis dans la fenêtre du dessus :
+    ▧ (fond transparent) et ⧉ (alignement exact sur le graphe du dessous).
+  • Les deux fenêtres ont alors la même taille de zone graphe : avec les
+    mêmes X Min/Max et Y Min/Max, les échelles et les grilles coïncident,
+    en LINE comme en POLAR (en POLAR, le centre du disque suit Y Min même
+    si les séries affichées sont toutes positives).
+  • Pour ne garder que le tracé, la pastille Gr de la télécommande masque
+    l'en-tête du graphe courant (second clic : il revient).
+  • Ce qui est masqué en transparence (grille, légende, échelle) se règle
+    globalement dans Params, ou par graphe avec un clic droit sur ▧.
+  • Dans la télécommande, les graphes d'une même query gardent leur ordre
+    (Graph 1, Graph 2, puis les copies) ; le rond vert indique le MAIN.
+
+Detach graph — calculer en parallèle
+  • Clic droit sur le combo Graph ▸ Detach graph : une COPIE du graphe
+    affiché s'ouvre dans un nouveau processus WysiQ (son propre cœur CPU, sa
+    propre mémoire), avec son état courant (même non sauvegardé), sa fenêtre
+    polaire X0/X360 et son zoom.
+  • Cette fenêtre garde son graphe et reste ouverte à gauche ; la copie
+    détachée s'ouvre à droite. C'est un Duplicate, mais dans un autre
+    processus.
+  • La copie suit les règles de Duplicate : une fenêtre à un seul graphe
+    donne une copie nommée « Graph 2 », et son Save propose un nouveau nom
+    de query, sans jamais écraser l'original.
+  • Le nouveau processus charge ses propres tables (splash affiché) et n'a
+    pas de main window ; il se ferme avec son dernier graphe, ou à la
+    fermeture de WysiQ.
+  • Une seule télécommande Graph pilote tous les processus ; sa liste
+    indique P1 · …, P2 · …
+
+Area devenue graphe
+  • Palette Area ▸ → Graph ajoute une vue de graphe ordinaire (Area 1, Area 2…)
+    au combo Graph. Elle se traite comme tout autre graphe : Duplicate graph ou
+    Detach graph s'y appliquent, sans commande Detach area séparée.
+  • La remote Graph ne liste que le graphe affiché par chaque fenêtre, jamais
+    ses autres vues.
+
+
+══════════════════════════════════════
+ SÉRIES ET PALETTES
+
+Seules les séries avec G (Graphe) coché dans la palette Séries sont tracées.
+T (Table) et A (Area) contrôlent quelles séries apparaissent dans la palette
+Table et sont incluses dans l'analyse Area/Signal.
+
+Le jeu de coches G (et Yr) est propre au graphe sélectionné dans le combo
+Graph de la barre d'outils (voir GRAPHES MULTIPLES).
+
+Les palettes (Séries, Table, Area, Signal, Scénario) sont des fenêtres
+flottantes repositionnables librement. Leur visibilité est contrôlée par les
+boutons de la barre d'outils et par les boutons ronds de la télécommande Graph.
+
+Les positions des palettes sont sauvegardées automatiquement et restaurées
+à la prochaine ouverture.
+
+
+══════════════════════════════════════
+ ÉDITEUR DE LÉGENDE
+
+Le bouton Legend ouvre l'éditeur de légende. Il reste au premier plan
+quand il a le focus (comme Settings).
+
+Position
+  À gauche, les sliders horizontaux :
+    X Title / X Series   position horizontale du titre et de la liste des
+                         séries (coordonnées relatives aux axes, -1 à 3).
+    Disk X / Size        mode POLAR : position horizontale du disque (0 =
+                         à gauche, 0,5 = centré, 1 = à droite) et taille du
+                         disque. Les dates du pourtour restent visibles.
+    Plot Size            mode LINE : taille du rectangle du graphe.
+  À droite, deux sliders verticaux :
+    Y Title / Y Series   position verticale du titre et de la liste des
+                         séries (haut du slider = haut du graphe).
+  Chaque slider a ses flèches (clic = un pas, clic maintenu = défilement)
+  et un champ de saisie (Entrée pour appliquer).
+  Link Title / Series  coché : déplacer l'un déplace l'autre du même écart.
+Display     Options (écran et exports PNG/PDF) :
+            Series legend — afficher/masquer les séries numérotées.
+            Query variables — seconde liste avec chaque ref & et sa valeur.
+            One per name — multi-tables : une seule entrée par nom de série
+            (RTE2022.Eolien, RTE2023.Eolien… → « Eolien ») dans la légende et
+            dans la liste ci-dessous ; ● agit sur tout le groupe.
+Series columns  De 1 à 8 colonnes pour les séries de la légende.
+            Le curseur reprend automatiquement la même disposition
+            pour ses valeurs (X et Y restent au-dessus). Les séries se
+            lisent de haut en bas, puis de gauche à droite ; leurs couleurs
+            et la mise en évidence de la série sous la souris sont conservées.
+            Réglage propre à chaque graphe, enregistré dans query.json.
+            Anciennes queries : 1 colonne par défaut.
+            La série survolée est encadrée sur fond jaune clair dans les deux listes.
+            La détection privilégie la courbe la plus proche (tolérance 16 pixels).
+Title       Titre multi-ligne de la légende (champ avec ascenseur).
+            Une table ouverte en graphe prend son nom comme titre (taille 16).
+Font sizes  Taille et couleur du titre et du texte ; taille des symboles ●/—.
+Series      ● pour afficher/masquer une série dans la légende ;
+            double-clic pour renommer son libellé.
+
+Positions, disque et taille sont sauvegardés dans query.json (par graphe,
+une position pour LINE et une pour POLAR).
+
+
+══════════════════════════════════════
+ VARIABLES DE LA QUERY
+
+Rules & params ▸ Rules & Vars… ouvre la fenêtre Variables (le même sélecteur que
+le clic droit sur un champ de métrique) :
+  IN         ✓ = variable utilisée par les métriques de la query.
+  Value      Clic sur la valeur : édition directe (valeur simulée, « * »),
+             appliquée tout de suite aux métriques ; Save l'écrit dans le
+             thème du workspace.
+  Vars series  Mode simulation : uniquement les variables IN, avec un slider
+             par variable ; la fenêtre se réduit à son contenu et reprend sa
+             taille en revenant à la liste.
+  New…       Crée une variable (thème, nom, valeur, unité, description) sans
+             passer par le Variables Catalog ; un nouveau nom de thème crée
+             le thème. Si un champ est ciblé (métrique, WHERE…), la ref de la
+             nouvelle variable y est insérée.
+  PLOT       Retrace le graphe.
+  ?          Aide détaillée du sélecteur.
+
+Dans la Composition d'une métrique, une variable s'affiche sous sa forme
+compacte &x.y ; le survol du champ donne thème, nom, valeur et unité.
+
+
+══════════════════════════════════════
+ SAUVEGARDE / IMPORT
+
+SaveQuery (palette Séries)
+  La query est enregistrée à sa place : si une query du même nom existe déjà
+  (quelle que soit l'écriture du dossier), elle est mise à jour, l'ancienne
+  version allant dans l'historique. Plus de doublon dans la main window.
+  La query enregistre aussi la définition des variables qu'elle utilise.
+
+Import d'une query (Import from workspace / Import query)
+  Les variables manquantes sont recréées dans le workspace (celles qui
+  existent déjà sont conservées). Avec l'option Settings ▸ Core ▸ « Query
+  import: add its metrics & scenarios to workspace catalogs » (cochée par
+  défaut), ses métriques et scénarios sont aussi ajoutés aux catalogues :
+  une définition identique est ignorée, une définition différente du même
+  nom est ajoutée comme doublon (nom_2).
+  À l'ouverture d'une query, les variables manquantes sont aussi recréées.
+
+
+══════════════════════════════════════
+ CONSEILS
+
+• Utilisez la télécommande Graph (bouton Graph) pour basculer entre modes
+  ligne et polaire, naviguer dans l'historique, synchroniser plusieurs
+  graphes et capturer des copies d'écran.
+• La palette Signal analyse les séries cochées en A sur la plage X du
+  rectangle Area (ou tout X si aucun rectangle valide n'existe).
+• Ctrl + molette zoome la police de l'interface — utile sur les écrans
+  haute résolution.
+• Après un zoom ou un défilement, cliquer ⌂ Home dans la télécommande
+  pour revenir à la vue complète avec mise à l'échelle automatique.
+• PLOT force une ré-exécution complète du WysiQuery ; l'utiliser après
+  un changement de colonne X ou après une mise à jour des données.

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WysiQ — AIDE TESTS STATISTIQUES — WysiQ</title>
+<meta name="description" content="WysiQ — AIDE TESTS STATISTIQUES">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_tests_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_tests_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/stats_tests_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/stats_tests_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/stats_tests_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/stats_tests_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="WysiQ — AIDE TESTS STATISTIQUES — WysiQ"><meta property="og:description" content="WysiQ — AIDE TESTS STATISTIQUES"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_tests_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "WysiQ — AIDE TESTS STATISTIQUES — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/stats_tests_window.html"}</script>
+</head>
+<body data-page="manual:stats_tests_window">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/stats_tests_window.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/stats_tests_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/stats_tests_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/stats_tests_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/stats_tests_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Analyse et simulation</p><p class="product">Aide intégrée de WysiQ</p><h1>WysiQ — AIDE TESTS STATISTIQUES</h1></div></section><section class="section"><div class="wrap"><article class="prose"><ul class="defs"><li><strong>Sujet</strong> : stats_tests_window</li><li><strong>Niveau</strong> : audit / aligné implémentation</li></ul>
+<ol><li>OBJECTIF</li></ol>
+<p>Cet écran est un atelier statistique pour des séries numériques sélectionnées depuis le graphe courant. Il gère : - les tests par paire (A/B), - les tests multi-séries (sélection G), - les diagnostics de séries temporelles.</p>
+<p>Ce fichier documente le comportement réellement implémenté dans : - stats\ui\tests_window.py - stats\tests_engine.py - stats\interpretations.py</p>
+<ol><li>SÉLECTION DES DONNÉES</li></ol>
+<h2>2.1 Scope = Area</h2>
+<ul><li>n’utilise que les points restants dans la zone / le rectangle mémorisé ;</li><li>si la zone est vide, aucune série exploitable n’est renvoyée.</li></ul>
+<h2>2.2 Scope = All</h2>
+<ul><li>utilise toute la plage de données disponible ;</li><li>l’éligibilité des séries dépend encore de la liste de séries exposée par le contexte du graphe.</li></ul>
+<h2>2.3 Nettoyage et alignement</h2>
+<ul><li>conversion en float ;</li><li>suppression des NaN / +inf / -inf ;</li><li>les tests par paire alignent A et B sur la même longueur utile ;</li><li>le n affiché est la taille d’échantillon réellement exploitable après filtrage et alignement.</li></ul>
+<ol><li>VALEURS PAR DÉFAUT DE L’UI</li></ol>
+<ul class="defs"><li>Au démarrage :</li><li><strong>- Scope</strong> : Area</li><li><strong>- p-adjust</strong> : BH</li><li><strong>- Decimals</strong> : 3</li><li><strong>- max lag envoyé au moteur</strong> : 30</li></ul>
+<p>Quick tests : - sert à une exploration rapide ; - les tests lents sont volontairement exclus du preset rapide.</p>
+<ol><li>AJUSTEMENT DES P-VALUES</li></ol>
+<pre>Appliqué à toutes les p-values numériques renvoyées.
+Méthodes disponibles :
+- BH   = Benjamini-Hochberg (contrôle FDR)
+- Holm = correction step-down familiale
+- Bonf = correction de Bonferroni</pre>
+<p>Si un test ne produit pas de p-value, p_adj reste vide.</p>
+<ol><li>ANNOTATIONS UTILISÉES DANS LE CHAMP NOTE</li></ol>
+<h2>5.1 p_note(p, n)</h2>
+<ul><li>p &lt;= 0.05 -&gt; Significant</li><li>p &gt; 0.05  -&gt; Not significant</li><li>si n &gt;= 1000, suffixe : &quot;large sample&quot;</li></ul>
+<h2>5.2 effect_strength(d)</h2>
+<ul><li>|d| &gt;= 0.8 -&gt; Large</li><li>|d| &gt;= 0.5 -&gt; Medium</li><li>|d| &gt;= 0.2 -&gt; Small</li><li>sinon       -&gt; Negligible</li></ul>
+<h2>5.3 eta_strength(eta²)</h2>
+<ul><li>&gt;= 0.14 -&gt; Large</li><li>&gt;= 0.06 -&gt; Medium</li><li>&gt;= 0.01 -&gt; Small</li><li>sinon   -&gt; Negligible</li></ul>
+<h2>5.4 dw_note(dw)</h2>
+<ul><li>dw &lt; 1.0  -&gt; Strong positive autocorr</li><li>dw &lt; 1.5  -&gt; Positive autocorr</li><li>1.5..2.5  -&gt; No autocorr (OK)</li><li>2.5..3.0  -&gt; Negative autocorr</li><li>&gt; 3.0     -&gt; Strong negative autocorr</li></ul>
+<ol><li>TESTS PAR PAIRE (A/B)</li></ol>
+<h2>6.1 Pearson</h2>
+<ul><li>coefficient de corrélation linéaire r dans [-1, 1]</li><li>SciPy pearsonr si disponible, sinon fallback NumPy corrcoef</li></ul>
+<h2>6.2 Spearman</h2>
+<ul><li>corrélation monotone sur les rangs</li><li>plus robuste à la non-linéarité monotone et aux valeurs extrêmes</li></ul>
+<h2>6.3 Kendall</h2>
+<ul><li>mesure de concordance sur les rangs</li><li>utile sur petits échantillons ou en présence de nombreux ex aequo</li></ul>
+<h2>6.4 Régression linéaire</h2>
+<ul><li>modèle : y ~= intercept + slope * x</li><li>stat affichée = r</li><li>effect = r²</li><li>la note contient aussi slope, intercept, stderr si disponible, et R² ajusté</li></ul>
+<h2>6.5 t-test paired</h2>
+<ul><li>comparaison paramétrique de moyennes appariées</li></ul>
+<h2>6.6 t-test independent</h2>
+<ul><li>t-test classique pour échantillons indépendants</li></ul>
+<h2>6.7 Welch t-test</h2>
+<ul><li>t-test indépendant sans hypothèse d’égalité des variances</li></ul>
+<h2>6.8 Wilcoxon</h2>
+<ul><li>comparaison appariée non paramétrique</li></ul>
+<h2>6.9 Mann-Whitney</h2>
+<ul><li>comparaison indépendante non paramétrique</li></ul>
+<h2>6.10 Cohen d</h2>
+<ul><li>taille d’effet poolée pour groupes indépendants</li><li>formule : d = (mean(A) - mean(B)) / pooled_sd</li></ul>
+<h2>6.11 Cohen d paired</h2>
+<ul><li>taille d’effet sur les différences appariées</li><li>formule : d = mean(A - B) / sd(A - B)</li></ul>
+<h2>6.12 Best lag</h2>
+<ul><li>scanne les retards entiers dans [-max_lag, +max_lag]</li><li>renvoie le lag avec la relation de Pearson absolue la plus forte</li><li>la note contient le meilleur lag et le nombre de lags scannés</li></ul>
+<h2>6.13 Variation corr</h2>
+<ul><li>corrélation sur les différences premières : diff(A), diff(B)</li><li>utile quand les niveaux dérivent mais que les co-mouvements locaux importent</li><li>WysiQ calcule :</li><li>Variation Pearson</li><li>Variation Spearman</li></ul>
+<h2>6.14 Partial corr</h2>
+<ul><li>corrélation entre A et B en contrôlant une 3e série sélectionnée</li><li>nécessite au moins 3 séries sélectionnées</li><li>formule : r_xy.z = (r_xy - r_xz*r_yz) / sqrt((1-r_xz²)(1-r_yz²))</li></ul>
+<h2>6.15 Chi2 contingency</h2>
+<ul><li>A et B sont discrétisées automatiquement en classes</li><li>puis un test du chi² d’indépendance est appliqué</li><li>la note contient le nombre de bins et les degrés de liberté</li></ul>
+<h2>6.16 Distance corr (dCor)</h2>
+<ul><li>détecte les dépendances linéaires et non linéaires</li><li>implémentation exacte en O(n²)</li><li>stat = distance correlation</li><li>la note rappelle le sens qualitatif</li></ul>
+<h2>6.17 Mutual information</h2>
+<ul><li>mesure de dépendance basée sur un histogramme joint</li><li>capture des relations non linéaires même quand Pearson est proche de zéro</li><li>stat = MI en nats</li><li>effect = MI normalisée (quand les entropies sont positives)</li><li>la note contient le nombre de bins et la MI normalisée</li></ul>
+<h2>6.18 Rolling corr</h2>
+<ul><li>corrélation de Pearson glissante entre A et B</li><li>stat   = moyenne des corrélations glissantes</li><li>effect = plus forte corrélation glissante en valeur absolue</li><li>n      = nombre de fenêtres utilisées</li><li>la note contient taille de fenêtre, nombre de fenêtres, meilleur |r| glissant, dernier r glissant</li></ul>
+<h2>6.19 Granger causality</h2>
+<ul><li>criblage de prédictibilité retardée, renvoyé dans les deux sens :</li><li>A -&gt; B</li><li>B -&gt; A</li><li>stat   = meilleure statistique F trouvée parmi les lags scannés</li><li>p      = p-value du test F si SciPy est disponible</li><li>effect = gain relatif de SSE du modèle non restreint</li><li>note   = meilleur lag</li><li>interprétation : c’est un indice de lead/lag prédictif, pas une preuve de causalité réelle</li></ul>
+<h2>6.20 Durbin-Watson</h2>
+<ul><li>appliqué aux résidus de la régression linéaire A/B</li><li>formule : DW = sum((e_t - e_{t-1})²) / sum(e_t²)</li><li>valeur cible proche de 2</li></ul>
+<ol><li>TESTS GROUPE / MULTI-SÉRIES (G)</li></ol>
+<h2>7.1 Shapiro</h2>
+<ul><li>test de normalité par série sélectionnée</li><li>si une série dépasse 5000 points, WysiQ échantillonne 5000 valeurs avec la graine fixe 42</li><li>la note indique cet échantillonnage quand il a lieu</li></ul>
+<h2>7.2 Anderson-Darling</h2>
+<ul><li>test de normalité avec valeurs critiques</li><li>la note contient le niveau de significativité et la valeur critique utilisés</li></ul>
+<h2>7.3 Jarque-Bera</h2>
+<ul><li>normalité via skewness et kurtosis</li><li>formule : JB = n/6 * (S² + (K-3)²/4)</li><li>la note contient la skewness et l’excess kurtosis</li></ul>
+<h2>7.4 Levene</h2>
+<ul><li>test d’homogénéité des variances, assez robuste à la non-normalité</li></ul>
+<h2>7.5 Bartlett</h2>
+<ul><li>test d’homogénéité des variances sous hypothèses de normalité plus fortes</li></ul>
+<h2>7.6 ANOVA</h2>
+<ul><li>test paramétrique multi-groupes</li><li>effect = eta² calculé à partir des sommes de carrés inter-groupes et totales</li></ul>
+<h2>7.7 Kruskal-Wallis</h2>
+<ul><li>alternative non paramétrique à l’ANOVA</li></ul>
+<h2>7.8 Friedman</h2>
+<ul><li>comparaison non paramétrique à mesures répétées</li><li>WysiQ tronque toutes les séries à la plus petite longueur exploitable</li><li>la note explicite ce troncage</li></ul>
+<h2>7.9 KS 2-sample</h2>
+<ul><li>test d’égalité de distribution entre échantillons de type A/B</li><li>en mode groupe, le moteur reste piloté par les valeurs des séries sélectionnées</li><li>note : H0 = même distribution</li></ul>
+<ol><li>TESTS SÉRIE TEMPORELLE SUR CHAQUE SÉRIE</li></ol>
+<h2>8.1 ACF</h2>
+<ul><li>fonction d’autocorrélation pour les lags 1..min(20, max_lag)</li><li>stat = plus forte autocorrélation absolue trouvée</li><li>p    = p-value normale approximative quand disponible</li><li>effect = meilleur lag</li><li>n    = nombre de lags évalués</li><li>la note contient IC95 et les lags significatifs</li></ul>
+<h2>8.2 Mann-Kendall</h2>
+<ul><li>test de tendance monotone</li><li>stat = z-score</li><li>la note contient S et le sens de la tendance</li></ul>
+<h2>8.3 ADF stationarity</h2>
+<ul><li>implémentation légère de type Augmented Dickey-Fuller</li><li>H0 : racine unitaire / série non stationnaire</li><li>stat = statistique t du terme en niveau retardé</li><li>p    = approximation t bilatérale quand SciPy est disponible</li><li>la note contient le lag utilisé</li></ul>
+<h2>8.4 KPSS stationarity</h2>
+<ul><li>test KPSS de stationnarité de niveau</li><li>H0 : série stationnaire</li><li>stat = statistique KPSS</li><li>p    = p-value approximative issue des valeurs critiques KPSS usuelles</li><li>la note contient le lag Newey-West utilisé</li><li>usage pratique : complémentaire d’ADF</li></ul>
+<h2>8.5 Change point</h2>
+<ul><li>scanne un point de rupture unique sur la série</li><li>stat   = plus fort décalage de moyenne standardisé</li><li>p      = p-value de coupure de type Welch quand disponible</li><li>effect = indice de coupure</li><li>note   = moyennes des segments gauche et droit</li><li>il s’agit d’un indicateur de rupture dominante unique, pas d’un framework complet de segmentation</li></ul>
+<ol><li>TESTS LENTS</li></ol>
+<p>WysiQ marque ces tests comme lents et les exclut de Quick tests : - Best lag - Partial corr - Chi2 contingency - Distance corr - Rolling corr - Mutual information - Granger causality - Change point</p>
+<p>Raisons principales : - scans répétés sur plusieurs lags ; - calculs de type distance en O(n²) ; - régressions répétées ; - grand nombre de coupures candidates.</p>
+<ol><li>LIMITES ET NOTES D’AUDIT</li></ol>
+<ul><li>corrélation n’est pas causalité ;</li><li>Granger mesure une causalité prédictive, pas structurelle ;</li><li>ADF et KPSS sont des implémentations logicielles simplifiées, pas un substitut à un package économétrique complet ;</li><li>la mutual information dépend du binning automatique ;</li><li>change-point suppose une rupture dominante unique ;</li><li>les tests groupe peuvent comparer des séries de natures différentes si l’utilisateur mélange des signaux hétérogènes ;</li><li>tous les résultats dépendent uniquement des données actuellement filtrées et nettoyées.</li></ul>
+<ol><li>REPRODUCTIBILITÉ</li></ol>
+<p>Les résultats sont déterministes pour les mêmes : - données d’entrée, - scope, - séries sélectionnées, - tests cochés, - méthode de p-adjust, - max lag.</p>
+<p>La seule règle d’échantillonnage explicite est Shapiro &gt; 5000, qui reste reproductible car WysiQ utilise une graine RNG fixe.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

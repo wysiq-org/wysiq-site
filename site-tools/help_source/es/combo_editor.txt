@@ -1,0 +1,190 @@
+EDITOR DE MÉTRICA — Ayuda
+WysiQ
+
+El Editor de Métrica construye una métrica calculada a partir de varias series
+con transformaciones por serie, agregación, post-transformación y ventana en X.
+
+
+BARRA SUPERIOR
+
+Agg  [SUM | AVG | MIN | MAX | RANGE | MEDIAN | * | / | PROD | NORM-L1 |
+      NORM-L2 | RMS | STDDEV | VARIANCE | SUM-SQ | SUM-SQRT | ENTROPY]
+  Combina los componentes en un único valor (paso 6).
+  Se ejecuta DESPUÉS de Group Agg (paso 5), que agrega cada serie en su
+  ventana temporal. Ambos pasos son completamente independientes.
+
+  Estándar: SUM AVG MIN MAX RANGE MEDIAN * /
+  Norma: NORM-L1  NORM-L2  RMS
+  Estadísticas: STDDEV VARIANCE (significativas con al menos 3-5 componentes)
+  No lineales: PROD SUM-SQ SUM-SQRT
+  Información: ENTROPY
+
+Post  [none | sqrt | ^2 | ^3 | ABS | LOG | LN | 100x | %]
+  Transformación sobre el resultado final (después de Agg).
+
+Add   Doble clic para insertar.  Export / JSON / SQL / ?
+
+
+CUADRÍCULA DE COMPONENTES
+
+  Where   Clic para abrir el popup WHERE.
+  Sc      Modo de unión (AND/OR) para filtros globales.
+  Transform   sqrt ^2 ^3 ABS LOG LN EXP 1/x none % of sum Z-score RANK
+  k       Multiplicador DESPUÉS de la transformación (predeterminado 1.0, siempre activo).
+          Fórmula: resultado = transform(valor) * k + offset
+  +/-     Desplazamiento constante después de k.
+
+
+WHERE POPUP PER COMPONENT
+
+Click on a component name to open its WHERE popup.
+Filters values BEFORE transform and k are applied.
+
+  Where ON   Master switch.
+  With other cols [NONE | AND | OR]
+    NONE   Local: failed values become 0, other rows unaffected.
+    AND    Global row mask: rows failing combined mask set to NaN
+           on ALL components before aggregation.
+    OR     Like AND with OR logic.
+  c1 / c2 / c3   Up to 3 conditions (operator + value).
+  join [AND | OR]   Logic between conditions.
+  + button   Show/hide the third condition c3.
+  Operators: =  !=  <  <=  >  >=  ~ ^ $ in
+
+Value = series expression. The left side is the component series. The value
+may be a number, a variable (&energie.seuil) or a formula such as
+([Solar]+[Wind])/0.1. Operators: + - * / ** //. Functions: abs() min() max().
+[Series] is the same table; [Table.Series] accepts any table or year and is
+loaded even when that series is not plotted. While this Where
+popup is open, Add inserts [Series] into the active value and parenthesizes
+a pending operator, instead of adding a component.
+
+To filter the final result, create a parent metric that includes
+this metric as a component, and add WHERE on that component.
+
+
+ORDEN DE APLICACIÓN
+
+  1. Metric Scope on X
+  2. Filtro WHERE por componente
+  3. Transform, k, offset, Min/Max, Delta por componente
+  4. Agg (barra superior)   Combinación entre componentes (fila a fila).
+  5. Post-transformación    Aplicada justo después de Agg, ANTES de la ventana.
+                            Ejemplo: Agg=SUM-SQ + Post=sqrt → norma euclidiana.
+  6. Group Agg              Agregación temporal del resultado post-transformado.
+  7. WHERE de tabla
+
+La post-transformación (paso 5) se ejecuta después de Agg y antes de Group Agg,
+para que la función de ventana opere sobre la unidad final.
+Ejemplo: Agg=SUM-SQ + Post=sqrt → norma euclidiana; luego Group Agg = media móvil.
+
+WHERE después de la métrica: crear una segunda métrica que incluya esta como
+único componente y añadir allí una cláusula WHERE.
+
+
+PERSISTENCIA
+
+Todos los parámetros se guardan en el JSON: Agg, Post, Transform, k, +/-,
+Min, Max, Delta, Fill, Where, Group by X, Alias, Output.
+El estado Freeze es solo de sesión.
+
+---
+COLUMNA NB Y METRIC NB
+
+Nb (por componente) cuenta las filas de ese componente que entran en la
+métrica, sobre las filas alineadas de la query:
+  - su propio Where, si existe;
+  - con Where Series marcado, el Where de los demás componentes con alcance
+    (Sc) AND / OR, que filtra toda la métrica;
+  - con * o / (o NaN+x=NaN), solo las filas donde TODOS los componentes
+    tienen valor: una fila solo existe en la métrica si todos están presentes.
+Ejemplo: ech_physiques * price_France, Where ech_physiques > 0. RTE empieza en
+2012 y SPOT el 31/12/2019: ambos Nb y « Metric nb » cuentan solo las filas
+desde el 31/12/2019 (antes no hay precio).
+Con SUM / AVG... y NaN+x=x, cada componente conserva su propio recuento.
+Cambiar el operador, la NaN Policy o Where Series actualiza todos los Nb.
+Nota: con Group by X = Fixed y Group Agg SUM, una ventana sin ningún valor da
+0, que « Metric nb » cuenta entonces.
+
+---
+WHERE SERIES Y NaN POLICY
+
+Where Series activa las condiciones Where de cada serie dentro de la composición.
+Estas condiciones suelen servir para detectar un evento de negocio:
+  PROD-CONSO < -15000
+  Y Solar <= 0
+
+NaN Policy controla qué ocurre cuando uno o varios componentes están ausentes
+(NaN) en un punto — ya sea por un filtro WHERE, un rango X restringido, un
+desplazamiento Delta o una laguna en los datos fuente.
+
+La política se aplica después de que cada componente haya sido transformado
+y agregado. Actúa fila por fila sobre la matriz, antes del postprocesado.
+
+
+NaN+x+y = x+y   (modo permisivo, predeterminado)
+
+  Los componentes NaN se ignoran en el cálculo. Solo los valores presentes
+  contribuyen al resultado. Un punto solo está ausente si TODOS los
+  componentes son NaN en esa fila.
+
+  Comportamiento por agregado:
+    SUM      x + y  (NaN contado como 0 en la suma)
+    AVG      (x + y) / 2  (NaN excluido del denominador)
+    MIN/MAX  mín o máx de los valores presentes únicamente
+    MEDIAN   mediana calculada sobre los valores presentes (ver más abajo)
+    PROD     x * y  (NaN excluido)
+    NORM-L1  |x| + |y|
+    NORM-L2  sqrt(x^2 + y^2)
+    RMS      sqrt((x^2 + y^2) / 2)
+    STDDEV / VARIANCE   calculadas sobre los valores presentes
+    RANGE    max(presentes) - min(presentes)
+    ENTROPY  calculada sobre los valores presentes
+
+  Útil para sumas normales de series parcialmente vacías, donde la ausencia
+  de un componente en algunos puntos es algo esperado.
+
+
+NaN+x+y = NaN   (modo estricto)
+
+  Si al menos un componente es NaN en una fila, el resultado final es NaN,
+  independientemente del agregado. Un punto solo existe si TODOS los
+  componentes están presentes.
+
+  Ejemplo: detectar un evento con dos condiciones simultáneas
+    Componente A: PROD-CONSO   k=1    WHERE < -15000
+    Componente B: Solar         k=0    WHERE <= 0
+  En modo estricto, un punto solo aparece cuando ambas condiciones se cumplen
+  al mismo tiempo. El componente B (k=0) no crea filas en 0: actúa únicamente
+  como condición de selección.
+
+  Recomendado para detección de eventos con múltiples condiciones AND, y para
+  cualquier componente auxiliar con k=0.
+
+
+Cálculo de MEDIAN
+
+  MEDIAN ordena los valores presentes de cada fila y devuelve el valor central.
+  Con un número par de valores, devuelve la media de los dos valores centrales.
+
+  Ejemplos con 4 componentes [10, 20, NaN, 40]:
+    NaN+x+y = x+y  ->  mediana de [10, 20, 40] = 20
+    NaN+x+y = NaN  ->  NaN (un componente ausente)
+
+  Ejemplos con 4 componentes [10, 20, 30, 40]:
+    ambos modos    ->  mediana de [10, 20, 30, 40] = (20 + 30) / 2 = 25
+
+  MEDIAN es insensible a valores extremos (a diferencia de AVG) y resulta
+  adecuada para combinar series del mismo tipo que contienen picos espurios.
+
+
+Valor especial NaN en WHERE
+  = NaN    Selecciona valores ausentes (NaN / NULL / NaT).
+  != NaN   Selecciona valores presentes, incluido el cero.
+  = 0      Selecciona solo ceros reales: 0 no es NaN.
+  NaN se reconoce sin distinguir mayusculas y minusculas.
+  Solo = y != son validos para NaN; < NaN y > NaN no encuentran coincidencias.
+  Nb muestra cuantas posiciones cumplen la condicion.
+  With other cols = AND/OR permite filtrar otras series mediante la condicion
+  = NaN de una serie, en las mismas posiciones temporales.
+  No se convierten NaN en ceros ni se crean filas inexistentes.

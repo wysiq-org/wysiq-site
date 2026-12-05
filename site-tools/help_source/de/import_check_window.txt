@@ -1,0 +1,70 @@
+CHECK FILE-FENSTER — Datei vor dem Import vorbereiten
+
+Dieses Fenster bereitet eine Datei (CSV, XLS, XLSX, TXT…) vor dem Import in WysiQ vor.
+
+OBERE LEISTE
+File…        Quelldatei auswählen oder ändern.
+Separator    CSV-Trennzeichen: Auto, ; , Tab, Pipe.
+Sheet        (Nur XLS/XLSX) Zu verarbeitendes Tabellenblatt auswählen.
+First N      Anzahl gelesener Zeilen begrenzen.
+Mask         Gespeicherte Spalten-/Typkonfiguration anwenden.
+Reload       Datei mit aktuellen Einstellungen neu lesen.
+
+ROHE VORSCHAU
+Zeigt bis zu First N Zeilen der unverarbeiteten Datei.
+Top / Prev / Next / Bottom navigieren in der Vorschau.
+
+REINIGUNGSPARAMETER
+Top        Oben entfernte Zeilen.
+Bottom     Unten entfernte Zeilen.
+Left       Links entfernte Spalten.
+Right      Rechts entfernte Spalten.
+Header     Kopfzeilen-Index im bereinigten Bereich.
+Transpose  Zeilen und Spalten vertauschen.
+Apply      Bereinigte Vorschau mit aktuellen Einstellungen neu erstellen.
+
+SHRINK (Zeilenreduzierung)
+Enable shrink   Unterabtastung aktivieren.
+Auto to N rows  Sprungschritt für ca. N Zeilen berechnen.
+Every N row(s)  Jede N-te Zeile behalten.
+
+AUSGABESPALTEN
+
+Sel    Spalte ein-/ausschließen.
+Name   Spaltennamen durch Klick auf Zelle bearbeiten.
+Type   Typ pro Spalte beim Laden. Klicken zum Auswählen:
+  Auto                WysiQ erkennt automatisch den besten Typ.
+  Text                Als Zeichenkette behalten.
+  Integer (nullable)  In nullbaren Integer konvertieren.
+  Decimal             In Float konvertieren (float64).
+  Time HH:MM → h      HH:MM-Zeichenketten in Dezimalstunden konvertieren.
+  Date/time           In datetime parsen. Popup mit Format-Voreinstellungen.
+
+Inferred   Schreibgeschützt. Automatisch erkannter Typ.
+
+Empty/NaN  Richtlinie für leere oder NaN-Werte nach Typkonvertierung:
+  (keep)      NaN/leer belassen (Standard).
+  "" empty    NaN durch leere Zeichenkette ersetzen.
+  NaN         Float NaN erzwingen.
+  0           NaN durch Integer 0 ersetzen.
+  0.0         NaN durch Float 0.0 ersetzen.
+  drop row    Gesamte Zeile entfernen wenn diese Spalte leer/NaN.
+  fill prev   Vorwärtsfüllung: letzten gültigen Wert nach unten übertragen.
+  fill next   Rückwärtsfüllung: nächsten gültigen Wert nach oben übertragen.
+
+UNTERE SCHALTFLÄCHEN
+Save mask   Aktuelle Konfiguration als wiederverwendbare Maske speichern.
+Preview     Vorschau der bereinigten Daten anzeigen.
+>> File     Bereinigte Tabelle in Datei exportieren (CSV oder XLSX).
+>> Table    Bereinigte Tabelle direkt als DuckDB-Tabelle in WysiQ kopieren.
+Cancel      Ohne Speichern schließen.
+
+QUELLZEILEN AUSWAHLEN UND ENTFERNEN
+
+In Raw preview eine oder mehrere Zeilen mit Strg/Umschalt markieren, dann Rechtsklick → Delete selected row(s). Die Zeilen bleiben in der Rohansicht als ausgeschlossen markiert, werden aber nicht importiert oder exportiert. Um eine ausgeschlossene Zeile wiederherzustellen (in Raw preview als "Nummer x" markiert), Zeile auswählen und Rechtsklick → Restore selected row(s). Dies funktioniert auch mit mehreren Zeilen oder nach dem erneuten Laden einer gespeicherten Maske; andere Ausschlüsse bleiben bestehen. Entf entfernt Zeilen, Strg+Z (Cmd+Z auf macOS) macht die letzte Entfernung rückgängig. Danach Save mask erneut anklicken, um die geänderte Maske zu speichern. Die Quelldatei bleibt unverändert. Save mask speichert die ursprünglichen Zeilennummern unter "excluded_rows" für Dateien gleicher Struktur.
+
+Excel-Import: XLS (97-2003) und XLSX; kein XLS-Export.
+
+Importformate: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT und Parquet. Der Standardfilter des WysiQ-Dateiexplorers zeigt alle unterstuetzten Formate. Bei ODT und DOCX eine Tabelle wie ein Tabellenblatt auswaehlen; nur Tabellen werden importiert. Verschachtelte Tabellen und verbundene Word-Zellen werden abgelehnt. Makros werden nie ausgefuehrt.
+
+Parquet-Dateien: Die Spaltennamen stammen aus dem Dateischema. Header ist deaktiviert, solange die Tabelle nicht transponiert ist. Die erste Zeile bleibt ein Datensatz; mit Top lassen sich Zeilen bewusst entfernen. Alte Masken mit Werten der ersten Datenzeile als Spaltennamen prüfen und erneut speichern.

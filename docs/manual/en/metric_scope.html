@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>METRIC SCOPE — Help — WysiQ</title>
+<meta name="description" content="METRIC SCOPE — Help">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/metric_scope.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/metric_scope.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/metric_scope.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/metric_scope.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/metric_scope.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/metric_scope.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="METRIC SCOPE — Help — WysiQ"><meta property="og:description" content="METRIC SCOPE — Help"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/metric_scope.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "METRIC SCOPE — Help — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/metric_scope.html"}</script>
+</head>
+<body data-page="manual:metric_scope">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/metric_scope.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/metric_scope.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/metric_scope.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/metric_scope.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/metric_scope.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Analysis and simulation</p><p class="product">WysiQ built-in help</p><h1>METRIC SCOPE — Help</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Metric Scope defines the filters and restrictions applied when computing a metric. The parameters are independent and cumulative.</p>
+<h2>☑ Where Series  (scope bar in the Metric Editor)</h2>
+<p>When checked (ON by default), WHERE clauses defined on source series are propagated to the metric computation.</p>
+<p>Numeric example: if a source series is filtered with &quot;&lt;= 0&quot; or &quot;&lt; -15000&quot;, the metric is computed only on the points kept by that filter. Excluded points become intentional NaN values.</p>
+<p>Uncheck to get raw values across all rows, ignoring component-level filters.</p>
+<p>A condition value is not limited to a number. It accepts a variable (&amp;energie.seuil) or a series formula, the same bracket syntax as a composite variable. The left side remains the row&#x27;s own series.</p>
+<pre>  Consumption when Solar + Wind &lt;= Consumption * 0.1:
+  on Consumption, operator &gt;= and value ([Solar]+[Wind])/0.1</pre>
+<pre>  [Series] = a column of the same table. [Table.Series] = any table or year.
+  Operators: + - * / ** //    Functions: abs() min() max()</pre>
+<p>While that component&#x27;s Where popup is open, the editor Add combo inserts the chosen series into the value (in brackets, parenthesized when an operator precedes it) instead of adding it to the metric. Details are in the Metric help, section &quot;Value = series expression&quot;.</p>
+<h2>NaN Policy  (next to Where Series)</h2>
+<p>This option defines how NaN values produced by filters are handled in combo calculations.</p>
+<pre>  NaN+0=0
+    Flexible mode: NaN values are ignored when other values exist. Useful for
+    ordinary sums of partially empty series.</pre>
+<pre>  NaN+0=NaN
+    Strict mode: if a condition series filters out a point, the final result
+    stays absent. Useful for event searches with several conditions, for
+    example:
+      PROD-CONSO &lt; -15000
+      AND Solar &lt;= 0
+    A zero-coefficient series can then be used as a condition without creating
+    a false horizontal line at 0.</pre>
+<h2>Metric Scope on X  (bottom button in the Metric Editor)</h2>
+<p>Standard WHERE popup (c1 / c2 / c3 operators) applied to the X axis.</p>
+<pre>Examples:
+  c1 :  &gt;=  2020-01-01
+  join: AND
+  c2 :  &lt;=  2023-12-31
+  → Metric is computed only over the 2020–2023 range.</pre>
+<pre>  c1 :  &gt;=  0
+  join: AND
+  c2 :  &lt;=  120000
+  → Numeric restriction on X.</pre>
+<p>📅 button on each value field: opens the date picker and inserts the ISO date YYYY-MM-DD. The filter is auto-enabled as soon as a value is typed.</p>
+<h2>Metric Where  (bottom button in the Metric Editor)</h2>
+<p>Standard WHERE popup (c1 / c2 / c3 operators) applied to table rows when evaluating the metric.</p>
+<pre>Used to restrict source data BEFORE aggregation, for example:
+  c1 :  &lt;  -15000
+  → Compute the metric only on rows where the numeric value is below the
+    chosen threshold.</pre>
+<p>This filter is distinct from the X filter: Metric Where acts on data columns, Metric Scope on X acts on the temporal or numeric axis.</p>
+<h2>Combination</h2>
+<p>Where Series + NaN Policy + Metric Scope on X + Metric Where can all be active at the same time. The summary &quot;Scope: X + S + M&quot; indicates which filters are active (X = X axis, S = series where, M = metric where).</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

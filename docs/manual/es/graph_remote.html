@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paleta Graph — Mando a distancia — WysiQ</title>
+<meta name="description" content="Paleta Graph — Mando a distancia">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_remote.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/graph_remote.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_remote.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/graph_remote.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_remote.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/graph_remote.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="es">
+<meta property="og:title" content="Paleta Graph — Mando a distancia — WysiQ"><meta property="og:description" content="Paleta Graph — Mando a distancia"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_remote.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Paleta Graph — Mando a distancia — WysiQ", "inLanguage": "es", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_remote.html"}</script>
+</head>
+<body data-page="manual:graph_remote">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../es.html">Inicio</a><a href="../../../world-es.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-es.html">WysiQ Enterprise</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../help-es.html" aria-current="page">Documentación</a><a href="../../../downloads-es.html">Descarga</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Idioma">ES</summary><div class="drop-panel"><a href="../../../docs/manual/fr/graph_remote.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/graph_remote.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/graph_remote.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/graph_remote.html" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../../docs/manual/it/graph_remote.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menú</summary><div class="drop-panel"><a href="../../../es.html">Inicio</a><a href="../../../world-es.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-es.html">WysiQ Enterprise</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../help-es.html" aria-current="page">Documentación</a><a href="../../../downloads-es.html">Descarga</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-es.html">Documentación</a> / Primeros pasos</p><p class="product">Ayuda integrada de WysiQ</p><h1>Paleta Graph — Mando a distancia</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>El mando Graph es una paleta única, compartida por todas las ventanas de gráfico abiertas. Actúa siempre sobre el gráfico activo (el último gráfico en el que se hizo clic). Reúne la apertura de las paletas, el modo LINE / POLAR, la navegación, las capturas, la imagen de fondo, los estilos de ejes, el vínculo entre gráficos y la lista de gráficos abiertos.</p>
+<p>Un clic en la barra de título del mando vuelve a poner el gráfico activo en primer plano (útil cuando otra ventana lo tapa). El botón Graph de la cabecera de un gráfico vuelve a abrir el mando. Para mover el mando, arrastre cualquier zona no pulsable (títulos de sección, fondo): útil si la barra de título ha salido de la pantalla. Vale para todas las paletas.</p>
+<p>BARRA DE INFO (parte superior de la paleta)</p>
+<pre>A la izquierda, una franja de texto; a la derecha, el logotipo de WysiQ.
+Su color indica el nivel del mensaje:
+  • Blanco   → información normal
+  • Naranja  → advertencia
+  • Rojo     → error o condición bloqueante</pre>
+<pre>En modo LINE:
+  Muestra el Xmin y el Xmax visibles de la vista actual.
+  Si el eje X es una fecha, se usa el formato completo de la tabla
+  (Params &gt; Core &gt; «Date format (tables)»): incluso con mucho zoom sobre las
+  horas, el día, el mes y el año siguen visibles.
+  La franja se actualiza con cada zoom, pan o desplazamiento.</pre>
+<pre>En modo POLAR:
+  Scope   duración de la ventana polar (p. ej. 365.0 days)
+  Step    paso de rotación activo (Window = una ventana entera)
+  X000    inicio de la ventana (X0)
+  X360    fin de la ventana (X360)
+  Si X0 y X360 cubren todo el rango de datos, la rotación &lt;&lt; X / X &gt;&gt; es
+  imposible → fondo rojo «⚠ Adjust X0 &amp; X360 for rotation».
+  Reduzca la ventana polar para volver a activar la rotación.</pre>
+<p>Las confirmaciones breves (Snap, REC, overlay, NewRec, exportación…) también aparecen aquí unos 4 segundos, y luego vuelve el contexto habitual.</p>
+<p>BOTONES REDONDOS — PALETAS DEL GRÁFICO ACTIVO</p>
+<p>Una fila de botones redondos abre o cierra cada ventana del gráfico activo. Verde = abierta, gris = cerrada. Un clic en un botón verde cierra la ventana y un clic en uno gris la abre. El estado se actualiza cada vez que se vuelve al mando.</p>
+<pre>  Gr   Cabecera del gráfico actual (barra Table / Graph / botones): un clic
+       la oculta — solo queda el trazado, p. ej. un polar transparente sobre
+       un gráfico line — un segundo clic la vuelve a mostrar.
+       Verde = cabecera visible.
+  Se   Paleta Series (series, estilos, métricas, ejes X/Y)
+  PC   Taller PCA (análisis de componentes principales)
+  Ta   Paleta Tabla (columnas, orden, filtros WHERE, exportación)
+  Ar   Paleta Area (rectángulo, estadísticas, pruebas, PCA, Identify/Fit)
+  Te   Ventana de pruebas estadísticas
+  Si   Paleta Signal (rugosidad, dinámica de variabilidad)
+  Sc   Paleta Escenario (curvas objetivo dibujadas a mano)
+  Le   Editor de leyenda</pre>
+<p>FILA DE COMANDOS</p>
+<pre>LINE / POLAR   Cambia el gráfico activo entre el modo cartesiano y el modo
+               polar. La etiqueta indica el modo actual.
+PLOT           Vuelve a dibujar el gráfico activo y reinicia la vista (límites
+               de la paleta Series o escala automática).
+               Clic derecho: activación rápida de contactos / canales.
+?              Abre esta ayuda.</pre>
+<p>MODO DE INTERACCIÓN (modo LINE)</p>
+<ul class="defs"><li>Area   Clic y arrastrar sobre el gráfico: dibuja un rectángulo de zoom / selección (por defecto). El rectángulo también alimenta la paleta Area.</li><li><strong>Pan    Clic y arrastrar</strong> : desplaza la vista.</li><li><strong>Zoom   Rueda del ratón</strong> : zoom centrado en el cursor. El botón pulsado indica el modo activo.</li></ul>
+<p>MODO POLAR: &lt;&lt; X / X &gt;&gt; / Zoom</p>
+<pre>En modo polar los tres botones pasan a ser:
+&lt;&lt; X    Desplaza la ventana polar un paso hacia atrás.
+X &gt;&gt;    Desplaza la ventana polar un paso hacia delante.
+        Mayús+clic o clic derecho en &lt;&lt; X / X &gt;&gt;: elegir el paso (Window,
+        1 año, 6 meses, 3 meses, 1 mes, 10 días, 7 días, 1 día, horas,
+        minutos, segundos para un eje de fecha; pasos numéricos si no).
+        Window = desplazamiento de una ventana entera.
+Zoom    Zoom radial con la rueda o arrastrando en vertical (el radio mínimo
+        queda fijo).
+El zoom radial se memoriza y se vuelve a aplicar en los siguientes redibujos.</pre>
+<p>HISTORY — NAVEGACIÓN</p>
+<pre>⌂      Vista inicial: vista completa con escala automática
+       (en polar: rotación a 0 y zoom radial borrado; la ventana X0/X360
+       se conserva).
+Prev   Retrocede en el historial de vistas.
+Next   Avanza en el historial de vistas.</pre>
+<p>CAPTURE — CAPTURA</p>
+<pre>Print    Abre el diálogo de exportación PNG/PDF (resolución, márgenes,
+         maquetación).
+Snap     Clic izquierdo: captura del gráfico (+ vista Area si hay un
+         rectángulo Area definido). Clic derecho: captura solo del Area.
+         Archivos en la carpeta snapshots/ del workspace. Si REC está activo,
+         las capturas también se añaden a la presentación PowerPoint.
+NewRec   Crea una nueva presentación PowerPoint y activa REC.
+● REC    Clic en el punto: grabación ON / OFF.
+         Rojo = ON: cada PLOT y cada Snap añade una diapositiva, también al
+         cambiar de gráfico en el combo Graph (el nombre del gráfico aparece
+         en la cabecera de la diapositiva).
+         Verde = OFF.</pre>
+<p>BACKGROUND — IMAGEN DE FONDO</p>
+<pre>Overlay ...   Muestra / oculta el bloque de ajustes de la imagen de fondo:
+              W, H (tamaño de exportación), PNG (archivo), Zoom, X, Y
+              (posición) y α (transparencia).
+Save          Guarda solo las curvas del gráfico MAIN en PNG en overlays/
+              (reutilizable como fondo en otra query).
+Load          Carga un PNG y lo aplica como fondo del gráfico MAIN.
+Clear         Quita la imagen de fondo del gráfico MAIN.</pre>
+<p>EJES — ESTILOS</p>
+<ul class="defs"><li><strong>X</strong> : Top     Muestra también el eje X en la parte superior del gráfico.</li><li><strong>X</strong> : Y=0     Dibuja una línea horizontal en Y = 0.</li><li><strong>Y</strong> : right   Muestra también las etiquetas Y a la derecha.</li></ul>
+<p>POLAR — AJUSTES (visibles en modo polar)</p>
+<pre>Tx / Ty   Cuadrículas secundarias angular (Tx) y radial (Ty).
+X0        Inicio de la ventana polar (deslizador + campo de entrada).
+X360      Fin de la ventana polar.
+          Clic derecho en la etiqueta X360: fija la duración de la ventana
+          (1 año, 6 meses, 1 mes, 7 días, 1 día, horas…).
+Disco     Posición horizontal del disco: editor Legend ▸ Disk
+          (0 = izquierda, 0,5 = centrado, 1 = derecha).
+Ymin      Radio mínimo (centro del gráfico).
+Ymax      Radio máximo (borde del gráfico).
+Sincronizado con la paleta Series: X0/X360 = X Min/Max e
+Ymin/Ymax = Y Min/Max. Cualquier cambio en el mando (cursor, campo,
+X &gt;&gt;, zoom con rueda) aparece al instante en la paleta Series; Intro /
+PLOT en la paleta Series aplica sus valores a la ventana polar.
+Un clic en la etiqueta X0 o X360 abre un calendario si el eje X es una
+fecha. Ymin / Ymax (radio) son numéricos: su etiqueta solo abre un calendario
+si el campo contiene una fecha. El calendario se abre junto al mando, a la
+altura del campo pulsado. Al pasar sobre una etiqueta se indica su función
+(📅 = calendario). Intro o salir del campo valida el valor.</pre>
+<p>GRAPH LINK — SINCRONIZACIÓN DE VISTAS</p>
+<pre>ON   Activa la sincronización entre los gráficos marcados en la lista.
+X    Sincroniza el eje X.
+Y    Sincroniza el eje Y.
+El gráfico MAIN (punto verde) manda: los gráficos marcados siguen sus zooms,
+desplazamientos, Home y redibujos.
+El retardo de propagación se configura en Settings &gt; Globals &gt; Display &gt; Linked &amp; transparent graphs &gt; Link delay (ms). Predeterminado: 50 ms; 0 = sincronización inmediata.
+En modo polar, mantenga pulsado « &lt;&lt; X » o « X &gt;&gt; » para desplazarse continuamente; la repetición usa el mismo retardo.</pre>
+<pre>LINK solo funciona entre gráficos del mismo tipo:
+  line con line      X e Y sincronizan los ejes (zoom, desplazamiento).
+  polar con polar    X sincroniza la ventana X0/X360, la rotación y el pan
+                     angular; Y sincroniza el zoom radial (Ymin/Ymax).
+Un gráfico line y un gráfico polar nunca se vinculan entre sí (el eje X
+polar es un ángulo y el eje Y un radio). En modo polar, la sección GRAPH
+LINK aparece debajo de la sección POLAR.</pre>
+<p>Consejo: clic derecho en el combo Graph de la cabecera de un gráfico ▸ Duplicate = misma query en una 2.ª ventana con otro gráfico; con LINK X, las dos vistas se mueven juntas. ▸ Detach to new process = una copia del gráfico mostrado se calcula en paralelo en otro proceso (P2 · …); esta ventana conserva su gráfico.</p>
+<p>LISTA DE GRÁFICOS ABIERTOS</p>
+<pre>Una fila por ventana de gráfico, solo con el gráfico mostrado (las demás
+vistas, como una Area convertida en gráfico, quedan en su combo Graph):
+  ☐       casilla LINK: este gráfico sigue al gráfico MAIN cuando LINK está ON
+  nombre  nombre de la query y gráfico mostrado, p. ej. «PPE · Graph 2»
+          (clic: activa este gráfico y despliega la lista de sus series
+          dibujadas; doble clic: lo activa). Nombre largo: el final queda
+          visible, la rueda desplaza el nombre y al pasar el ratón se ve
+          el nombre completo.
+  nS      número de series dibujadas
+  ●       punto verde = gráfico MAIN (manda en el LINK); clic en un punto
+          gris para designar ese gráfico como MAIN
+En la lista desplegada, un clic (izquierdo o derecho) en una serie abre su
+ventana de estilo.</pre>
+<p>PANTALLA 2</p>
+<ul class="defs"><li>El botón Screen2 está en la cabecera de cada gráfico (ya no en el mando).</li><li><strong>Clic izquierdo</strong> : envía el gráfico a la pantalla secundaria o lo trae de</li><li><strong>vuelta. Clic derecho</strong> : recentra todas las ventanas.</li><li><strong>Configuración</strong> : Params → Globals → Screen.</li></ul>
+<p>CONSEJOS</p>
+<ul><li>El mando sigue visible aunque la ventana principal esté minimizada.</li><li>LINK X compara dos gráficos en el mismo periodo manteniendo escalas Y independientes.</li><li>Snap es más rápido que Print para una captura sin diálogo.</li><li>Con zoom sobre las horas, la barra de info siempre muestra la fecha completa.</li></ul></article><p style="margin-top:34px"><a href="../../../help-es.html#manual">Volver a la documentación</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principal previsto: www.wysiq.net. Los dominios wysiq.fr, wysiq.eu y wysiq.org redirigirán a él.</p></div>
+ <div><h2>Producto</h2><ul><li><a href="../../../world-es.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-es.html">WysiQ Enterprise</a></li><li><a href="../../../features-es.html">Funcionalidades</a></li><li><a href="../../../decision-es.html">Del dato a la decisión</a></li><li><a href="../../../ai-es.html">IA local y en la nube</a></li><li><a href="../../../downloads-es.html">Descarga</a></li></ul></div>
+ <div><h2>Datos</h2><ul><li><a href="../../../catalog-es.html">Catálogo de datos</a></li><li><a href="../../../examples-es.html">Ejemplos y análisis</a></li><li><a href="../../../store-es.html">Plantillas de conectores descargables</a></li><li><a href="../../../ecosystem-es.html">WysiNetData y ecosistema</a></li></ul></div>
+ <div><h2>Recursos</h2><ul><li><a href="../../../help-es.html">Documentación</a></li><li><a href="../../../changes-es.html">Novedades</a></li><li><a href="../../../papers-es.html">Libros blancos</a></li><li><a href="../../../videos-es.html">Vídeos</a></li><li><a href="../../../benchmarks-es.html">Demostraciones medidas</a></li></ul></div>
+ <div><h2>Información</h2><ul><li><a href="../../../legal-es.html">Información legal y licencias</a></li><li><a href="../../../legal-es.html#producers">Menciones de los productores</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Los datos pertenecen a sus productores. WysiQ facilita su acceso respetando sus licencias y condiciones de uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

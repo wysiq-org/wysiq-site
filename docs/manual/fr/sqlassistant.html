@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL Assistant — Aide — WysiQ</title>
+<meta name="description" content="SQL Assistant — Aide">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/sqlassistant.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/sqlassistant.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/sqlassistant.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/sqlassistant.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/sqlassistant.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/sqlassistant.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="SQL Assistant — Aide — WysiQ"><meta property="og:description" content="SQL Assistant — Aide"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/sqlassistant.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SQL Assistant — Aide — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/sqlassistant.html"}</script>
+</head>
+<body data-page="manual:sqlassistant">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/sqlassistant.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/sqlassistant.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/sqlassistant.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/sqlassistant.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/sqlassistant.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Bases de données distantes (Enterprise)</p><p class="product">Aide intégrée de WysiQ</p><h1>SQL Assistant — Aide</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Le SQL Assistant construit des tables de travail sans écrire de SQL : sélectionner, renommer, filtrer, formater, calculer, trier, joindre ou réunir des colonnes, puis enregistrer le résultat comme nouvelle TABLE DuckDB du workspace.</p>
+<p>Tout résultat est MATÉRIALISÉ en TABLE. La création de VIEW n&#x27;est plus proposée : les métriques, les colonnes calculées en Python et les résultats multi-tables doivent être stockés pour rester reproductibles. Les vues créées par d&#x27;anciennes versions restent visibles dans le Table Catalog, où on peut les supprimer.</p>
+<p>Selon l&#x27;édition de WysiQ, les connexions aux bases externes peuvent ne pas être disponibles : la liste Connection propose alors seulement Local (DuckDB) et les WysiQ Folders partagés.</p>
+<h2>ORGANISATION DE LA FENÊTRE</h2>
+<pre>Barre du haut
+  Mode         Single table, ou GRID JOIN / UNION (plusieurs tables).
+  Connection   Où les tables sont lues (voir CONNEXIONS).
+  ●            État : vert = Local ou connecté, gris = profil non connecté
+               dans cette session.
+  n tables     Nombre de tables proposées par la connexion choisie.
+  ↺            Recharge la liste des connexions et des tables.
+  ?            Cette aide.</pre>
+<pre>Panneau Table (Single table)
+  Table          Table travaillée.
+  Sort…          Niveaux de tri du résultat (ASC / DESC par colonne).
+  GLOBAL WHERE   Applique les filtres de colonnes (voir GLOBAL WHERE).
+  Add row nb     Ajoute une colonne numéro de ligne.
+  Colonnes       Une ligne par colonne : cocher pour la garder, double-clic
+                 (ou clic droit) pour Column properties (nom de sortie,
+                 format de date), filtre WHERE par colonne.
+  + Add Serie    Colonne calculée (voir ADD SERIE).
+  Recipes        Configurations enregistrées (voir RECETTES).</pre>
+<pre>SQL / Preview
+  Rows           Nombre de lignes du dernier résultat.
+  Shrink to      Auto / Every : réduit le nombre de lignes (voir SHRINK).
+  Rows max       Lignes affichées dans la grille d&#x27;aperçu (valeur de
+                 Settings, pour cette session).
+  Edit SQL       Voir, copier ou modifier le SQL généré.
+  ◄ 100 / 100 ►  Déplace la fenêtre visible dans le résultat complet.</pre>
+<pre>Barre du bas
+  EXEC        Génère le SQL et lance l&#x27;aperçu.
+  ■           Arrête un aperçu en cours (requêtes distantes longues).
+  CREATE      Ouvre la fenêtre Save : nouvelle TABLE du workspace (ou export
+              fichier). Le nom par défaut vient de Output.
+  Show Table  GRID seulement : ouvre le résultat combiné dans la vue Single
+              table (toutes colonnes cochées) pour l&#x27;affiner ; ← Grid
+              revient au GRID.
+  Output      Toujours « table » ; le champ voisin est le nom proposé.
+  Close       Ferme la fenêtre et supprime la table temporaire d&#x27;aperçu.</pre>
+<h2>CONNEXIONS</h2>
+<p>La liste Connection décide où le SQL Assistant lit ses tables.</p>
+<pre>Local (DuckDB)
+  Toutes les tables du workspace : tables chargées en mémoire, tables
+  enregistrées avec un fichier de données local (imports, téléchargements
+  WWW, snapshots de tables distantes, anciens résultats du SQL Assistant…)
+  et les tables des WysiQ Folders (dossier partagé ou autre workspace, codes
+  LWF / RWF). Une table de WysiQ Folder est lue en mémoire à l&#x27;utilisation et
+  jamais recopiée dans le workspace. EXEC et CREATE s&#x27;exécutent sur le
+  moteur DuckDB local.</pre>
+<pre>Une connexion base de données (profil de Data ▸ Database ▸ DB Connection)
+  Seuls les profils CONNECTÉS dans la session sont listés : connectez-les
+  d&#x27;abord dans DB Connection (mot de passe de session si demandé). La liste
+  des tables vient du serveur en direct ; si le profil a une liste de tables
+  SQL Assistant enregistrée (connections/&lt;profil&gt;/tables/), seules ces
+  tables sont proposées. Oracle exige cette liste (OWNER.TABLE). Si le
+  serveur ne répond pas, la dernière liste en cache est utilisée.
+  EXEC exécute le SQL SUR LE SERVEUR, dans son dialecte (MySQL, SQL Server,
+  PostgreSQL, Oracle, SAP HANA…). Le bloc « SQL before SELECT » du profil
+  est exécuté d&#x27;abord. Sur de grosses tables distantes, utilisez Shrink ou
+  des filtres WHERE avant EXEC : l&#x27;aperçu charge tout le résultat filtré.
+  CREATE enregistre toujours le résultat comme table DuckDB LOCALE du
+  workspace (lignes rapatriées du serveur). La fenêtre Save peut en plus
+  l&#x27;envoyer vers une table cible distante.</pre>
+<p>La connexion choisie vaut pour toute la fenêtre : en mode GRID, toutes les tables de la liste appartiennent à cette connexion.</p>
+<h2>MODES</h2>
+<pre>Single table
+  Une table : choix des colonnes, filtres WHERE, noms de sortie, formats de
+  date, tri, numéro de ligne, séries calculées.</pre>
+<pre>GRID JOIN / UNION
+  Plusieurs tables combinées en un seul résultat.
+  1. Sélectionner des tables dans la liste Tables (sélection multiple) puis
+     Add →. Chaque table a son onglet ; ← Remove la retire.
+  2. Dans chaque onglet, cocher Sel pour les colonnes de sortie et Join pour
+     les clés de jointure. Les coches et filtres WHERE déjà posés sont
+     recopiés sur les tables ajoutées ensuite quand elles ont des colonnes
+     de même nom.
+  3. Choisir l&#x27;Operation :
+       JOIN   Join type LEFT ou FULL, et la table Base.
+       UNION  Lignes de toutes les tables mises bout à bout (Join type et
+              Base désactivés).</pre>
+<pre>  LEFT   garde toutes les lignes de la table Base et ajoute les valeurs
+         correspondantes des autres tables. Chaque table se joint
+         directement à la clé de la Base — pas de COALESCE en cascade.
+  FULL   garde toutes les lignes de toutes les tables. Les clés sont
+         fusionnées par COALESCE sur toutes les tables.</pre>
+<pre>  Sans colonne de jointure commune, l&#x27;aperçu avertit d&#x27;un PRODUIT
+  CARTÉSIEN avant de s&#x27;exécuter.</pre>
+<pre>  Le SQL généré utilise un CTE par table (TABLE_j) qui préfixe les colonnes
+  par le nom de la table (RTE13_Consommation, …), puis un SELECT avec des
+  JOIN explicites. Edit SQL l&#x27;affiche.</pre>
+<h2>TABLES MULTI-SOURCES EN GRID</h2>
+<p>Le GRID envoie UNE requête SQL à UN moteur : la connexion choisie en haut de la fenêtre. Il n&#x27;ouvre pas une connexion par table et ne lance pas de SELECT distant séparé pour chaque table de la jointure.</p>
+<pre>Avec Connection = Local (DuckDB), toute table de la liste est une table
+DuckDB locale, quel que soit son code TYPE, donc un GRID JOIN ou UNION peut
+mélanger par exemple :
+  LFI / RFI   fichiers CSV ou XLSX importés,
+  WWP         téléchargements de fournisseurs WWW,
+  RDB / CDB   tables de connexions base de données, via leur snapshot local,
+  LWF / RWF   tables de WysiQ Folders (lues en mémoire, non copiées),
+  LWT / DWT   anciens résultats du SQL Assistant ou tables dérivées.
+Le JOIN ou l&#x27;UNION s&#x27;exécute dans DuckDB sur ces données locales, jamais sur
+un serveur.</pre>
+<pre>Une table d&#x27;une connexion base de données n&#x27;est listée en Local que si elle
+a des données locales (chargée en mémoire ou fichier snapshot). Une
+définition sans données locales n&#x27;est pas listée. Pour faire entrer une
+table serveur, ou la mettre à jour :
+  - Table RS déjà dans le workspace : clic droit dans l&#x27;arbre du workspace
+    ▸ RS — Load / Refresh snapshot. Elle est relue depuis sa propre
+    DB Connection.
+  - Table qui n&#x27;existe que sur le serveur : Connection = ce profil, Single
+    table, choisir la table, filtrer ou Shrink, puis CREATE : une table
+    locale est créée.
+Ensuite Connection = Local (DuckDB), GRID : l&#x27;ajouter avec les autres
+tables.</pre>
+<p>Avec une connexion base de données choisie, le GRID ne joint que des tables de ce serveur : le JOIN ou l&#x27;UNION s&#x27;exécute sur le serveur, dans son dialecte.</p>
+<p>Les requêtes multi-tables d&#x27;un graphe sont différentes : à l&#x27;ouverture d&#x27;une requête, chacune de ses tables est chargée par sa propre connexion (snapshot local d&#x27;abord, ou SELECT sur son serveur quand sa connexion est réglée pour se connecter quand une requête utilise ses tables).</p>
+<h2>Conseils pour joindre des sources différentes</h2>
+<ul><li>Même pas de temps : aligner la colonne de jointure (format de date, ou année de référence commune — voir FORMATS) pour que les clés correspondent vraiment.</li><li>Types numériques différents de la même famille (BIGINT / DOUBLE) : conversion automatique (voir HARMONISATION DES TYPES).</li><li>Équilibrer des tailles très différentes avec Shrink en mode UNION.</li></ul>
+<h2>FORMATS ET RENOMMAGE</h2>
+<p>Double-clic sur une colonne (ou clic droit) : Column properties, nom de sortie et format de date dans une seule fenêtre. Format vide = valeur d&#x27;origine ; sinon un motif strftime (%d/%m, %H:%M…).</p>
+<p>Pour comparer plusieurs années sur un axe calendaire commun, ramener les dates à une année de référence :</p>
+<pre>  Format : %d/%m/2000 %H:%M
+  Effet  : 2013-07-15 08:30  →  2000-07-15 08:30
+           2024-07-15 08:30  →  2000-07-15 08:30</pre>
+<p>L&#x27;année 2000 garde un TIMESTAMP valide, utilisable comme axe X date. Appliqué à la colonne de jointure d&#x27;un GRID JOIN, il superpose plusieurs années sur un même axe X. Un format posé sur une colonne se propage à la même colonne dans tous les panneaux.</p>
+<h2>HARMONISATION DES TYPES</h2>
+<p>En GRID JOIN, si une colonne numérique est BIGINT dans la table Base et DOUBLE dans une autre table (même famille), le SQL ajoute un CAST vers le type de la Base. Les colonnes de types vraiment différents (INTEGER contre VARCHAR) ne sont pas modifiées.</p>
+<h2>ADD SERIE</h2>
+<p>+ Add Serie ouvre l&#x27;éditeur de composition : colonne calculée à partir de colonnes numériques (somme, différence, ratio, combinaison pondérée, coefficients…). En GRID, elle est propagée à tous les panneaux. Les séries calculées le sont dans WysiQ : c&#x27;est pourquoi les résultats sont stockés en TABLE.</p>
+<h2>SHRINK</h2>
+<pre>  Auto N    garde environ N lignes (une ligne toutes les k).
+  Every N   garde exactement une ligne toutes les N.
+En GRID, chaque panneau a son propre Shrink, pour équilibrer en UNION des
+tables de tailles très différentes. Avec une connexion distante, Shrink
+réduit aussi ce qui est transféré depuis le serveur.</pre>
+<h2>GLOBAL WHERE</h2>
+<p>Cocher GLOBAL WHERE applique les filtres de colonnes. En GRID, chaque table garde sa propre définition WHERE ; la case les active ou désactive toutes ensemble. Shrink et GLOBAL WHERE sont inclus dans le SQL enregistré par CREATE.</p>
+<h2>RECETTES</h2>
+<ul class="defs"><li>Les recettes enregistrent et restaurent toute la configuration du SQL Assistant en fichiers JSON dans le dossier recipes/ du workspace (cliquer</li><li><strong>sur « Recipes</strong> : » pour ouvrir n&#x27;importe quel fichier de recette). Le SQL</li><li><strong>n&#x27;est pas stocké</strong> : il est régénéré à partir des définitions de tables actuelles quand on applique une recette.</li></ul>
+<pre>  Create   enregistre la configuration courante comme nouvelle recette.
+  Delete   supprime la recette sélectionnée.
+  Load     recharge la liste des recettes depuis le disque.
+  Apply    restaure la recette sélectionnée et régénère le SQL.
+Double-clic sur une recette : l&#x27;applique. Clic droit : Apply, Rename…,
+Duplicate…, Delete. L&#x27;infobulle montre mode, tables et dernière
+modification. À l&#x27;Apply, le nom Output prend le nom de la recette. Les
+colonnes absentes sont ignorées à la restauration.</pre>
+<p>JSON d&#x27;une recette (mode GRID, version 2) : mode, operation, join_type, base_table, global_where, tables[] (selected_cols, join_cols, formats, aliases, where, computed_cols, shrink), restore_policy, output (suggested_name, default_kind = table).</p>
+<h2>EDIT SQL</h2>
+<p>Edit SQL ouvre le SQL complet dans une fenêtre modifiable : copier, coller ou modifier, puis Apply &amp; Run. Seules les requêtes SELECT / WITH sont acceptées.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

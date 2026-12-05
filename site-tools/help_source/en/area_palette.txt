@@ -1,0 +1,226 @@
+AREA PALETTE — Selection statistics, post-its and tests
+══════════════════════════════════════
+
+Purpose
+──────────────────────────────────────
+Compute statistics for series with toggle A = ON over a rectangle
+selection drawn on the graph. Statistical tests live in their own window.
+
+Toolbar (top row)
+──────────────────────────────────────
+Settings  Button: opens a choice tree. Nothing else is added to the toolbar.
+          Decimals    Number of decimal places shown in the table (0–12).
+                      Type the value, then Enter.
+          Tolerance   X tolerance for pairing two series. Type the value,
+                      then Enter.
+          Adjust      Apply turns the unit factor on or off.
+                      Unit factor multiplies the Sum column when Apply is on.
+          Stats       Extended columns (σ, NA, IQR, MAD, skew, kurt).
+          Percentile  Show the percentile columns. List is the levels,
+                      for example 10,25,50,75,90.
+          PCA         Principal components on the Area X range.
+          Identify    Show the shape columns. Distribution or Curve
+                      chooses the fit. Fit is a toggle: left on, it
+                      follows the next Area.
+<<  >>    Previous and next saved Area (A1, A2, …).
+Graph     Adds a graph view named Area 1, Area 2, … beside the current
+          graph. The base graph stays in the Graph list. The new view
+          shows the series included in the Area (A on), framed on the
+          current Area bounds.
+Zoom In / Out, Edit, Save
+          See Saved areas below.
+?         Open this help window.
+Refresh   Left click: re-apply the rectangle and refresh the statistics.
+          Right click: Auto. Live refreshes when a calculation variable
+          changes or the Live table gains rows. 1 sec and 5 sec re-read
+          on that interval. Manual returns to a single Refresh.
+Post-it   Freeze a snapshot of the current stats as a draggable post-it.
+Hide/Show Toggle visibility of all open post-its.
+
+Settings — evolution columns
+──────────────────────────────────────
+First / Last  Show or hide the two endpoint columns (off by default).
+Variations   Show or hide Δ+, Δ−, Duration and Rate.
+Time unit    Select s, min, h, day or year in Settings.
+Bounds header (second row)
+──────────────────────────────────────
+Area          List of the Areas (A1, A2…). Each rectangle drawn with the mouse
+              on the graph creates a new Area at once. Picking an Area in the
+              list makes it the current Area. Empty until an Area is drawn.
+Xmin / Xmax   Editable X range.  Press Enter or leave the field to
+  apply.
+ΔX            Width of the selection on the X axis.
+Ymin / Ymax   Y range of the rectangle.
+ΔY            Height of the selection on the Y axis.
+
+Stats table columns
+──────────────────────────────────────
+#      Row number.
+Serie  Series name (coloured to match its plot colour).
+nb     Number of points inside the rectangle.
+sum    Sum of Y values (multiplied by UF if Adj is ON).
+avg    Arithmetic mean.
+min    Minimum Y value.
+max    Maximum Y value.
+Range  Range: max − min.
+σ      Standard deviation (shown when Stats toggle is ON).
+NA     Count of missing/NaN values (Stats toggle).
+NA%    Percentage of NaN values (Stats toggle).
+IQR    Interquartile range Q75 − Q25 (Stats toggle).
+MAD    Median Absolute Deviation (Stats toggle).
+skew   Skewness (Stats toggle).
+kurt   Excess kurtosis (Stats toggle).
+Pxx    Percentile at level xx (Pct toggle; e.g. P10, P75).
+
+ΔT and ΔT % are always displayed. Copy the grid with Ctrl+C or Post-it.
+
+
+First / Last (ON)
+First      First valid Y in ascending X order.
+Last       Last valid Y in ascending X order.
+
+ΔT         Net change: Last − First.
+ΔT %       Relative change: 100 × (Last − First) / |First|; undefined if First = 0.
+
+Variations (ON)
+Δ+         Sum of positive successive changes.
+Δ−         Sum of negative successive changes (negative or zero).
+Duration   Last valid X minus first valid X, in the chosen unit.
+Rate       Net change divided by Duration; undefined for zero duration.
+
+At least two valid observations are needed for change and duration; First and Last need only one.
+First / Last toggles the endpoints; ΔT and ΔT % are always visible. Variations shows Δ+ (sum of successive rises), Δ− (negative sum of falls), Duration (last valid X minus first valid X) and Rate = ΔT / Duration. ΔT = Δ+ + Δ−. Calculations use points retained by the rectangle and filters, connecting consecutive valid observations across gaps. For date X choose s, min, h, day or year (365.2425 days); numeric X uses its native unit. Rate is undefined for zero duration. Both groups and the unit are saved with the graph.
+
+
+When exactly two A-series are active, three extra rows appear:
+  S1>S2 : Δ   Positive deltas (S1 − S2 > 0).
+  S1<S2 : Δ   Negative deltas (S1 − S2 < 0).
+  Δ (S1-S2)   All deltas S1 − S2.
+
+Tests
+──────────────────────────────────────
+Statistical tests are no longer in this palette. Open the Statistical
+Tests window (help stats_tests_window). Pairing tolerance is under Settings.
+
+Post-its
+──────────────────────────────────────
+Post-it    Creates a borderless floating snapshot of the current table.
+           Post-its do not update when the rectangle moves.
+           Drag by their header; resize from right/bottom edges.
+           Close individually with ✕.
+Hide/Show  Hides or restores all open post-its at once.
+           Clicking "Copy" in a post-it header copies all data as TSV.
+
+Keyboard
+──────────────────────────────────────
+Ctrl+C     Copy selected rows (or all rows) of the Stats table as TSV.
+
+Tips
+──────────────────────────────────────
+• Draw a new rectangle on the graph with the right mouse button: it creates
+  a new Area (A1, A2…).
+• To move or resize an existing rectangle, click Edit then drag it on the graph.
+• Zoom breakpoints in Settings control how ΔX maps to calendar days.
+• Use consistent Xmin/Xmax across post-its to compare periods.
+• In Settings, set Tolerance to the X-axis step (e.g. 1.0 for daily data)
+  so two series that share the same dates can be paired.
+
+PCA in Area
+-----------
+Input series are selected with the A toggle in the Series palette. Area therefore uses the same selected series for zone calculations and PCA.
+
+The PCA toggle computes principal components on the current Area X scope: Xmin / Xmax select the rows used. Area Ymin / Ymax do not filter PCA data; the full graph Ymin / Ymax are used to bound values. This avoids having a different number of points per series before the PCA calculation.
+
+The number of PCs comes from Settings > Axes > Dimensions. Area adds AXIS_PC1, AXIS_PC2, ..., AXIS_RECONSTRUCTION_ERROR and AXIS_DIST_PCA rows to the Area table. AXIS_DIST_PCA = sqrt(sum(PCi^2)) and acts as a global distance score in PCA space. λ% is the variance explained by each component, and cumλ% is cumulative variance.
+
+The Create PCA button creates the matching temporary lambda series in the Series palette: PC scores, reconstruction error and PCA distance. They are meant for quick exploration and plotting, but they are not saved into query.json. To keep those columns permanently, create a working table containing the real series and the PCs, then open that table as a new query.
+
+The Pct toggle opens a small editor for the percentile list so the Area toolbar stays compact.
+
+SAVED AREAS AND ZOOM IN
+=======================
+The Area palette can save several named areas inside the query JSON. Each area
+keeps only four bounds: Xmin, Xmax, Ymin and Ymax.
+
+Save
+  Saves into the current Area (the one shown in the Area list) the bounds
+  changed with Edit or typed in the fields. A rectangle drawn on the graph
+  is saved at once as a new Area (A1, A2, A3…).
+
+Xmin / Xmax / Ymin / Ymax combos
+  The fields are editable combos. Selecting a saved area entry, for example
+  A2 | value, restores all four bounds of that area. You may then edit one
+  value and Save to update that area.
+
+Right click on a bound combo (Xmin, Xmax, Ymin, Ymax)
+  Closed combo: « Delete Area A2 » removes the saved area currently displayed,
+  even after its bounds were reformatted by the graph (07/01/24 for
+  07/01/24 00:00). Greyed when no saved area is displayed.
+  Open list: right-click an item « A3 | ... »: the list closes and
+  « Delete Area A3 » removes that area.
+  The four combos update at once; the displayed bounds stay. Save is the
+  visible button, so it is not repeated in the context menu.
+
+Zoom IN / Zoom Out
+  Zoom IN pushes the selected area bounds into the Series palette X/Y bounds
+  and forces a Plot. While Zoom IN is active, selecting another saved area
+  applies it to the graph. Zoom Out restores the previous full graph bounds.
+
+Edit
+  Enables visual move/resize of the Area rectangle on the graph.  An Area
+  must already exist (drawn with the right mouse button or recalled from a
+  bound combo).  Drag inside to move; drag borders or corners to resize.
+  Bound fields and the stats table stay in sync while you edit.  After
+  changes, Save stores a new named area; Refresh refreshes statistics.
+
+Signals, PCA and tests use the currently selected area after Refresh.
+
+
+IDENTIFY / FIT (exploratory shape finder)
+═══════════════════════════════════════
+
+Purpose
+──────────────────────────────────────
+Explore which mathematical shape best describes each A-series inside the
+current Area rectangle.  This is a Graph First aid — not a formal statistical
+test.  Fit % measures model quality, not “probability the data follows this law”.
+
+Toolbar controls
+──────────────────────────────────────
+Identify     Show six Identify columns in the stats table.
+Distribution / Curve
+             Distribution — fits the Y values inside the Area only. It ignores X.
+             Exploratory, not a formal goodness-of-fit test. Use it for
+             residuals, noise or spread. For profiles along age, time or any
+             ordered axis, prefer Curve.
+             Curve — fits Y = f(X) using the series X axis (time, age, index…).
+Fit          Toggle. On: the best model is computed for every A-series and
+             recomputed when the Area changes (<< >>, another saved Area,
+             new bounds, or new data). Off: columns stay and show “(Fit off)”
+             until Fit is turned on again.
+
+Actions menu (right bar)
+──────────────────────────────────────
+Add Fit      (Curve mode only) Publish the best fitted curve as a new series.
+             The model is evaluated over the FULL series X — values outside the
+             Area rectangle may be extrapolated.
+→ Scenario   (Curve mode only) Sample the best curve into Scenario control
+             points and open the Scenario palette.
+
+Identify columns (when Identify is ON)
+──────────────────────────────────────
+IdType       “dist” or “curve”.
+Best model   Name of the best-ranked candidate.
+Fit %        Quality score (R²-based for Curve, KS-based for Distribution).
+Param 1..3   Up to three fitted parameters (label=value).
+
+
+OUTSIDE-PLOT SELECTION (multiple graphs)
+──────────────────────────────────────
+Area filters points by BOTH X and Y. A Y value outside the Area bounds is
+excluded from « nb », even when its X date is selected.
+While drawing an Area, dragging ABOVE or BELOW the plotting rectangle expands
+Ymin/Ymax to the data extrema of the A-series and the other graph views in
+the same query. Dragging LEFT or RIGHT similarly expands Xmin/Xmax.
+The other axis keeps its selected range (e.g. the time window of a spike).
+No graph zoom or plot is changed; only Area bounds expand on mouse release.

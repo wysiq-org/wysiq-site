@@ -1,0 +1,95 @@
+Find Best Correlation — Help
+══════════════════════════════════════
+
+This window searches two series for the lag that maximises the absolute
+Pearson correlation. It also computes the associated linear regression
+and can turn it into an editable residual Metric in WysiQ.
+
+1) INTERFACE
+══════════════════════════════════════
+
+  Target        Selects target y; the other series becomes source x.
+  Scope         Area uses the selected area; All uses all points.
+  Lag           Maximum shift. The scan runs from -Lag to +Lag.
+  Run           Starts the search.
+  See residual  Loads the residual into __COMBO__ and opens Metric Editor.
+  Create Serie  Creates a named Metric in the Series palette and opens
+                Metric Editor so it can be checked or edited.
+  Clear         Clears the results.
+  Export        Copies the grid to the clipboard.
+
+The selected grid row supplies the lag, slope and intercept used by
+See residual and Create Serie. With no selection, WysiQ uses the best row.
+
+2) READING THE RESULTS
+══════════════════════════════════════
+
+  lag           Shift in number of points.
+  corr          Pearson correlation r at this lag.
+  counter_corr  Correlation at the opposite lag.
+  p             Pearson p-value (blank when SciPy is unavailable).
+  spearman      Spearman rank correlation.
+  kendall       Kendall tau.
+  slope         Slope of target ~ shifted source regression.
+  intercept     Constant of that regression.
+  n             Valid pairs remaining after alignment.
+  relation      direct when r > 0, inverse when r < 0.
+
+  lag = 0: series are aligned without a shift.
+  lag > 0: the source is shifted by lag points and leads the target.
+  lag < 0: shift in the opposite direction.
+
+A lag is computed only when at least three finite pairs remain.
+
+3) CREATED RESIDUAL METRIC
+══════════════════════════════════════
+
+The fitted model is:
+
+  estimated target = slope × shifted source + intercept
+
+The created Metric represents what that model does not explain:
+
+  residual = target - (slope × shifted source + intercept)
+
+WysiQ builds exactly two components in Metric Editor:
+
+  target: coeff = 1,        dx = 0,   offset = 0
+  source: coeff = -slope,   dx = lag, offset = -intercept
+
+The proposed name has this form:
+
+  residual_target_vs_source_lag+N
+
+It is automatically made unique if that name already exists.
+
+4) SEE RESIDUAL OR CREATE SERIE?
+══════════════════════════════════════
+
+See residual opens the special __COMBO__ Metric in Metric Editor. It is
+intended for previewing and adjusting the calculation before keeping it,
+and may replace the previous contents of __COMBO__.
+
+Create Serie immediately adds a new Metric to the current graph's Series
+palette and then opens Metric Editor. The Metric remains fully editable:
+name, coefficients, dx values, offsets, enabled components, style and the
+other parameters offered by the editor. It belongs to the query setup and
+can be reused like any other Metric when the query is saved and reloaded.
+
+The button still has the historical label “Create Serie”, but the object
+created is a Metric (a virtual combined series).
+
+5) INTERPRETATION AND LIMITS
+══════════════════════════════════════
+
+
+• Correlation does not imply causation.
+• Lag is measured in points, not automatically in seconds or days.
+• A large lag reduces n and may produce a fragile result.
+• Check lag direction, slope, graph and business context together.
+• Scope=Area is useful for analysing a particular period or regime.
+• Coefficients are fitted on the selected scope; editing them changes the
+  Metric without running the correlation search again.
+
+Auditable code: xiquery/stats/tests_engine.py,
+function analyze_best_correlation().

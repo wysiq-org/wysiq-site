@@ -1,0 +1,67 @@
+QUERY - AXES ET DISPOSITION DES TABLES
+=====================================
+
+Settings > Query présente sur UNE page les paramètres du graphe actif
+et la disposition de ses tables. Sans graphe actif, les champs d'axes
+utilisent les valeurs par défaut prévues par WysiQ.
+
+AXES / Y AXIS
+  Unit label      Libellé de l'unité verticale (MW, EUR, etc.).
+  Scale (x)      Coefficient de conversion verticale ; 1 = inchangé.
+  Decimal        Nombre de décimales d'affichage.
+  Period factor  Facteur utilisé pour les calculs tenant compte de la période.
+  X min / X max    Bornes de l'axe X affiché (vue globale), pas une coupe
+                 dans une table particulière. Vide = automatique.
+  Y min / Y max    Bornes de l'axe Y. Vide = automatique.
+  X/Y ticks      Graduations principales ; auto = calcul automatique.
+  x/y minor      Subdivisions mineures (0 = aucune).
+Les libellés X min et X max donnent accès au choix de date.
+Valider les champs d'axes par Entrée ou en quittant le champ.
+
+
+X AXIS - BOUNDS BY TABLE
+  X min / X max  Période de chaque INSTANCE de table dans cette query.
+  Rows           Nombre de lignes de la période, avant adaptation.
+  Start / End    Première / dernière position sur l'axe composite.
+  Une même table peut être ajoutée deux fois (ex. spot2225_2).
+  Modifier les bornes d'une instance ne modifie pas la table source.
+
+ALIGNEMENT DES SÉRIES
+  X place (rows) Où les séries de cette table commencent sur le X commun.
+                 0 = même départ que la table principale.
+                 Auto (calendar) = place proposée d'après les dates réelles.
+  Y shift        Valeur ajoutée à chaque série de cette table.
+  Y scale        Multiplicateur de chaque série (1 = inchangé).
+  Align mode     Façon d'aligner les séries : Keep series as is, Shrink AVG,
+                 Expand — Step (last), Match dates → <table>. Clic pour
+                 choisir ; un Shrink et un Expand peuvent être combinés.
+  Point count    Points gardés pour CETTE table ; vide = pas de la principale.
+                 Match dates affiche « on dates ».
+  Step           2 = avec Expand, N points par point source, sinon 1 point sur N ;
+                 30mn / 1h = pas de temps (un Shrink et un Expand requis).
+  Exec           Applique et retrace ; avec Match dates, affiche aussi le
+                 rapport (opération par tranche de dates).
+  Placement      ↔↔↔ les séries se suivent, selon les dates réelles.
+                 ↔ les séries démarrent ensemble ; un X place saisi place
+                 par numéro de ligne.
+  Reset          Restaure un placement, ou remet Y shift / Y scale / Align mode.
+
+Le ? du bloc d'alignement ouvre table_layout.txt : placements, Align mode,
+exemple RTE/SPOT. Les réglages de la query sont conservés via SaveQuery.
+
+VISIBILITE ET COMPTEURS
+  Settings rouvre le dernier onglet utilise (pendant cette session).
+  Masquer une table sur le graphe ne la supprime pas de Query : ses
+  bornes et offsets restent consultables et modifiables.
+  Rows = lignes source selectionnees / lignes physiques, AVANT Adjust.
+  Start et End sont des INDICES inclusifs commençant a zero :
+  0..70127 represente 70128 positions, pas 70127 lignes.
+  Nb dans Table/Metric = valeurs valides disponibles apres alignement ;
+  un NaN est absent du total Nb.
+  Every = 2 conserve 1 ligne sur 2 (avec Expand : 2 lignes par ligne
+  source) ; Every = 30mn declenche Adjust temporel selon les modes Shrink
+  et Expand choisis.
+  En disposition sequentielle, toute table secondaire datee est placee
+  selon ses dates reelles (As is, Every, Shrink, Expand, Align to) ; seuls
+  la superposition et les offsets saisis placent par numero de ligne, et
+  deux instances peuvent alors differer.

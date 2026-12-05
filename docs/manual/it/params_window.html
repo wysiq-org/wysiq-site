@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARAMETRI — WysiQ — WysiQ</title>
+<meta name="description" content="PARAMETRI — WysiQ">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/params_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/params_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/params_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="PARAMETRI — WysiQ — WysiQ"><meta property="og:description" content="PARAMETRI — WysiQ"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PARAMETRI — WysiQ — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_window.html"}</script>
+</head>
+<body data-page="manual:params_window">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/params_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/params_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/params_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/params_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/params_window.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-it.html">Documentazione</a> / Primi passi</p><p class="product">Guida integrata di WysiQ</p><h1>PARAMETRI — WysiQ</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre>La finestra Parametri è organizzata su due livelli:
+  • Schede principali: Globals | Query | Statistics | Signal | Help | Help Folder | Legal
+  • Sotto-schede di Globals: Core | Display | Output | Style | List values | Screens | Help</pre>
+<p>WysiQ conserva le impostazioni globali. Usare SaveQuery per salvare assi, intervalli, offset e ricampionamento propri della query.</p>
+<p>Zoom testo (aiuto): Ctrl + rotellina o pulsanti A− / A+</p>
+<h2>SCHEDA GLOBALS</h2>
+<p>Le impostazioni globali del workspace (Core, Display, Output, Style, Screens, List values) sono documentate in Globals → Help (stesse lingue di questa scheda). Questa scheda copre il resto della finestra Parametri: i parametri di Query e i riferimenti condivisi (formati data, logica del locator adattivo).</p>
+<pre>  Display &gt; Linked &amp; transparent graphs: Link delay (ms) regola la latenza di sincronizzazione dei grafici LINKED (0 = immediato, predefinito 50 ms);
+  Hide when transparent (Grid / Legend / Scale) sceglie cosa nasconde un grafico con sfondo trasparente (▧) — valori di default, modificabili per grafico (clic destro su ▧, salvato nella query).</pre>
+<h2>SCHEDA QUERY</h2>
+<ul class="defs"><li>Un&#x27;unica pagina mostra assi del grafico e disposizione tabelle della query.</li><li><strong>Axes / Y axis</strong> : unità, Scale, decimali, fattore periodo, limiti X/Y della vista, tacche principali e suddivisioni minori.</li><li><strong>X axis - bounds by table</strong> : X min/X max modificabili per istanza, Rows prima del ricampionamento, Start/End nell&#x27;asse X composto.</li><li><strong>Align series across tables</strong> : X place (rows), Y shift, Y scale, Align mode (Shrink/Expand o Match dates), Point count, Step, Exec e Reset.</li></ul>
+<p>IMPORTANTE: i limiti X nella sezione Axes riguardano la VISTA GRAFICO; &quot;bounds by table&quot; ritaglia UNA istanza. Un offset in righe non è un intervallo temporale. Il ? della sezione Multi-table apre la guida table_layout.txt su calendario, AVG/SUM/MIN/MAX e Step (last). Salvare le modifiche della query tramite SaveQuery.</p>
+<h2>SCHEDA STATISTICS</h2>
+<pre>Statistics execution parameters
+  p-adjust    correzione per test multipli (BH, Holm, Bonf, none)
+  Max lag     ritardo massimo per test di autocorrelazione/correlazione
+              incrociata
+  Bins        numero di classi (istogramma) per i test di distribuzione
+  Min size    dimensione minima del campione richiesta per un test
+  Alpha       soglia di significatività</pre>
+<pre>Test Notebooks (elenco a sinistra + editor a destra)
+  Ogni notebook definisce un test statistico personalizzato (codice
+  sorgente + parametri specifici). Selezionare un notebook per
+  visualizzare/modificare i suoi parametri e il codice sorgente.
+  Il pulsante ? apre l&#x27;aiuto dei Test Notebooks.</pre>
+<h2>SCHEDA SIGNAL</h2>
+<p>Controlla quali metriche Signal compaiono nella palette Signal.</p>
+<pre>  Clic su una riga          attiva/disattiva quella metrica
+  Clic sull&#x27;intestazione    attiva/disattiva tutte le metriche insieme
+  Signal
+  HF moving average window  dimensione finestra usata dalla metrica
+                            HF_ENERGY (valori dispari centrati, valori
+                            pari arrotondati per difetto)</pre>
+<p>Le modifiche vengono salvate immediatamente — non ci sono pulsanti Save/Cancel separati.</p>
+<p>La PCA si trova in Area e negli strumenti PCA del grafico, non in una scheda autonoma di Settings.</p>
+<h2>SCHEDA HELP</h2>
+<p>Mostra questo testo di aiuto direttamente nella finestra. Usare il selettore di lingua per passare tra DE, EN, ES, FR e IT. Fare clic su ↺ per ricaricare dopo aver cambiato lingua. Zoom: Ctrl + rotellina o pulsanti A− / A+.</p>
+<h2>SCHEDA HELP FOLDER</h2>
+<p>Esplorare e cercare tutti i file di aiuto .txt forniti con WysiQ (tutti gli argomenti, non solo questa finestra), in una delle 5 lingue.</p>
+<pre>  Selettore lingua    DE / EN / ES / FR / IT
+  Search + &lt;&lt; / &gt;&gt;    ricerca full-text nei file di aiuto della lingua
+                      selezionata, saltare tra i risultati
+  Elenco (sinistra)    tutti gli argomenti di aiuto per la lingua
+                      selezionata
+  Testo (destra)       contenuto completo dell&#x27;argomento selezionato
+  A− / A+             zoom del testo</pre>
+<h2>SCHEDA LEGAL</h2>
+<p>Legal mostra riepilogo, informative software, licenze complete, cataloghi di dati (Dateno), fornitori WWW, servizi MCP, testo originale CC BY 4.0 e provenienza Dateno. Scegliere FR/EN/DE/ES/IT; i testi e le dichiarazioni originali restano invariati. Cercare nella sezione. Apri cartella apre legal; Apri documento apre il documento sorgente (la lista WWW è generata nella schermata). Aggiorna ricarica la sezione.</p>
+<h2>RIFERIMENTO FORMATI DATA  (codici strftime)</h2>
+<p>Tutte le stringhe di formato usano la sintassi strftime di Python. Combinare liberamente i codici, es. %d/%m/%Y %H:%M:%S</p>
+<pre>Anno
+  %Y    anno a 4 cifre                  2025
+  %y    anno a 2 cifre                  25</pre>
+<pre>Mese
+  %m    mese con zero                   01 … 12
+  %b    nome mese abbreviato            gen … dic  (locale)
+  %B    nome mese completo              gennaio … dicembre  (locale)</pre>
+<pre>Giorno
+  %d    giorno con zero                 01 … 31
+  %j    giorno dell&#x27;anno                001 … 366</pre>
+<pre>Giorno della settimana
+  %a    giorno abbreviato               lun … dom  (locale)
+  %A    giorno completo                 lunedì … domenica  (locale)
+  %u    numero giorno (lun=1)           1 … 7
+  %w    numero giorno (dom=0)           0 … 6</pre>
+<pre>Settimana
+  %W    numero settimana (lun)          00 … 53
+  %V    numero settimana ISO            01 … 53</pre>
+<pre>Ora
+  %H    ora 24h con zero                00 … 23
+  %I    ora 12h con zero                01 … 12
+  %p    AM / PM  (locale)</pre>
+<pre>Minuto
+  %M    minuto con zero                 00 … 59</pre>
+<pre>Secondo
+  %S    secondo con zero                00 … 59</pre>
+<pre>Letterale
+  %%    segno % letterale</pre>
+<pre>Fuso orario
+  %Z    abbreviazione fuso orario       UTC, CET …
+  %z    scarto UTC                      +0100</pre>
+<h2>ESEMPI PRATICI</h2>
+<pre>  Solo anni (vista lunga)              %Y
+  Mese + anno                          %m/%Y
+  Giorno + mese                        %d/%m
+  Data completa                        %d/%m/%Y
+  Data + ora (minuti)                  %d/%m %H:%M
+  Data + ora (secondi)                 %d/%m/%Y %H:%M:%S
+  Solo ora (ore:minuti)                %H:%M
+  Solo ora (h:m:s)                     %H:%M:%S
+  ISO 8601                             %Y-%m-%dT%H:%M:%S
+  Numero settimana                     S%W %Y
+  Mese abbreviato + giorno             %b %d</pre>
+<h2>LOGICA DEL LOCATOR ADATTIVO</h2>
+<p>WysiQ seleziona automaticamente l&#x27;unità dei tick in base all&#x27;intervallo visibile:</p>
+<pre>  Intervallo &gt; 180 g    MonthLocator   — tick maggiore ogni N mesi
+  Intervallo 60–180 g   WeekdayLocator — tick maggiore ogni N settimane
+  Intervallo 14–60 g    MonthLocator   — tick su giorni fissi del mese
+  Intervallo 2,5–14 g   DayLocator     — tick maggiore ogni N giorni
+  Intervallo 0,25–2,5 g HourLocator    — tick maggiore ogni N ore
+  Intervallo 5min–6h    MinuteLocator  — tick maggiore ogni N minuti
+  Intervallo &lt; 5 min    SecondLocator  — tick maggiore ogni N secondi</pre>
+<pre>  I tick minori sono un&#x27;unità più fine del locator maggiore.
+  Lo spinbox &quot;tick obiettivo&quot; (Zoom 1–6, vedi Globals → Display → Zoom
+  date thresholds) controlla densità e formato delle etichette
+  all&#x27;interno di ciascuna unità.</pre></article><p style="margin-top:34px"><a href="../../../help-it.html#manual">Torna alla documentazione</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../world-it.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">IA locale e cloud</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>METRIC EDITOR — Help — WysiQ</title>
+<meta name="description" content="METRIC EDITOR — Help">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/combo_editor.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/combo_editor.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/combo_editor.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/combo_editor.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/combo_editor.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/combo_editor.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="METRIC EDITOR — Help — WysiQ"><meta property="og:description" content="METRIC EDITOR — Help"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/combo_editor.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "METRIC EDITOR — Help — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/combo_editor.html"}</script>
+</head>
+<body data-page="manual:combo_editor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/combo_editor.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/combo_editor.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/combo_editor.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/combo_editor.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/combo_editor.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Queries and series</p><p class="product">WysiQ built-in help</p><h1>METRIC EDITOR — Help</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>WysiQ</h2>
+<p>The Metric Editor (Composition window) builds a computed metric from several series (columns or other metrics) with per-series transforms, aggregation, post-transform and optional X-windowing.</p>
+<p>The metric is saved in  workspace/metrics/metric_name__table_name.json and is reusable across all queries on the same table.</p>
+<h2>TOP BAR</h2>
+<pre>Agg  [SUM | AVG | MIN | MAX | RANGE | MEDIAN | * | / | PROD | NORM-L1 |
+      NORM-L2 | RMS | STDDEV | VARIANCE | SUM-SQ | SUM-SQRT | ENTROPY]
+  How the active components are combined into a single value (step 7).
+  This aggregation runs AFTER Group Agg (step 6), which aggregates within
+  each X window. The two stages are fully independent.</pre>
+<pre>  Standard
+  SUM       Sum of all active components.
+  AVG       Arithmetic mean.
+  MIN       Minimum across components.
+  MAX       Maximum across components.
+  RANGE     Max minus Min (amplitude).
+  MEDIAN    Median across components.
+  *         Product — requires exactly 2 components.
+  /         Quotient S1 / S2 — requires exactly 2 components.
+            A tiny epsilon (0.001) is pre-filled to avoid division by zero.</pre>
+<pre>  Norm and distance
+  NORM-L1   Sum of absolute values: S|xi|
+  NORM-L2   Euclidean norm: sqrt(S xi^2)
+  RMS       Root Mean Square: sqrt(avg(xi^2))</pre>
+<pre>  Cross-series statistics
+  STDDEV    Cross-series standard deviation (population, ddof=0).
+  VARIANCE  Cross-series variance (population, ddof=0).
+  Note: STDDEV and VARIANCE are only meaningful when the metric has a
+  sufficient number of component series (at least 3 to 5 recommended).
+  With only 1 or 2 components the result is trivially 0 or sqrt(diff/2).</pre>
+<pre>  Non-linear combinations
+  PROD      Product of all N components: x1 * x2 * ... * xn
+  SUM-SQ    Sum of squares: S xi^2
+  SUM-SQRT  Sum of square roots: S sqrt(|xi|)</pre>
+<pre>  Information
+  ENTROPY   Shannon entropy: -S(pi * log2 pi) where pi = xi / S xi</pre>
+<pre>Post  [none | sqrt | ^2 | ^3 | ABS | LOG | LN | 100x | %]
+  Transform applied to the final aggregation result (step 8, after Agg).
+  none   No post-transform (default).
+  sqrt   Square root of the result.
+  ^2     Result squared.
+  ^3     Result cubed.
+  ABS    Absolute value.
+  LOG    Log base 10.
+  LN     Natural logarithm.
+  100x   Multiply result by 100 (e.g. 0.42 to 42%).
+  %      Normalise so that the total sums to 100%.</pre>
+<pre>Add [drop-down]
+  All series in the current query (columns + other metrics).
+  Choosing a series, double-click, or Enter inserts it as a component.
+  The same series can be added more than once with different parameters.
+  While a component Where popup is open, Add does not add a component:
+  the series is inserted into the active Where value.
+  See &quot;Value = series expression&quot; below.</pre>
+<pre>Export   Save metric JSON to a file (workspace/metrics/ by default).
+JSON     Popup with the full metric definition (copy / paste / apply).
+SQL      Preview the equivalent SELECT statement.
+?        Open this help.</pre>
+<h2>NAME / ALIAS / OUTPUT</h2>
+<pre>Name        Internal series key (not editable here).
+Alias       Display name on the graph. Auto-generated if empty.
+Output      Cast result to: auto / datetime / float / int / str.
+Description Free text. Stored in JSON and shown in the Metrics window.</pre>
+<h2>X0 / X1 LINE</h2>
+<p>Shows the first two X values and the estimated step (median of differences). Use this to calibrate shift values and window sizes.</p>
+<pre>Preview (blue line)
+  Metric [0]: value   Result on the first data row.
+  Metric [N]: value   Result on the last data row.
+  Updated automatically when parameters change.</pre>
+<h2>COMPONENT GRID</h2>
+<p>Each row is one component (source series + parameters).</p>
+<pre>  Column     Source series name.
+  Where      Per-component filter indicator (green = active). Click to open.
+  Sc         Scope join mode (AND / OR) for global row filters.
+  Transform  Transform applied to the series BEFORE the k multiplier.</pre>
+<pre>    sqrt      Square root of |value|.
+    ^2        Square.
+    ^3        Cube.
+    ABS       Absolute value.
+    LOG       Log base 10 of |value|.
+    LN        Natural log of |value|.
+    EXP       e^value.
+    1/x       Inverse (1 / value).
+    none      No transform (default).
+    % of sum  Normalise: value / sum(series) * 100.
+              The Unit Factor (UF) is applied to match graph/table scale.
+    Z-score   Standardise: (value - mean) / std. Scale-invariant (UF ignored).
+    RANK      Ascending rank (average method, NaN last).</pre>
+<pre>  k          Multiplier applied AFTER the selected transform (default 1.0).
+             Always active regardless of the transform chosen.
+             Formula: result = transform(value) * k + offset
+             Number or &amp;1.4 — right-click the field to open the variable picker.</pre>
+<pre>  +/-        Constant offset added AFTER k (default 0). Right-click → variables.
+  Min / Max  Value bounds applied after transform, k and offset.
+  Delta      Point shift along X. Right-click Fill for a variable ref.
+  Fill       Fill value for padding (default 0.0). Right-click → variables.</pre>
+<ul class="defs"><li><strong>Group by X — Lag, Size, Step</strong> : right-click to insert a variable.</li><li><strong>X0 Free</strong> : right-click for a variable ref.</li></ul>
+<p>Variable picker: Search theme / Search variable filters persist for the session. Keep open lets the window stay visible while you work — use it to simulate the entire query graph from one place (sliders, Min/Max/Δ, Vars series mode). Open it from any metric field (right-click k, Min, Max, Δ, Fill, …) or from the graph toolbar / Scenario palette Vars button. PLOT refreshes the live graph; a trailing * marks simulated (unsaved) values.</p>
+<pre>On checkbox   Enable/disable this component without deleting it.
+Left-click    Open the WHERE popup for this component (see below).
+Right-click   Context menu: Where / Duplicate / Delete.</pre>
+<h2>WHERE POPUP PER COMPONENT</h2>
+<p>Left-click on a component name to open its WHERE popup. This filters values BEFORE the transform and k multiplier are applied.</p>
+<pre>  Where ON       Master switch. ON = filter active. OFF = suspended.</pre>
+<pre>  With other cols [NONE | AND | OR]
+    Controls how this filter interacts with the other components.
+    NONE   Local mode. Values that fail the filter become 0 (or the offset).
+           Other rows are unaffected. The metric runs on all rows.
+    AND    Global row mask. Rows failing the combined AND/OR mask are set to
+           NaN across ALL components before aggregation. Use this to exclude
+           entire rows from the metric (e.g. export &lt; 0 on any component).
+    OR     Like AND but with OR logic. A row survives if it passes at least
+           one OR filter.</pre>
+<pre>  c1  First condition (always visible): operator + value.
+  join [AND | OR]  Logic between c1 and c2.
+  c2  Second condition.
+  +   Button: show or hide c3 (the third condition).
+      When c3 is visible it is included in the join logic.
+      Click again to hide c3 and clear its value.
+  c3  Third condition (shown after clicking +).</pre>
+<p>Operators: =  !=  &lt;  &lt;=  &gt;  &gt;=  ~ (contains)  ^ (starts with)  $ (ends with)  in</p>
+<pre>Value = series expression
+  The left side is always the component series. The value (c1, c2 or c3)
+  may be a number, a variable (&amp;energie.seuil, &amp;1.4) or a series formula,
+  using the same bracket syntax as a composite variable:</pre>
+<pre>    [Solar]
+    ([Solar]+[Wind])
+    ([Solar]+[Wind])/0.1
+    [Consumption]*&amp;energie.PourcentConso</pre>
+<pre>  Formula operators: +  -  *  /  **  //
+  Functions: abs()  min()  max()
+  [Series] is the column of the same table as the filtered series.
+  [Table.Series] accepts any series, including another table or another year.
+  It is read even when it is not plotted. A bare name that exists in several
+  tables keeps no rows. Excluded points become NaN.</pre>
+<pre>  Example: show Consumption when Solar + Wind &lt;= Consumption * 0.1.
+  On the Consumption row:
+    operator  &gt;=
+    value     ([Solar]+[Wind])/0.1
+  No intermediate variable or &quot;solar + wind&quot; metric is required.</pre>
+<pre>Assisted entry (Where popup open)
+  Choosing a series in Add (top bar) inserts it in brackets into the value
+  field that holds the cursor (c1 if no field was clicked). The series is
+  not added to the component list. Enter and double-click do the same.
+  Where ON is switched on. If an operator sits just before the cursor, the
+  expression is parenthesized so it stays valid, as with a composite variable:
+    Add Solar                          →  [Solar]
+    type +  then Add Wind              →  ([Solar]+[Wind])
+    type /  then Add Consumption       →  (([Solar]+[Wind])/[Consumption])
+  Close the Where popup for Add to append a component again.
+  Apply on the Where stores the filter and recomputes the graph and the Table:
+  excluded rows become NaN, the same count as Nb.</pre>
+<pre>Typical examples:
+  c1: &gt; 0                Only positive values enter aggregation.
+  c1: &gt;= 10, join: AND, c2: &lt;= 100   Clamp value between 10 and 100.
+  c1: != 0               Exclude exact zeros (missing data).
+  With other cols: AND, c1: &lt;= 0    Exclude rows where this series &lt;= 0
+                                    from the entire metric.</pre>
+<p>WHERE applies BEFORE transform and k. To filter the final computed result, see &quot;Applying a WHERE AFTER the metric&quot; in the Application Order section.</p>
+<h2>GROUP BY X (windowing)</h2>
+<p>Aggregates each component over a sliding or fixed window (step 6), applied BEFORE cross-component aggregation (top-bar Agg, step 7). The two stages are independent: Group Agg reduces each series over time, Agg then combines the reduced series across components.</p>
+<pre>Group by X   Enable windowed calculation.
+Moving       Sliding window of Size points.
+Fixed        Non-overlapping blocks of Size points.
+Lag          Initial points forced to zero.
+Size         Window size in data points.
+Step         Gap between blocks (Fixed mode only).</pre>
+<pre>Group Agg  [AVG | SUM | CUM | MIN | MAX | Delta | ABS(Delta) | RANGE |
+            MEDIAN | STDVAR]
+  Applied WITHIN each window (temporal reduction).
+  Independent from the top-bar Agg (cross-series combination).</pre>
+<h2>APPLICATION ORDER</h2>
+<ol><li>Metric Scope on X     Restrict computation to an X axis range.</li><li>Per-component WHERE   Filter component values (NONE/AND/OR modes).</li><li>Per-component Transform, k multiplier, offset (+/-), Min/Max, Delta.</li><li>Top-bar Agg           Combine all components into one value per row.</li><li>Post-transform        Applied immediately after Agg, BEFORE windowing. Example: Agg=SUM-SQ + Post=sqrt → Euclidean norm.</li><li>Group Agg             Aggregate the post-transformed result in X windows.</li><li>Table palette WHERE   Global filter on the final result.</li></ol>
+<p>The three aggregation/transform stages in detail:</p>
+<pre>  Top-bar Agg (step 4)
+    CROSS-SERIES operation. Combines the N transformed series row by row.
+    Examples: SUM of three energy series, NORM-L2 of components.</pre>
+<pre>  Post-transform (step 5)
+    Applied to the single combined series produced by Agg.
+    Runs BEFORE Group Agg so that windowing operates on the final unit.
+    Example: Agg=SUM-SQ (sum of squares), Post=sqrt → Euclidean norm (L2).
+    Example: Agg=SUM, Post=100x → convert to percentage scale.</pre>
+<pre>  Group Agg (step 6)
+    TEMPORAL operation. Applies a sliding or fixed window to the already
+    aggregated and post-transformed series.
+    Example: 48-point moving average of the Euclidean norm.
+    Group Agg is optional (disabled when Size = 0).</pre>
+<pre>Applying a WHERE AFTER the metric (post-filter):
+  The per-component WHERE filters values BEFORE aggregation. To filter the
+  final computed result, create a second metric that includes this metric
+  as its only component and add a WHERE clause on that component.
+  Example: metric A computes a rolling norm; metric B includes A with
+  WHERE &gt; 100 to keep only time steps where the norm exceeded 100.</pre>
+<h2>SERIE WHERE</h2>
+<pre>Master switch for all per-component WHERE filters.
+ON (default)   All per-component filters active.
+OFF            All filters suspended without deletion (useful for comparison).</pre>
+<h2>FREEZE</h2>
+<pre>Caches the metric result in memory for faster repeated plots.
+  Freeze (unchecked)   Live — recomputed on every plot.
+  Frozen (checked)     Cache valid.
+  Refreeze (checked)   Cache stale — click Apply to refresh.</pre>
+<p>Freeze is NOT persisted to JSON. Metrics start live after reload.</p>
+<h2>PERSISTENCE</h2>
+<pre>All parameters are saved in the metric JSON and restored on reload:
+  Agg, Post, Transform, k, +/-, Min, Max, Delta, Fill, Where filters,
+  Group by X settings, Alias, Output type.
+  Fields k, +/- and Fill may show &amp;theme_id.var_id (e.g. &amp;1.4) in the editor;
+  on Apply/Save the metric JSON stores the portable &amp;theme.var form
+  (e.g. &amp;energie.seuil_kwh). Values resolve at plot time. Picker double-click
+  Value simulates in session (*); Save writes workspace JSON.
+  Freeze state is session-only (not persisted).</pre>
+<p>The metric file lives in workspace/metrics/ and survives query changes.</p>
+<h2>NB COLUMN AND METRIC NB</h2>
+<p>Nb (per component) counts the rows of that component taken into the metric, on the query&#x27;s aligned rows: - its own Where, if any; - with Where Series checked, the Where of the other components whose scope (Sc) is AND / OR, which filter the whole metric; - with * or / (or NaN+x=NaN), only the rows where EVERY component has a value: a row exists in the metric only if all of them are present. Example: ech_physiques * price_France, Where ech_physiques &gt; 0. RTE starts in 2012 and SPOT on 31/12/2019: both Nb and « Metric nb » show the rows from 31/12/2019 only (earlier rows have no price). With SUM / AVG... and NaN+x=x, each component keeps its own count. Changing the operator, the NaN Policy or Where Series refreshes every Nb. Note: with Group by X = Fixed and Group Agg SUM, a window with no value at all gives 0, which « Metric nb » then counts.</p>
+<h2>WHERE SERIES AND NaN POLICY</h2>
+<pre>Where Series enables the per-series Where conditions inside the composition.
+These conditions are often used to detect a business event:
+  PROD-CONSO &lt; -15000
+  AND Solar &lt;= 0</pre>
+<p>NaN Policy controls what happens when one or more components are absent (NaN) on a given point — whether due to a WHERE filter, a restricted X range, a Delta shift, or a gap in the source data.</p>
+<p>The policy is applied after each component has been transformed and aggregated. It acts on the row matrix, before post-processing.</p>
+<h2>NaN+x+y = x+y   (permissive mode, default)</h2>
+<pre>  NaN components are ignored in the calculation. Only present values
+  contribute to the result. A point is absent only if ALL components are
+  NaN on that row.</pre>
+<pre>  Behaviour by aggregate:
+    SUM      x + y  (NaN treated as 0 in the sum)
+    AVG      (x + y) / 2  (NaN excluded from the denominator)
+    MIN/MAX  min or max of present values only
+    MEDIAN   median computed on present values (see below)
+    PROD     x * y  (NaN excluded)
+    NORM-L1  |x| + |y|
+    NORM-L2  sqrt(x^2 + y^2)
+    RMS      sqrt((x^2 + y^2) / 2)
+    STDDEV / VARIANCE   computed on present values
+    RANGE    max(present) - min(present)
+    ENTROPY  computed on present values</pre>
+<pre>  Useful for ordinary sums of partially empty series, where a component
+  being absent on some points is expected.</pre>
+<h2>NaN+x+y = NaN   (strict mode)</h2>
+<pre>  If at least one component is NaN on a row, the final result is NaN,
+  regardless of the aggregation. A point only exists if ALL components
+  are present.</pre>
+<pre>  Example: detect an event with two simultaneous conditions
+    Component A: PROD-CONSO   k=1    WHERE &lt; -15000
+    Component B: Solar         k=0    WHERE &lt;= 0
+  In strict mode, a point only appears when both conditions are met at
+  the same time. Component B (k=0) does not create rows at 0: it acts
+  purely as a selection condition.</pre>
+<pre>  Recommended for event detection with multiple AND conditions, and for
+  any helper component with k=0.</pre>
+<h2>MEDIAN computation</h2>
+<pre>  MEDIAN sorts the present values on each row and returns the middle value.
+  With an even number of values, it returns the average of the two central
+  values.</pre>
+<pre>  Examples with 4 components [10, 20, NaN, 40]:
+    NaN+x+y = x+y  -&gt;  median of [10, 20, 40] = 20
+    NaN+x+y = NaN  -&gt;  NaN (one component absent)</pre>
+<pre>  Examples with 4 components [10, 20, 30, 40]:
+    both modes     -&gt;  median of [10, 20, 30, 40] = (20 + 30) / 2 = 25</pre>
+<pre>  MEDIAN is insensitive to outliers (unlike AVG) and is well suited for
+  combining series of the same kind that contain spurious peaks.</pre>
+<pre>Special NaN operand in WHERE
+  = NaN    Select positions containing a missing value (NaN / NULL / NaT).
+  != NaN   Select positions containing a value, including numeric zero.
+  = 0      Match actual zero values (zero is not NaN).
+  NaN is case-insensitive (NaN, nan, NAN).
+  Only = and != are supported with NaN; &lt; NaN or &gt; NaN never match.
+  The component Nb counter shows the number of matching positions.
+  With other cols = AND/OR can use a NaN condition on one ingredient to
+  restrict calculations on another ingredient to those same positions.
+  No missing value is replaced by zero and no absent row is invented.</pre></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

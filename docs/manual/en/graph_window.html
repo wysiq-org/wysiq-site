@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graph Window — Help — WysiQ</title>
+<meta name="description" content="Graph Window — Help">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/graph_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/graph_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/graph_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="Graph Window — Help — WysiQ"><meta property="og:description" content="Graph Window — Help"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Graph Window — Help — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_window.html"}</script>
+</head>
+<body data-page="manual:graph_window">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/graph_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/graph_window.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/graph_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/graph_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/graph_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Getting started</p><p class="product">WysiQ built-in help</p><h1>Graph Window — Help</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>The Graph Window is the main plot area. It shows one or more Y series against a common X axis. A single toolbar at the top gives access to all controls; all detailed settings live in floating palettes opened from the toolbar.</p>
+<p>TOOLBAR (top bar)</p>
+<pre>Table (left side)
+  Table     Read-only drop-down: the query&#x27;s main table, followed by the
+            secondary tables of a multi-table query. It shows which tables
+            are used; the display always returns to the main table.</pre>
+<pre>Rules &amp; params combo  (after Table, before the Graph selector)
+  Groups query settings in a compact drop-down.
+  Closed: « Rules &amp; params » (plus « · LOG » when Log is on).
+  Opening the list shows a short « Click an option » hint.
+  rows      Number of loaded rows (read-only).
+  X axis    Active X column (read-only here; change it in Series).
+  Y unit    Select, then EDIT the value directly in this combo.
+  Y scale   Select, then EDIT the scaling factor directly in this combo.
+            Enter applies, Esc cancels. No secondary edit dialog.
+  Log       ON / OFF: choose this entry to change the mode and replot.
+  Rules &amp; Vars…  Opens the Rules &amp; Vars window.
+  Thresholds…    Opens the thresholds window.</pre>
+<pre>Graph selector  (Graph: [combo]  New  Del)
+  Several graphs per query: each graph stores its own set of G series
+  (see MULTIPLE GRAPHS below).
+  Combo    Selects the displayed graph (Graph 1 by default). The name can be
+           edited directly in the combo; press Enter to confirm.
+  New      Creates a new graph from the current graph&#x27;s settings.
+  Del      Deletes the current graph (confirmation; the last one is kept).
+  Right-click on the combo: Duplicate graph / Detach graph
+           (see below).</pre>
+<pre>Display buttons (right of Del)
+  ▧        Transparent background for this graph (click = on / off,
+           Windows): curves and texts stay visible. A transparent graph stays
+           in front of the full graphs; palettes stay in front of it
+           (Params ▸ Keep on top). Right-click:
+             Bring forward / Send backward  moves this graph one step up /
+                            down among the transparent graphs.
+             Hide grid / Hide legend / Hide scale  checked = hidden when
+                            transparent. Defaults: Settings ▸ Display ▸
+                            Linked &amp; transparent graphs; every change is kept
+                            for this graph and saved in the query.
+  ▯▯       Arranges every graph window side by side.
+  ⧉        Aligns this window exactly on the graph below it (same size,
+           same scales) — use it with ▧ to superpose graphs.</pre>
+<pre>Palette buttons (right side)
+  PrtScr     Captures every visible WysiQ window, on all monitors
+             (graph, palettes, tables, legends, buttons). The PNG is saved in
+             snapshots/ and then opened in the image viewer (Microsoft Photos
+             on Windows when it is the associated image application).
+             Right-click: capture the whole desktop.
+  Graph      Opens the Graph remote (palettes, LINE / POLAR, navigation,
+             capture, background image, axes, graph link). The remote is
+             shared across all open graphs.
+  Series     Opens the Series palette (series, styles, metrics, axes).
+  PCA        Opens the PCA workbench (principal component analysis).
+  Table      Opens the Table palette (columns, sort, filters, export).
+  Area       Opens the Area palette (rectangle, statistics, tests, PCA,
+             Identify/Fit).
+  Tests      Opens the Statistical Tests window (normality, correlation…).
+  Signals    Opens the Signal palette (roughness / variability dynamics).
+  Scenario   Opens the Scenario palette (hand-drawn target curves).
+  Legend     Opens the legend editor.
+  Screen2    Sends the graph to the secondary screen (right-click: recentre
+             all windows).
+  ?          Opens this help.</pre>
+<p>GRAPH MODES</p>
+<pre>Line (default)
+  Standard cartesian plot — X horizontal, Y vertical.
+  Series are rendered as polylines, bars, scatter points or area fills
+  depending on the per-series style set in the Series palette.
+  This is the default mode when a Graph Window is opened.</pre>
+<pre>Polar
+  Circular plot — X is mapped to angle (theta), Y to radius.
+  Polar mode is activated from the Graph remote palette
+  (LINE / POLAR button).
+  In polar mode the remote shows a dedicated POLAR section with X0/X360
+  sliders and rotation controls.
+  To return to line mode, toggle back in the remote.</pre>
+<pre>Log Y axis
+  The Log toggle in the toolbar applies in both line and polar modes.
+  In polar mode a log radius scale is applied when Log is ON.</pre>
+<pre>Date formats
+  Dates follow Settings ▸ Globals ▸ Core, in LINE and POLAR alike:
+  &quot;Date format (X axis)&quot; for X ticks (disk rim in polar) and
+  &quot;Date format (cursor)&quot; for the cursor. A change in Params applies on the
+  next plot.</pre>
+<p>MOUSE INTERACTIONS (line mode)</p>
+<pre>The active interaction mode is set in the Graph remote (Area / Pan / Zoom buttons):
+  Area    Click and drag to draw a zoom/selection rectangle (default).
+  Pan     Click and drag to pan the visible range.
+  Zoom    Scroll wheel to zoom centred on the cursor position.</pre>
+<pre>Cursor box
+  Mouse X / Y, then each series value at that X: &quot;name  value&quot;, in legend
+  order. Series with no value at that X (NaN, outside their table) are not
+  listed. In multi-table graphs the values are grouped by table ([RTE2023]…)
+  and a &quot;One per name&quot; series takes the value of the table present at that X.
+  The series directly under the pointer is highlighted in bold, using a
+  readable shade of its curve color; other rows remain unchanged.
+  The matching legend label is also highlighted until the pointer moves away.</pre>
+<p>Right-click on the graph Opens a context menu with additional export and annotation options.</p>
+<p>Ctrl + scroll wheel Scales the UI font size of the window.</p>
+<p>Keyboard ← / → Shifts the major X tick positions by one minor step.</p>
+<p>MULTIPLE GRAPHS (Graph 1, Graph 2, …)</p>
+<p>A query can hold several graphs. They are not separate windows: it is always the same main graph (pan, zoom, Area, recording, Scenario and export remain available); only the set of displayed series changes.</p>
+<pre>Stored per graph
+  G          Plotted series.
+  Yr         Series on the right Y axis (a series can be on the left in one
+             graph and on the right in another).
+  Legend     Series hidden in the legend editor. Series that are not plotted
+             never appear in the legend.
+  Y Min/Max  Y Min / Y Max / Yr Min / Yr Max of the Series palette (empty =
+             autoscale).
+  Type       LINE or POLAR: each graph remembers its own type.
+  Disk       Horizontal position and size of the polar disk (Legend ▸ Disk).
+             In LINE the same size scales the plot rectangle (Legend ▸ Plot ▸
+             Size), e.g. to keep every value visible.
+  Legend pos Position of the title and of the series list (Legend ▸ Position),
+             one for LINE and one for POLAR.
+  Tables     Multi-table query: sequence / overlay mode (↔↔↔ / ↔), table
+             offsets and the matching X Min / X Max.
+  Transparency  Elements hidden when the graph is transparent, if set with
+             a right-click on ▧ (otherwise the Params values).</pre>
+<pre>Shared by all graphs
+  Series style (color, marker…), X Min / X Max (except multi-table),
+  WHERE, T / A,
+  legend title text, Areas.</pre>
+<h2>How it works</h2>
+<ul><li>Switching graph in the combo: the current toggles are stored in the graph you leave, then the selected graph is restored and replotted like PLOT: the Y and Yr scales autoscale to its series (unless Y Min/Max were entered for that graph). The current zoom is not kept. Its LINE / POLAR type and disk position are restored too (a graph saved by an older version, without a type, keeps the current type).</li><li>PPT recording (REC) continues across graphs; each graph switch adds a slide, with the graph name in the header ({graph_name} can be used in the header template).</li><li>Checking / unchecking G or Yr only changes the selected graph.</li><li>New starts from the current graph&#x27;s G / Yr / legend settings.</li><li>Graphs are saved in query.json together with the active graph. A query with a single &quot;Graph 1&quot; graph is unchanged.</li></ul>
+<h2>Duplicate graph or Detach graph?</h2>
+<ul><li>Duplicate graph: a 2nd window in the SAME WysiQ process. Both windows share one CPU core and the memory, so a heavy calculation in one slows the other. Opens at once (tables already loaded). The original window keeps its graph.</li><li>Detach graph: a copy of the displayed graph opens in a NEW WysiQ process with its own CPU core and memory. It reloads its tables (splash), then calculates in parallel without slowing the other graphs. The source window keeps its graph.</li><li>Both start from the in-memory state (even unsaved), both are driven by the single Graph remote (P1 · …, P2 · …) and both can follow LINK X / Y.</li><li>Rule of thumb: Duplicate to compare quickly; Detach for a heavy graph (large tables, many metrics) or one that must keep working while you use another.</li></ul>
+<h2>Duplicate graph — compare two graphs side by side</h2>
+<ul><li>Right-click on the Graph combo ▸ Duplicate graph opens the same query (in-memory state, even unsaved) in a new window showing a copy of the current graph only, or a new &quot;Graph 2&quot; if there is only one. The original window keeps all its graphs in its combo.</li><li>For synchronized pan / zoom: Graph remote ▸ Link, preferably X only (each window keeps its own Y scale). LINK only works between graphs of the same type (line with line, polar with polar).</li><li>To see one graph as line and another as polar side by side: give each graph its type (LINE / POLAR is remembered per graph), then Duplicate — the clone opens directly in the type of the graph it shows. Two polar windows can be linked together.</li><li>The clone is a copy: data and calculations are identical at Duplicate time, then each window evolves separately (metrics, WHERE…).</li><li>The clone keeps the query name; each window title and the remote list show the displayed graph (&quot;… · Graph 1&quot;).</li><li>The clone is not saved: its Save proposes &lt;name&gt;_G2 (&lt;name&gt;_G2_2… if that name already exists) and creates a new query, never overwriting the original.</li></ul>
+<h2>Superposing two graphs (transparency)</h2>
+<ul><li>Duplicate the graph to superpose, then in the upper window: ▧ (transparent background) and ⧉ (exact alignment on the graph below).</li><li>Both windows then have the same plot area: with the same X Min/Max and Y Min/Max, scales and grids coincide, in LINE as in POLAR (in POLAR the disk centre follows Y Min even when every displayed series is positive).</li><li>To keep only the plot, the remote&#x27;s Gr dot hides the current graph&#x27;s header (second click: it comes back).</li><li>What is hidden when transparent (grid, legend, scale) is set globally in Params, or per graph with a right-click on ▧.</li><li>In the remote, the graphs of a query keep their order (Graph 1, Graph 2, then the copies); the green dot marks the MAIN graph.</li></ul>
+<h2>Detach graph — compute in parallel</h2>
+<ul><li>Right-click on the Graph combo ▸ Detach graph: a COPY of the displayed graph opens in a new WysiQ process (its own CPU core and memory), with its current state (even unsaved), its polar X0/X360 window and its zoom.</li><li>This window keeps its graph and stays open on the left; the detached copy opens on the right. It is a Duplicate, but in another process.</li><li>The copy follows the Duplicate rules: a single-graph window gives a copy named &quot;Graph 2&quot;, and its Save proposes a new query name, never overwriting the original.</li><li>The new process loads its own tables (splash shown) and has no main window; it closes itself with its last graph, or when WysiQ is closed.</li><li>A single Graph remote drives every process; its list shows P1 · …, P2 · …</li></ul>
+<h2>Area turned into a graph</h2>
+<ul><li>Area palette ▸ → Graph adds an ordinary graph view (Area 1, Area 2…) to the Graph combo. It is handled like any other graph: Duplicate graph or Detach graph apply to it, and there is no separate Detach area command.</li><li>The Graph remote lists only the graph displayed by each window, never its other views.</li></ul>
+<p>SERIES AND PALETTES</p>
+<p>Only series with G (Graph) checked in the Series palette are plotted. T (Table) and A (Area) toggles control which series appear in the Table palette and are included in Area/Signal analysis.</p>
+<p>The set of G (and Yr) toggles belongs to the graph selected in the Graph combo of the toolbar (see MULTIPLE GRAPHS).</p>
+<p>The palettes (Series, Table, Area, Signal, Scenario) are floating windows that can be repositioned freely. Their visibility is controlled by the toolbar buttons above and by the round dot buttons in the Graph remote.</p>
+<p>Palette positions are saved automatically and restored the next time the window is opened.</p>
+<p>LEGEND EDITOR</p>
+<p>The Legend button opens the legend editor. It stays in front while it has the focus (like Settings).</p>
+<pre>Position
+  Left, horizontal sliders:
+    X Title / X Series   horizontal position of the title and of the series
+                         list (axes-relative coordinates, -1 to 3).
+    Disk X / Size        POLAR mode: horizontal disk position (0 = left,
+                         0.5 = centred, 1 = right) and disk size. The rim
+                         dates always stay visible.
+    Plot Size            LINE mode: size of the plot rectangle.
+  Right, two vertical sliders:
+    Y Title / Y Series   vertical position of the title and of the series
+                         list (top of the slider = top of the graph).
+  Each slider has arrows (click = one step, hold = auto-repeat) and an
+  entry field (Enter to apply).
+  Link Title / Series  checked: moving one moves the other by the same delta.
+Display     Options (on-screen and PNG/PDF exports):
+            Series legend — show/hide the numbered series.
+            Query variables — second list with each &amp; ref and its value.
+            One per name — multi-table: a single entry per series name
+            (RTE2022.Eolien, RTE2023.Eolien… → &quot;Eolien&quot;) in the legend and in
+            the list below; ● acts on the whole group.
+Series columns  Choose 1 to 8 columns for the on-graph series legend.
+            The cursor value list uses the same layout automatically
+            (X and Y stay at the top). Entries are filled top-to-bottom,
+            then left-to-right; series colours and hover highlighting stay.
+            Saved for each graph in query.json; older queries default to
+            one column.
+            The hovered series has a pale yellow background and border in both lists.
+            Detection selects the nearest curve (16-pixel tolerance).
+Title       Multi-line legend title (field with scrollbar).
+            A table opened in a graph gets its name as title (size 16).
+Font sizes  Title and text size and colour; size of the ●/— symbols.
+Series      ● toggles a series in the legend; double-click to rename it.</pre>
+<p>Positions, disk and size are saved in query.json (per graph, one position for LINE and one for POLAR).</p>
+<p>QUERY VARIABLES</p>
+<pre>Rules &amp; params ▸ Rules &amp; Vars… opens the Variables window (the same picker as a
+right-click on a metric field):
+  IN         ✓ = variable used by the metrics of the query.
+  Value      Click the value to edit it in place (simulated value, &quot;*&quot;),
+             applied at once to the metrics; Save writes it to the
+             workspace theme.
+  Vars series  Simulation mode: IN variables only, one slider per variable;
+             the window shrinks to its content and gets its size back when
+             returning to the list.
+  New…       Creates a variable (theme, name, value, unit, description)
+             without going through the Variables Catalog; a new theme name
+             creates the theme. When a field is targeted (metric, WHERE…),
+             the new variable&#x27;s ref is inserted into it.
+  PLOT       Replots the graph.
+  ?          Detailed picker help.</pre>
+<p>In a metric&#x27;s Composition editor a variable is shown in its compact &amp;x.y form; hovering the field shows theme, name, value and unit.</p>
+<p>SAVE / IMPORT</p>
+<pre>SaveQuery (Series palette)
+  The query is saved in place: if a query with the same name already exists
+  (whatever the folder spelling), it is updated and the previous version goes
+  to history. No more duplicates in the main window.
+  The query also stores the definition of the variables it uses.</pre>
+<pre>Importing a query (Import from workspace / Import query)
+  Missing variables are recreated in the workspace (existing ones are kept).
+  With Settings ▸ Core ▸ &quot;Query import: add its metrics &amp; scenarios to
+  workspace catalogs&quot; (checked by default), its metrics and scenarios are also
+  added to the catalogs: an identical definition is skipped, a different
+  definition with the same name is added as a duplicate (name_2).
+  Opening a query also recreates its missing variables.</pre>
+<p>TIPS</p>
+<ul><li>Use the Graph remote (Graph button) to switch between line and polar mode, navigate history, synchronise multiple graphs, and capture screenshots.</li><li>The Signal palette analyses A-checked series over the Area rectangle X range (or the full X range if no valid rectangle exists).</li><li>Ctrl + scroll wheel zooms the UI font — useful on high-DPI screens.</li><li>After a zoom or pan, click ⌂ Home in the Graph remote to return to the full auto-scaled view.</li><li>PLOT forces a full WysiQuery re-execution; use it after changing X axis or after a data update.</li></ul></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

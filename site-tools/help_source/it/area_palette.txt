@@ -1,0 +1,199 @@
+TAVOLOZZA AREA — Statistiche di selezione, post-it e test
+
+Scopo
+Calcolare statistiche per le serie con l'interruttore A = ATTIVO su una
+selezione rettangolare disegnata sul grafico. I test statistici stanno
+in una finestra propria.
+
+Barra degli strumenti (riga superiore)
+Settings  Pulsante: apre un albero di scelte. La barra non riceve altri campi.
+          Decimals (decimali mostrati 0–12), Tolerance, Adjust (Apply e Unit factor), Stats, Percentile
+          (Show e List), PCA, Identify (Show, Distribution, Curve, interruttore Fit).
+<<  >>    Area salvata precedente o successiva.
+Graph     Aggiunge una vista Area 1, Area 2, … accanto al grafico corrente.
+          Il grafico di base resta nell'elenco Graph. La nuova vista mostra
+          le serie incluse nell'Area (interruttore A), sui limiti correnti.
+Refresh   Clic sinistro: riapplica i limiti. Clic destro: Auto — Live quando
+          i dati cambiano, oppure ogni 1 s / 5 s. Manual è un solo refresh.
+Post-it / Hide/Show  Istantanea, oppure mostra/nascondi tutti i post-it.
+?         Questo aiuto.
+
+Settings — colonne di evoluzione
+──────────────────────────────────────
+First / Last  Mostrare o nascondere primo e ultimo valore (disattivato per impostazione predefinita).
+Variations   Mostrare o nascondere Δ+, Δ−, Duration e Rate.
+Time unit    Scegliere s, min, h, day o year in Settings.
+Intestazione dei limiti (seconda riga)
+Area          Elenco delle Aree (A1, A2…). Ogni rettangolo disegnato col mouse
+              sul grafico crea subito una nuova Area. Scegliere un'Area
+              nell'elenco la rende l'Area corrente. Vuoto finché nessuna Area
+              è stata disegnata.
+Xmin / Xmax   Intervallo X modificabile. Premere Enter o uscire dal campo per applicare.
+ΔX            Larghezza della selezione sull'asse X.
+Ymin / Ymax   Intervallo Y del rettangolo.
+ΔY            Altezza della selezione sull'asse Y.
+
+Colonne della tabella statistica
+#      Numero di riga.
+Serie  Nome della serie (colorato per corrispondere al colore del grafico).
+nb     Numero di punti all'interno del rettangolo.
+sum    Somma dei valori Y (moltiplicata per UF se Adj è ATTIVO).
+avg    Media aritmetica.
+min    Valore Y minimo.
+max    Valore Y massimo.
+Range  Intervallo: max − min.
+σ      Deviazione standard (mostrata quando Stats è ATTIVO).
+NA     Conteggio dei valori mancanti/NaN (interruttore Stats).
+NA%    Percentuale di valori NaN (interruttore Stats).
+IQR    Intervallo interquartile Q75 − Q25 (interruttore Stats).
+MAD    Deviazione assoluta mediana (interruttore Stats).
+skew   Asimmetria (interruttore Stats).
+kurt   Curtosi in eccesso (interruttore Stats).
+Pxx    Percentile al livello xx (interruttore Pct; es. P10, P75).
+
+ΔT e ΔT % sempre visibili. Copiare la tabella con Ctrl+C o Post-it.
+
+
+First / Last (ON)
+First      Primo valore Y valido in ordine crescente di X.
+Last       Ultimo valore Y valido in ordine crescente di X.
+
+ΔT         Variazione netta: Last − First.
+ΔT %       Variazione relativa: 100 × (Last − First) / |First|; indefinita se First = 0.
+
+Variations (ON)
+Δ+         Somma delle variazioni positive successive.
+Δ−         Somma delle variazioni negative successive (negativa o zero).
+Duration   Ultimo X valido meno primo X valido, nell’unità scelta.
+Rate       Variazione netta divisa per Duration; indefinita se la durata è zero.
+
+Variazioni e durata richiedono almeno due osservazioni valide; First e Last ne richiedono una.
+First / Last controlla i valori estremi; ΔT e ΔT % sempre visibili. Variations mostra Δ+ (somma degli aumenti), Δ− (somma negativa delle diminuzioni), Duration (ultimo X valido meno primo) e Rate = ΔT / Duration. ΔT = Δ+ + Δ−. Si usano i punti nel rettangolo dopo i filtri, collegando le osservazioni valide anche attraverso lacune. Per X data: s, min, h, day o year (365,2425 giorni); X numerico nella propria unità. Rate è indefinito a durata zero. Gruppi e unità sono salvati con il grafico.
+
+
+Quando esattamente due serie A sono attive, compaiono tre righe aggiuntive:
+  S1>S2 : Δ   Delta positivi (S1 − S2 > 0).
+  S1<S2 : Δ   Delta negativi (S1 − S2 < 0).
+  Δ (S1-S2)   Tutti i delta S1 − S2.
+
+Test
+I test statistici non sono più in questa palette. Finestra Statistical
+Tests (aiuto stats_tests_window). Tolerance è in Settings.
+
+Post-it
+Post-it    Crea uno snapshot fluttuante senza bordi della tabella corrente.
+           I post-it non si aggiornano quando il rettangolo si sposta.
+           Trascinare dall'intestazione; ridimensionare dai bordi destro/inferiore.
+           Chiudere singolarmente con ✕.
+Hide/Show  Nasconde o ripristina tutti i post-it aperti contemporaneamente.
+           Fare clic su "Copy" nell'intestazione di un post-it copia tutti i
+           dati come TSV.
+
+Tastiera
+Ctrl+C     Copiare le righe selecionate (o tutte) della tabella come TSV.
+
+Suggerimenti
+• Disegnare un nuovo rettangolo sul grafico con il tasto destro del mouse:
+  crea una nuova Area (A1, A2…).
+• Per spostare o ridimensionare un rettangolo esistente, cliccare Edit e
+  trascinarlo sul grafico.
+• I punti di interruzione dello zoom in Impostazioni controllano come ΔX
+  si mappa ai giorni del calendario.
+• Usare Xmin/Xmax consistenti tra i post-it per confrontare periodi.
+• In Settings, Tolerance al passo dell'asse X (es. 1.0 per dati giornalieri) così
+  che i test a coppie possano allineare serie con le stesse date.
+
+PCA / ACP in Area
+-----------------
+Le serie di ingresso sono selezionate con il toggle A nella palette Series. Area usa quindi le stesse serie dei calcoli di zona.
+
+Il toggle PCA calcola le componenti principali sullo scope X corrente dell'Area: Xmin / Xmax selezionano le righe usate. Ymin / Ymax dell'Area non filtrano i dati PCA; vengono usati gli Ymin / Ymax del grafico intero per limitare i valori. Questo evita di avere un numero di punti diverso per serie prima del calcolo PCA.
+
+Il numero di PC viene da Settings > Axes > Dimensions. Area aggiunge le righe AXIS_PC1, AXIS_PC2, ..., AXIS_RECONSTRUCTION_ERROR e AXIS_DIST_PCA alla tabella Area. AXIS_DIST_PCA = sqrt(sum(PCi^2)) è uno score globale di distanza nello spazio PCA. λ% indica la varianza spiegata da ogni componente e cumλ% la varianza cumulata.
+
+Il pulsante Create PCA crea le serie temporanee lambda corrispondenti nella palette Series: PC, errore di ricostruzione e distanza PCA. Servono per esplorare e tracciare rapidamente i PC, ma non sono salvate in query.json. Per conservare definitivamente queste colonne, crea una tabella di lavoro con le serie reali e i PC, poi apri quella tabella come nuova query.
+
+AREE SALVATE E ZOOM IN
+======================
+La palette Area può salvare più aree nominate nel JSON della query. Ogni area
+conserva solo quattro limiti: Xmin, Xmax, Ymin e Ymax.
+
+Save
+  Salva nell'Area corrente (quella mostrata nell'elenco Area) i limiti modificati
+  con Edit o digitati nei campi. Un rettangolo disegnato sul grafico viene
+  salvato subito come nuova Area (A1, A2, A3…).
+
+Combo Xmin / Xmax / Ymin / Ymax
+  I campi sono combo modificabili. Selezionando una voce salvata, ad esempio
+  A2 | valore, vengono ripristinati tutti e quattro i limiti di quell'area. È
+  poi possibile modificare un solo valore e premere Save per aggiornare quell'area.
+
+Clic destro su un combo dei limiti (Xmin, Xmax, Ymin, Ymax)
+  Combo chiuso: « Delete Area A2 » elimina l'area salvata visualizzata, anche
+  se il grafico ha riformattato i suoi limiti (07/01/24 invece di 07/01/24
+  00:00). In grigio se nessuna area salvata è visualizzata.
+  Elenco aperto: clic destro su un elemento « A3 | ... »: l'elenco si chiude e
+  « Delete Area A3 » elimina quell'area.
+  I quattro combo si aggiornano subito; i limiti visualizzati restano.
+  Save è il pulsante visibile, quindi non è ripetuto nel menu contestuale.
+
+Zoom IN / Zoom Out
+  Zoom IN copia i limiti dell'area nei limiti X/Y della palette Series e forza
+  un Plot. Finché Zoom IN è attivo, la selezione di un'altra area la applica al
+  grafico. Zoom Out ripristina i limiti precedenti del grafico completo.
+
+Edit
+  Abilita lo spostamento/ridimensionamento visivo del rettangolo Area sul
+  grafico.  Deve esistere già un'Area (disegnata con tasto destro o richiamata
+  da un combo dei limiti).  Trascinare l'interno per spostare; bordi o angoli
+  per ridimensionare.  I campi limiti e la tabella si sincronizzano durante
+  l'edizione.  Poi Save salva una nuova area nominata; Refresh aggiorna le
+  statistiche.
+
+Signals, PCA e test usano l'area attualmente selezionata dopo Refresh.
+
+
+IDENTIFY / FIT (ricerca esplorativa di forma)
+═══════════════════════════════════════════
+
+Scopo
+──────────────────────────────────────
+Esplorare quale forma matematica descrive meglio ogni serie A nel rettangolo
+Area corrente.  Aiuto Graph First — non un test statistico formale.
+Fit % misura la qualità del modello, non « probabilità di questa legge ».
+
+Barra strumenti
+──────────────────────────────────────
+Identify     Mostra sei colonne Identify nella tabella.
+Distribution / Curve
+             Distribution — adatta solo i valori Y nell'Area e ignora X.
+             È esplorativo, non un test formale di adattamento. Per residui,
+             rumore o dispersione. Per un profilo di età, tempo o asse ordinato,
+             preferire Curve.
+             Curve — adatta Y = f(X) con l'asse X della serie.
+Fit          Interruttore. Attivo: miglior modello, ricalcolato al cambio di Area
+             (<< >>, un'altra Area, nuovi limiti, dati nuovi). Spento: « (Fit off) ».
+
+Menu Actions (barra destra)
+──────────────────────────────────────
+Add Fit      (solo Curve) Pubblica la curva adattata come nuova serie.
+             Il modello è valutato sull'intera serie X — estrapolazione possibile.
+→ Scenario   (solo Curve) Campiona la curva in punti di controllo Scenario.
+
+Colonne Identify (Identify ON)
+──────────────────────────────────────
+IdType       « dist » o « curve ».
+Best model   Nome del miglior candidato.
+Fit %        Punteggio qualità (R² in Curve, KS in Distribution).
+Param 1..3   Fino a tre parametri (label=valore).
+
+
+SELEZIONE FUORI DAL GRAFICO (più grafici)
+──────────────────────────────────────
+Area filtra i punti su X E Y. I valori Y al di fuori dei limiti dell'Area
+non sono inclusi in « nb », anche se la data appartiene all'intervallo X.
+Durante la selezione, trascinare SOPRA o SOTTO il riquadro per estendere
+Ymin/Ymax agli estremi delle serie A e delle altre viste della stessa query.
+Trascinare a SINISTRA o DESTRA estende invece Xmin/Xmax.
+L'altro asse conserva la selezione. Lo zoom dei grafici non cambia: solo i
+limiti dell'Area si espandono quando si rilascia il mouse.

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PALETTE AREA — Statistiques de sélection, post-its, PCA et Identify — WysiQ</title>
+<meta name="description" content="PALETTE AREA — Statistiques de sélection, post-its, PCA et Identify">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/area_palette.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/area_palette.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/area_palette.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/area_palette.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/area_palette.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/area_palette.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="PALETTE AREA — Statistiques de sélection, post-its, PCA et Identify — WysiQ"><meta property="og:description" content="PALETTE AREA — Statistiques de sélection, post-its, PCA et Identify"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/area_palette.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PALETTE AREA — Statistiques de sélection, post-its, PCA et Identify — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/area_palette.html"}</script>
+</head>
+<body data-page="manual:area_palette">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/area_palette.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/area_palette.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/area_palette.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/area_palette.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/area_palette.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Analyse et simulation</p><p class="product">Aide intégrée de WysiQ</p><h1>PALETTE AREA — Statistiques de sélection, post-its, PCA et Identify</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>Rôle</h2>
+<p>Calcule les statistiques des séries dont la bascule A = ON, sur un rectangle de sélection tracé sur le graphique. La palette Area sert aussi de point d&#x27;entrée à l&#x27;analyse PCA et à l&#x27;exploration de forme Identify / Fit. Les tests statistiques ne sont plus intégrés ici : ils ont été déplacés dans la fenêtre Statistical Tests (voir l&#x27;aide stats_tests_window).</p>
+<p>Les séries d&#x27;entrée sont celles sélectionnées par la bascule A dans la palette Series. Area utilise donc les mêmes séries pour les calculs de zone, pour la PCA et pour Identify.</p>
+<h2>BARRE D&#x27;OUTILS (première ligne)</h2>
+<pre>Settings  Bouton : ouvre un arbre de choix. Aucun champ supplémentaire n&#x27;est
+          ajouté dans la barre.
+          Decimals     Nombre de décimales affichées dans le tableau (0–12).
+                       Saisir la valeur puis Entrée.
+          Tolerance    Tolérance X pour apparier deux séries. Saisir la
+                       valeur puis Entrée.
+          Adjust       Apply active ou non le facteur d&#x27;unité.
+                       Unit factor multiplie la colonne sum quand Apply
+                       est coché.
+          Stats        Colonnes étendues (σ, NA, NA%, IQR, MAD, skew, kurt).
+          Percentile   Show affiche les colonnes. List donne les niveaux,
+                       par exemple 10,25,50,75,90.
+          PCA          Composantes principales sur la portée X de l&#x27;Area.
+          Identify     Colonnes de forme. Distribution ou Curve choisit
+                       le mode. Fit est un interrupteur : laissé actif, il
+                       suit l&#x27;Area suivante.
+&lt;&lt;  &gt;&gt;    Area sauvegardée précédente ou suivante (A1, A2, …).
+Graph     Ajoute une vue nommée Area 1, Area 2, … à côté du graphe courant.
+          Le graphe de base reste dans la liste Graph. La nouvelle vue
+          affiche les séries incluses dans l&#x27;Area (bascule A), cadrées sur
+          les bornes courantes.
+Zoom In / Out, Edit, Save
+          Voir plus bas. Edit déplace ou redimensionne l&#x27;Area courante sur le
+          graphe. Save enregistre cette modification dans l&#x27;Area courante.</pre>
+<h2>Settings — colonnes d’évolution</h2>
+<pre>First / Last  Affiche ou masque les deux valeurs extrêmes temporelles (désactivé par défaut).
+Variations   Affiche ou masque Δ+, Δ−, Duration et Rate.
+Time unit    Choisir s, min, h, day ou year dans Settings.
+EN-TÊTE DES BORNES (deuxième ligne)</pre>
+<pre>Area          Liste des Areas (A1, A2…). Chaque rectangle tracé à la souris
+              sur le graphe crée aussitôt une nouvelle Area. Choisir une Area
+              dans la liste en fait l&#x27;Area courante. Vide tant qu&#x27;aucune Area
+              n&#x27;a été tracée.
+Xmin / Xmax   Plage X éditable. Appuyer sur Entrée ou quitter le champ
+              pour appliquer. Ce sont des combos : sélectionner une aire
+              enregistrée (ex. « A2 | valeur ») restaure ses quatre bornes.
+ΔX            Largeur de la sélection sur l&#x27;axe X.
+Ymin / Ymax   Plage Y du rectangle.
+ΔY            Hauteur de la sélection sur l&#x27;axe Y.</pre>
+<h2>Zoom In / Out et Save</h2>
+<pre>Edit       Active l&#x27;édition visuelle du rectangle Area sur le graphe (voir
+           aussi la barre d&#x27;outils). Glisser l&#x27;intérieur pour déplacer ;
+           tirer les bords ou les coins pour redimensionner.
+Zoom In    Pousse les bornes de l&#x27;aire sélectionnée dans les bornes X/Y de
+           la palette Series et force un Plot. Tant que Zoom In est actif,
+           sélectionner une autre aire enregistrée l&#x27;applique au graphe.
+Zoom Out   Restaure les bornes plein cadre précédentes.
+Save       Enregistre dans l&#x27;Area courante (celle de la liste Area) ses
+           bornes modifiées par Edit ou saisies. Un rectangle tracé à la
+           souris est enregistré aussitôt comme nouvelle Area (A1, A2…).
+           Clic droit sur un combo de borne (Xmin, Xmax, Ymin, Ymax) :
+           - combo fermé : « Delete Area A2 » supprime l&#x27;aire enregistrée
+             affichée, même si le graphe a reformaté ses bornes (07/01/24
+             pour 07/01/24 00:00) ; grisé si aucune aire enregistrée
+             n&#x27;est affichée ;
+           - liste ouverte : clic droit sur un élément « A3 | ... » : la
+             liste se ferme et « Delete Area A3 » supprime cette aire.
+           Les quatre combos sont mis à jour aussitôt ; les bornes
+           affichées restent.</pre>
+<h2>BARRE D&#x27;ACTIONS (à droite)</h2>
+<pre>Refresh    Clic gauche : réapplique les bornes et rafraîchit les statistiques.
+           Clic droit : Auto. Live recalcule dès qu&#x27;une variable de calcul
+           change ou que la table Live gagne des lignes. 1 sec et 5 sec
+           relisent à cet intervalle. Manual revient au Refresh simple.
+PCA→Series Crée les séries lambda temporaires correspondant aux PC (voir
+           section PCA).
+Actions    Combo regroupant les actions annexes :
+             • Post-it     Fige un instantané des stats en post-it flottant.
+             • Hide/Show   Masque / restaure tous les post-its ouverts.
+             • Add Fit     (Identify, mode Curve) publie la courbe ajustée.
+             • → Scenario  (Identify, mode Curve) échantillonne la courbe
+                           vers des points de contrôle Scenario.
+           Cliquer le texte visible « Post-it » crée directement un
+           post-it ; la flèche déroule les autres actions.
+?          Ouvre cette aide.</pre>
+<h2>COLONNES DU TABLEAU DE STATS</h2>
+<pre>#      Numéro de ligne.
+Serie  Nom de la série (coloré comme sur le graphique).
+nb     Nombre de points dans le rectangle.
+sum    Somme des valeurs Y (multipliée par UF si Adj est ON).
+avg    Moyenne arithmétique.
+min    Valeur Y minimale.
+max    Valeur Y maximale.
+Range  Étendue : max − min.
+σ      Écart-type (bascule Stats).
+NA     Nombre de valeurs manquantes / NaN (bascule Stats).
+NA%    Pourcentage de valeurs NaN (bascule Stats).
+IQR    Étendue interquartile Q75 − Q25 (bascule Stats).
+MAD    Déviation absolue médiane (bascule Stats).
+skew   Asymétrie (bascule Stats).
+kurt   Kurtosis excédentaire (bascule Stats).
+Pxx    Percentile au niveau xx (bascule Pct ; ex. P10, P75).</pre>
+<p>ΔT et ΔT % sont toujours affichés. Copier le tableau par Ctrl+C ou Post-it.</p>
+<h2>First / Last (ON)</h2>
+<pre>First      Première valeur Y valide dans l’ordre croissant de X.
+Last       Dernière valeur Y valide dans l’ordre croissant de X.</pre>
+<ul class="defs"><li><strong>ΔT         Évolution nette signée</strong> : Last − First.</li><li><strong>ΔT %       Évolution relative</strong> : 100 × (Last − First) / |First| ; indéfinie si First = 0.</li></ul>
+<h2>Variations (ON)</h2>
+<pre>Δ+         Somme des variations successives positives.
+Δ−         Somme des variations successives négatives (négative ou nulle).
+Duration   Dernier X valide moins premier X valide, dans l’unité choisie.
+Rate       Évolution nette divisée par Duration ; indéfinie si la durée est nulle.</pre>
+<p>Deux observations valides au minimum sont nécessaires pour les variations et la durée ; une suffit pour First et Last. First / Last affiche les deux valeurs ; ΔT et ΔT % sont toujours visibles. Variations affiche Δ+ (somme des hausses successives), Δ− (somme négative des baisses), Duration (X de la dernière valeur valide moins X de la première) et Rate = ΔT / Duration. ΔT = Δ+ + Δ−. Les calculs utilisent les points retenus dans le rectangle et par les filtres ; ils relient les observations valides successives même en présence de lacunes. Pour X temporel, choisir s, min, h, day ou year (365,2425 jours) ; pour X numérique, unité X native. Rate est indéfini si Duration = 0. Les deux groupes et l&#x27;unité sont enregistrés avec le graphe.</p>
+<pre>Quand exactement deux séries A sont actives, trois lignes supplémentaires
+apparaissent :
+  S1&gt;S2 : Δ   Deltas positifs (S1 − S2 &gt; 0).
+  S1&lt;S2 : Δ   Deltas négatifs (S1 − S2 &lt; 0).
+  Δ (S1-S2)   Tous les deltas S1 − S2.</pre>
+<h2>PCA DANS AREA</h2>
+<p>La bascule PCA calcule les composantes principales sur la portée X de l&#x27;Area : Xmin / Xmax sélectionnent les lignes utilisées. Les Ymin / Ymax de l&#x27;Area ne filtrent pas les données PCA ; ce sont les Ymin / Ymax plein graphe qui bornent les valeurs, pour éviter un nombre de points différent par série avant le calcul.</p>
+<p>Le nombre de PC provient de Réglages &gt; Axes &gt; Dimensions. Area ajoute au tableau les lignes AXIS_PC1, AXIS_PC2, …, AXIS_RECONSTRUCTION_ERROR et AXIS_DIST_PCA. AXIS_DIST_PCA = sqrt(somme(PCi²)) agit comme score de distance global dans l&#x27;espace PCA. λ% est la variance expliquée par chaque composante, cumλ% la variance cumulée.</p>
+<p>Le bouton PCA→Series crée les séries lambda temporaires correspondantes (scores PC, erreur de reconstruction, distance PCA) dans la palette Series. Elles servent à l&#x27;exploration et au tracé rapides mais ne sont pas enregistrées dans query.json. Pour les conserver, créez une table de travail contenant les vraies séries et les PC, puis ouvrez-la comme query.</p>
+<h2>IDENTIFY / FIT (recherche de forme exploratoire)</h2>
+<p>Explore quelle forme mathématique décrit le mieux chaque série A dans le rectangle Area courant. C&#x27;est une aide Graph First — pas un test statistique formel. Fit % mesure la qualité du modèle, pas « la probabilité que les données suivent cette loi ».</p>
+<pre>Distribution / Curve (combo de mode)
+  Distribution — ajuste seulement les valeurs Y dans l&#x27;Area. X est ignoré.
+                 C&#x27;est exploratoire, pas un test d&#x27;adéquation formel.
+                 Pour résidus, bruit ou dispersion. Pour un profil le long
+                 de l&#x27;âge, du temps ou d&#x27;un axe ordonné, préférez Curve.
+  Curve        — ajuste Y = f(X) en utilisant l&#x27;axe X de la série (temps,
+                 âge, index…).</pre>
+<pre>Fit          Interrupteur. Activé : le meilleur modèle est calculé pour
+             chaque série A, puis recalculé quand l&#x27;Area change (&lt;&lt; &gt;&gt;,
+             une autre Area enregistrée, de nouvelles bornes ou de
+             nouvelles données). Désactivé : les colonnes restent et
+             affichent « (Fit off) ».</pre>
+<pre>Colonnes Identify (quand Identify est ON)
+  IdType       « dist » ou « curve ».
+  Best model   Nom du meilleur candidat classé.
+  Fit %        Score de qualité (basé R² pour Curve, basé KS pour
+               Distribution).
+  Param 1..3   Jusqu&#x27;à trois paramètres ajustés (label=valeur).</pre>
+<pre>Actions Add Fit / → Scenario (combo Actions, mode Curve uniquement)
+  Add Fit      Publie la meilleure courbe ajustée comme nouvelle série.
+               Le modèle est évalué sur TOUT le X de la série — les valeurs
+               hors du rectangle Area peuvent être extrapolées.
+  → Scenario   Échantillonne la meilleure courbe en points de contrôle
+               Scenario et ouvre la palette Scenario.
+  Ces deux actions sont masquées quand le mode Distribution est choisi.</pre>
+<h2>RACCOURCIS CLAVIER</h2>
+<pre>Ctrl+C     Copie les lignes sélectionnées (ou toutes) du tableau Stats en
+           TSV.</pre>
+<h2>SELECTION HORS CADRE (plusieurs graphes)</h2>
+<p>Area filtre les points simultanément sur X et Y : une valeur Y située hors des bornes est exclue du compte « nb », même si sa date est sélectionnée. En dessinant l&#x27;Area, prolonger le geste AU-DESSUS ou AU-DESSOUS du cadre étend Ymin/Ymax aux extrêmes des séries A et des séries des autres graphes de la même query. Un geste à GAUCHE ou à DROITE du cadre étend Xmin/Xmax. L&#x27;axe non dépassé conserve la sélection dessinée (par exemple, le pic temporel sur X). Les graphes et leur zoom ne sont pas modifiés ; seul le rectangle Area prend ces bornes après relâchement de la souris.</p></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

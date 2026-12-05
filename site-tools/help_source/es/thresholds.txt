@@ -1,0 +1,50 @@
+UMBRALES / ALERTAS
+
+Los umbrales son reglas globales del workspace que se aplican a las series de los gráficos.
+
+ACCESO DESDE RULES & VARS
+Thresholds, junto a Catalog, abre los umbrales del gráfico activo.
+Current Query muestra inicialmente solo las reglas de las series utilizadas en la Query actual, incluidas las tablas secundarias.
+All workspace muestra todos los umbrales del workspace.
+El filtro solo afecta a la visualización; no modifica las reglas guardadas. Create, Edit y Delete siguen actuando sobre las reglas globales.
+
+CREAR UNA REGLA
+• Table: seleccione una tabla de la query.
+• Series: seleccione una serie de esa tabla.
+• Low: umbral inferior opcional.
+• High: umbral superior opcional.
+• Mode: outside, above, below o inside.
+
+Low y High pueden contener:
+• un valor numérico;
+• una referencia de variable como &1.4;
+• una variable calculada mediante una fórmula.
+
+VARIABLES Y SERIES
+Una fórmula de variable puede utilizar una serie.
+[Consommation] designa la serie Consommation de la tabla actual.
+[RTE2023.Consommation] designa siempre Consommation de la tabla RTE2023.
+Si falta el valor de referencia para una X, no se aplica ningún umbral a ese punto.
+
+VISUALIZACION
+El estilo de los puntos de alerta se define en Style de la serie:
+• Normal
+• Below
+• Above
+Cada estado puede tener su propio color, tipo, marker, tamaño, alpha, profundidad, posición y Blink.
+
+El botón de alerta de la paleta Series recorre:
+△  alertas desactivadas
+⚠  alertas visibles
+⚠• solo puntos en alerta; los demás quedan atenuados como contexto.
+
+En modo ⚠•, Area usa solo los instantes en alerta: los puntos en alerta propios de la serie, si no las X en alerta de una serie de la misma tabla.
+
+CATALOG
+Catalog abre el catálogo completo de variables del workspace para crear o editar las variables usadas por los umbrales.
+
+CLIC DERECHO SOBRE UNA SERIE (paleta Series)
+Set alert thresholds… abre el catálogo en modo umbral: seleccione una variable y luego Set Low / Set High.
+En una query multi-tabla, activar las alertas (△ ⚠ ⚠•) desde una tabla las activa para todas las tablas del gráfico: una serie sin regla propia usa la regla de la serie homónima de otra tabla (pestaña activa, luego tabla principal).
+Pestaña principal ▸ Propagate thresholds copia todas las reglas y estilos Below / Above de la tabla principal.
+Tipo / Marker « Inherit » en Below / Above usan los de la serie; el tamaño es un multiplicador del de la serie (defecto: Inherit, tamaño 1, Blink, naranja / rojo).

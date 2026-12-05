@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orígenes de datos y conexiones DB (WysiQ) — WysiQ</title>
+<meta name="description" content="Orígenes de datos y conexiones DB (WysiQ)">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/db_connections_json.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/db_connections_json.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/db_connections_json.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/db_connections_json.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/db_connections_json.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/db_connections_json.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="es">
+<meta property="og:title" content="Orígenes de datos y conexiones DB (WysiQ) — WysiQ"><meta property="og:description" content="Orígenes de datos y conexiones DB (WysiQ)"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/es/db_connections_json.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Orígenes de datos y conexiones DB (WysiQ) — WysiQ", "inLanguage": "es", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/es/db_connections_json.html"}</script>
+</head>
+<body data-page="manual:db_connections_json">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../es.html">Inicio</a><a href="../../../world-es.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-es.html">WysiQ Enterprise</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../help-es.html" aria-current="page">Documentación</a><a href="../../../downloads-es.html">Descarga</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Idioma">ES</summary><div class="drop-panel"><a href="../../../docs/manual/fr/db_connections_json.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/db_connections_json.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/db_connections_json.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/db_connections_json.html" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../../docs/manual/it/db_connections_json.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menú</summary><div class="drop-panel"><a href="../../../es.html">Inicio</a><a href="../../../world-es.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-es.html">WysiQ Enterprise</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../help-es.html" aria-current="page">Documentación</a><a href="../../../downloads-es.html">Descarga</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-es.html">Documentación</a> / Bases de datos remotas (Enterprise)</p><p class="product">Ayuda integrada de WysiQ</p><h1>Orígenes de datos y conexiones DB (WysiQ)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>WYSIQ FOLDERS Y PERMISOS DE ACCESO</h2>
+<p>Las tablas tienen permisos Owner (O) o All / World (W). Una conexión WysiQ Folder lee tablas DuckDB de una carpeta accesible sin copiarlas. Las bases de datos remotas se configuran en DB Connection.</p>
+<p>ocurra primero. Son FILAS, no el tamano fijo de un paquete de red. leer filas confirmadas sin esperar al snapshot Parquet; la grafica depende ademas del polling DB Live (500 ms por defecto, ajustable 100–60000 ms). WysiQ Folder usa snapshots atomicos Parquet (normalmente cada 30 s), para historicos coherentes, no para Live inmediato. Social usa watermarks.</p>
+<p>Esta ayuda reúne todo lo relativo a las conexiones a bases de datos:</p>
+<pre>  Parte 1 — Ventana Orígenes de datos (perfiles de conexión)
+  Parte 2 — Settings ▸ pestaña DB connection (edición directa de los JSON)
+  Parte 3 — Archivos, plantillas SQL y dialectos (referencia)</pre>
+<h2>Parte 1 — Ventana Orígenes de datos (perfiles de conexión)</h2>
+<p>Esta ventana guarda los perfiles de conexión que WysiQ usa para acceder a sus datos: archivos locales, bases de datos de servidor, bases gestionadas en la nube, almacenes de datos en la nube, almacenamiento de objetos, API y almacenes NoSQL. El perfil se reutiliza después en el Asistente SQL, el Catálogo de tablas y los flujos de importación y exportación.</p>
+<p>Los parámetros no sensibles se guardan en data_sources.json, en su workspace. Las contraseñas y los tokens permanecen solo en la sesión de forma predeterminada — véase «Guardar contraseñas» más abajo.</p>
+<p>Elegir un conector: Familia, Proveedor, Tipo</p>
+<p>La lista de conectores se filtra con dos listas desplegables y después una lista:</p>
+<pre>Familia     Qué clase de origen es: Local, Server, Cloud, API / NoSQL.
+Proveedor   Quién lo opera: Generic, Microsoft, Azure, AWS, Google Cloud,
+            Oracle, Oracle Cloud, Quest Software, Snowflake, Databricks,
+            MongoDB y otros.
+Tipo        El servicio real, por ejemplo «Azure SQL Database»,
+            «Amazon Redshift», «Google BigQuery», «Oracle»,
+            «Quest — Toad Intelligence Central».</pre>
+<p>Elija primero la familia, después el proveedor y después el tipo en la lista. El valor «All» en cualquiera de las listas amplía la selección. Ejemplos:</p>
+<pre>  Familia Cloud   &gt; Proveedor AWS      &gt; Tipo Amazon Redshift
+  Familia Cloud   &gt; Proveedor Azure    &gt; Tipo Azure SQL Database
+  Familia Server  &gt; Proveedor Oracle   &gt; Tipo Oracle
+  Familia Server  &gt; Proveedor Quest Software &gt; Tipo Quest — Toad Intelligence Central
+  Familia Local   &gt; Proveedor WysiQ    &gt; Tipo DuckDB</pre>
+<p>Los campos del formulario cambian con el tipo. Solo se muestran los campos que ese conector necesita; los ejemplos indican el formato esperado.</p>
+<h2>Clonar un conector</h2>
+<p>Haga clic con el botón derecho en un conector de la lista Tipo para clonarlo. WysiQ pide una clave (el nombre de la carpeta) y una etiqueta, y después copia el conector en su workspace, en connection_type/&lt;clave&gt;/.</p>
+<p>La copia declara el mismo motor que el original, por lo que funciona de inmediato: mismo controlador, mismo dialecto SQL, mismas consultas de catálogo. No hace falta escribir código.</p>
+<p>Úselo cuando un servicio necesite una variante propia de su instalación: un nombre de controlador ODBC impuesto, un campo adicional, un puerto predeterminado distinto o un list_tables.sql ajustado. Edite db-connection.json o los archivos SQL de la nueva carpeta; el conector original nunca se modifica, y su copia sobrevive a las actualizaciones de WysiQ.</p>
+<p>La clave debe empezar por una letra y contener solo letras, dígitos y guiones bajos. Un nombre ya utilizado se rechaza.</p>
+<h2>Proveedor y motor no son lo mismo</h2>
+<p>Muchos servicios en la nube reutilizan un motor estándar. Amazon RDS PostgreSQL, Azure Database for PostgreSQL y Google Cloud SQL PostgreSQL son tres servicios distintos, pero los tres hablan PostgreSQL. WysiQ registra ambos datos:</p>
+<pre>  provider      el entorno (AWS, Azure, Google Cloud, ...)
+  engine_type   el motor técnico (postgresql, mysql, sqlserver, oracle, ...)</pre>
+<p>Por eso puede ofrecerse un nuevo servicio gestionado sin un controlador nuevo: simplemente declara un motor existente. También garantiza que un mismo motor se comporte igual en todas partes — mismo dialecto SQL, mismas consultas de catálogo.</p>
+<h2>Lista «Sources» (panel izquierdo)</h2>
+<p>Cada fila es un perfil con nombre, por ejemplo «Prod Oracle» o «Analytics Snowflake». El icono indica la familia del conector.</p>
+<pre>  + New     Crea un perfil con el conector predeterminado. Renómbrelo en el
+            campo Name; el nombre debe ser único.
+  Delete    Elimina el perfil seleccionado tras confirmación. Los secretos de
+            sesión de ese perfil se borran a la vez.</pre>
+<h2>Botones</h2>
+<pre>Test      Abre una conexión breve y ejecuta una sonda inofensiva (normalmente
+          SELECT 1, una consulta de versión o un ping). No se escribe nada en
+          su base de datos. Un panel de traza muestra cada paso: importación
+          del controlador, conexión, versión, recuento de tablas y cierre.</pre>
+<pre>Save      Escribe el perfil en data_sources.json, en el workspace. Las
+          contraseñas siguen la casilla PWD descrita más abajo.</pre>
+<pre>Connect   Marca el perfil como activo en esta sesión para que otras ventanas
+          puedan usarlo. No reescribe ningún archivo JSON. El botón pasa a
+          mostrar Disconnect.</pre>
+<pre>Catalog   Abre el Catálogo de tablas de este perfil: esquemas, tablas, vistas y
+          columnas leídos del servidor. Solo está disponible para los
+          conectores que admiten realmente el listado de catálogo.</pre>
+<pre>?         Abre esta ayuda.</pre>
+<h2>Guardar contraseñas</h2>
+<p>De forma predeterminada, las contraseñas y los tokens viven en memoria durante la sesión actual y nunca se escriben en disco. Tras reiniciar WysiQ, vuelve a introducirlos.</p>
+<p>La casilla PWD junto a Save cambia ese comportamiento:</p>
+<pre>  desmarcada   «Passwords are session-only — never saved to disk.»
+               Nada sensible llega a data_sources.json.</pre>
+<pre>  marcada      La contraseña se escribe en el perfil como password_enc, en
+               forma ofuscada (nunca en texto claro).</pre>
+<p>Léalo con atención: la ofuscación sirve para impedir la lectura accidental del archivo JSON — un compañero que lo abre, una captura de pantalla, una copia de seguridad olvidada. No es cifrado fuerte. Cualquiera que tenga el archivo y la aplicación puede recuperar la contraseña. Use la casilla por comodidad en un equipo personal; déjela desmarcada para credenciales de producción o en cualquier equipo o carpeta que no controle.</p>
+<p>Sea cual sea el ajuste, esto nunca se escribe en disco: access_token, refresh_token, client_secret, private_key, secret_access_key, service_account_private_key.</p>
+<h2>Conexión automática (Auto connect)</h2>
+<p>Dos casillas bajo los campos, excluyentes (ambas desmarcadas está permitido, como mucho una marcada):</p>
+<pre>  At WysiQ start               El perfil se conecta en segundo plano al
+                               iniciar WysiQ (wysiq.exe), sin ninguna ventana.</pre>
+<pre>  When a query uses its tables El perfil se conecta cuando una query (o la
+                               apertura de una tabla) necesita una de sus
+                               tablas sin copia local; la tabla se lee entonces
+                               del servidor. Sin esta casilla, abrir una query
+                               nunca lee el servidor.</pre>
+<p>La conexión debe poder hacerse sin escribir nada: una contraseña guardada con PWD, o un conector sin contraseña (WysiQ Folder, DuckDB). Si falla, el perfil queda sin conectar, sin mensaje; un nuevo intento « When a query uses its tables » solo ocurre tras un minuto. Connect sigue disponible a mano. Se guarda en el perfil (clave connect_mode: startup, on_use o vacía).</p>
+<h2>Cuando falta un controlador</h2>
+<p>WysiQ no carga controladores de base de datos al arrancar, de modo que un paquete opcional ausente no puede impedir el inicio de la aplicación. El controlador se importa en la primera conexión. Si falta, Test indica exactamente qué instalar, para el mismo intérprete de Python que ejecuta WysiQ, por ejemplo:</p>
+<pre>  The postgresql connector requires the &#x27;psycopg2-binary&#x27; package.
+  Install it with: pip install psycopg2-binary</pre>
+<p>Algunos conectores aparecen para que pueda preparar el perfil aunque su motor todavía no esté conectado en esta versión. Test lo dice con claridad en lugar de fingir un éxito.</p>
+<h2>Archivos del workspace</h2>
+<pre>data_sources.json
+  Un objeto por perfil: identidad del conector (family, provider,
+  connector_service, connector_label, engine_type) y los parámetros no
+  sensibles.</pre>
+<pre>connection_type/&lt;conector&gt;/
+  Una carpeta por conector, copiada de la aplicación al crear el workspace.
+  Contiene la definición de los campos y, para los conectores SQL, plantillas
+  SQL editables como list_tables.sql. Su copia prevalece sobre la incluida, de
+  modo que un DBA puede ajustar una consulta después de revisarla.</pre>
+<pre>connexions_cache/
+  Cachés de listas de objetos (tablas, entity sets, colecciones) generadas al
+  construir un catálogo. Solo descubrimiento; no se ejecuta nada en el
+  servidor.</pre>
+<h2>Valores de seguridad predeterminados</h2>
+<p>WysiQ está orientado a la lectura. Los conectores en la nube activan TLS/SSL de forma predeterminada y mantienen la validación de certificados; no se selecciona ningún modo inseguro por usted. Test nunca ejecuta una instrucción destructiva.</p>
+<h2>Consejos</h2>
+<ul><li>Compruebe el cortafuegos, la VPN y el DNS antes de sospechar del conector.</li><li>En Windows, «localhost» se resuelve primero como IPv6; WysiQ fuerza 127.0.0.1 para PostgreSQL porque pg_hba.conf suele permitir solo la dirección IPv4.</li><li>Para los conectores ODBC (Ingres, Db2, Sybase ASE, ...), el nombre del controlador debe coincidir exactamente con la entrada del Administrador de orígenes de datos ODBC de Windows.</li><li>Para Oracle Cloud con mTLS, indique el directorio del wallet.</li><li>El campo service de Oracle y connector_service son distintos: el primero es el nombre de servicio de Oracle, el segundo el identificador interno del conector en WysiQ.</li></ul>
+<p>Idioma de la ayuda para todas las pantallas: Params &gt; Help &gt; Language.</p>
+<p>Parte 2 — Settings ▸ pestaña DB connection (edición directa de los JSON)</p>
+<p>Esta pestaña edita los mismos archivos que la ventana Orígenes de datos, sin abrirla. Úsela cuando quiera leer o corregir el JSON directamente en lugar de rellenar un formulario.</p>
+<h2>Qué puede editar aquí</h2>
+<pre>data_sources.json
+  Un objeto por perfil de conexión. Cada perfil lleva la identidad de su
+  conector — family, provider, connector_service, connector_label, engine_type
+  — y los parámetros no sensibles (host, port, database, schema, username, modo
+  SSL, ...).</pre>
+<pre>  Las contraseñas no se escriben desde aquí. Según la casilla PWD de la ventana
+  Orígenes de datos, un perfil puede contener password_enc (ofuscado); ese
+  valor lo produce Orígenes de datos, no se escribe a mano.</pre>
+<pre>db_connection.json
+  Opcional. Define los tipos de conector y los campos del formulario de
+  Orígenes de datos. Solo está presente si su workspace sobrescribe el catálogo
+  incluido.</pre>
+<pre>Prefijos SQL opcionales
+  sql_before_select y sql_before_create, usados por los flujos DuckDB y por
+  «Copy SQL for DBA». Se describen en la parte 3.</pre>
+<h2>Los cinco campos de identidad</h2>
+<p>Todo perfil guardado conserva estas claves de forma explícita. No las elimine: así es como WysiQ encuentra el conector y el motor correctos al recargar el perfil.</p>
+<pre>  family              Local, Server, Cloud, API / NoSQL
+  provider            Generic, Microsoft, Azure, AWS, Google Cloud, ...
+  connector_service   identificador interno del conector, p. ej. aws_redshift
+  connector_label     la etiqueta mostrada, p. ej. «Amazon Redshift»
+  engine_type         el motor técnico, p. ej. postgresql</pre>
+<p>provider y engine_type responden a dos preguntas distintas: quién opera el servicio y qué motor habla. Varios proveedores comparten un mismo motor: es normal y deliberado.</p>
+<h2>Edición manual</h2>
+<p>Los botones abren editores para el JSON de perfiles, el JSON del catálogo o los prefijos SQL opcionales. Un archivo mal formado se señala en lugar de ignorarse en silencio; en cambio, un archivo sintácticamente válido pero con un engine_type erróneo fallará simplemente al conectar. Cambie ese campo solo si sabe por qué.</p>
+<p>Las claves que empiezan por guion bajo son documentación y WysiQ las ignora.</p>
+<h2>Lo que nunca se guarda</h2>
+<p>access_token, refresh_token, client_secret, private_key, secret_access_key y service_account_private_key no llegan a ningún archivo, escriba lo que escriba en el formulario. Cuando existe un almacén de credenciales o un identificador externo de secreto, WysiQ guarda la referencia, nunca el valor.</p>
+<p>Las contraseñas siguen la casilla PWD de Orígenes de datos: desmarcada de forma predeterminada (solo sesión), o escritas como password_enc en forma ofuscada. Esa ofuscación impide la lectura accidental; no es cifrado fuerte. Véase la parte 1.</p>
+<h2>Parte 3 — Archivos, plantillas SQL y dialectos (referencia)</h2>
+<p>Esta nota explica cómo los campos que ve en Orígenes de datos se corresponden con archivos en disco, cómo se resuelve un conector hacia un motor, dónde viven las plantillas SQL y cómo se citan los identificadores según el dialecto.</p>
+<ol><li>Los cuatro niveles</li></ol>
+<p>WysiQ separa cuatro conceptos. Esa separación es lo que permite una oferta amplia de conectores sin un controlador por servicio.</p>
+<pre>Proveedor   El entorno: Local, servidor genérico, Azure, AWS, Google Cloud,
+            Oracle Cloud, Snowflake, Databricks, etc. Un proveedor no contiene
+            lógica; solo agrupa servicios y aporta valores predeterminados
+            razonables.</pre>
+<pre>Conector    El servicio al que se conecta realmente: «Azure SQL Database»,
+            «Amazon RDS PostgreSQL», «Google BigQuery», «DuckDB». Un conector
+            declara sus campos, su puerto predeterminado y un motor.</pre>
+<pre>Motor       El motor técnico: postgresql, mysql, sqlserver, oracle, sap_hana,
+            ingres, sybase_ase, odbc_generic, duckdb, mongodb y otros. El motor
+            decide el dialecto SQL y las consultas de catálogo.</pre>
+<pre>Adaptador   El código que ejecuta el trabajo de un motor: conectar, probar,
+            previsualizar, contar, listar esquemas / tablas / vistas /
+            columnas. Se escribe una sola vez por motor y lo comparten todos
+            los conectores que declaran ese motor.</pre>
+<p>Un servicio en la nube no es un motor nuevo cuando reutiliza uno existente:</p>
+<pre>  {
+    &quot;family&quot;: &quot;Cloud&quot;,
+    &quot;provider&quot;: &quot;AWS&quot;,
+    &quot;connector_service&quot;: &quot;aws_rds_postgresql&quot;,
+    &quot;connector_label&quot;: &quot;Amazon RDS PostgreSQL&quot;,
+    &quot;engine_type&quot;: &quot;postgresql&quot;
+  }</pre>
+<p>El motor sigue siendo postgresql, así que se aplican sin cambios el adaptador y el dialecto PostgreSQL.</p>
+<ol><li>Referencia de archivos</li></ol>
+<pre>data_sources.json (workspace)
+  Un objeto por nombre de perfil. Cada perfil conserva los cinco campos de
+  identidad (family, provider, connector_service, connector_label, engine_type)
+  y los parámetros no sensibles del conector. Pueden añadirse claves opcionales
+  que no aparecen en el formulario mediante el botón JSON:</pre>
+<pre>    sql_before_select   Instrucciones ejecutadas antes del SELECT generado por
+                        el asistente (DuckDB en local; el conector del perfil
+                        cuando hay uno seleccionado).
+    sql_before_create   Se antepone al generar «Copy SQL for DBA» o una
+                        exportación DDL. WysiQ no lo ejecuta en su servidor.</pre>
+<pre>db_connection.json (workspace, opcional — «Catalog JSON»)
+  Sobrescribe el catálogo de conectores: claves, etiquetas, iconos y la lista de
+  campos del formulario. Las claves que empiezan por guion bajo son
+  documentación. Un campo puede llevar &quot;hidden&quot;: true para ocultarse sin quitar
+  claves antiguas de los perfiles existentes. volatile_field_keys enumera los
+  nombres de campo tratados como secretos.</pre>
+<pre>connection_type/&lt;conector&gt;/ (workspace)
+  Una carpeta por conector, creada con el workspace. Contiene la definición del
+  conector y, para los conectores SQL, plantillas SQL editables como
+  list_tables.sql. Su copia prevalece sobre la versión incluida en la
+  aplicación, de modo que un DBA puede revisar y ajustar una consulta. Los
+  marcadores como __MAX_OBJECT_NAMES__ se sustituyen en tiempo de ejecución.</pre>
+<pre>connexions/bundled/dialect_lexicon.json (+ superposición opcional del workspace)
+  Los datos de dialecto: citación de identificadores por estilo (acentos graves
+  de MySQL, comillas ANSI, corchetes de SQL Server), correspondencia motor a
+  estilo, estilo de los parámetros enlazados, LIKE insensible a mayúsculas,
+  consultas de catálogo y la tabla de enrutamiento que vincula cada motor con
+  los puntos de entrada de su adaptador. Un dialect_lexicon.json del workspace
+  se fusiona encima (fusión recursiva; las claves de la superposición que
+  empiezan por guion bajo se ignoran).</pre>
+<pre>connexions_cache/ (workspace)
+  Cachés de listas de objetos generadas al construir un catálogo para el
+  Asistente SQL. Solo descubrimiento; no se ejecuta nada en el servidor.</pre>
+<ol><li>Cómo se resuelve una conexión</li></ol>
+<p>Al pulsar Test, Connect o Catalog, WysiQ:</p>
+<ol><li>lee el perfil y toma connector_service (o __type__);</li><li>lo resuelve hacia un motor mediante connection_type/&lt;clave&gt;/, lo que proporciona engine_type;</li><li>pide al registro el adaptador de ese motor;</li><li>deja que el adaptador abra la conexión, usando el dialecto para la citación, la sintaxis LIMIT y el SQL de catálogo.</li></ol>
+<p>Un motor sin adaptador se rechaza con un mensaje claro en lugar de fallar en silencio. Esta ruta única la usan Test, el Asistente SQL, el Catálogo de tablas y los flujos Save, de modo que el comportamiento es idéntico en todas partes.</p>
+<ol><li>Secretos</li></ol>
+<p>Los secretos de sesión se mantienen en memoria y se borran al cerrar el perfil o la aplicación.</p>
+<p>Nunca se escriben en ningún archivo: access_token, refresh_token, client_secret, private_key, secret_access_key, service_account_private_key. Puede guardarse una referencia a un almacén de credenciales o un identificador externo de secreto — la referencia, nunca el valor.</p>
+<p>Las contraseñas dependen de la casilla PWD de Orígenes de datos. Desmarcada (lo predeterminado) significa solo sesión. Marcada significa que el perfil recibe password_enc, ofuscado para que el archivo no pueda leerse de un vistazo. Esa ofuscación no es cifrado fuerte: quien tenga el archivo y la aplicación puede recuperar la contraseña. Manténgala desmarcada para credenciales de producción.</p>
+<p>Los tokens y las contraseñas se enmascaran en las trazas y los mensajes de error.</p>
+<ol><li>Dialectos e identificadores</li></ol>
+<p>El léxico de dialectos contiene, por motor, únicamente datos: los caracteres de citación, la forma LIMIT o TOP, el estilo de enlace, el operador LIKE insensible a mayúsculas y las consultas de catálogo para esquemas, tablas, vistas y columnas. Toda la lógica que compone el SQL a partir de esos datos vive una sola vez en el adaptador compartido.</p>
+<p>Por eso añadir un dialecto es un cambio de datos, y por eso cada motor formatea los identificadores de manera coherente en el Asistente SQL, en «Copy SQL for DBA» y al convertir un SELECT para la materialización local en DuckDB.</p>
+<ol><li>Dependencias opcionales</li></ol>
+<p>No se importa ningún controlador al arrancar; un paquete ausente no puede impedir el inicio de WysiQ. El controlador se carga en la primera conexión. Si falta, el mensaje nombra el paquete pip exacto para el intérprete que ejecuta WysiQ. Paquetes habituales: psycopg2-binary (PostgreSQL), mysql-connector-python (MySQL, MariaDB), pyodbc (SQL Server, Ingres, Db2, Sybase ASE, ODBC genérico), oracledb (Oracle), hdbcli (SAP HANA), pymongo (MongoDB).</p>
+<p>SAP HANA: SAP publica el controlador hdbcli con su propia licencia, por lo que WysiQ no lo incluye. Instálelo una vez con cualquier Python de 64 bits 3.8 o posterior: python -m pip install hdbcli --target &quot;&lt;carpeta drivers de WysiQ&gt;&quot; Si falta el controlador, Test muestra este comando con la carpeta exacta del equipo. WysiQ también encuentra hdbcli instalado en un Python del equipo (pip install hdbcli) o en la carpeta indicada por la variable de entorno WYSIQ_HDBCLI_PATH.</p>
+<p>Los conectores cuyo motor no está conectado en esta versión permanecen visibles para poder preparar perfiles; Test lo indica con claridad en lugar de informar de un éxito falso.</p>
+<ol><li>Compatibilidad</li></ol>
+<p>El formato de los perfiles es estable. Los cinco campos de identidad siempre se escriben y se releen tal cual, de modo que los perfiles existentes siguen funcionando tras una actualización. Añadir un conector no cambia el formato; añade una descripción.</p>
+<ol><li>Quest / Toad Intelligence Central</li></ol>
+<p>En Data Sources: familia Server, proveedor Quest Software, conexion Quest — Toad Intelligence Central. Indique el servidor TIC, puerto SQL 3566 (no 8066), base de datos de objetos publicados y usuario/clave local de TIC. El conector usa MySQL y UTF-8. El catalogo incluye tablas, vistas, snapshots y datasets. Se requiere licencia TIC Data Connectivity y permisos adecuados. El inicio de sesion integrado de Windows no esta soportado por este driver MySQL. Si una vista remota no acepta SQL MySQL, Quest recomienda publicar un snapshot. No es una API directa para la aplicacion Toad de escritorio.</p></article><p style="margin-top:34px"><a href="../../../help-es.html#manual">Volver a la documentación</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principal previsto: www.wysiq.net. Los dominios wysiq.fr, wysiq.eu y wysiq.org redirigirán a él.</p></div>
+ <div><h2>Producto</h2><ul><li><a href="../../../world-es.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-es.html">WysiQ Enterprise</a></li><li><a href="../../../features-es.html">Funcionalidades</a></li><li><a href="../../../decision-es.html">Del dato a la decisión</a></li><li><a href="../../../ai-es.html">IA local y en la nube</a></li><li><a href="../../../downloads-es.html">Descarga</a></li></ul></div>
+ <div><h2>Datos</h2><ul><li><a href="../../../catalog-es.html">Catálogo de datos</a></li><li><a href="../../../examples-es.html">Ejemplos y análisis</a></li><li><a href="../../../store-es.html">Plantillas de conectores descargables</a></li><li><a href="../../../ecosystem-es.html">WysiNetData y ecosistema</a></li></ul></div>
+ <div><h2>Recursos</h2><ul><li><a href="../../../help-es.html">Documentación</a></li><li><a href="../../../changes-es.html">Novedades</a></li><li><a href="../../../papers-es.html">Libros blancos</a></li><li><a href="../../../videos-es.html">Vídeos</a></li><li><a href="../../../benchmarks-es.html">Demostraciones medidas</a></li></ul></div>
+ <div><h2>Información</h2><ul><li><a href="../../../legal-es.html">Información legal y licencias</a></li><li><a href="../../../legal-es.html#producers">Menciones de los productores</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Los datos pertenecen a sus productores. WysiQ facilita su acceso respetando sus licencias y condiciones de uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

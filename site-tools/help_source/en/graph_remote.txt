@@ -1,0 +1,217 @@
+Graph Palette — Remote
+
+The Graph remote is a single palette shared by all open graph windows.
+It always acts on the active graph (the last graph clicked). It gathers the
+palette toggles, LINE / POLAR mode, navigation, captures, background image,
+axis styles, graph link and the list of open graphs.
+
+Clicking the remote's title bar brings the active graph back to the front
+(useful when another window hides it).
+The Graph button in a graph's header reopens the remote.
+To move the remote, drag any non-clickable area (section titles,
+background): handy when the title bar has gone off-screen. This works for
+every palette.
+
+
+ INFO BAR (top of palette)
+
+A text strip on the left, the WysiQ logo on the right.
+Its colour shows the message level:
+  • White   → normal information
+  • Orange  → warning
+  • Red     → error or blocking condition
+
+In LINE mode:
+  Shows the visible Xmin and Xmax of the current view.
+  If the X axis is a date, the full table format is used
+  (Params > Core > "Date format (tables)"): even when zoomed in on hours,
+  day, month and year stay visible.
+  The strip updates on every zoom, pan or scroll.
+
+In POLAR mode:
+  Scope   length of the polar window (e.g. 365.0 days)
+  Step    active rotation step (Window = one full window)
+  X000    start of the window (X0)
+  X360    end of the window (X360)
+  If X0 and X360 cover the whole data range, << X / X >> rotation is
+  impossible → red background "⚠ Adjust X0 & X360 for rotation".
+  Narrow the polar window to enable rotation again.
+
+Short confirmations (Snap, REC, overlay, NewRec, export…) are also shown
+here for about 4 seconds, then the usual context comes back.
+
+
+ ROUND BUTTONS — ACTIVE GRAPH PALETTES
+
+A row of round buttons opens or closes each window of the active graph.
+Green = open, grey = closed. Click a green button to close the window,
+a grey one to open it. The state refreshes each time you come back to the
+remote.
+
+  Gr   Header of the current graph (Table / Graph / buttons bar): one click
+       hides it — only the plot remains, e.g. a transparent graph laid over
+       a larger one — a second click shows it again. Green = header shown.
+  Se   Series palette (series, styles, metrics, X/Y axes)
+  PC   PCA workbench (principal component analysis)
+  Ta   Table palette (columns, sort, WHERE filters, export)
+  Ar   Area palette (rectangle, statistics, tests, PCA, Identify/Fit)
+  Te   Statistical tests window
+  Si   Signal palette (roughness, variability dynamics)
+  Sc   Scenario palette (hand-drawn target curves)
+  Le   Legend editor
+
+
+ COMMAND ROW
+
+LINE / POLAR   Switches the active graph between cartesian and polar mode.
+               The label shows the current mode.
+PLOT           Replots the active graph and resets the view (Series palette
+               bounds, or automatic scale).
+               Right-click: quick contacts / channels toggle.
+?              Opens this help.
+
+
+ INTERACTION MODE (LINE mode)
+
+Area   Click-drag on the graph: draws a zoom / selection rectangle
+       (default). The rectangle also feeds the Area palette.
+Pan    Click-drag: moves the view.
+Zoom   Mouse wheel: zoom centred on the cursor.
+The pressed button shows the active mode.
+
+
+ POLAR MODE: << X / X >> / Zoom
+
+In polar mode the three buttons become:
+<< X    Moves the polar window back by one step.
+X >>    Moves the polar window forward by one step.
+        Shift+click or right-click on << X / X >>: choose the step (Window,
+        1 year, 6 months, 3 months, 1 month, 10 days, 7 days, 1 day, hours,
+        minutes, seconds for a date axis; numeric steps otherwise).
+        Window = shift by one full window.
+Zoom    Radial zoom with the wheel or a vertical drag (the minimum radius
+        stays fixed).
+The radial zoom is remembered and reapplied on the following replots.
+
+
+ HISTORY — NAVIGATION
+
+⌂      Home view: full view with automatic scale
+       (in polar: rotation reset to 0 and radial zoom cleared; the X0/X360
+       window is kept).
+Prev   Goes back in the view history.
+Next   Goes forward in the view history.
+
+
+ CAPTURE
+
+Print    Opens the PNG/PDF export dialog (resolution, margins, layout).
+Snap     Left-click: captures the graph (+ Area view if an Area rectangle
+         is defined). Right-click: captures the Area only.
+         Files go to the workspace snapshots/ folder. If REC is on, the
+         captures are also added to the PowerPoint presentation.
+NewRec   Creates a new PowerPoint presentation and turns REC on.
+● REC    Click the dot: recording ON / OFF.
+         Red = ON: every PLOT and every Snap adds a slide, including when
+         you switch graph in the Graph combo (the graph name appears in the
+         slide header).
+         Green = OFF.
+
+
+ BACKGROUND — IMAGE
+
+Overlay ...   Shows / hides the background image settings block:
+              W, H (export size), PNG (file), Zoom, X, Y (position)
+              and α (transparency).
+Save          Saves the MAIN graph's curves alone as a PNG in overlays/
+              (reusable as a background on another query).
+Load          Loads a PNG and applies it as the MAIN graph background.
+Clear         Removes the background image from the MAIN graph.
+
+
+ AXES — STYLES
+
+X: Top     Also shows the X axis at the top of the graph.
+X: Y=0     Draws a horizontal line at Y = 0.
+Y: right   Also shows the Y tick labels on the right.
+
+
+ POLAR — SETTINGS (shown in polar mode)
+
+Tx / Ty   Minor angular (Tx) and radial (Ty) grids.
+X0        Start of the polar window (slider + entry field).
+X360      End of the polar window.
+          Right-click on the X360 label: sets the window length
+          (1 year, 6 months, 1 month, 7 days, 1 day, hours…).
+Disk      Horizontal position of the disk: Legend editor ▸ Disk
+          (0 = left, 0.5 = centred, 1 = right).
+Ymin      Minimum radius (centre of the graph).
+Ymax      Maximum radius (edge of the graph).
+Synchronised with the Series palette: X0/X360 = X Min/Max and
+Ymin/Ymax = Y Min/Max. Any change in the remote (slider, field, X >>,
+wheel zoom) is shown at once in the Series palette; Return / PLOT in
+the Series palette applies its values to the polar window.
+Clicking the X0 or X360 label opens a calendar when the X axis is a date.
+Ymin / Ymax (radius) are numeric: their label opens a calendar only if the
+field contains a date. The calendar opens beside the remote, at the height of
+the clicked field. Hovering a label shows what it does (📅 = date picker).
+Enter or leaving the field validates the value.
+
+
+ GRAPH LINK — VIEW SYNCHRONISATION
+
+ON   Turns synchronisation on between the graphs ticked in the list.
+X    Synchronises the X axis.
+Y    Synchronises the Y axis.
+The MAIN graph (green dot) leads: ticked graphs follow its zooms, scrolls, Home
+and replots.
+The propagation delay is configurable in Settings > Globals > Display > Linked & transparent graphs > Link delay (ms). Default: 50 ms; 0 = immediate synchronization.
+In polar mode, hold « << X » or « X >> » to scroll continuously; auto-repeat uses the same delay.
+
+LINK only works between graphs of the same type:
+  line with line     X and Y synchronise the axes (zoom, scrolling).
+  polar with polar   X synchronises the X0/X360 window, the rotation and the
+                     angular pan; Y synchronises the radial zoom (Ymin/Ymax).
+A line graph and a polar graph are never linked together (the polar X axis
+is an angle and its Y axis a radius). In polar mode the GRAPH LINK section
+is shown below the POLAR section.
+
+Tip: right-click on the Graph combo of a graph header ▸ Duplicate graph = same
+query in a 2nd window on another graph; with LINK X both views move together.
+▸ Detach graph = a copy of the displayed graph is computed in parallel in
+another process (P2 · …); this window keeps its graph. An Area turned into a graph (Area palette ▸ → Graph) is an ordinary
+graph: select it in the Graph combo, then Detach graph.
+
+
+ OPEN GRAPHS LIST
+
+One row per graph window, showing only its displayed graph (its other views,
+such as an Area turned into a graph, stay in its Graph combo):
+  ☐       LINK box: this graph follows the MAIN graph when LINK is ON
+  name    query name and displayed graph, e.g. "PPE · Graph 2"
+          (click: makes this graph active and expands the list of its
+          plotted series; double-click: makes it active). Long name: the
+          end stays visible, the mouse wheel scrolls the name, hovering
+          shows the full name.
+  nS      number of plotted series
+  ●       green dot = MAIN graph (LINK leader); click a grey dot to make
+          that graph MAIN
+In the expanded list, a click (left or right) on a series opens its style
+window.
+
+
+ SCREEN 2
+
+The Screen2 button is in each graph's header (no longer in the remote).
+Left-click: sends the graph to the secondary screen or brings it back.
+Right-click: recentres all windows.
+Setup: Params → Globals → Screen.
+
+
+ TIPS
+
+• The remote stays visible even if the main window is minimised.
+• LINK X compares two graphs over the same period while keeping independent
+  Y scales.
+• Snap is faster than Print for a capture without a dialog.
+• When zoomed in on hours, the info bar still shows the full date.

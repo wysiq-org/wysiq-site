@@ -1,0 +1,148 @@
+Query Catalog
+=============
+
+The Query Catalog lists all saved queries in the current workspace.
+It lets you browse, filter, open, rename and delete queries without
+going through the main window tree.
+
+Zoom text: Ctrl + mouse wheel.
+
+
+TOOLBAR
+=======
+
+Refresh
+  Reloads the query list from disk. Use this if queries were saved or
+  deleted while the catalog was already open.
+
+Open
+  Opens the selected query in a Graph window. Equivalent to double-clicking
+  the query name.
+
+Rename
+  Opens a dialog to rename the selected query. The JSON file is renamed
+  and its internal query_name field updated accordingly.
+
+Delete
+  Permanently deletes the selected query. A confirmation dialog is shown
+  before any action.
+
+JSON
+  Opens the raw JSON of the selected query in a read-only text viewer window.
+  Useful for inspecting the full query definition without opening a Graph window.
+  The viewer supports Ctrl + mouse wheel zoom and horizontal scroll.
+  Search (bottom left): type a word, << / >> (or Enter / Shift+Enter) jump to
+  the previous / next match, counter n/N. Ctrl+F: search field, Esc: clear.
+
+?
+  Opens this help window.
+
+
+LEFT PANEL: FILTERS AND QUERY LIST
+====================================
+
+Catalog filters
+---------------
+  Query like
+    Filters the query list on a substring of the query name.
+
+  Table like
+    Filters the query list to queries referencing a table whose name
+    contains the typed text.
+
+  Both filters can be combined.
+
+Queries list
+------------
+  See column (Owner / World)
+    O = Owner: the query is private (default on save).
+    W = World: the query is shared in this workspace.
+    Right-click a query to choose Owner or World; only its owner can change it.
+    Click the See header to choose All Owner or All World for your queries.
+    Sharing a query also shares its related Rules & Vars where authorised,
+    but NEVER changes the visibility of tables.
+    Personal Main-tree selection is separate: right-click > Hide/Show in Main,
+    or press Space; stored in params.json, not in the O/W field.
+
+  Sort
+    Click the "Queries [A-Z ▲]" header label to cycle through four
+    sort modes: A-Z, Z-A, Date ascending, Date descending.
+
+Table list (right of Queries)
+------------------------------
+  Lists all distinct tables referenced by the loaded queries.
+  Click a table name to filter the Queries list to that table only.
+  Click "(all)" to remove the table filter.
+
+  Click the "Table ▲" header to sort the table list ascending or descending.
+
+
+CONTEXT MENU ON QUERY (right-click)
+======================================
+Right-clicking on a query row opens a context menu:
+
+  Open
+    Opens the query in a Graph window.
+
+  Rename…
+    Renames the query.
+
+  Save metrics to catalog
+    Scans the query JSON for virtual series (metrics / combo).
+    Any found metric that does not yet exist in the metrics catalog
+    is created there (workspace/metrics/).
+    Already-existing metrics are skipped to avoid overwriting.
+    A summary dialog reports how many metrics were created or skipped.
+    Use this when a query contains metrics that were never explicitly
+    saved to the catalog.
+
+  Delete
+    Deletes the query permanently.
+
+RIGHT PANEL: QUERY DETAIL
+==========================
+
+Query header
+------------
+  Query     Name of the selected query.
+  Owner     Owner field stored in the query JSON (if present).
+  Table     Reference table of the query.
+  Modified  Last modification timestamp stored in the JSON.
+
+Series list
+-----------
+  Shows the series (columns) defined in the selected query.
+
+  Columns:
+    @      Metric marker. Displayed only for virtual series (expr_type
+           non-empty): @ for a regular metric, ❄ for a frozen metric.
+    Serie  Column or metric name.
+    Axe    Axis: X for the X axis, Yl or Yr for left/right Y axis.
+           Yl/Yr is shown only for series that have G (Graph) active.
+    G      ✓ if the series is plotted in the graph view.
+    T      ✓ if the series appears in the table view.
+    A      ✓ if the series is active in the area view.
+    Coeff  Scale coefficient applied to the series.
+
+  Only series with at least one active flag (G, T or A) are shown,
+  plus all metric series regardless of flags.
+
+  Click the "Serie ▲" header to sort series ascending or descending.
+  The X row is always kept first.
+
+  Double-clicking a metric series (@ or ❄ marker) opens the Combo Editor
+  for that metric directly, without having to open the query in a Graph
+  window. Pressing Enter on a focused metric row has the same effect.
+
+JSON viewer
+-----------
+  Shows the raw JSON of the selected query. Read-only; use Open to
+  edit the query through the Graph window.
+  Ctrl + mouse wheel to zoom the text.
+
+MAIN-WINDOW SELECTION (PERSONAL)
+================================
+The O/W marker is a shared access permission, not a Main-tree checkbox.
+Use right-click > Hide/Show in Main, or Space, to control whether your Query
+appears in the main window. Your preference is stored under hidden_queries
+in your own params.json. It does not change visibility for other users.

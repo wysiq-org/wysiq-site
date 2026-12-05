@@ -1,0 +1,3214 @@
+{
+ "format": "wysiq.site.catalog-providers/1",
+ "source": {
+  "kind": "historical_catalog",
+  "catalog_version": 109,
+  "path_hint": "xiquery/assets/www"
+ },
+ "providers": [
+  {
+   "id": "abs_australia",
+   "name": "Australian Bureau of Statistics SDMX",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Australia",
+   "topics": "GDP, inflation, population, jobs",
+   "homepage": "https://www.abs.gov.au",
+   "docs_url": "https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/data-api-user-guide",
+   "licence": "ABS terms / Creative Commons data",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "afdb_aih",
+   "name": "Africa Information Highway — AfDB SDMX",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Africa",
+   "topics": "National accounts, prices, labour, food prices",
+   "homepage": "https://www.africadata.org/",
+   "docs_url": "https://ke.sdmx.afdb.org/ns-ws/swagger/index.html",
+   "licence": "AfDB / national statistical office terms; cite the source",
+   "auth": "none",
+   "connectors": 5,
+   "themes": [
+    "agriculture_food",
+    "economy_trade",
+    "employment_pensions",
+    "society"
+   ],
+   "legacy_themes": [
+    "agriculture_food",
+    "economy_trade",
+    "employment_pensions",
+    "society"
+   ]
+  },
+  {
+   "id": "agirc_arrco_pensions",
+   "name": "Agirc-Arrco — retraites complémentaires du privé (catalogue)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "Agirc-Arrco, complémentaire, retraite privé, pensions mensuelles, femmes hommes, droits directs, dérivés, nouveaux retraités",
+   "homepage": "https://www.agirc-arrco.fr/nous-connaitre/nos-etudes-et-publications/donnees-chiffrees/retraites/",
+   "docs_url": "https://www.agirc-arrco.fr/nous-connaitre/nos-etudes-et-publications/donnees-chiffrees/nouveaux-retraites/",
+   "licence": "Conditions Agirc-Arrco — à vérifier par publication",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "alpha_vantage",
+   "name": "Alpha Vantage — stocks, FX, commodities",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Stock prices, exchange rates, commodity prices",
+   "homepage": "https://www.alphavantage.co",
+   "docs_url": "https://www.alphavantage.co/documentation/",
+   "licence": "Alpha Vantage terms (personal use; check redistribution)",
+   "auth": "api_key",
+   "connectors": 3,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "ar_bcra",
+   "name": "Banco Central de la República Argentina — BCRA",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Argentina",
+   "topics": "Official monetary and financial statistics",
+   "homepage": "https://www.bcra.gob.ar/",
+   "docs_url": "https://www.bcra.gob.ar/apis-banco-central/",
+   "licence": "Provider terms of use",
+   "auth": "none",
+   "connectors": 12,
+   "themes": [
+    "economy_trade",
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "economy_trade",
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "at_statistik_pensions",
+   "name": "Statistik Austria — pensions et fonctionnaires",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Autriche (AT)",
+   "topics": "Austria Österreich Pensionen Alterspension Beamte, montant mensuel, assurance retraite",
+   "homepage": "https://www.statistik.at",
+   "docs_url": "https://www.statistik.at/en/statistics/population-and-society/social-statistics",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "aviation_metar",
+   "name": "Aviation Weather — METAR",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Worldwide airports",
+   "topics": "Airport temperature, wind, pressure",
+   "homepage": "https://aviationweather.gov",
+   "docs_url": "https://aviationweather.gov/data/api/",
+   "licence": "NOAA Aviation Weather API terms; attribution recommended",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "bank_of_canada",
+   "name": "Bank of Canada — Valet",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Canada",
+   "topics": "Exchange rates, monetary policy, interest rates",
+   "homepage": "https://www.bankofcanada.ca/",
+   "docs_url": "https://www.bankofcanada.ca/valet/docs",
+   "licence": "Bank of Canada terms of use",
+   "auth": "none",
+   "connectors": 8,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "banque_de_france",
+   "name": "Banque de France — Webstat",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France + euro area",
+   "topics": "Money, credit, interest rates, balance of payments",
+   "homepage": "https://webstat.banque-france.fr",
+   "docs_url": "https://webstat.banque-france.fr/en/pages/guide-migration-api/",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "auth": "api_key",
+   "connectors": 0,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "be_pensionstat_pensions",
+   "name": "Service fédéral des Pensions / PensionStat",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Belgique (BE)",
+   "topics": "Belgium Belgique PensionStat, fonctionnaires, salariés, indépendants, pensions brutes et nettes",
+   "homepage": "https://www.sfpd.fgov.be",
+   "docs_url": "https://www.pensionstat.be/",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "bgs_minerals",
+   "name": "British Geological Survey — World Mineral Statistics",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World (about 200 countries, 1970 onwards)",
+   "topics": "Mine, smelter and refinery production of metals, minerals, coal, oil and gas",
+   "homepage": "https://www.bgs.ac.uk/mineralsuk/statistics/world-mineral-statistics/",
+   "docs_url": "https://ogcapi.bgs.ac.uk/collections/world-mineral-statistics",
+   "licence": "Open Government Licence (BGS © UKRI)",
+   "auth": "none",
+   "connectors": 29,
+   "themes": [
+    "industry_raw_materials"
+   ],
+   "legacy_themes": [
+    "industry_raw_materials"
+   ]
+  },
+  {
+   "id": "binance",
+   "name": "Binance - Crypto spot data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Global spot markets",
+   "topics": "BTC/USDT, ETH/USDT, SOL/USDT, spot ticker, OHLCV",
+   "homepage": "https://www.binance.com",
+   "docs_url": "https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md",
+   "licence": "Provider API/data terms",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "bis",
+   "name": "BIS — Data Portal (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Policy rates, credit, property prices, effective exchange rates",
+   "homepage": "https://data.bis.org",
+   "docs_url": "https://stats.bis.org/api-doc/v2/",
+   "licence": "BIS terms of use (cite the source)",
+   "auth": "none",
+   "connectors": 3,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "bitstamp",
+   "name": "Bitstamp - Crypto spot",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Global spot markets",
+   "topics": "BTC/EUR, ETH/EUR, BTC/USD, spot ticker, OHLCV",
+   "homepage": "https://www.bitstamp.net",
+   "docs_url": "https://www.bitstamp.net/api/",
+   "licence": "Provider API/data terms",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "bls",
+   "name": "US Bureau of Labor Statistics API",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "CPI, employment, wages, producer prices",
+   "homepage": "https://www.bls.gov",
+   "docs_url": "https://www.bls.gov/developers/",
+   "licence": "US public data / usage terms",
+   "auth": "none",
+   "connectors": 16,
+   "themes": [
+    "agriculture_food",
+    "employment_pensions",
+    "energy",
+    "health",
+    "industry_raw_materials"
+   ],
+   "legacy_themes": [
+    "agriculture_food",
+    "employment_pensions",
+    "energy",
+    "health",
+    "industry_raw_materials"
+   ]
+  },
+  {
+   "id": "br_bcb",
+   "name": "Banco Central do Brasil — SGS",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Brazil",
+   "topics": "Official statistics",
+   "homepage": "https://www.bcb.gov.br/",
+   "docs_url": "https://dadosabertos.bcb.gov.br/",
+   "licence": "ODbL (check each dataset)",
+   "auth": "none",
+   "connectors": 13,
+   "themes": [
+    "economy_trade",
+    "finance_markets",
+    "society"
+   ],
+   "legacy_themes": [
+    "economy_trade",
+    "finance_markets",
+    "society"
+   ]
+  },
+  {
+   "id": "br_ibge_sidra",
+   "name": "IBGE — SIDRA (Brazil statistics)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Brazil (country, regions, states)",
+   "topics": "Inflation, industrial production, unemployment, population",
+   "homepage": "https://sidra.ibge.gov.br/",
+   "docs_url": "https://apisidra.ibge.gov.br/home/ajuda",
+   "licence": "IBGE open data (cite the source)",
+   "auth": "none",
+   "connectors": 5,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "bundesagentur_arbeit",
+   "name": "Bundesagentur für Arbeit — labour market statistics",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany",
+   "topics": "Unemployment, Employment, Labour market, Germany, Regions",
+   "homepage": "https://statistik.arbeitsagentur.de/",
+   "docs_url": "https://statistik.arbeitsagentur.de/DE/Statischer-Content/Service/API/API-ALO-Zeitreihe.html",
+   "licence": "BA Statistik publication terms; verify reuse",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "bundesbank",
+   "name": "Deutsche Bundesbank — time series (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany + euro area",
+   "topics": "Exchange rates, interest rates, money, German macro data",
+   "homepage": "https://www.bundesbank.de/en/statistics/time-series-databases",
+   "docs_url": "https://www.bundesbank.de/en/statistics/time-series-databases/help-for-sdmx-web-service",
+   "licence": "Bundesbank terms of use (cite the source)",
+   "auth": "none",
+   "connectors": 6,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "ch_bfs_pensions",
+   "name": "OFS / BFS — AVS et prévoyance vieillesse",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Suisse (CH)",
+   "topics": "Switzerland Schweiz Suisse, AVS AHV, LPP BVG, second pilier, pension publique, retraités",
+   "homepage": "https://www.bfs.admin.ch",
+   "docs_url": "https://www.bfs.admin.ch/bfs/fr/home/statistiques/securite-sociale/prevoyance-vieillesse.html",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "ch_snb",
+   "name": "Swiss National Bank — SNB",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Switzerland",
+   "topics": "Official public statistics",
+   "homepage": "https://data.snb.ch/en/help_api",
+   "docs_url": "https://data.snb.ch/en/help_api",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 3,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "cnav_pensions",
+   "name": "Assurance retraite / CNAV — pensions de base",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "CNAV, pension moyenne, retraite de base, droit direct, droits dérivés, euros courants / constants",
+   "homepage": "https://data.assuranceretraite.fr",
+   "docs_url": "https://data.assuranceretraite.fr/api-console/explore/v2.1/",
+   "licence": "Public open data (check per dataset)",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "cnracl_pensions",
+   "name": "CNRACL — retraites territoriales et hospitalières",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "CNRACL, collectivités locales, FPT, FPH, femmes, hommes, réversion, vieillesse, invalidité",
+   "homepage": "https://opendata.caissedesdepots.fr",
+   "docs_url": "https://opendata.caissedesdepots.fr/api-console/explore/v2.1/",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "auth": "none",
+   "connectors": 4,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "coinbase",
+   "name": "Coinbase Exchange - Crypto spot",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Global spot markets",
+   "topics": "BTC/EUR, ETH/EUR, SOL/EUR, real-time ticker, 5-minute OHLCV",
+   "homepage": "https://exchange.coinbase.com",
+   "docs_url": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductticker",
+   "licence": "Provider API/data terms",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "coingecko",
+   "name": "CoinGecko - Crypto aggregate",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Global spot markets",
+   "topics": "Crypto asset prices, market cap, volume, 24h change, short history",
+   "homepage": "https://www.coingecko.com",
+   "docs_url": "https://docs.coingecko.com/reference/simple-price",
+   "licence": "Provider API/data terms",
+   "auth": "api_key",
+   "connectors": 2,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "copernicus_cds",
+   "name": "Copernicus Climate Data Store",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "ERA5, reanalysis, historical climate, projections",
+   "homepage": "https://cds.climate.copernicus.eu",
+   "docs_url": "https://cds.climate.copernicus.eu/how-to-api",
+   "licence": "Copernicus data licences per dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "copernicus_land",
+   "name": "Copernicus Land Monitoring",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe / World",
+   "topics": "Land cover, vegetation, soil",
+   "homepage": "https://land.copernicus.eu",
+   "docs_url": "https://land.copernicus.eu/en/data",
+   "licence": "Copernicus product-specific licences",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "copernicus_marine",
+   "name": "Copernicus Marine",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Global oceans",
+   "topics": "Sea temperature, currents, salinity, waves",
+   "homepage": "https://marine.copernicus.eu",
+   "docs_url": "https://help.marine.copernicus.eu/en/articles/7949409-copernicus-marine-toolbox-introduction",
+   "licence": "Copernicus Marine licences and attribution",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "cz_cssz_pensions",
+   "name": "ČSSZ — retraites de vieillesse et réversion",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Tchéquie (CZ)",
+   "topics": "Czechia Česko, Česká správa sociálního zabezpečení, pension starobní důchod, invalidity, survivor",
+   "homepage": "https://www.cssz.cz",
+   "docs_url": "https://www.cssz.cz/web/cz/statistiky",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "data_gouv",
+   "name": "data.gouv.fr — French open data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "All French administrations",
+   "homepage": "https://www.data.gouv.fr",
+   "docs_url": "https://doc.data.gouv.fr/api/reference/",
+   "licence": "Per dataset (mostly Licence Ouverte)",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "de_destatis_pensions",
+   "name": "Destatis / GENESIS — pensions de fonctionnaires",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Allemagne (DE)",
+   "topics": "Beamtenversorgung, Germany, civil servants, fonctionnaires, sexe, pension moyenne",
+   "homepage": "https://www.destatis.de",
+   "docs_url": "https://genesis.destatis.de/datenbank/online/statistic/742*/table/74211-0005",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "destatis",
+   "name": "Destatis / GENESIS-Online",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany",
+   "topics": "German GDP, price indices, demographics",
+   "homepage": "https://www.destatis.de",
+   "docs_url": "https://www.destatis.de/EN/Service/OpenData/api-webservice.html",
+   "licence": "Destatis Open Data data policy",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "dk_statbank",
+   "name": "Statistics Denmark — StatBank",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Denmark",
+   "topics": "Official public statistics",
+   "homepage": "https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api",
+   "docs_url": "https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 15,
+   "themes": [
+    "demography",
+    "economy_trade",
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "demography",
+    "economy_trade",
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "dk_statbank_pensions",
+   "name": "Statistics Denmark / StatBank — pensions",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Danemark (DK)",
+   "topics": "Danemark, Denmark, pensions vieillesse, pensioners, pension payments, national old age, monthly, sexe",
+   "homepage": "https://www.statbank.dk",
+   "docs_url": "https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api",
+   "licence": "Creative Commons CC BY 4.0",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "drees_pensions",
+   "name": "DREES — retraites et taux de remplacement",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "DREES, taux de remplacement, pension, public / privé, enquête EACR (external XLSX)",
+   "homepage": "https://data.drees.solidarites-sante.gouv.fr",
+   "docs_url": "https://data.drees.solidarites-sante.gouv.fr/api-console/explore/v2.1/",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "dwd_climate",
+   "name": "Deutscher Wetterdienst — Germany climate averages",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany",
+   "topics": "Temperature, Precipitation, Sunshine, Climate, DWD, Frost days, Hot days, Summer days, Ice days, Tropical nights, Heavy rain",
+   "homepage": "https://opendata.dwd.de/climate_environment/CDC/",
+   "docs_url": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/",
+   "licence": "DWD CDC Open Data / German official data terms",
+   "auth": "none",
+   "connectors": 10,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "ecb",
+   "name": "ECB — Data Portal (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Euro area",
+   "topics": "Exchange rates, interest rates, money",
+   "homepage": "https://data.ecb.europa.eu",
+   "docs_url": "https://data.ecb.europa.eu/help/api/overview",
+   "licence": "ECB reuse policy (source to be cited)",
+   "auth": "none",
+   "connectors": 8,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "ecdc",
+   "name": "ECDC — European disease surveillance",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "Infectious disease, outbreaks, monitoring",
+   "homepage": "https://www.ecdc.europa.eu",
+   "docs_url": "https://www.ecdc.europa.eu/en/publications-data",
+   "licence": "ECDC terms; check each dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "health"
+   ],
+   "legacy_themes": [
+    "health"
+   ]
+  },
+  {
+   "id": "eea",
+   "name": "European Environment Agency",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "Pollutants, air quality, carbon inventory",
+   "homepage": "https://www.eea.europa.eu",
+   "docs_url": "https://www.eea.europa.eu/en/datahub",
+   "licence": "EEA product-specific licence",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "eia",
+   "name": "EIA — US Energy Information Administration",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "USA + world",
+   "topics": "Oil, gas, coal, electricity — prices, production, demand",
+   "homepage": "https://www.eia.gov",
+   "docs_url": "https://www.eia.gov/opendata/documentation.php",
+   "licence": "US public domain (cite EIA)",
+   "auth": "api_key",
+   "connectors": 2,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "eia_international",
+   "name": "EIA International Energy Statistics",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Oil, natural gas, coal — production, consumption, trade, stocks, reserves",
+   "homepage": "https://www.eia.gov/international/data/",
+   "docs_url": "https://www.eia.gov/international/data/csv/metadata.json",
+   "licence": "US public domain (cite EIA)",
+   "auth": "none",
+   "connectors": 6,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "elexon",
+   "name": "Elexon — BMRS Insights (Great Britain)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Great Britain",
+   "topics": "Generation by fuel, demand outturn, market index prices, system frequency",
+   "homepage": "https://bmrs.elexon.co.uk",
+   "docs_url": "https://bmrs.elexon.co.uk/api-documentation",
+   "licence": "BMRS data licence",
+   "auth": "none",
+   "connectors": 5,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "energy_charts",
+   "name": "Energy-Charts — Fraunhofer ISE",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "Day-ahead prices, public and total generation, cross-border trade and flows",
+   "homepage": "https://www.energy-charts.info",
+   "docs_url": "https://api.energy-charts.info/",
+   "licence": "CC BY 4.0 (Bundesnetzagentur | SMARD.de)",
+   "auth": "none",
+   "connectors": 5,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "entsoe",
+   "name": "ENTSO-E — Transparency Platform",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "Load, generation, day-ahead prices, flows",
+   "homepage": "https://transparency.entsoe.eu",
+   "docs_url": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188-How-to-get-security-token",
+   "licence": "ENTSO-E terms and conditions",
+   "auth": "api_key",
+   "connectors": 3,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "entsog",
+   "name": "ENTSOG — Transparency Platform",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "Gas flows, capacities, nominations",
+   "homepage": "https://transparency.entsog.eu",
+   "docs_url": "https://transparency.entsog.eu/",
+   "licence": "ENTSOG terms",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "epex_spot",
+   "name": "EPEX SPOT — market data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "Power exchange prices",
+   "homepage": "https://www.epexspot.com",
+   "docs_url": "",
+   "licence": "Commercial licence required",
+   "auth": "basic",
+   "connectors": 0,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "erddap",
+   "name": "NOAA ERDDAP — Ocean Observations",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Global oceans",
+   "topics": "Marine temperature, currents, sea level",
+   "homepage": "https://coastwatch.pfeg.noaa.gov/erddap",
+   "docs_url": "https://coastwatch.pfeg.noaa.gov/erddap/information.html",
+   "licence": "Per-dataset attribution/licence",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "es_ine",
+   "name": "INE España — Tempus",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Spain",
+   "topics": "Official public statistics",
+   "homepage": "https://www.ine.es/dyngs/DAB/en/index.htm?cid=1102",
+   "docs_url": "https://www.ine.es/dyngs/DAB/en/index.htm?cid=1102",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "es_redata",
+   "name": "Red Eléctrica — REData",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Spain",
+   "topics": "Official public statistics",
+   "homepage": "https://www.ree.es/es/datos/apidatos",
+   "docs_url": "https://www.ree.es/es/datos/apidatos",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 3,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "es_seguridad_pensions",
+   "name": "Seguridad Social / Clases Pasivas — retraites",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Espagne (ES)",
+   "topics": "España, jubilación, clases pasivas, seguridad social, sector publico privado, pensiones contributivas",
+   "homepage": "https://www.seg-social.es",
+   "docs_url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "estat_japan",
+   "name": "Japan e-Stat",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Japan",
+   "topics": "Japanese population, economics, labour",
+   "homepage": "https://www.e-stat.go.jp",
+   "docs_url": "https://www.e-stat.go.jp/en/api/",
+   "licence": "Japan government open data terms",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "eu_data_portal",
+   "name": "data.europa.eu — EU open data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "European Union",
+   "topics": "Open data search and datasets",
+   "homepage": "https://data.europa.eu",
+   "docs_url": "https://data.europa.eu/en/about/api",
+   "licence": "European Commission open data licences vary per dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "eu_ema",
+   "name": "European Medicines Agency",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "Medicine authorisations, safety, shortages",
+   "homepage": "https://www.ema.europa.eu",
+   "docs_url": "https://www.ema.europa.eu/en/medicines",
+   "licence": "EMA re-use terms",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "health"
+   ],
+   "legacy_themes": [
+    "health"
+   ]
+  },
+  {
+   "id": "eu_erc",
+   "name": "CORDIS — EU research projects",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "EU research programmes, grants, projects",
+   "homepage": "https://cordis.europa.eu",
+   "docs_url": "https://data.europa.eu/data/datasets?query=cordis",
+   "licence": "EU official public sector data licence",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "education_research"
+   ],
+   "legacy_themes": [
+    "education_research"
+   ]
+  },
+  {
+   "id": "eumetsat",
+   "name": "EUMETSAT Data Store",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe / World",
+   "topics": "Satellite weather, clouds, sea surface",
+   "homepage": "https://www.eumetsat.int",
+   "docs_url": "https://api.eumetsat.int",
+   "licence": "EUMETSAT data policy",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "eurocontrol",
+   "name": "EUROCONTROL — Aviation Data App",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe",
+   "topics": "Flight traffic, air navigation, delays",
+   "homepage": "https://www.eurocontrol.int",
+   "docs_url": "https://data-app.eurocontrol.int/api",
+   "licence": "EUROCONTROL usage terms / restrictions",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "transport"
+   ],
+   "legacy_themes": [
+    "transport"
+   ]
+  },
+  {
+   "id": "eurostat",
+   "name": "Eurostat — dissemination API (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "EU",
+   "topics": "GDP, prices, employment, energy, population",
+   "homepage": "https://ec.europa.eu/eurostat",
+   "docs_url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+   "licence": "Eurostat copyright (reuse allowed, cite source)",
+   "auth": "none",
+   "connectors": 377,
+   "themes": [
+    "agriculture_food",
+    "demography",
+    "economy_trade",
+    "education_research",
+    "employment_pensions",
+    "finance_markets",
+    "health",
+    "industry_raw_materials",
+    "society",
+    "transport"
+   ],
+   "legacy_themes": [
+    "agriculture_food",
+    "demography",
+    "economy_trade",
+    "education_research",
+    "employment_pensions",
+    "finance_markets",
+    "health",
+    "industry_raw_materials",
+    "religion_culture",
+    "society",
+    "transport"
+   ]
+  },
+  {
+   "id": "eurostat_comext",
+   "name": "Eurostat — Comext external trade (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "EU",
+   "topics": "EU imports / exports by product and partner",
+   "homepage": "https://ec.europa.eu/eurostat/comext/newxtweb/",
+   "docs_url": "https://wikis.ec.europa.eu/display/EUROSTATHELP/API+SDMX+2.1+-+data+query",
+   "licence": "Eurostat copyright (reuse allowed, cite source)",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "agriculture_food"
+   ],
+   "legacy_themes": [
+    "agriculture_food"
+   ]
+  },
+  {
+   "id": "eurostat_pensions",
+   "name": "Eurostat — retraites comparées en Europe",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Europe (18 selected country codes)",
+   "topics": "Europe, France, Allemagne, Italie, Espagne, Belgique, Finlande, Danemark, pension expenditure GDP, beneficiaries, aggregate replacement ratio, old-age poverty by sex and housing, social protection functions",
+   "homepage": "https://ec.europa.eu/eurostat",
+   "docs_url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+   "licence": "Eurostat reuse policy (attribution)",
+   "auth": "none",
+   "connectors": 10,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "faostat",
+   "name": "FAO — FAOSTAT",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Agricultural production, food balances, prices, land use",
+   "homepage": "https://www.fao.org/faostat",
+   "docs_url": "https://www.fao.org/faostat/en/#data",
+   "licence": "CC BY 4.0",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "agriculture_food"
+   ],
+   "legacy_themes": [
+    "agriculture_food"
+   ]
+  },
+  {
+   "id": "fi_etk_pensions",
+   "name": "ETK Finnish Centre for Pensions — secteur public/privé",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Finlande (FI)",
+   "topics": "Finland Suomi pension, public private sector, earnings related, Finnish Centre for Pensions",
+   "homepage": "https://www.etk.fi/en/",
+   "docs_url": "https://tilastot.etk.fi/pxweb/en/ETK/ETK__140elakemenot/?tablelist=true",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "fi_statfin",
+   "name": "Statistics Finland — StatFin",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Finland",
+   "topics": "Official public statistics",
+   "homepage": "https://statfin.stat.fi/api1.html",
+   "docs_url": "https://statfin.stat.fi/api1.html",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "demography"
+   ],
+   "legacy_themes": [
+    "demography"
+   ]
+  },
+  {
+   "id": "fingrid",
+   "name": "Fingrid — Open Data (Finland)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Finland",
+   "topics": "Consumption, generation, wind, frequency",
+   "homepage": "https://data.fingrid.fi",
+   "docs_url": "https://data.fingrid.fi/en/instructions",
+   "licence": "CC BY 4.0",
+   "auth": "api_key",
+   "connectors": 1,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "frankfurter_fx",
+   "name": "Frankfurter v2 — Global FX",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Official exchange rates, currencies, FX historical series",
+   "homepage": "https://frankfurter.dev",
+   "docs_url": "https://frankfurter.dev/",
+   "licence": "Open API, no key (verify source data attribution)",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "fred",
+   "name": "FRED — Federal Reserve Bank of St. Louis",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "USA + world",
+   "topics": "Rates, prices, oil, employment",
+   "homepage": "https://fred.stlouisfed.org",
+   "docs_url": "https://fred.stlouisfed.org/docs/api/fred/",
+   "licence": "FRED terms (per-user key, series copyrights vary)",
+   "auth": "api_key",
+   "connectors": 1,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "fred_public_csv",
+   "name": "FRED — Public historical CSV",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "Industrial production, housing, construction, inventories",
+   "homepage": "https://fred.stlouisfed.org",
+   "docs_url": "https://fred.stlouisfed.org/help/data/downloading/using-the-download-data-link",
+   "licence": "FRED terms; upstream series licences vary",
+   "auth": "none",
+   "connectors": 21,
+   "themes": [
+    "industry_raw_materials",
+    "society"
+   ],
+   "legacy_themes": [
+    "industry_raw_materials",
+    "society"
+   ]
+  },
+  {
+   "id": "gb_dwp_pensions",
+   "name": "DWP / ONS — pensions d’État et professionnelles",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Royaume-Uni (GB)",
+   "topics": "United Kingdom UK, DWP, ONS, State Pension, civil service pensions, NHS, teachers",
+   "homepage": "https://www.gov.uk/government/organisations/department-for-work-pensions",
+   "docs_url": "https://stat-xplore.dwp.gov.uk/",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "gbif",
+   "name": "GBIF — Global Biodiversity",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Species occurrences, habitats, yearly observations",
+   "homepage": "https://www.gbif.org",
+   "docs_url": "https://techdocs.gbif.org/en/openapi/v1/occurrence",
+   "licence": "Dataset-level CC0 / CC BY / CC BY-NC",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "gdacs",
+   "name": "GDACS — Global Disaster Alerts",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Earthquakes, cyclones, floods, disaster alerts",
+   "homepage": "https://www.gdacs.org",
+   "docs_url": "https://www.gdacs.org/gdacsapi/swagger/index.html",
+   "licence": "GDACS credit / use terms",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "gdelt",
+   "name": "GDELT — Global news events",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "News volume, global media coverage, themes, topics",
+   "homepage": "https://www.gdeltproject.org",
+   "docs_url": "https://www.gdeltproject.org/data.html",
+   "licence": "Public dataset and API, check usage and attribution",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "society"
+   ],
+   "legacy_themes": [
+    "society"
+   ]
+  },
+  {
+   "id": "global_forest_watch",
+   "name": "Global Forest Watch",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Deforestation, tree cover loss, fire alerts",
+   "homepage": "https://www.globalforestwatch.org",
+   "docs_url": "https://data-api.globalforestwatch.org/",
+   "licence": "Data source-specific re-use licences",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "agriculture_food"
+   ],
+   "legacy_themes": [
+    "agriculture_food"
+   ]
+  },
+  {
+   "id": "global_humanitarian",
+   "name": "Humanitarian Data Exchange (HDX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Disasters, crisis, humanitarian datasets",
+   "homepage": "https://data.humdata.org",
+   "docs_url": "https://data.humdata.org/faq",
+   "licence": "Varies by organisation and dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "society"
+   ],
+   "legacy_themes": [
+    "society"
+   ]
+  },
+  {
+   "id": "govdata_de",
+   "name": "GovData Deutschland — German public data catalog (CKAN)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany",
+   "topics": "Open data, Government, Germany, CKAN, Public datasets",
+   "homepage": "https://www.govdata.de/",
+   "docs_url": "https://www.govdata.de/suche/daten/govdata-metadatenkatalog",
+   "licence": "Dataset-specific licence; check original publisher",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "gr_helios_pensions",
+   "name": "HELIOS / e-EFKA — pensions mensuelles",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Grèce (GR)",
+   "topics": "Greece Ελλάδα HELIOS e-EFKA, old age pensions, monthly amounts, insurance scheme",
+   "homepage": "https://www.efka.gov.gr",
+   "docs_url": "https://www.efka.gov.gr/en",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "hk_hkma",
+   "name": "Hong Kong Monetary Authority — HKMA",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Hong Kong",
+   "topics": "Official monetary and financial statistics",
+   "homepage": "https://www.hkma.gov.hk/",
+   "docs_url": "https://apidocs.hkma.gov.hk/documentation/",
+   "licence": "Provider terms of use",
+   "auth": "none",
+   "connectors": 8,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "hubeau_hydrometry",
+   "name": "Hub’Eau / Vigicrues — Hydrometrie",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "Rivers, water level, flow, hydrological time series",
+   "homepage": "https://hubeau.eaufrance.fr",
+   "docs_url": "https://hubeau.eaufrance.fr/page/api-hydrometrie",
+   "licence": "Open public environmental data (source attribution)",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "hubeau_water_quality",
+   "name": "Hub’Eau — Water Quality",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "River pollutants, drinking water, pesticides",
+   "homepage": "https://hubeau.eaufrance.fr",
+   "docs_url": "https://hubeau.eaufrance.fr/page/apis",
+   "licence": "Data.gouv.fr terms per API",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "ie_cso",
+   "name": "Central Statistics Office — Ireland",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Ireland",
+   "topics": "Official public statistics",
+   "homepage": "https://www.cso.ie/en/databases/userguides/pxstatuserguide/",
+   "docs_url": "https://www.cso.ie/en/databases/userguides/pxstatuserguide/",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 29,
+   "themes": [
+    "economy_trade",
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "economy_trade",
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "ie_cso_pensions",
+   "name": "CSO Ireland — pension coverage, occupational/personal",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Irlande (IE)",
+   "topics": "Irlande Ireland, pension coverage, occupational pensions, employees, age, sex, economic sector",
+   "homepage": "https://www.cso.ie/en/",
+   "docs_url": "https://www.cso.ie/en/releasesandpublications/ep/p-pens/pensioncoverage2025/data/",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 3,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "ilostat",
+   "name": "ILO — ILOSTAT (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Employment, unemployment, wages, labour force",
+   "homepage": "https://ilostat.ilo.org",
+   "docs_url": "https://ilostat.ilo.org/resources/sdmx-tools/",
+   "licence": "CC BY 4.0",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "economy_trade",
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "economy_trade",
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "imf",
+   "name": "IMF — Data API (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "GDP, prices, trade, public finance, commodity prices",
+   "homepage": "https://data.imf.org",
+   "docs_url": "https://data.imf.org/en/Resource-Pages/IMF-API",
+   "licence": "IMF terms of use (cite the source)",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "insee",
+   "name": "INSEE — BDM & Melodi",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "INSEE, BDM, Melodi, macroeconomics, unemployment, inflation, national accounts, population, regional statistics",
+   "homepage": "https://www.insee.fr",
+   "docs_url": "https://www.insee.fr/fr/information/2862759",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "auth": "api_key",
+   "connectors": 4,
+   "themes": [
+    "demography",
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "demography",
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "ircantec_pensions",
+   "name": "IRCANTEC — retraites complémentaires du public (catalogue)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "IRCANTEC, contractuels du public, pension complémentaire, points, réversion; catalogue seulement",
+   "homepage": "https://opendata.caissedesdepots.fr",
+   "docs_url": "https://opendata.caissedesdepots.fr/explore/dataset/retraitesircantec_periodicite_eff_nbmoypts/",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "it_inps_pensions",
+   "name": "INPS — retraites du public, privé et indépendants",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Italie (IT)",
+   "topics": "INPS, Italia, pensioni, dipendenti pubblici, privati, autonomi, pensione media",
+   "homepage": "https://www.inps.it",
+   "docs_url": "https://opendata.inps.it/",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "it_istat",
+   "name": "ISTAT — IstatData",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Italy",
+   "topics": "Official public statistics",
+   "homepage": "https://www.istat.it/en/classifications-and-tools/sdmx-web-services/",
+   "docs_url": "https://www.istat.it/en/classifications-and-tools/sdmx-web-services/",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "demography"
+   ],
+   "legacy_themes": [
+    "demography"
+   ]
+  },
+  {
+   "id": "jp_boj",
+   "name": "Bank of Japan — BOJ",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Japan",
+   "topics": "Official monetary and financial statistics",
+   "homepage": "https://www.boj.or.jp/en/",
+   "docs_url": "https://www.stat-search.boj.or.jp/info/api_manual_en.pdf",
+   "licence": "Provider terms of use",
+   "auth": "none",
+   "connectors": 20,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "kraken",
+   "name": "Kraken - Crypto spot",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Global spot markets",
+   "topics": "BTC/EUR, ETH/EUR, SOL/EUR, spot prices, order quotes, OHLCV",
+   "homepage": "https://www.kraken.com",
+   "docs_url": "https://docs.kraken.com/api/docs/rest-api/get-ticker-information",
+   "licence": "Provider API/data terms",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "mastr",
+   "name": "MaStR — German energy installations register",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany",
+   "topics": "Solar, Wind, Energy generation, Germany, Installations",
+   "homepage": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+   "docs_url": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/webdienst.html",
+   "licence": "Datenlizenz Deutschland BY 2.0 for official public download",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "meteo_france",
+   "name": "Météo-France — public data portal",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "Observations, forecasts (AROME, ARPEGE)",
+   "homepage": "https://portail-api.meteofrance.fr",
+   "docs_url": "https://portail-api.meteofrance.fr/web/fr/api",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "auth": "api_key",
+   "connectors": 0,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "meteoswiss",
+   "name": "MeteoSwiss Open Data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Switzerland",
+   "topics": "Weather stations, climate, observations",
+   "homepage": "https://www.meteoswiss.admin.ch",
+   "docs_url": "https://opendatadocs.meteoswiss.ch/",
+   "licence": "Swiss open government data terms",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "nasa_firms",
+   "name": "NASA FIRMS — Fire hotspots",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Active fires, thermal detections, wildfire",
+   "homepage": "https://firms.modaps.eosdis.nasa.gov",
+   "docs_url": "https://firms.modaps.eosdis.nasa.gov/api/",
+   "licence": "NASA imagery & FIRMS use policy",
+   "auth": "api_key",
+   "connectors": 1,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "nasa_power",
+   "name": "NASA POWER — weather and solar since 1981",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Solar irradiance, temperature, wind, precipitation",
+   "homepage": "https://power.larc.nasa.gov",
+   "docs_url": "https://power.larc.nasa.gov/docs/services/api/",
+   "licence": "NASA open data (cite POWER)",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "nasdaq_data_link",
+   "name": "Nasdaq Data Link (ex-Quandl)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Futures, commodities, alternative data (free and premium)",
+   "homepage": "https://data.nasdaq.com",
+   "docs_url": "https://docs.data.nasdaq.com",
+   "licence": "Per dataset (premium licences restrict redistribution)",
+   "auth": "api_key",
+   "connectors": 0,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "natran",
+   "name": "NaTran (ex-GRTgaz) — Smart GRTgaz",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "Gas flows, capacities, consumption",
+   "homepage": "https://www.natrangroupe.com",
+   "docs_url": "",
+   "licence": "See provider terms",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "neso",
+   "name": "NESO — Data Portal (Great Britain)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Great Britain",
+   "topics": "Half-hourly demand, historic generation mix, embedded wind and solar, day-ahead wind",
+   "homepage": "https://www.neso.energy/data-portal",
+   "docs_url": "https://www.neso.energy/data-portal",
+   "licence": "NESO Open Data Licence",
+   "auth": "none",
+   "connectors": 4,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "neso_carbon",
+   "name": "NESO — UK Carbon Intensity",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Great Britain",
+   "topics": "Carbon intensity, power grid generation, forecasts",
+   "homepage": "https://carbonintensity.org.uk",
+   "docs_url": "https://api.carbonintensity.org.uk/",
+   "licence": "CC BY 4.0 (credit source and conditions)",
+   "auth": "none",
+   "connectors": 3,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "nl_cbs",
+   "name": "Statistics Netherlands — CBS StatLine",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Netherlands",
+   "topics": "Official public statistics",
+   "homepage": "https://www.cbs.nl/en-gb/our-services/open-data/statline-as-open-data",
+   "docs_url": "https://www.cbs.nl/en-gb/our-services/open-data/statline-as-open-data",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "demography"
+   ],
+   "legacy_themes": [
+    "demography"
+   ]
+  },
+  {
+   "id": "nl_cbs_pensions",
+   "name": "CBS StatLine — AOW et pensions professionnelles",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Pays-Bas (NL)",
+   "topics": "Netherlands Nederland AOW old age, occupational pensions, pension accrual, gross benefits",
+   "homepage": "https://www.cbs.nl/en-gb",
+   "docs_url": "https://opendata.cbs.nl/statline/portal.html?_la=en&_catalog=CBS",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "no_ssb",
+   "name": "Statistics Norway — StatBank",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Norway",
+   "topics": "Official public statistics",
+   "homepage": "https://www.ssb.no/en/api/pxwebapiv2",
+   "docs_url": "https://www.ssb.no/en/api/pxwebapiv2",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 4,
+   "themes": [
+    "demography",
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "demography",
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "no_ssb_pensions",
+   "name": "Statistics Norway / SSB — public/private occupational pensions",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Norvège (NO)",
+   "topics": "Norvège Norway StatBank occupational pension public private pension plans, retirement payments",
+   "homepage": "https://www.ssb.no/en/statbank/",
+   "docs_url": "https://www.ssb.no/en/api/pxwebapiv2",
+   "licence": "Creative Commons CC BY 4.0",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "noaa_cdo",
+   "name": "NOAA — Climate Data Online",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Station observations, climate normals",
+   "homepage": "https://www.ncei.noaa.gov/cdo-web/",
+   "docs_url": "https://www.ncdc.noaa.gov/cdo-web/webservices/v2",
+   "licence": "US public domain (WMO data policy applies)",
+   "auth": "api_key",
+   "connectors": 0,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "noaa_coops",
+   "name": "NOAA CO-OPS — Sea levels and tide stations",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States coastline",
+   "topics": "Tides, sea level, water temperature, coastal climate",
+   "homepage": "https://tidesandcurrents.noaa.gov/",
+   "docs_url": "https://api.tidesandcurrents.noaa.gov/api/prod/",
+   "licence": "US Government public data (check NOAA terms)",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "noaa_ndbc",
+   "name": "NOAA NDBC — Marine Buoys",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Worldwide ocean buoys",
+   "topics": "Wave height, wind, sea temperature",
+   "homepage": "https://www.ndbc.noaa.gov",
+   "docs_url": "https://www.ndbc.noaa.gov/data/realtime2/",
+   "licence": "NOAA public observations; attribution recommended",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "noaa_space_weather",
+   "name": "NOAA SWPC — Space Weather",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Geomagnetic index, GOES X-ray flux",
+   "homepage": "https://www.swpc.noaa.gov",
+   "docs_url": "https://services.swpc.noaa.gov/json/",
+   "licence": "US government public data; verify attribution",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "energy",
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "energy",
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "odre_eco2mix",
+   "name": "ODRÉ — éCO2mix (RTE open data)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "Electricity mix, consumption, CO2",
+   "homepage": "https://odre.opendatasoft.com",
+   "docs_url": "https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/api/",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "auth": "api_key",
+   "connectors": 4,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "oecd",
+   "name": "OECD — Data Explorer API (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "OECD + partners",
+   "topics": "National accounts, prices, employment, productivity, leading indicators (presets: inflation, unemployment, leading indicator)",
+   "homepage": "https://data-explorer.oecd.org",
+   "docs_url": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+   "licence": "OECD terms (CC BY 4.0 for most data)",
+   "auth": "none",
+   "connectors": 4,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "open_meteo",
+   "name": "Open-Meteo — forecast and history",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Temperature, wind, irradiance, clouds",
+   "homepage": "https://open-meteo.com",
+   "docs_url": "https://open-meteo.com/en/docs",
+   "licence": "CC BY 4.0 data / free API non-commercial",
+   "auth": "api_key",
+   "connectors": 2,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "open_meteo_air_quality",
+   "name": "Open-Meteo — Air Quality / CAMS",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World / Europe",
+   "topics": "PM2.5, PM10, NO2, O3, European AQI, US AQI",
+   "homepage": "https://open-meteo.com",
+   "docs_url": "https://open-meteo.com/en/docs/air-quality-api",
+   "licence": "CC BY 4.0 data; FREE API non-commercial only",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "openalex",
+   "name": "OpenAlex — Research and science",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Scientific articles, yearly research output, open access",
+   "homepage": "https://openalex.org",
+   "docs_url": "https://help.openalex.org/api/grouping/",
+   "licence": "OpenAlex open bibliographic metadata; check source records",
+   "auth": "api_key",
+   "connectors": 1,
+   "themes": [
+    "education_research"
+   ],
+   "legacy_themes": [
+    "education_research"
+   ]
+  },
+  {
+   "id": "openaq",
+   "name": "OpenAQ — air quality",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "PM2.5, PM10, NO2, O3 measurements",
+   "homepage": "https://openaq.org",
+   "docs_url": "https://docs.openaq.org",
+   "licence": "Per data provider (mostly CC BY 4.0)",
+   "auth": "api_key",
+   "connectors": 1,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "openfda",
+   "name": "openFDA — Safety and recalls",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "Drug adverse events, food recalls, devices",
+   "homepage": "https://open.fda.gov",
+   "docs_url": "https://open.fda.gov/apis/",
+   "licence": "OpenFDA public data; source terms",
+   "auth": "api_key",
+   "connectors": 2,
+   "themes": [
+    "agriculture_food",
+    "health"
+   ],
+   "legacy_themes": [
+    "agriculture_food",
+    "health"
+   ]
+  },
+  {
+   "id": "opensensemap",
+   "name": "openSenseMap — real environmental IoT sensors",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Worldwide; availability depends on participating sensor stations",
+   "topics": "Environmental sensors, Air temperature, Humidity, Particulates, Air quality, Open IoT data",
+   "homepage": "https://opensensemap.org/",
+   "docs_url": "https://docs.opensensemap.org/",
+   "licence": "Public Domain Dedication and License 1.0 (PDDL-1.0) for API data",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "owid",
+   "name": "Our World in Data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Population, energy, CO2, health, poverty",
+   "homepage": "https://ourworldindata.org",
+   "docs_url": "https://docs.owid.io/projects/etl/api/",
+   "licence": "OWID content generally CC BY 4.0; underlying data may carry separate licences",
+   "auth": "none",
+   "connectors": 44,
+   "themes": [
+    "agriculture_food",
+    "demography",
+    "economy_trade",
+    "employment_pensions",
+    "energy",
+    "environment_water",
+    "health",
+    "industry_raw_materials",
+    "society"
+   ],
+   "legacy_themes": [
+    "agriculture_food",
+    "demography",
+    "economy_trade",
+    "employment_pensions",
+    "energy",
+    "environment_water",
+    "health",
+    "industry_raw_materials",
+    "religion_culture",
+    "society"
+   ]
+  },
+  {
+   "id": "pl_zus_pensions",
+   "name": "ZUS / KRUS — pensions publiques et agricoles",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Pologne (PL)",
+   "topics": "Poland Polska ZUS KRUS, emerytury, pensions vieillesse, fonctionnaires",
+   "homepage": "https://www.zus.pl",
+   "docs_url": "https://www.zus.pl/baza-wiedzy/statystyka",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "pt_bpstat",
+   "name": "Banco de Portugal — BPstat",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Portugal",
+   "topics": "Official public statistics",
+   "homepage": "https://bpstat.bportugal.pt/",
+   "docs_url": "https://bpstat.bportugal.pt/data/docs/",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "pt_pordata_pensions",
+   "name": "PORDATA / Segurança Social / CGA — pensions",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Portugal (PT)",
+   "topics": "Portugal, pensões de velhice, aposentados, Caixa Geral de Aposentações, public/private",
+   "homepage": "https://www.pordata.pt",
+   "docs_url": "https://www.pordata.pt/",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "rte_data",
+   "name": "RTE — Data API (data.rte-france.com)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "Generation, consumption, flows",
+   "homepage": "https://data.rte-france.com",
+   "docs_url": "https://data.rte-france.com/catalog",
+   "licence": "RTE data terms of use",
+   "auth": "oauth2_client_credentials",
+   "connectors": 3,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "se_scb",
+   "name": "Statistics Sweden — SCB",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Sweden",
+   "topics": "Official public statistics",
+   "homepage": "https://www.scb.se/en/api/",
+   "docs_url": "https://www.scb.se/en/api/",
+   "licence": "Source terms; cite provider",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "demography"
+   ],
+   "legacy_themes": [
+    "demography"
+   ]
+  },
+  {
+   "id": "se_scb_pensions",
+   "name": "Statistics Sweden / Pensionsmyndigheten — retraites",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Suède (SE)",
+   "topics": "Sweden Sverige, pension, tjänstepension, public occupational, retirement pensions, average",
+   "homepage": "https://www.scb.se/en/",
+   "docs_url": "https://www.scb.se/sf0310",
+   "licence": "Source terms to verify by dataset",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "sec_edgar",
+   "name": "SEC EDGAR Data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "Public company filings, financial statements",
+   "homepage": "https://www.sec.gov",
+   "docs_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+   "licence": "US SEC data policy and fair-use guidelines",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "sg_singstat",
+   "name": "Singapore Department of Statistics — SingStat",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Singapore",
+   "topics": "Official statistics",
+   "homepage": "https://www.singstat.gov.sg/",
+   "docs_url": "https://tablebuilder.singstat.gov.sg/view-api/find-apis",
+   "licence": "SingStat terms of use",
+   "auth": "none",
+   "connectors": 3,
+   "themes": [
+    "demography"
+   ],
+   "legacy_themes": [
+    "demography"
+   ]
+  },
+  {
+   "id": "smard",
+   "name": "SMARD — Bundesnetzagentur (Germany)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany",
+   "topics": "Generation, consumption, wholesale prices, generation forecast",
+   "homepage": "https://www.smard.de",
+   "docs_url": "https://smard.api.bund.dev/",
+   "licence": "CC BY 4.0",
+   "auth": "none",
+   "connectors": 4,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "socrata_chicago",
+   "name": "Chicago Data Portal",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "",
+   "homepage": "https://data.cityofchicago.org",
+   "docs_url": "https://dev.socrata.com/docs/endpoints.html",
+   "licence": "Dataset-specific terms",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "economy_trade",
+    "health"
+   ],
+   "legacy_themes": [
+    "economy_trade",
+    "health"
+   ]
+  },
+  {
+   "id": "socrata_la",
+   "name": "Los Angeles Open Data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "",
+   "homepage": "https://data.lacity.org",
+   "docs_url": "https://dev.socrata.com/docs/endpoints.html",
+   "licence": "Dataset-specific terms",
+   "auth": "none",
+   "connectors": 3,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "socrata_nyc",
+   "name": "New York City Open Data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "",
+   "homepage": "https://data.cityofnewyork.us",
+   "docs_url": "https://dev.socrata.com/docs/endpoints.html",
+   "licence": "Dataset-specific terms",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "economy_trade",
+    "health"
+   ],
+   "legacy_themes": [
+    "economy_trade",
+    "health"
+   ]
+  },
+  {
+   "id": "socrata_nys",
+   "name": "New York State Open Data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "",
+   "homepage": "https://data.ny.gov",
+   "docs_url": "https://dev.socrata.com/docs/endpoints.html",
+   "licence": "Dataset-specific terms",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "economy_trade",
+    "transport"
+   ],
+   "legacy_themes": [
+    "economy_trade",
+    "transport"
+   ]
+  },
+  {
+   "id": "sre_pensions",
+   "name": "SRE / DGFiP — retraites des fonctionnaires d’État",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "France",
+   "topics": "Fonction publique État, catégories A B C, femmes hommes, stock, nouvelles pensions, militaires, pension moyenne brute",
+   "homepage": "https://retraitesdeletat.gouv.fr",
+   "docs_url": "https://retraitesdeletat.gouv.fr/statistiques/stk-civ-DD.html",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "auth": "none",
+   "connectors": 6,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "statistics_canada",
+   "name": "Statistics Canada API",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Canada",
+   "topics": "Inflation, population, production, labour",
+   "homepage": "https://www.statcan.gc.ca",
+   "docs_url": "https://www.statcan.gc.ca/en/developers",
+   "licence": "Statistics Canada Open Licence",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "demography"
+   ],
+   "legacy_themes": [
+    "demography"
+   ]
+  },
+  {
+   "id": "swiss_bafu",
+   "name": "Swiss FOEN (BAFU) — Hydrology",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Switzerland",
+   "topics": "River level, discharge, water temperature",
+   "homepage": "https://data.bafu.admin.ch",
+   "docs_url": "https://data.bafu.admin.ch/en/dataproduct-water-observations",
+   "licence": "Swiss open government data, cite FOEN",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "ted_procurement",
+   "name": "TED — European public procurement",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "European Union",
+   "topics": "Tender notices, awards, CPV, public contracts",
+   "homepage": "https://ted.europa.eu",
+   "docs_url": "https://docs.ted.europa.eu/api/latest/search.html",
+   "licence": "Published TED notices reuse policy",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "uba_datacube",
+   "name": "UBA Data Cube — German Environment Agency (SDMX)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany",
+   "topics": "Climate, Energy, Emissions, Temperature, GHG projections, SDMX",
+   "homepage": "https://datacube.uba.de/",
+   "docs_url": "https://datacube.uba.de/",
+   "licence": "Dataset-specific: e.g. DL-DE BY 2.0 / CC BY 4.0",
+   "auth": "none",
+   "connectors": 4,
+   "themes": [
+    "environment_water",
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "environment_water",
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "uba_luftdaten",
+   "name": "UBA Luftdaten — German air quality stations",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Germany",
+   "topics": "Air, NO2, PM10, PM2.5, Ozone, Environmental measurements",
+   "homepage": "https://luftdaten.umweltbundesamt.de/",
+   "docs_url": "https://www.umweltbundesamt.de/sites/default/files/medien/358/dokumente/schnittstellenbeschreibung_luftdaten_api_v3.pdf",
+   "licence": "UBA measurement data; source attribution required",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "uk_environment_agency",
+   "name": "Environment Agency Flood Monitoring",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "England",
+   "topics": "River level, flow, flood warnings",
+   "homepage": "https://environment.data.gov.uk",
+   "docs_url": "https://environment.data.gov.uk/flood-monitoring/doc/reference",
+   "licence": "Open Government Licence (with attribution)",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "uk_ons",
+   "name": "UK Office for National Statistics",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United Kingdom",
+   "topics": "GDP, CPI, census, employment",
+   "homepage": "https://www.ons.gov.uk",
+   "docs_url": "https://developer.ons.gov.uk/",
+   "licence": "Open Government Licence",
+   "auth": "none",
+   "connectors": 4,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "un_comtrade",
+   "name": "UN Comtrade — international trade",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Imports / exports by product and partner",
+   "homepage": "https://comtradeplus.un.org",
+   "docs_url": "https://comtradedeveloper.un.org/apis",
+   "licence": "UN Comtrade terms",
+   "auth": "api_key",
+   "connectors": 0,
+   "themes": [
+    "agriculture_food"
+   ],
+   "legacy_themes": [
+    "agriculture_food"
+   ]
+  },
+  {
+   "id": "un_data_sdmx",
+   "name": "UNdata — United Nations SDMX",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "United Nations SDMX dataflows: greenhouse gases, SDG, energy, national accounts, education, population",
+   "homepage": "https://data.un.org/",
+   "docs_url": "https://data.un.org/Host.aspx?Content=API",
+   "licence": "UNdata Terms of Use (attribution required)",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "un_population",
+   "name": "UN Population Division",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "World population prospects, fertility, migration",
+   "homepage": "https://population.un.org",
+   "docs_url": "https://population.un.org/dataportalapi/index.html",
+   "licence": "UN population data policy",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "society"
+   ],
+   "legacy_themes": [
+    "society"
+   ]
+  },
+  {
+   "id": "un_sdg",
+   "name": "UN Statistics — SDG indicators",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "17 SDGs, poverty, climate, inequality",
+   "homepage": "https://unstats.un.org",
+   "docs_url": "https://unstats.un.org/sdgs/indicators/database/",
+   "licence": "UN statistical data reuse conditions",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "unhcr",
+   "name": "UNHCR Refugee Statistics API",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Refugees, asylum, displacement",
+   "homepage": "https://www.unhcr.org/refugee-statistics",
+   "docs_url": "https://api.unhcr.org/docs/",
+   "licence": "UNHCR data licences / credits",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "society"
+   ],
+   "legacy_themes": [
+    "society"
+   ]
+  },
+  {
+   "id": "unicef_sdmx",
+   "name": "UNICEF — Child and youth statistics",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Children, education, poverty, nutrition",
+   "homepage": "https://data.unicef.org",
+   "docs_url": "https://data.unicef.org/sdmx-api-documentation/",
+   "licence": "UNICEF data copyright/source policies",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "society"
+   ],
+   "legacy_themes": [
+    "society"
+   ]
+  },
+  {
+   "id": "us_census",
+   "name": "US Census Bureau — data API",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "USA + world (IDB)",
+   "topics": "Population, demography, economic indicators",
+   "homepage": "https://www.census.gov/data/developers.html",
+   "docs_url": "https://www.census.gov/data/developers/guidance.html",
+   "licence": "US public domain",
+   "auth": "api_key",
+   "connectors": 0,
+   "themes": [
+    "society"
+   ],
+   "legacy_themes": [
+    "society"
+   ]
+  },
+  {
+   "id": "us_treasury_fiscaldata",
+   "name": "US Treasury — Fiscal Data",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "Public debt, government borrowing rates",
+   "homepage": "https://fiscaldata.treasury.gov/",
+   "docs_url": "https://fiscaldata.treasury.gov/api-documentation/",
+   "licence": "United States federal government public data (attribution recommended)",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  },
+  {
+   "id": "usda_nass",
+   "name": "USDA — NASS Quick Stats",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "USA",
+   "topics": "Crops, livestock, yields, prices",
+   "homepage": "https://quickstats.nass.usda.gov",
+   "docs_url": "https://quickstats.nass.usda.gov/api",
+   "licence": "US public domain",
+   "auth": "api_key",
+   "connectors": 0,
+   "themes": [
+    "agriculture_food"
+   ],
+   "legacy_themes": [
+    "agriculture_food"
+   ]
+  },
+  {
+   "id": "usgs_climate",
+   "name": "USGS ScienceBase / Earth Explorer",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "Geological surveys, minerals, spatial datasets",
+   "homepage": "https://www.usgs.gov",
+   "docs_url": "https://www.sciencebase.gov/catalog/",
+   "licence": "US public data / specific data restrictions",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "industry_raw_materials"
+   ],
+   "legacy_themes": [
+    "industry_raw_materials"
+   ]
+  },
+  {
+   "id": "usgs_earthquakes",
+   "name": "USGS — Global earthquakes",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Earthquakes, seismic magnitude, real-time events",
+   "homepage": "https://earthquake.usgs.gov",
+   "docs_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "licence": "US government public domain data (check attribution)",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "usgs_water",
+   "name": "USGS — Water Data OGC v1",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "United States",
+   "topics": "Water temperature, discharge, groundwater, daily measures",
+   "homepage": "https://api.waterdata.usgs.gov",
+   "docs_url": "https://api.waterdata.usgs.gov/docs/ogcapi/",
+   "licence": "US government data (check individual data rights)",
+   "auth": "api_key",
+   "connectors": 1,
+   "themes": [
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "environment_water"
+   ]
+  },
+  {
+   "id": "wb_aging_series",
+   "name": "World Bank — aging and retirement context",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "SP.POP.65UP.TO, SP.POP.65UP.TO.ZS, SP.POP.DPND.OL, SP.POP.DPND, SP.POP.1564.TO.ZS, SP.POP.0014.TO.ZS, SP.DYN.LE00.IN, SP.DYN.LE00.FE.IN, SP.DYN.LE00.MA.IN, SP.DYN.TO65.FE.ZS, SP.DYN.TO65.MA.ZS, time series, historical comparisons",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 11,
+   "themes": [
+    "demography",
+    "health"
+   ],
+   "legacy_themes": [
+    "demography",
+    "health"
+   ]
+  },
+  {
+   "id": "wb_economy_series",
+   "name": "World Bank — economy and public finance",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "NY.GDP.MKTP.CD, NY.GDP.MKTP.KD.ZG, NY.GDP.PCAP.CD, NY.GDP.PCAP.PP.KD, FP.CPI.TOTL.ZG, GC.DOD.TOTL.GD.ZS, NE.EXP.GNFS.ZS, NE.IMP.GNFS.ZS, BN.CAB.XOKA.GD.ZS, BX.KLT.DINV.WD.GD.ZS, time series, historical comparisons",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 10,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "wb_education_series",
+   "name": "World Bank — education and training",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "SE.XPD.TOTL.GD.ZS, SE.PRM.ENRR, SE.SEC.ENRR, SE.TER.ENRR, SE.ADT.LITR.ZS, SE.PRM.CMPT.ZS, time series, historical comparisons",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 6,
+   "themes": [
+    "education_research"
+   ],
+   "legacy_themes": [
+    "education_research"
+   ]
+  },
+  {
+   "id": "wb_employment_series",
+   "name": "World Bank — employment and unemployment",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "SL.UEM.TOTL.ZS, SL.UEM.TOTL.FE.ZS, SL.UEM.TOTL.MA.ZS, SL.UEM.1524.ZS, SL.TLF.CACT.ZS, SL.TLF.CACT.FE.ZS, SL.TLF.CACT.MA.ZS, SL.EMP.TOTL.SP.ZS, SL.IND.EMPL.ZS, SL.SRV.EMPL.ZS, time series, historical comparisons",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 10,
+   "themes": [
+    "employment_pensions"
+   ],
+   "legacy_themes": [
+    "employment_pensions"
+   ]
+  },
+  {
+   "id": "wb_energy_series",
+   "name": "World Bank — energy, access and electricity mix",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "EG.ELC.ACCS.ZS, EG.FEC.RNEW.ZS, EG.ELC.RNEW.ZS, EG.ELC.FOSL.ZS, EG.ELC.NUCL.ZS, EG.ELC.HYRO.ZS, EG.ELC.COAL.ZS, EG.USE.ELEC.KH.PC, time series, historical comparisons",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 8,
+   "themes": [
+    "energy"
+   ],
+   "legacy_themes": [
+    "energy"
+   ]
+  },
+  {
+   "id": "wb_environment_series",
+   "name": "World Bank — climate and environment",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "EN.GHG.CO2.PC.CE.AR5, EN.GHG.CO2.MT.CE.AR5, EN.ATM.PM25.MC.M3, AG.LND.FRST.ZS, AG.LND.FRST.K2, AG.LND.AGRI.ZS, EN.POP.DNST, ER.H2O.FWTL.ZS, time series, historical comparisons",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 8,
+   "themes": [
+    "agriculture_food",
+    "demography",
+    "environment_water"
+   ],
+   "legacy_themes": [
+    "agriculture_food",
+    "demography",
+    "environment_water"
+   ]
+  },
+  {
+   "id": "wb_health_series",
+   "name": "World Bank — health and life expectancy",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "SH.XPD.CHEX.GD.ZS, SH.XPD.CHEX.PC.CD, SH.MED.BEDS.ZS, SH.MED.PHYS.ZS, SP.DYN.IMRT.IN, SH.DYN.MORT, SH.STA.MMRT, SH.IMM.MEAS, SH.H2O.BASW.ZS, SH.STA.BASS.ZS, time series, historical comparisons",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 10,
+   "themes": [
+    "demography",
+    "health"
+   ],
+   "legacy_themes": [
+    "demography",
+    "health"
+   ]
+  },
+  {
+   "id": "wb_society_series",
+   "name": "World Bank — inequality, society and digital access",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "SI.POV.GINI, SI.POV.NAHC, SI.DST.FRST.20, SI.DST.05TH.20, SG.GEN.PARL.ZS, IT.NET.USER.ZS, IT.CEL.SETS.P2, time series, historical comparisons",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 7,
+   "themes": [
+    "economy_trade",
+    "society"
+   ],
+   "legacy_themes": [
+    "economy_trade",
+    "society"
+   ]
+  },
+  {
+   "id": "wb_wdi",
+   "name": "World Bank - additional WDI datasets",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World, multi-country selection",
+   "topics": "Additional WDI datasets across themes",
+   "homepage": "https://data.worldbank.org/",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "licence": "World Bank Open Data / WDI — CC BY 4.0",
+   "auth": "none",
+   "connectors": 153,
+   "themes": [
+    "agriculture_food",
+    "demography",
+    "economy_trade",
+    "education_research",
+    "employment_pensions",
+    "energy",
+    "environment_water",
+    "finance_markets",
+    "industry_raw_materials",
+    "society",
+    "transport",
+    "weather_climate"
+   ],
+   "legacy_themes": [
+    "agriculture_food",
+    "demography",
+    "economy_trade",
+    "education_research",
+    "employment_pensions",
+    "energy",
+    "environment_water",
+    "finance_markets",
+    "industry_raw_materials",
+    "society",
+    "transport",
+    "weather_climate"
+   ]
+  },
+  {
+   "id": "who_europe",
+   "name": "WHO Europe — Health Information Gateway",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "WHO European region",
+   "topics": "European health statistics, health system",
+   "homepage": "https://gateway.euro.who.int",
+   "docs_url": "https://dw.euro.who.int/v5/Swagger/index.html",
+   "licence": "WHO data policy / source attribution",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "health"
+   ],
+   "legacy_themes": [
+    "health"
+   ]
+  },
+  {
+   "id": "who_gho",
+   "name": "WHO — Global Health Observatory",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Life expectancy, mortality, diseases, health systems",
+   "homepage": "https://www.who.int/data/gho",
+   "docs_url": "https://www.who.int/data/gho/info/gho-odata-api",
+   "licence": "CC BY-NC-SA 3.0 IGO",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "society"
+   ],
+   "legacy_themes": [
+    "society"
+   ]
+  },
+  {
+   "id": "wikimedia_pageviews",
+   "name": "Wikimedia — Pageviews",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Web pageviews, Wikipedia audience, culture, social interest",
+   "homepage": "https://wikimedia.org",
+   "docs_url": "https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews",
+   "licence": "Open access; Wikimedia API usage policy applies",
+   "auth": "none",
+   "connectors": 1,
+   "themes": [
+    "society"
+   ],
+   "legacy_themes": [
+    "society"
+   ]
+  },
+  {
+   "id": "world_bank",
+   "name": "World Bank — World Development Indicators",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Population, GDP, energy use, CO2, health, education, demographic ageing, pensions context, health, education, unemployment, public debt, renewables, poverty",
+   "homepage": "https://data.worldbank.org",
+   "docs_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+   "licence": "CC BY 4.0",
+   "auth": "none",
+   "connectors": 10,
+   "themes": [
+    "demography",
+    "economy_trade",
+    "education_research",
+    "employment_pensions",
+    "energy",
+    "health",
+    "society"
+   ],
+   "legacy_themes": [
+    "demography",
+    "economy_trade",
+    "education_research",
+    "employment_pensions",
+    "energy",
+    "health",
+    "society"
+   ]
+  },
+  {
+   "id": "world_bank_commodity_prices",
+   "name": "World Bank — Commodity Price Data (Pink Sheet)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Gold, silver, metals, energy, agriculture, fertilizers",
+   "homepage": "https://www.worldbank.org/en/research/commodity-markets",
+   "docs_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet",
+   "licence": "World Bank data terms; check third-party series",
+   "auth": "none",
+   "connectors": 2,
+   "themes": [
+    "industry_raw_materials"
+   ],
+   "legacy_themes": [
+    "industry_raw_materials"
+   ]
+  },
+  {
+   "id": "wto",
+   "name": "WTO Data Portal",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "World",
+   "topics": "Tariffs, trade, imports/exports",
+   "homepage": "https://stats.wto.org",
+   "docs_url": "https://apiportal.wto.org",
+   "licence": "WTO usage/attribution",
+   "auth": "none",
+   "connectors": 0,
+   "themes": [
+    "economy_trade"
+   ],
+   "legacy_themes": [
+    "economy_trade"
+   ]
+  },
+  {
+   "id": "yahoo_finance",
+   "name": "Yahoo Finance — Charts (unofficial)",
+   "kind": "site_definition",
+   "status": "historical",
+   "coverage": "Global (symbols as published by Yahoo)",
+   "topics": "Stocks, global indices, FX, crypto, commodities, prices, OHLCV, dividends, splits",
+   "homepage": "https://finance.yahoo.com/",
+   "docs_url": "https://publicapis.io/blog/yahoo-finance-api-guide",
+   "licence": "Yahoo Finance terms — no general commercial API licence",
+   "auth": "none",
+   "connectors": 4,
+   "themes": [
+    "finance_markets"
+   ],
+   "legacy_themes": [
+    "finance_markets"
+   ]
+  }
+ ]
+}

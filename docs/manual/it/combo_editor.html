@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDITOR DI METRICHE — Guida — WysiQ</title>
+<meta name="description" content="EDITOR DI METRICHE — Guida">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/combo_editor.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/combo_editor.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/combo_editor.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/combo_editor.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/combo_editor.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/combo_editor.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="EDITOR DI METRICHE — Guida — WysiQ"><meta property="og:description" content="EDITOR DI METRICHE — Guida"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/combo_editor.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "EDITOR DI METRICHE — Guida — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/combo_editor.html"}</script>
+</head>
+<body data-page="manual:combo_editor">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/combo_editor.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/combo_editor.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/combo_editor.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/combo_editor.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/combo_editor.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-it.html">Documentazione</a> / Query e serie</p><p class="product">Guida integrata di WysiQ</p><h1>EDITOR DI METRICHE — Guida</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>WysiQ</h2>
+<p>L&#x27;Editor di Metriche costruisce una metrica calcolata da più serie con trasformazioni per serie, aggregazione, post-trasformazione e finestra su X.</p>
+<h2>BARRA SUPERIORE</h2>
+<pre>Agg  [SUM | AVG | MIN | MAX | RANGE | MEDIAN | * | / | PROD | NORM-L1 |
+      NORM-L2 | RMS | STDDEV | VARIANCE | SUM-SQ | SUM-SQRT | ENTROPY]
+  Combina i componenti in un unico valore (passo 6).
+  Viene eseguito DOPO Group Agg (passo 5), che aggrega ogni serie nella
+  sua finestra temporale. I due passi sono completamente indipendenti.</pre>
+<pre>  Standard: SUM AVG MIN MAX RANGE MEDIAN * /
+  Norma: NORM-L1  NORM-L2  RMS
+  Statistiche: STDDEV VARIANCE (significative con almeno 3-5 componenti)
+  Non lineari: PROD SUM-SQ SUM-SQRT
+  Informazione: ENTROPY</pre>
+<p>Post  [none | sqrt | ^2 | ^3 | ABS | LOG | LN | 100x | %] Trasformazione sul risultato finale (dopo Agg).</p>
+<h2>Add   Doppio clic per inserire.  Export / JSON / SQL / ?</h2>
+<h2>GRIGLIA DEI COMPONENTI</h2>
+<pre>  Where   Clic per aprire il popup WHERE.
+  Sc      Modalità di giunzione (AND/OR) per filtri globali.
+  Transform   sqrt ^2 ^3 ABS LOG LN EXP 1/x none % of sum Z-score RANK
+  k       Moltiplicatore DOPO la trasformazione (predefinito 1.0, sempre attivo).
+          Formula: risultato = transform(valore) * k + offset
+  +/-     Offset costante dopo k.</pre>
+<h2>WHERE POPUP PER COMPONENT</h2>
+<p>Click on a component name to open its WHERE popup. Filters values BEFORE transform and k are applied.</p>
+<pre>  Where ON   Master switch.
+  With other cols [NONE | AND | OR]
+    NONE   Local: failed values become 0, other rows unaffected.
+    AND    Global row mask: rows failing combined mask set to NaN
+           on ALL components before aggregation.
+    OR     Like AND with OR logic.
+  c1 / c2 / c3   Up to 3 conditions (operator + value).
+  join [AND | OR]   Logic between conditions.
+  + button   Show/hide the third condition c3.
+  Operators: =  !=  &lt;  &lt;=  &gt;  &gt;=  ~ ^ $ in</pre>
+<p>Value = series expression. The left side is the component series. The value may be a number, a variable (&amp;energie.seuil) or a formula such as ([Solar]+[Wind])/0.1. Operators: + - * / ** //. Functions: abs() min() max(). [Series] is the same table; [Table.Series] accepts any table or year and is loaded even when that series is not plotted. While this Where popup is open, Add inserts [Series] into the active value and parenthesizes a pending operator, instead of adding a component.</p>
+<p>To filter the final result, create a parent metric that includes this metric as a component, and add WHERE on that component.</p>
+<h2>ORDINE DI APPLICAZIONE</h2>
+<ol><li>Metric Scope on X</li><li>Filtro WHERE per componente</li><li>Transform, k, offset, Min/Max, Delta per componente</li><li>Agg (barra superiore)   Combinazione tra componenti (riga per riga).</li><li>Post-trasformazione     Applicata subito dopo Agg, PRIMA della finestra. Esempio: Agg=SUM-SQ + Post=sqrt → norma euclidea.</li><li>Group Agg               Aggregazione temporale del risultato post-trasformato.</li><li>WHERE della tabella</li></ol>
+<p>La post-trasformazione (passo 5) viene eseguita dopo Agg e prima di Group Agg, in modo che la funzione finestra operi sull&#x27;unità finale. Esempio: Agg=SUM-SQ + Post=sqrt → norma euclidea; poi Group Agg = media mobile.</p>
+<p>WHERE dopo la metrica: creare una seconda metrica che includa questa come unico componente e aggiungere lì una clausola WHERE.</p>
+<h2>PERSISTENZA</h2>
+<p>Tutti i parametri sono salvati nel JSON: Agg, Post, Transform, k, +/-, Min, Max, Delta, Fill, Where, Group by X, Alias, Output. Lo stato Freeze è solo di sessione.</p>
+<h2>COLONNA NB E METRIC NB</h2>
+<p>Nb (per componente) conta le righe di quel componente che entrano nella metrica, sulle righe allineate della query: - il suo Where, se presente; - con Where Series attivo, il Where degli altri componenti con ambito (Sc) AND / OR, che filtra tutta la metrica; - con * o / (o NaN+x=NaN), solo le righe in cui TUTTI i componenti hanno un valore: una riga esiste nella metrica solo se tutti sono presenti. Esempio: ech_physiques * price_France, Where ech_physiques &gt; 0. RTE inizia nel 2012 e SPOT il 31/12/2019: entrambi i Nb e « Metric nb » contano solo le righe dal 31/12/2019 (prima non c&#x27;è prezzo). Con SUM / AVG... e NaN+x=x ogni componente mantiene il proprio conteggio. Cambiare operatore, NaN Policy o Where Series aggiorna tutti i Nb. Nota: con Group by X = Fixed e Group Agg SUM una finestra senza alcun valore dà 0, che « Metric nb » allora conta.</p>
+<h2>WHERE SERIES E NaN POLICY</h2>
+<pre>Where Series attiva le condizioni Where delle singole serie nella composizione.
+Queste condizioni sono spesso usate per rilevare un evento operativo:
+  PROD-CONSO &lt; -15000
+  AND Solar &lt;= 0</pre>
+<p>NaN Policy controlla cosa succede quando uno o più componenti sono assenti (NaN) su un punto — che si tratti di un filtro WHERE, di un intervallo X ristretto, di uno spostamento Delta o di un gap nei dati sorgente.</p>
+<p>La politica viene applicata dopo che ogni componente è stato trasformato e aggregato. Agisce riga per riga sulla matrice, prima del post-processing.</p>
+<h2>NaN+x+y = x+y   (modalità permissiva, predefinita)</h2>
+<pre>  I componenti NaN vengono ignorati nel calcolo. Solo i valori presenti
+  contribuiscono al risultato. Un punto è assente solo se TUTTI i componenti
+  sono NaN su quella riga.</pre>
+<pre>  Comportamento per aggregato:
+    SUM      x + y  (NaN contato come 0 nella somma)
+    AVG      (x + y) / 2  (NaN escluso dal denominatore)
+    MIN/MAX  min o max dei soli valori presenti
+    MEDIAN   mediana calcolata sui valori presenti (vedi sotto)
+    PROD     x * y  (NaN escluso)
+    NORM-L1  |x| + |y|
+    NORM-L2  sqrt(x^2 + y^2)
+    RMS      sqrt((x^2 + y^2) / 2)
+    STDDEV / VARIANCE   calcolate sui valori presenti
+    RANGE    max(presenti) - min(presenti)
+    ENTROPY  calcolata sui valori presenti</pre>
+<pre>  Utile per somme normali di serie parzialmente vuote, in cui l&#x27;assenza di
+  un componente su alcuni punti è attesa.</pre>
+<h2>NaN+x+y = NaN   (modalità rigorosa)</h2>
+<pre>  Se almeno un componente è NaN su una riga, il risultato finale è NaN,
+  indipendentemente dall&#x27;aggregazione. Un punto esiste solo se TUTTI i
+  componenti sono presenti.</pre>
+<pre>  Esempio: rilevare un evento con due condizioni simultanee
+    Componente A: PROD-CONSO   k=1    WHERE &lt; -15000
+    Componente B: Solar         k=0    WHERE &lt;= 0
+  In modalità rigorosa, un punto appare solo quando entrambe le condizioni
+  sono soddisfatte contemporaneamente. Il componente B (k=0) non crea righe
+  a 0: agisce esclusivamente come condizione di selezione.</pre>
+<pre>  Consigliato per il rilevamento di eventi con più condizioni AND, e per
+  qualsiasi componente helper con k=0.</pre>
+<h2>Calcolo di MEDIAN</h2>
+<pre>  MEDIAN ordina i valori presenti di ogni riga e restituisce il valore centrale.
+  Con un numero pari di valori, restituisce la media dei due valori centrali.</pre>
+<pre>  Esempi con 4 componenti [10, 20, NaN, 40]:
+    NaN+x+y = x+y  -&gt;  mediana di [10, 20, 40] = 20
+    NaN+x+y = NaN  -&gt;  NaN (un componente assente)</pre>
+<pre>  Esempi con 4 componenti [10, 20, 30, 40]:
+    entrambe le modalità  -&gt;  mediana di [10, 20, 30, 40] = (20 + 30) / 2 = 25</pre>
+<pre>  MEDIAN è insensibile ai valori estremi (a differenza di AVG) ed è adatta
+  per combinare serie dello stesso tipo che contengono picchi spuri.</pre>
+<pre>Valore speciale NaN nel WHERE
+  = NaN    Seleziona valori mancanti (NaN / NULL / NaT).
+  != NaN   Seleziona valori presenti, incluso lo zero.
+  = 0      Seleziona gli zeri reali; 0 non e NaN.
+  NaN non distingue maiuscole da minuscole.
+  Solo = e != sono validi con NaN; &lt; NaN e &gt; NaN non trovano corrispondenze.
+  Nb indica quante posizioni soddisfano la condizione.
+  With other cols = AND/OR permette di filtrare altre serie nelle posizioni
+  in cui una serie ha = NaN.
+  I valori NaN non sono trasformati in zero; nessuna riga viene inventata.</pre></article><p style="margin-top:34px"><a href="../../../help-it.html#manual">Torna alla documentazione</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../world-it.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">IA locale e cloud</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

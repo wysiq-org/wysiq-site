@@ -1,0 +1,169 @@
+WORKSPACE / LIVE
+OWNER / WORLD: Publishing a Query or Metric as World may publish its
+dependent Rules and Variables. Table visibility never changes automatically.
+The Sel fields in this catalog still control variable/theme activation, NOT
+object sharing.
+
+Variables Catalog
+=================
+
+The Variables Catalog lists workspace constant packs grouped by theme
+(energy, finance, custom…). Use them in metric numeric fields with the
+compact syntax &theme_id.var_id (e.g. &1.4).
+
+Layout mirrors the Table Catalog: themes on the left, variables on the right.
+
+Open from the main menu: Metric → Variables…
+
+
+TOOLBAR
+=======
+
+Create / Duplicate / Delete
+  Under theme and variable lists (right-click: Rename, Edit…).
+
+Import / Export
+  Import or export a portable theme JSON file (theme and variable names only,
+  no workspace IDs). On import, new IDs are assigned; names stay stable for
+  metrics (&energie.seuil_kwh).
+
+Refresh
+  Reload from disk, assign missing IDs, clear resolver cache.
+
+JSON
+  Raw workspace theme JSON (includes IDs).
+
+Search theme / Search variable
+  Filter the theme list and variable grid.
+
+Close / ?
+  Close window or open this help.
+
+
+LEFT PANEL: THEMES
+==================
+
+Sel
+  Include this theme when resolving &… references.
+
+ID
+  Numeric theme id (workspace-wide). Used in &1.4.
+
+Theme
+  Technical pack name (file stem, e.g. energie).
+
+Description
+  Free text.
+
+
+RIGHT PANEL: DEFINITION + VARIABLES
+====================================
+
+Definition
+  Theme name, numeric ID, ref prefix (&1.), description, last modified.
+
+Variables grid
+  Sel, Display, Style, ID, Variable (technical name), Value, Unit, Description, Ref (&1.4)
+  Double-click a row to edit all fields.
+
+
+COMPACT PICKER (during metric / WHERE editing)
+==============================================
+
+This catalog does NOT show « used in query » — that lives in the compact
+Variables picker opened with right-click on a bound numeric field
+(k, +/-, Min, Max, Δ, Fill, Lag, WHERE Value…).
+
+The picker shows:
+  IN   ✓ if the variable is used in the open query
+  Legend controls text in Query variables (● query members only)
+  Vars series mode with sliders
+  Inline value simulation (* until Save)
+
+See picker help (?) for full details.
+
+
+NUMERIC IDS (UI) vs NAMES (PERSISTENCE)
+=======================================
+
+Each theme and variable has an incremental numeric label (unique across
+the workspace). In the UI (catalog, picker, metric fields):
+
+  &1.4     theme id=1, variable id=4
+  &1.&4    accepted (same as &1.4)
+  &4       bare variable id when unique workspace-wide
+
+Saved metric / query JSON on disk uses stable name-based refs:
+
+  &energie.seuil_kwh
+
+Both forms resolve at runtime. Theme import/export carries names only (not IDs).
+
+
+USAGE IN METRIC EDITOR
+======================
+
+Per-component fields k, +/- (offset), Min, Max, Δ and Fill:
+  • Type &1.4 directly, or right-click → compact variable picker
+  • « Keep open » leaves the picker visible while editing
+  • Simulated values (*) apply immediately; Save writes theme JSON
+
+On Apply/Save, the metric stores &energie.seuil_kwh (stable name).
+Reopening the editor shows &1.4 again when the theme still exists.
+
+Same for Lag, Size, Step (Group by X) and Free (X0).
+
+Broken ref (deleted theme/variable) → field default:
+  k / transform_k = 1.0 · offset / fill = 0 · lag / size / step / free = 0.
+The ref string stays in metric JSON until you fix or validate it.
+
+
+USAGE IN WHERE CLAUSES
+======================
+
+Variables also work in WHERE Value fields (Table/Area palette, series WHERE,
+metric composition WHERE).
+
+Value field
+  • Single ref (&1.4) or arithmetic expression:
+    &a.x + &b.y · &energie.seuil * 1.1 · (&a.min + &a.max) / 2
+  • Right-click → compact picker to insert a ref.
+
+Comparison operators: = != < <= > >= ~ ^ $ in
+Multiple lines: AND / OR between c1, c2, c3.
+
+Refs persist as stable names in query JSON; UI shows &1.4 when themes exist.
+
+Changing a variable value in this catalog updates all metrics and WHERE
+clauses that reference it (after replot / refresh).
+
+
+GRAPH DISPLAY / STYLE
+=====================
+
+Legend = text in the query-variable Legend panel (for variables used by
+this query). Display = graphic reference ONLY. It never places names,
+values or units directly on the graph, nor creates a Series or Metric.
+A constant may be displayed without being used by any metric.
+
+For a numeric constant, exactly one reference spans the ENTIRE graph width:
+  Line  : horizontal line at Y = the variable value.
+  Fill  : a thin horizontal band around the threshold plus the level line.
+  Bar   : full-width horizontal filled band from Y = 0 to the threshold,
+          with a boundary line. Size changes the line thickness and Alpha
+          changes the band's transparency.
+  Point : a single threshold marker.
+  Both  : full-width line with one marker.
+An X-dependent expression can draw a curve; Bar fills the continuous area
+between that curve and zero (not thousands of separate per-X bars).
+Polar: Line is a circle; Bar fills a transparent 360-degree disk to the
+threshold radius, never a set of pie slices.
+
+Thresholds outside the Y view retain their real value and reappear when
+zoomed appropriately. No fictitious edge line or text is drawn instead.
+Scales and source series remain unchanged. PNG/PDF exports retain references.
+
+Style has the same options as Series except Position: Color, Depth (z),
+Type, Marker, Size, Alpha and Blink. Defaults: Z = 0, Type = Inherit,
+Marker = Inherit. Normal / Below / Above remain separately editable.
+Legend, Display and styles persist in the theme JSON.

@@ -1,0 +1,51 @@
+QUERY - EJES Y DISPOSICIÓN DE TABLAS
+=====================================
+
+Settings > Query reúne los ejes del gráfico activo y la disposición
+de las tablas en UNA página. Sin gráfico activo se usan valores
+predeterminados de los ejes.
+
+AXES / Y AXIS
+  Unit label      Unidad del eje Y (MW, EUR, etc.).
+  Scale (x)      Factor multiplicador para Y; 1 = sin cambios.
+  Decimal        Decimales de visualización.
+  Period factor  Factor para cálculos dependientes del periodo.
+  X min / X max    Límites visibles del eje X global, NO recorte de
+                 una tabla. Vacío = automático.
+  Y min / Y max    Límites visibles de Y. Vacío = automático.
+  X/Y ticks      Marcas principales; auto = automático.
+  x/y minor      Subdivisiones (0 = ninguna).
+Pulsar la etiqueta X min/X max para abrir el calendario.
+Confirmar con Intro o al salir del campo.
+
+
+X AXIS - BOUNDS BY TABLE
+  X min / X max  Periodo de cada INSTANCIA de la query.
+  Rows           Filas seleccionadas antes del remuestreo.
+  Start / End    Posiciones inicial y final del eje X compuesto.
+  Dos instancias de una fuente (spot2225 y spot2225_2) pueden tener
+  periodos distintos sin cambiar la tabla DuckDB original.
+
+ALIGN SERIES ACROSS TABLES
+  X place (rows) Dónde empiezan las series de esta tabla en el X común.
+                 0 = mismo inicio que la tabla principal.
+                 Auto (calendar) propone el lugar a partir de las fechas reales.
+  Y shift        Valor sumado a cada serie de esta tabla.
+  Y scale        Multiplicador de cada serie (1 = sin cambio).
+  Align mode     Cómo se alinean las series: Keep series as is, Shrink AVG,
+                 Expand — Step (last), Match dates → <tabla>. Clic para elegir;
+                 se pueden combinar un Shrink y un Expand.
+  Point count    Puntos conservados de ESTA tabla; vacío = paso principal.
+                 Match dates muestra « on dates ».
+  Step           2 = con Expand, N puntos por fila origen; si no, 1 punto de cada N;
+                 30mn / 1h = paso de tiempo (requiere un Shrink y un Expand).
+  Exec           Aplica y redibuja; con Match dates muestra también el informe
+                 (operación por tramo de fechas).
+  Placement      ↔↔↔ las series se siguen, según las fechas reales.
+                 ↔ las series empiezan juntas; un X place escrito usa la fila.
+  Reset          Restaura un placement, o vacía Y shift / Y scale / Align mode.
+
+El ? del bloque de alineación abre table_layout: placement, Align mode, RTE/SPOT.
+SaveQuery conserva los ajustes propios de esta query.
+
+Step admite 2 (puntos) o 30mn (intervalo). Align mode permite Shrink y Expand por un clic.

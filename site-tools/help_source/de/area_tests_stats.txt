@@ -1,0 +1,111 @@
+STATISTISCHE TESTS — Referenzhandbuch
+
+Diese Hilfe behandelt die statistischen Tests im Tests-Panel der Area-Palette.
+Für Schnittstellensteuerungen (Scope, pAdj, Mode, ReCalc…) siehe die
+Area-Palette-Hilfe (?).
+
+GELTUNGSBEREICH & AUSRICHTUNG
+
+Scope Area / All
+  Tests können auf der Rechteckauswahl (Area) oder auf der vollständigen
+  Serie (All) laufen.
+  • Area : verwendet nur Punkte innerhalb des Rechtecks (Xmin..Xmax).
+  • All  : verwendet die gesamte Serie.
+  Tipp: Area vs All vergleichen, um zu sehen, ob ein Effekt lokal oder global ist.
+
+Tol (X-Abgleich)
+  Tol ist die X-Abgleichstoleranz für paarweise Tests (S1 vs S2).
+  Formel: bucket(x) = round(x/tol)*tol  (ca.)
+  • tol=0 : strenge Ausrichtung (fällt oft auf Index-Ausrichtung zurück).
+  • tol>0 : gleicht nahe X-Werte ab — nützlich wenn Zeitstempel leicht abweichen.
+  Immer n (übereinstimmende Punkte) in der Teststabelle prüfen.
+
+PAARWEISE TESTS
+
+Pearson  (lineare Korrelation)
+  Misst lineare Beziehung zwischen zwei abgeglichenen Serien.
+  r ∈ [-1, +1]
+  r nahe +1 → starke positive lineare Korrelation.
+  r nahe  0 → keine lineare Beziehung.
+  r nahe -1 → starke negative lineare Korrelation.
+
+Spearman  (Rangkorrelation)
+  Misst monotone Beziehung mittels Rängen (nicht notwendigerweise linear).
+  ρ ∈ [-1, +1]
+  Robuster gegenüber Ausreißern und nicht-linearen monotonen Beziehungen.
+
+t-Test  (gepaart)
+  Parametrischer Test auf den Mittelwert der Differenzen d = S1 − S2.
+  H0: mean(d) = 0
+  Kleines p → signifikanter Mittelwertunterschied zwischen den beiden Serien.
+
+Wilcoxon  (gepaart)
+  Nicht-parametrische Alternative zum gepaarten t-Test (auf Rängen der Deltas).
+  H0: median(d) = 0
+  Robuster wenn Deltas nicht normalverteilt sind oder starke Ausreißer vorliegen.
+
+MAE / RMSE
+  Fehlermetriken zwischen S1 und S2 auf abgeglichenen Punkten.
+  MAE  = mean(|d|)
+  RMSE = sqrt(mean(d²))
+  RMSE bestraft große Fehler stärker (ausreißerempfindlich).
+
+Cohen d  (gepaarte Effektgröße)
+  Effektgröße auf Deltas in Einheiten der Standardabweichung.
+  d = mean(deltas) / std(deltas)
+  ≈ 0.2 klein  |  0.5 mittel  |  0.8 groß  (Daumenregel)
+
+GRUPPENTEST  (≥ 3 Serien)
+
+ANOVA  (einfaktorig)
+  Globaler parametrischer Test (k Serien) für Mittelwertgleichheit.
+  H0: mean(S1) = mean(S2) = … = mean(Sk)
+  Kleines p → mindestens eine Serie unterscheidet sich von den anderen.
+  Mit Tukey HSD für paarweise Identifikation nachverfolgen.
+
+Kruskal-Wallis
+  Globaler nicht-parametrischer Test (k Serien) für Verteilungsgleichheit.
+  H0: identische Verteilungen
+  Kleines p → mindestens eine Serie unterscheidet sich von den anderen.
+  Mit Dunn für paarweise Identifikation nachverfolgen.
+
+POST-HOC TESTS
+
+Tukey HSD  (post-hoc nach ANOVA)
+  Paarweise Vergleiche nach ANOVA; kontrolliert familiären Fehler über alle Paare.
+  Workflow:
+    1. Zuerst ANOVA ausführen.
+    2. Wenn ANOVA signifikant, Tukey-Zeilen lesen.
+    3. p_adj < alpha → signifikanter Unterschied für dieses Paar.
+
+Dunn  (post-hoc nach Kruskal)
+  Rangbasierte paarweise Vergleiche nach Kruskal-Wallis.
+  p_adj < alpha → signifikanter Unterschied (nicht-parametrisch).
+
+MEHRFACHTEST-KORREKTUR
+
+p_adj
+  Korrigiert p-Werte bei mehreren Vergleichen zur Kontrolle der Falschpositivrate.
+  • Bonf (Bonferroni) : sehr konservativ.
+  • Holm : schrittweise, weniger streng als Bonferroni.
+  • BH (Benjamini-Hochberg) : kontrolliert FDR — empfohlener Standard.
+
+EFFEKTGRÖSSEN
+
+eta²  (ANOVA-Effektgröße)
+  Anteil der Gesamtvarianz, der durch den Faktor erklärt wird.
+  eta² = SS_between / SS_total
+
+GLOSSAR
+
+paired      Test auf denselben X-Punkten; vergleicht d = S1 − S2.
+one-way     ANOVA mit einem Faktor (k Gruppen = k Serien).
+post-hoc    Tests nach einem globalen Test zur Identifikation unterschiedlicher Paare.
+HSD         Honestly Significant Difference (Tukey).
+FDR         False Discovery Rate — Anteil falscher Positive.
+eta²        ANOVA-Effektgröße (erklärter Varianzanteil).
+n           Anzahl abgeglichener (gepaarter) Punkte im Test.
+stat        Teststatistikwert (r, t, W, F, H, z je nach Test).
+p           Roher (unkorrigierter) p-Wert.
+p_adj       Korrigierter p-Wert nach Mehrfachtest-Korrektur.
+note        Zusatz-Tag: "paired", "non-param", "post-hoc", etc.

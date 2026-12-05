@@ -1,0 +1,32 @@
+SZENARIO-PALETTE — Manuelle Zielkurven
+
+
+Obere Steuerung
+Szenarioname, New/Rename/Duplicate/Delete, Style, Import, JSON, Save, Vars
+(Variables-Fenster für die aktive Query — Simulation während DRAW/MOVE; Stay open).
+
+Liste und SUM
+Nur das aktive Szenario erhält DRAW/MOVE. SUM = Summe der interpolierten Y auf den Graph-X (mit Table-Unit-Faktor).
+
+Sample from und Select points
+Sample from wählt die Referenzserie für Select points und SNAP_TO_TREND.
+Select points ersetzt die Kontrollpunkte durch Stützpunkte der Referenz.
+
+Schalter
+DISPLAY, DRAW, MOVE, Snap X, Monotone — wie zuvor.
+
+Kurventypen
+LINEAR (Smoothing), BEZIER (Tension), STEP (kein Parameter), EASE_INOUT (Tension), SCURVE (Steepness), EXPONENTIAL (Exponent), SNAP_TO_TREND (Trend, braucht Sample from).
+
+LEGENDRE — Parameter: Degree
+Legendre-Polynom per Least Squares über die Kontrollpunkte (X von erstem bis letztem Punkt). Degree 1..12: niedrig = glatter Trend, hoch = mehr Detail, ggf. Oszillation bei wenigen Punkten. Außerhalb der X-Spanne: NaN. Gut für glatte Polynom-Hypothesen mit wenigen Griffen.
+
+
+Tipps
+Select points → realistischer Start; LEGENDRE für glatte Polynomtrends; BEZIER/EASE_INOUT für kontinuierliche Ziele; STEP für Schwellen; SCURVE für Adoption; EXPONENTIAL für Wachstum/Zerfall.
+
+DRAW/MOVE
+Schneller Overlay/Blit-Pfad während Zeichnen/Verschieben; voller Plot nach → Series.
+
+
+Select points öffnet die Auswahl der Stützpunkte, unabhängig von KI-Feeds. Evenly spaced schlägt etwa 1 % der gültigen Punkte vor, mindestens 100 falls vorhanden und standardmäßig höchstens 10.000; die Anzahl ist editierbar. Die Punkte verteilen sich über die gesamte Serie einschließlich der Endpunkte. First / Last wählen die ersten / letzten gültigen Punkte, Every jeden N-ten, All valid points alle gültigen Punkte. Limit selected points ist optional und gilt nur für First / Last / Every. Die Anzahl der Stützpunkte ist unabhängig von den X-Ausgabepositionen (output X). Die Kurve wird auf diesen X-Positionen ausgewertet; außerhalb des Definitionsbereichs können Werte fehlen. Compute scenario berechnet die Kurve aus den aktuellen Punkten mit dem unter Output gewählten Wartemodus. → AI bleibt für KI-Feeds reserviert.

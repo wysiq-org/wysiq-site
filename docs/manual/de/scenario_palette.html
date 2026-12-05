@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SZENARIO-PALETTE — Manuelle Zielkurven — WysiQ</title>
+<meta name="description" content="SZENARIO-PALETTE — Manuelle Zielkurven">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/scenario_palette.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/scenario_palette.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/scenario_palette.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/scenario_palette.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/scenario_palette.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/scenario_palette.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="SZENARIO-PALETTE — Manuelle Zielkurven — WysiQ"><meta property="og:description" content="SZENARIO-PALETTE — Manuelle Zielkurven"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/scenario_palette.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SZENARIO-PALETTE — Manuelle Zielkurven — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/scenario_palette.html"}</script>
+</head>
+<body data-page="manual:scenario_palette">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../world-de.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-de.html">WysiQ Enterprise</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../help-de.html" aria-current="page">Dokumentation</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/scenario_palette.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/scenario_palette.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/scenario_palette.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/scenario_palette.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/scenario_palette.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../world-de.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-de.html">WysiQ Enterprise</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../help-de.html" aria-current="page">Dokumentation</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-de.html">Dokumentation</a> / Analyse und Simulation</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>SZENARIO-PALETTE — Manuelle Zielkurven</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>Obere Steuerung</h2>
+<p>Szenarioname, New/Rename/Duplicate/Delete, Style, Import, JSON, Save, Vars (Variables-Fenster für die aktive Query — Simulation während DRAW/MOVE; Stay open).</p>
+<h2>Liste und SUM</h2>
+<p>Nur das aktive Szenario erhält DRAW/MOVE. SUM = Summe der interpolierten Y auf den Graph-X (mit Table-Unit-Faktor).</p>
+<h2>Sample from und Select points</h2>
+<p>Sample from wählt die Referenzserie für Select points und SNAP_TO_TREND. Select points ersetzt die Kontrollpunkte durch Stützpunkte der Referenz.</p>
+<h2>Schalter</h2>
+<p>DISPLAY, DRAW, MOVE, Snap X, Monotone — wie zuvor.</p>
+<h2>Kurventypen</h2>
+<p>LINEAR (Smoothing), BEZIER (Tension), STEP (kein Parameter), EASE_INOUT (Tension), SCURVE (Steepness), EXPONENTIAL (Exponent), SNAP_TO_TREND (Trend, braucht Sample from).</p>
+<p>LEGENDRE — Parameter: Degree Legendre-Polynom per Least Squares über die Kontrollpunkte (X von erstem bis letztem Punkt). Degree 1..12: niedrig = glatter Trend, hoch = mehr Detail, ggf. Oszillation bei wenigen Punkten. Außerhalb der X-Spanne: NaN. Gut für glatte Polynom-Hypothesen mit wenigen Griffen.</p>
+<h2>Tipps</h2>
+<p>Select points → realistischer Start; LEGENDRE für glatte Polynomtrends; BEZIER/EASE_INOUT für kontinuierliche Ziele; STEP für Schwellen; SCURVE für Adoption; EXPONENTIAL für Wachstum/Zerfall.</p>
+<h2>DRAW/MOVE</h2>
+<p>Schneller Overlay/Blit-Pfad während Zeichnen/Verschieben; voller Plot nach → Series.</p>
+<p>Select points öffnet die Auswahl der Stützpunkte, unabhängig von KI-Feeds. Evenly spaced schlägt etwa 1 % der gültigen Punkte vor, mindestens 100 falls vorhanden und standardmäßig höchstens 10.000; die Anzahl ist editierbar. Die Punkte verteilen sich über die gesamte Serie einschließlich der Endpunkte. First / Last wählen die ersten / letzten gültigen Punkte, Every jeden N-ten, All valid points alle gültigen Punkte. Limit selected points ist optional und gilt nur für First / Last / Every. Die Anzahl der Stützpunkte ist unabhängig von den X-Ausgabepositionen (output X). Die Kurve wird auf diesen X-Positionen ausgewertet; außerhalb des Definitionsbereichs können Werte fehlen. Compute scenario berechnet die Kurve aus den aktuellen Punkten mit dem unter Output gewählten Wartemodus. → AI bleibt für KI-Feeds reserviert.</p></article><p style="margin-top:34px"><a href="../../../help-de.html#manual">Zurück zur Dokumentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../world-de.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Lokale und Cloud-KI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

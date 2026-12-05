@@ -1,0 +1,224 @@
+SIGNAL PALETTE — Signal dynamics / roughness metrics
+══════════════════════════════════════════════════════
+
+Purpose
+──────────────────────────────────────
+The Signal palette measures the internal movement of a series over an X range.
+It complements Area/Stats when a curve is visibly more jagged, more oscillating
+or more actively controlled, while AVG, SUM, DELTA or RANGE remain close.
+
+Typical WysiQ example: compare nuclear production variability during periods
+with solar production versus without solar production.
+
+Analysed series
+──────────────────────────────────────
+The palette uses series checked in A: table series, Metric / virtual series,
+and A series even when they are also plotted in G.
+
+X selection
+──────────────────────────────────────
+Use Area ON: if a valid Area rectangle exists, Xmin/Xmax come from it.
+If no valid rectangle exists, Signal shows full visible X bounds and analyses all points.
+Use Area OFF: manual mode. Xmin/Xmax are user-editable and used as the filter range.
+Displayed dates in Xmin/Xmax follow Params > Core > "Date format (tables)".
+X can be time, a raw series, a Metric or a calculated series.
+
+Displayed columns
+──────────────────────────────────────
+Settings > Signal contains the metric catalog (28 metrics total).
+Click a row to show/hide the column.
+Click the Signal header to toggle all on / all off.
+The Signals... button in the Signal palette opens this tab directly.
+
+Post-it / copy
+──────────────────────────────────────
+Post-it creates a frozen yellow copy of the Signal table.
+Hide/Show hides or restores Signal post-its.
+CTRL+C copies selected rows with column headers.
+
+Main formulas
+──────────────────────────────────────
+Valid points: y0, y1, ..., yn
+Differences: dy[i] = y[i+1] - y[i]
+
+nb            = number of valid points
+trans         = number of transitions = len(dy)
+TVAR          = sum(|dy[i]|)
+TVAR2         = sum(dy[i]^2)
+NTVAR         = TVAR / trans
+NTVAR2        = TVAR2 / trans
+SIGN_CHG      = count(sign(dy[i]) != sign(dy[i-1])) after eps filtering
+PEAKS         = positive slope then negative slope (local maxima)
+VALLEYS       = negative slope then positive slope (local minima)
+ZERO_X        = crossings around y=0
+ABS_SLOPE_AVG = mean(|dy/dx|)
+ABS_SLOPE_MAX = max(|dy/dx|)
+
+Advanced metrics
+──────────────────────────────────────
+AUTOCORR_LAG1
+  corr(y[:-1], y[1:])
+  Measures inertia: close to +1 = highly persistent signal, close to 0 = white noise.
+
+HF_ENERGY
+  smooth = moving_average(y, window)   [window configurable in Params > Signal]
+  HF_ENERGY = sum((y - smooth)^2)
+  Measures high-frequency energy: noise, fast oscillations or short-term control.
+
+SMOOTHNESS
+  1 / (1 + NTVAR)
+  Inverse roughness score in [0, 1]. Higher = smoother signal.
+
+OSC_PERIOD
+  Mean X distance between consecutive peaks or consecutive valleys.
+  Full period in X units; nan without two extrema of the same kind.
+
+
+New metrics: DIRECTIONALITY = ΔT/TVAR (−1 to +1, undefined if TVAR=0)
+TREND_SLOPE = signed linear-regression slope per X unit
+TREND_R2 = regression R² (undefined for constant Y)
+CAGR = 100 × ((Last/First)^(1/years) − 1), date X and positive endpoints only
+MAX_DRAWDOWN = min(Y − running maximum), signed ≤0
+MAX_RUNUP = max(Y − running minimum), ≥0. Date X is in days, numeric X in native units. Finite pairs are sorted chronologically without changing the source series; tied X values keep input order. OSC_PERIOD now measures a full peak-to-peak or valley-to-valley cycle, not a half-period.
+
+FFT metrics — spectral scalars
+──────────────────────────────────────
+WysiQ derives 4 scalar values from the Fast Fourier Transform (FFT).
+
+The FFT decomposes a signal into a sum of sinusoids and produces a full
+frequency spectrum. Displaying the raw spectrum requires signal-processing
+expertise; instead, WysiQ extracts the 4 most actionable scalars.
+
+The series is first resampled onto a uniform X grid (linear interpolation),
+so the metrics work correctly even when X spacing is irregular (gaps, missing
+dates). Requires at least 8 valid points; returns nan otherwise.
+
+FFT_FREQ1
+  argmax(|rfft(y)|, excluding DC) * fs / n
+  Dominant frequency: bin with highest spectral power, DC excluded.
+  Unit: cycles per X-unit.
+  Example: 0.1 -> 1 cycle every 10 X-units.
+
+FFT_PERIOD1
+  1 / FFT_FREQ1
+  Dominant period in the same unit as X.
+  Example: 365.0 (X in days) -> annual cycle detected.
+  Cross-check with OSC_PERIOD for confirmation.
+
+FFT_POWER_HF
+  sum(power[f > median_freq]) / sum(power[f > 0])
+  Fraction of spectral energy above the median frequency. Range [0, 1].
+  -> 1 : signal dominated by noise or fast oscillations.
+  -> 0 : signal dominated by slow trends or long cycles.
+
+FFT_POWER_LF
+  1 - FFT_POWER_HF
+  Fraction of spectral energy in low frequencies. Range [0, 1].
+  FFT_POWER_HF + FFT_POWER_LF always equals 1.
+  -> 1 : confirmed slow trend or long dominant cycle.
+
+Pseudo-code
+──────────────────────────────────────
+```python
+x = np.asarray(x, dtype=float)
+y = np.asarray(y, dtype=float)
+mask = np.isfinite(x) & np.isfinite(y)
+x, y = x[mask], y[mask]
+
+# optional X filter
+mask = (x >= min(X0, X1)) & (x <= max(X0, X1))
+x, y = x[mask], y[mask]
+
+dy = np.diff(y)
+TVAR          = np.nansum(np.abs(dy))
+TVAR2         = np.nansum(dy ** 2)
+NTVAR         = TVAR / len(dy)
+NTVAR2        = TVAR2 / len(dy)
+SPIKE_RATIO   = NTVAR2 / NTVAR**2     # dimensionless, >= 1; 1=uniform moves, >>1=spikes dominate
+RAMP_CONC     = sqrt(TVAR2) / TVAR    # (0-1]; high = movement concentrated in few events
+AUTOCORR_LAG1 = np.corrcoef(y[:-1], y[1:])[0, 1]
+smooth        = moving_average(y, window=7)
+HF_ENERGY     = np.nansum((y - smooth) ** 2)
+SMOOTHNESS    = 1 / (1 + NTVAR)
+OSC_PERIOD    = mean(diff(x_peaks) and diff(x_valleys))
+
+# FFT scalars (n >= 8 required)
+n             = len(y)
+fs            = (n - 1) / (x[-1] - x[0])        # samples per X-unit
+x_u           = np.linspace(x[0], x[-1], n)
+y_u           = np.interp(x_u, x, y)             # uniform resampling
+spectrum      = np.fft.rfft(y_u)
+freqs         = np.fft.rfftfreq(n, d=1.0/fs)
+power         = np.abs(spectrum) ** 2
+idx           = np.argmax(power[1:]) + 1          # skip DC
+FFT_FREQ1     = freqs[idx]
+FFT_PERIOD1   = 1.0 / FFT_FREQ1
+mid           = max(1, len(freqs) // 2)
+FFT_POWER_HF  = np.sum(power[mid:]) / np.sum(power[1:])
+FFT_POWER_LF  = 1.0 - FFT_POWER_HF
+```
+
+New movement concentration metrics
+──────────────────────────────────────
+SPIKE_RATIO = NTVAR2 / NTVAR²  (dimensionless, always ≥ 1)
+  = 1   : all moves are of comparable size — uniform signal or white noise.
+  > 1   : large moves dominate — the higher the value, the rarer and more intense the spikes.
+  Comparable across series of any scale (MW, °C, €…), unlike a raw TVAR2/TVAR ratio.
+
+RAMP_CONC = sqrt(TVAR2) / TVAR  (dimensionless, bounded in (0, 1])
+  → 1/sqrt(n) : all moves equal — movement is fully diffuse.
+  → 1         : a single move carries all the energy — perfect concentration.
+  Measures the geometric concentration of movement, complementary to SPIKE_RATIO.
+
+
+Only convertible signals appear in the menu. Scalar-only metrics (e.g. FFT
+dominant frequency, global entropy) are intentionally excluded because they
+cannot become a meaningful curve.
+
+Available conversions:
+  Rolling mean         centered moving average over the window.
+  Local variance       centered rolling variance.
+  Local energy         rolling sum of squared residuals after a short smooth.
+  Derivative           dy/dx (np.gradient); no window needed.
+  Acceleration         second derivative d²y/dx².
+  Rolling correlation  centered rolling correlation between two series.
+  Local fractality     window path length / straight-line span (roughness).
+
+Target series: the series under the clicked cell — in the normal view the
+clicked column header, in the transposed view the row. One conversion per
+right-click; repeat for other signals/series. Rolling correlation opens a
+submenu to pick the second series.
+
+Window: taken from the HF window field — no extra parameter to set. Rolling
+outputs carry the window in their name, e.g. "Consommation · rolling mean (w=7)".
+
+The produced series is a session series: it is aligned to the full source vector
+and is NOT saved in the query (same behaviour as PCA → Series). Re-run the
+conversion after changing the X filter.
+Produced series are named like PCA series, e.g. Nucleaire_rolling_mean_w7.
+
+Naming: creation via a signal in column S includes its code: Source_SIGNAL_transform_wN (e.g. AUT_CAGR_rolling_growth_w7). Direct conversion without an armed signal retains Source_transform_wN. All 28 metrics are enabled in factory defaults; existing user preferences are retained.
+
+Signal Parameters
+──────────────────────────────────────
+- HF moving average window: used by HF_ENERGY. Computes y - MA(y,w), then
+  the sum of squared residuals. Default: 7. Odd values recommended.
+- eps: local threshold to ignore tiny moves in SIGN_CHG, PEAKS and VALLEYS.
+- Use rectangle X: limits analysis to the Area rectangle X range; without a
+  valid area, all X is analysed.
+
+Toolbar and curve creation
+──────────────────────────────────────
+ReCalc: recalculate scalar metrics. Transpose: swap rows and columns. Signals...: open Settings > Signal (28 metrics and HF window). Export stats: export the visible scalar results. Post-it: freeze a snapshot. → AI (if available): stage results for AI, not curve creation. ? opens help.
+
+Create Series: in normal view, click a dot in S to arm its default transformation (◉); right-click it for alternatives. Click source column headers to toggle ✓ marks. Click Create Series once to generate the selected curves. Clear resets the selection without deleting curves. The status line displays the transform, selected count, and creation result; no source or result dialog. For Rolling correlation choose a different partner in the inline combo. Curves use the full source vector and appear in Series with ∿ and G/T/A enabled. They remain session-only, not saved in query.json. Right-click a data cell for a direct conversion.
+
+Additional transformations
+Rolling slope: local regression slope.
+Rolling growth: relative change in percent, not annualized.
+Drawdown: signed distance below running maximum.
+Run-up: distance above running minimum.
+
+Signal → Series: Rolling slope (local regression), Rolling growth (relative change %, not annualized), Drawdown (distance below running maximum), Run-up (distance above running minimum). Rolling windows are centered and clipped at edges; missing output positions stay missing. Drawdown and Run-up use Y units, not percentages. Centered windows use future observations and are not causal real-time alerts.
+
+Export stats saves the displayed statistics grid (all rows and active columns, displayed precision) to CSV or XLSX. In XLSX, values are real numbers (usable in formulas) shown with the displayed precision; names, dates and WHERE text stay text. Raw data export remains separate.

@@ -1,0 +1,75 @@
+TEST STATISTICI — Guida di riferimento
+
+Questa guida copre i test statistici disponibili nel pannello Tests
+della tavolozza Area. Per i controlli dell'interfaccia vedere la guida (?).
+
+AMBITO E ALLINEAMENTO
+
+Scope Area / All
+  I test possono essere eseguiti sulla selezione rettangolare (Area) o
+  sull'intera serie (All).
+  • Area : usa solo punti all'interno del rettangolo (Xmin..Xmax).
+  • All  : usa l'intera serie.
+
+Tol (corrispondenza X)
+  Tol è la tolleranza di corrispondenza X per i test a coppie.
+  formula: bucket(x) = round(x/tol)*tol  (approx.)
+  • tol=0 : allineamento rigoroso.
+  • tol>0 : corrisponde valori X vicini — utile quando i timestamp differiscono.
+
+TEST A COPPIE
+
+Pearson  (correlazione lineare)
+  Misura la relazione lineare tra due serie corrispondenti.
+  r ∈ [-1, +1]
+  r vicino a +1 → forte correlazione lineare positiva.
+  r vicino a  0 → nessuna relazione lineare.
+  r vicino a -1 → forte correlazione lineare negativa.
+
+Spearman  (correlazione di rango)
+  Misura la relazione monotona usando i ranghi.
+  ρ ∈ [-1, +1]
+  Più robusto agli outlier e alle relazioni monotone non lineari.
+
+t-test  (accoppiato)
+  Test parametrico sulla media delle differenze d = S1 − S2.
+  H0: mean(d) = 0
+
+Wilcoxon  (accoppiato)
+  Alternativa non parametrica al t-test accoppiato.
+  H0: median(d) = 0
+
+MAE / RMSE
+  Metriche di errore tra S1 e S2 su punti corrispondenti.
+  MAE  = mean(|d|)
+  RMSE = sqrt(mean(d²))
+
+Cohen d  (dimensione dell'effetto accoppiato)
+  d = mean(deltas) / std(deltas)
+  ≈ 0.2 piccolo  |  0.5 medio  |  0.8 grande
+
+TEST DI GRUPPO  (≥ 3 serie)
+
+ANOVA  (una via)
+  Test parametrico globale per l'uguaglianza delle medie.
+  Seguire con Tukey HSD per l'identificazione a coppie.
+
+Kruskal-Wallis
+  Test non parametrico globale per l'uguaglianza delle distribuzioni.
+  Seguire con Dunn per l'identificazione a coppie.
+
+CORREZIONE PER TEST MULTIPLI
+
+p_adj
+  • Bonf (Bonferroni) : molto conservativo.
+  • Holm : a passi, meno severo di Bonferroni.
+  • BH (Benjamini-Hochberg) : controlla FDR — predefinito raccomandato.
+
+GLOSSARIO
+
+paired      Test sugli stessi punti X; confronta d = S1 − S2.
+post-hoc    Test dopo un test globale per identificare quali coppie differiscono.
+FDR         Tasso di falsi positivi — proporzione di falsi positivi.
+n           Numero di punti corrispondenti usati nel test.
+p           p-valore grezzo (non aggiustato).
+p_adj       p-valore aggiustato dopo la correzione per test multipli.

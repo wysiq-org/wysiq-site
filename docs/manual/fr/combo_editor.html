@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ÉDITEUR DE MÉTRIQUE — Aide — WysiQ</title>
+<meta name="description" content="ÉDITEUR DE MÉTRIQUE — Aide">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/combo_editor.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/combo_editor.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/combo_editor.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/combo_editor.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/combo_editor.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/combo_editor.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="ÉDITEUR DE MÉTRIQUE — Aide — WysiQ"><meta property="og:description" content="ÉDITEUR DE MÉTRIQUE — Aide"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/combo_editor.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ÉDITEUR DE MÉTRIQUE — Aide — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/combo_editor.html"}</script>
+</head>
+<body data-page="manual:combo_editor">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/combo_editor.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/combo_editor.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/combo_editor.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/combo_editor.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/combo_editor.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Requêtes et séries</p><p class="product">Aide intégrée de WysiQ</p><h1>ÉDITEUR DE MÉTRIQUE — Aide</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>WysiQ</h2>
+<p>L&#x27;Éditeur de Métrique (fenêtre Composition) construit une métrique calculée à partir de plusieurs séries avec des transformations par série, une agrégation, un post-traitement et un fenêtrage sur X.</p>
+<p>La métrique est sauvegardée dans  workspace/metrics/nom_metrique__table.json et est réutilisable dans toutes les requêtes sur la même table.</p>
+<h2>BARRE DU HAUT</h2>
+<pre>Agg  [SUM | AVG | MIN | MAX | RANGE | MEDIAN | * | / | PROD | NORM-L1 |
+      NORM-L2 | RMS | STDDEV | VARIANCE | SUM-SQ | SUM-SQRT | ENTROPY]
+  Comment les composantes actives sont combinées en une seule valeur (étape 6).
+  Cette agrégation s&#x27;exécute APRÈS le Group Agg (étape 5), qui agrège chaque
+  série dans sa fenêtre temporelle. Les deux étapes sont totalement indépendantes.</pre>
+<pre>  Standard : SUM  AVG  MIN  MAX  RANGE  MEDIAN  *  /
+  Norme : NORM-L1 (S|xi|)  NORM-L2 (sqrt(S xi^2))  RMS (sqrt(moy(xi^2)))
+  Statistiques : STDDEV  VARIANCE
+    Note : STDDEV et VARIANCE n&#x27;ont de sens qu&#x27;avec au moins 3 à 5 composantes.
+    Avec 1 ou 2 composantes, le résultat est trivial (0 ou sqrt(diff/2)).
+  Non-linéaires : PROD  SUM-SQ  SUM-SQRT
+  Information : ENTROPY (entropie de Shannon : -S(pi * log2 pi))</pre>
+<pre>Post  [none | sqrt | ^2 | ^3 | ABS | LOG | LN | 100x | %]
+  Transformation sur le résultat final de l&#x27;agrégation (après Agg).
+  none   Aucune (défaut).
+  sqrt / ^2 / ^3 / ABS / LOG / LN   Fonctions mathématiques classiques.
+  100x   Multiplie par 100 (ex. 0.42 → 42%).
+  %      Normalise pour que la somme totale vaille 100%.</pre>
+<pre>Add [liste déroulante]
+  Choisir une série dans la liste l&#x27;ajoute comme composante.
+  Double-clic ou Entrée font la même chose.
+  Tant qu&#x27;une popup Where de composante est ouverte, Add n&#x27;ajoute pas
+  de composante : la série est insérée dans la valeur Where active.
+  Voir « Valeur = expression de séries » plus bas.</pre>
+<pre>Export / JSON / SQL / ?   Exporter, popup JSON, SQL, aide.</pre>
+<h2>GRILLE DES COMPOSANTES</h2>
+<pre>  Column     Nom de la série source.
+  Where      Indicateur du filtre (vert = actif). Clic pour ouvrir.
+  Sc         Mode de jointure (AND / OR) pour les filtres globaux.
+  Transform  Transformation appliquée AVANT le multiplicateur k.
+    sqrt ^2 ^3 ABS LOG LN EXP 1/x none % of sum Z-score RANK
+  k          Multiplicateur APRÈS la transformation (défaut 1.0).
+             Constante ou référence &amp;1.4 — clic droit sur le champ.
+  +/-        Décalage constant APRÈS k (défaut 0.0). Clic droit → variables.
+  Min / Max  Bornes de valeur après transformation, k et offset.
+  Delta      Décalage en points sur X.
+  Fill       Valeur de remplissage. Clic droit → variables (&amp;1.4).</pre>
+<ul class="defs"><li><strong>Group by X — Lag, Size, Step</strong> : clic droit pour insérer une variable.</li><li><strong>X0 Free</strong> : clic droit pour une variable.</li></ul>
+<p>Clic gauche sur le nom → Popup WHERE (voir ci-dessous). Clic droit → Menu contextuel : Where / Dupliquer / Supprimer.</p>
+<h2>POPUP WHERE PAR COMPOSANTE</h2>
+<p>Clic gauche sur le nom d&#x27;une composante pour ouvrir sa popup WHERE. Le filtre s&#x27;applique AVANT la transformation et le multiplicateur k.</p>
+<pre>  Where ON   Interrupteur. ON = actif. OFF = suspendu.</pre>
+<pre>  With other cols [NONE | AND | OR]
+    NONE   Mode local. Les valeurs qui échouent au filtre deviennent 0
+           (ou la valeur de l&#x27;offset). Les autres lignes ne sont pas
+           affectées. La métrique s&#x27;exécute sur toutes les lignes.
+    AND    Masque global. Les lignes qui échouent au masque combiné
+           AND/OR sont mises à NaN sur TOUTES les composantes avant
+           l&#x27;agrégation. Utilisez AND pour exclure des lignes entières
+           (ex. export négatif sur n&#x27;importe quelle composante).
+    OR     Comme AND mais en logique OR. Une ligne survit si elle passe
+           au moins un filtre OR.</pre>
+<pre>  c1   Première condition (toujours visible) : opérateur + valeur.
+  join [AND | OR]   Logique entre c1 et c2.
+  c2   Deuxième condition.
+  Bouton +   Affiche ou masque c3 (troisième condition).
+             Quand c3 est visible, il participe à la logique join.
+             Cliquez à nouveau pour masquer c3 et effacer sa valeur.
+  c3   Troisième condition (visible après avoir cliqué +).</pre>
+<p>Opérateurs : =  !=  &lt;  &lt;=  &gt;  &gt;=  ~ (contient)  ^ (commence par)  $ (finit par)  in</p>
+<pre>Valeur = expression de séries
+  Le membre de gauche est toujours la série de la ligne. La valeur
+  (c1, c2 ou c3) peut être un nombre, une variable (&amp;energie.seuil,
+  &amp;1.4) ou une formule de séries, avec la même écriture qu&#x27;une variable
+  composée :</pre>
+<pre>    [Solaire]
+    ([Solaire]+[Eolien])
+    ([Solaire]+[Eolien])/0.1
+    [Consommation]*&amp;energie.PourcentConso</pre>
+<pre>  Opérateurs de formule : +  -  *  /  **  //
+  Fonctions : abs()  min()  max()
+  [Série] désigne la colonne de la même table que la série filtrée.
+  [Table.Série] accepte n&#x27;importe quelle série, y compris une autre table
+  ou une autre année. Elle est lue même si elle n&#x27;est pas tracée.
+  Un nom sans table, présent dans plusieurs tables, ne garde aucune ligne.
+  Les points exclus deviennent des NaN.</pre>
+<pre>  Exemple : afficher Consommation lorsque Solaire + Eolien &lt;= Consommation × 0.1.
+  Sur la ligne Consommation :
+    opérateur  &gt;=
+    valeur     ([Solaire]+[Eolien])/0.1
+  Inutile de créer une variable « consommation × 0.1 » ni une métrique
+  intermédiaire « solaire + éolien ».</pre>
+<pre>Saisie assistée (popup Where ouverte)
+  Choisir une série dans Add (barre du haut) l&#x27;insère entre crochets dans
+  le champ valeur qui a le curseur (c1 si aucun champ n&#x27;a été cliqué).
+  La série n&#x27;est pas ajoutée à la liste des composantes. Entrée et le
+  double-clic sur Add font la même insertion. Where ON est activé.
+  Si un opérateur est juste avant le curseur, l&#x27;expression est parenthésée
+  pour rester valide, comme une variable composée de séries :
+    Add Solaire                         →  [Solaire]
+    taper +  puis Add Eolien            →  ([Solaire]+[Eolien])
+    taper /  puis Add Consommation      →  (([Solaire]+[Eolien])/[Consommation])
+  Fermer le Where pour que Add ajoute de nouveau une composante.
+  Apply du Where enregistre le filtre et recalcule le graphe et la Table :
+  les lignes exclues deviennent des NaN, comme le compteur Nb.</pre>
+<pre>Exemples courants :
+  c1 : &gt; 0                Seules les valeurs positives entrent dans l&#x27;agrégation.
+  c1 : &gt;= 10, join: AND, c2 : &lt;= 100   Valeur bornée entre 10 et 100.
+  c1 : != 0               Exclure les zéros exacts (données manquantes).
+  With other cols : AND, c1 : &lt;= 0    Exclure du metric les lignes où
+                                       cette série est &lt;= 0.</pre>
+<p>Le filtre WHERE s&#x27;applique AVANT la transformation et le multiplicateur k. Pour filtrer sur le résultat final calculé, voir la section Ordre d&#x27;application.</p>
+<h2>GROUP BY X (fenêtrage)</h2>
+<p>Agrège chaque composante dans une fenêtre temporelle (étape 5), appliqué AVANT l&#x27;agrégation cross-composante (Agg du haut, étape 6).</p>
+<pre>Group by X   Active le calcul fenêtré.
+Moving       Fenêtre glissante de Size points.
+Fixed        Blocs non chevauchants de Size points.
+Lag          Points initiaux forcés à zéro.
+Size         Taille de la fenêtre en points.
+Step         Écart entre blocs (mode Fixed uniquement).</pre>
+<pre>Group Agg  [AVG | SUM | CUM | MIN | MAX | Delta | ABS(Delta) | RANGE | MEDIAN | STDVAR]
+  Réduction dans la fenêtre temporelle (intra-série).
+  Indépendant du Agg de la barre du haut (combinaison inter-séries).</pre>
+<h2>ORDRE D&#x27;APPLICATION</h2>
+<ol><li>Metric Scope on X     Restriction à une plage de l&#x27;axe X.</li><li>Filtre WHERE          Filtrage des valeurs par composante.</li><li>Transform, k, offset, Min/Max, Delta   Par composante.</li><li>Agg (barre du haut)   Combinaison de toutes les composantes (cross-séries).</li><li>Post-transformation   Appliquée juste après Agg, AVANT le fenêtrage. Exemple : Agg=SUM-SQ + Post=sqrt → norme euclidienne.</li><li>Group Agg             Agrégation du résultat post-transformé dans les fenêtres X.</li><li>WHERE palette Table   Filtre global sur le résultat final.</li></ol>
+<p>Les trois étapes d&#x27;agrégation/transformation en détail :</p>
+<pre>  Agg (étape 4)
+    Opération CROSS-SÉRIES. Combine les N séries transformées ligne par ligne.
+    Exemples : SUM de trois séries d&#x27;énergie, NORM-L2 des composantes.</pre>
+<pre>  Post-transformation (étape 5)
+    Appliquée à la série combinée produite par Agg.
+    S&#x27;exécute AVANT Group Agg pour que le fenêtrage opère sur l&#x27;unité finale.
+    Exemple : Agg=SUM-SQ + Post=√ → norme euclidienne (L2).
+    Exemple : Agg=SUM + Post=100x → conversion en pourcentage.</pre>
+<pre>  Group Agg (étape 6)
+    Opération TEMPORELLE. Applique une fenêtre glissante ou fixe sur la série
+    déjà agrégée et post-transformée.
+    Exemple : moyenne mobile sur 48 points de la norme euclidienne.
+    Group Agg est optionnel (désactivé quand Size = 0).</pre>
+<pre>Appliquer un WHERE APRÈS la métrique (post-filtrage) :
+  Les filtres WHERE par composante agissent AVANT l&#x27;agrégation. Pour filtrer
+  sur le résultat final calculé, créez une seconde métrique qui inclut cette
+  métrique comme seule composante, et ajoutez un WHERE sur cette composante.
+  Exemple : la métrique A calcule une norme glissante ; la métrique B inclut
+  A avec WHERE &gt; 100 pour ne garder que les instants où la norme dépasse 100.</pre>
+<h2>SERIE WHERE</h2>
+<pre>Interrupteur maître pour tous les filtres WHERE par composante.
+ON (défaut)   Tous les filtres actifs.
+OFF           Tous suspendus sans suppression (utile pour comparaison rapide).</pre>
+<h2>PERSISTANCE</h2>
+<pre>Tous les paramètres sont sauvegardés dans le JSON et restaurés au rechargement :
+  Agg, Post, Transform, k, +/-, Min, Max, Delta, Fill, filtres Where,
+  paramètres Group by X, Alias, type Output.
+  Les champs k, +/- et Fill peuvent contenir une référence &amp;theme_id.var_id
+  (ex. &amp;1.4) dans l&#x27;éditeur ; à l&#x27;Apply/Save, le JSON metric enregistre la forme
+  portable &amp;theme.var (ex. &amp;energie.seuil_kwh). La valeur est lue au tracé.
+  Dans le picker, double-clic Value simule en session (*); Save écrit le JSON workspace.
+  Fenêtre Variables (clic droit sur k, Min, Max, Δ, Fill…) : gardez-la ouverte (Stay open)
+  pour simuler tout le graphe de la query (sliders, mode Vars series, Min/Max/Δ).
+  Bouton Vars dans la palette Scénario pour tester des extrêmes pendant DRAW/MOVE.
+  L&#x27;état Freeze est uniquement en session (non persisté).</pre>
+<h2>Colonne Nb et Metric nb</h2>
+<p>Nb (par composant) compte les lignes de ce composant retenues dans la métrique, sur les lignes alignées de la query : - son propre Where, s&#x27;il existe ; - avec Where Series coché, le Where des autres composants dont la portée (Sc) est AND / OR, qui filtre toute la métrique ; - avec * ou / (ou NaN+x=NaN), uniquement les lignes où TOUS les composants ont une valeur : une ligne n&#x27;existe dans la métrique que si tous sont présents. Exemple : ech_physiques * price_France, Where ech_physiques &gt; 0. RTE commence en 2012 et SPOT le 31/12/2019 : les deux Nb et « Metric nb » ne comptent que les lignes depuis le 31/12/2019 (avant, il n&#x27;y a pas de prix). Avec SUM / AVG... et NaN+x=x, chaque composant garde son propre compte. Changer l&#x27;opérateur, la NaN Policy ou Where Series rafraîchit tous les Nb. Remarque : avec Group by X = Fixed et Group Agg SUM, une fenêtre sans aucune valeur donne 0, compté alors dans « Metric nb ».</p>
+<h2>Where Series et NaN Policy</h2>
+<p>Where Series active les conditions Where portées par les séries de la composition. Ces conditions servent souvent à détecter un événement métier : par exemple PROD-CONSO &lt; -15000 ET Solaire &lt;= 0.</p>
+<p>NaN Policy contrôle ce qui arrive lorsqu&#x27;une série de condition filtre un point et produit un NaN dans le calcul final.</p>
+<p>NaN+0=0 : mode permissif. Les NaN sont ignorés dans la somme ; une série de condition avec k=0 peut donc créer des points à 0. Utile pour des additions classiques de séries partiellement vides.</p>
+<p>NaN+0=NaN : mode strict. Si une série de condition est filtrée ou vaut NaN, le point final reste absent. Recommandé pour les filtres AND, les séries helper à k=0 et les recherches d&#x27;événements.</p>
+<pre>Valeur speciale NaN dans les WHERE
+  = NaN    Selectionne les positions avec une valeur manquante (NaN / NULL / NaT).
+  != NaN   Selectionne les positions avec une valeur presente, y compris zero.
+  = 0      Selectionne les vrais zeros ; 0 et NaN sont differents.
+  Les majuscules/minuscules sont ignorees (NaN, nan, NAN).
+  Seuls = et != sont acceptes avec NaN ; &lt; NaN ou &gt; NaN ne correspondent a rien.
+  Le Nb de chaque composante affiche combien de positions passent son WHERE.
+  Avec With other cols = AND/OR, on peut utiliser un WHERE = NaN sur une
+  composante pour limiter le calcul d&#x27;une autre composante a ces positions.
+  Aucun NaN n&#x27;est remplace par un zero et aucune ligne absente n&#x27;est creee.</pre></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

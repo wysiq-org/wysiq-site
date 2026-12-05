@@ -1,0 +1,154 @@
+Palette Table — Aide
+
+La palette Table affiche vos données sous forme tabulaire avec des
+  agrégats
+par série (Somme, Moy, Min, Max, Delta) et un tableau de détail
+  défilant.
+
+══════════════════════════════════════
+1) Barre d'outils
+
+• rows / total
+  Nombre de lignes affichées dans le tableau de détail. Modifier et
+    appuyer
+  sur Entrée pour appliquer. Le total (après filtres WHERE) s'affiche à
+    droite
+  du "/".
+
+• Dec
+  Nombre de décimales affichées dans les cellules du tableau de détail.
+  Appuyer sur Entrée ou quitter le champ pour rafraîchir.
+
+• UF  (Facteur Unité)
+  Multiplie toutes les valeurs avant affichage. Utile pour les
+    conversions
+  d'unité (ex. 0,001 pour passer de Wh à kWh).
+
+• Adj  (Appliquer UF sur les agrégats)
+  Si coché, le facteur UF est aussi appliqué aux agrégats
+    (Somme/Moy/Min/Max/Delta
+  de la zone du haut).
+
+• Sort
+  Ouvre le popup de tri : choisir une ou plusieurs colonnes, ordre
+    croissant
+  ou décroissant.
+
+• SQL
+  Prévisualiser la requête SQL utilisée pour construire le tableau.
+
+• Save
+  Exporter le tableau dans un fichier (CSV, Excel…).
+
+• WHERE  (toggle GLOBAL WHERE)
+  Active/désactive le filtre de lignes combinant toutes les conditions
+  WHERE par série (voir section 3).
+
+• Row#  (toggle)
+  Affiche ou masque une colonne de numéro de ligne dans le tableau de
+  détail.
+
+• PLOT
+  Re-tracer le graphe depuis les données du tableau. Équivalent au
+    bouton
+  PLOT de la palette Séries.
+
+• ?   (cette aide)
+  Ouvre cette fenêtre d'aide.
+
+══════════════════════════════════════
+2) Zone d'agrégats (haut)
+
+Une ligne par série visible affichant les agrégats calculés sur les
+  données
+visibles (en respectant le zoom et les filtres WHERE).
+
+Colonnes : Nom de la série | Somme | Moy | Min | Max | Δ (Delta =
+  Max−Min)
+
+First : première valeur valide dans l’ordre croissant de X.
+Last : dernière valeur valide dans l’ordre croissant de X.
+ΔT : évolution signée, Last − First.
+ΔT % : évolution relative, 100 × ΔT / |First| (indéfinie si First = 0).
+
+• Cliquer sur un nom de série pour ouvrir l'éditeur de filtre WHERE de
+  cette
+  série.
+• Cliquer sur un en-tête de colonne pour trier selon cette colonne (n'importe où dans la case d'en-tête, pas seulement sur le titre ; glisser un séparateur redimensionne).
+• Le toggle WHERE active/désactive le filtre de ligne par série.
+
+══════════════════════════════════════
+3) Toggle GLOBAL WHERE
+
+Quand activé, toutes les conditions WHERE par série actives sont
+  combinées
+(ET) et appliquées comme filtre de lignes sur le tableau de détail. Les
+  lignes
+ne correspondant à aucune condition de série sont masquées.
+
+══════════════════════════════════════
+4) Tableau de détail (bas)
+
+Le Treeview défilant affiche les lignes de données brutes.
+
+• Cliquer sur un en-tête de colonne pour trier en ordre croissant ;
+  recliquer
+  pour l'ordre décroissant.
+• Faire glisser les séparateurs de colonnes pour les redimensionner.
+• Ctrl+C  copie les lignes sélectionnées dans le presse-papier (séparées
+  par
+  des tabulations).
+• Molette pour défilement vertical ; Maj+molette pour défilement
+  horizontal.
+
+══════════════════════════════════════
+5) Éditeur de filtre WHERE (popup)
+
+Cliquer sur un nom de série dans la zone du haut pour ouvrir l'éditeur
+  WHERE
+de cette colonne.
+
+• Opérateur : =  !=  <  <=  >  >=  ~ (contient)  ^ (commence par)  $
+  (finit par)
+• Valeur : seuil ou motif à comparer.
+• Le filtre s'applique aux valeurs brutes de la colonne, avant facteur
+  d'unité.
+• Plusieurs filtres (un par série) sont combinés par ET lorsque GLOBAL
+  WHERE
+  est activé.
+
+Note métriques :
+• Une métrique (série calculée) est traitée comme une série normale ici :
+  son filtre WHERE global se règle dans cette palette Table.
+• Les WHERE du Metric Editor s'appliquent aux séries qui composent la métrique
+  et à sa portée sur l'axe X.
+
+Conseils
+──────────────────────────────────────
+• Garder Dec=0 pour les données entières, augmenter pour la précision
+  float.
+• Utiliser UF=0,001 pour afficher des kWh quand les données sont en Wh.
+• Sort + Save permettent d'exporter rapidement un sous-ensemble trié.
+
+
+══════════════════════════════════════
+ MODE ALERTES ⚠•
+
+Quand le bouton d'alerte de la palette Séries est sur ⚠•, la Table ne garde
+que les instants d'alerte : les lignes où une série de la même table est en
+alerte (toutes les colonnes de cette table restent, y compris les séries
+sans alerte). Les statistiques d'en-tête (nb, sum, avg, min, max, Δ) et
+l'Export portent sur ces lignes. Repasser en △ ou ⚠ restaure toutes les
+lignes.
+
+
+Filtrage des valeurs absentes
+  Entrez NaN comme valeur du WHERE et choisissez = pour les valeurs manquantes
+  (NaN, NULL ou NaT), ou != pour les valeurs presentes, y compris zero.
+  Une valeur NaN n'est pas egale a 0. Les lignes physiques absentes ne sont pas
+  inventees : seul un enregistrement existant peut etre filtre.
+  La traduction SQL DuckDB reconnait NULL et les NaN des colonnes numeriques.
+
+Évolution temporelle — First et Last : premières et dernières valeurs valides dans l'ordre croissant de X, après filtrage. ΔT = Last − First (signé) ; ΔT % = 100 × ΔT / |First|, indéfini si First = 0. Le Δ existant reste Max − Min. Les données manquantes ne sont pas remplacées par zéro. Deux observations sont nécessaires pour une évolution ; le tri de la liste n'affecte pas les calculs.
+
+Export stats exporte le tableau statistique affiché (toutes les lignes et colonnes actives, précision affichée) en CSV ou XLSX. En XLSX, les valeurs sont de vrais nombres (utilisables dans les formules) avec la précision affichée ; noms, dates et textes WHERE restent du texte. L’export des données brutes reste distinct.

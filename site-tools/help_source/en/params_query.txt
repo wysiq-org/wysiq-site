@@ -1,0 +1,63 @@
+QUERY - GRAPH AXES AND TABLE LAYOUT
+===================================
+
+Settings > Query shows the current graph's axes and table layout together
+on ONE page. Without an active graph, the axes fields use WysiQ defaults.
+
+AXES / Y AXIS
+  Unit label      Y axis unit label (MW, EUR, etc.).
+  Scale (x)      Y unit conversion multiplier; 1 = unchanged.
+  Decimal        Display decimal places.
+  Period factor  Factor used by period-dependent calculations.
+  X min / X max    Visible X axis bounds, not a per-table selection.
+                 Empty = automatic.
+  Y min / Y max    Visible Y axis bounds. Empty = automatic.
+  X/Y ticks      Major tick count; auto lets WysiQ choose.
+  x/y minor      Minor grid subdivisions (0 = none).
+Click X min or X max labels to open the date picker. Press Enter or
+leave an axes field to commit a change.
+
+
+X AXIS - BOUNDS BY TABLE
+  X min / X max  Date/time selection per TABLE INSTANCE of the query.
+  Rows           Selected source count before resampling.
+  Start / End    First and last composite X positions after processing.
+  The same source can be added twice (such as spot2225_2); changing
+  either instance's date bounds does NOT modify the physical source.
+
+ALIGN SERIES ACROSS TABLES
+  X place (rows) Where this table's series starts on the shared X.
+                 0 = starts with the main table.
+                 Auto (calendar) suggests a place from the real dates.
+  Y shift        Value added to every series of this table.
+  Y scale        Multiplier of every series (1 = unchanged).
+  Align mode     How the series line up: Keep series as is, Shrink AVG,
+                 Expand — Step (last), Match dates → <table>. Click to choose;
+                 one Shrink and one Expand can be combined.
+  Point count    Points kept for THIS table; blank = follow the main step.
+                 Match dates shows « on dates ».
+  Step           2 = with Expand, N points per source row, otherwise 1 point
+                 in N; 30mn / 1h = time step (needs one Shrink and one Expand).
+  Exec           Apply and replot; with Match dates, also shows the alignment
+                 report (operation applied per date range).
+  Placement      ↔↔↔ series follow each other, by real dates.
+                 ↔ series start together; a typed X place uses row position.
+  Reset          Restore a placement, or clear Y shift / Y scale / Align mode.
+
+Click the ? beside the series-alignment block to open the detailed
+table_layout help: placements, Align mode, an RTE/SPOT example.
+Use SaveQuery to retain query-specific settings.
+
+VISIBILITY AND ROW COUNTS
+  Settings reopens on the last used tab (during this session).
+  Hiding a graph table does not remove it from Query settings: its
+  date bounds, offsets and sampling parameters remain editable.
+  Rows = selected source rows / original rows BEFORE time Adjust.
+  Start and End are inclusive ZERO-BASED indices: 0..70127 means
+  70128 composite positions, not 70127 rows.
+  Nb in Table/Metric counts non-NaN values available after alignment.
+  Every = 2 keeps every second row (with Expand: 2 rows per source row);
+  Every = 30mn performs time Adjust with the selected Shrink and Expand.
+  In the sequential layout every dated secondary table is placed by its
+  real dates (As is, Every, Shrink, Expand, Align to); only overlay and
+  typed offsets place by row number, so two instances can then differ.

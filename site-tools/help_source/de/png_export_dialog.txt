@@ -1,0 +1,63 @@
+Export (PNG/PDF/HTML) — Hilfe
+══════════════════════════════════════
+
+Erstellt hochauflösende Exporte des aktuellen Graphen als PNG, PDF und/oder
+interaktives HTML mit vollständiger Kontrolle über Auflösung, Gitterstil,
+Datumsformat, Tick-Anzahl und Beschriftungsplatzierung.
+
+AUSGABE-BLOCK
+══════════════════════════════════════
+
+Format
+  PNG      Verlustfreies Raster — leicht, universell.
+  PDF      Vektordokument, unbegrenzte Qualität — ideal für Druck/Berichte.
+  BOTH     Exportiert PNG und PDF gleichzeitig.
+  HTML     Nur interaktive HTML-Datei (Zoom/Pan).
+  HTML+PNG Interaktive HTML-Datei + hochauflösendes PNG.
+
+HTML-Typ
+  Print quality (Exportauflösung, Zoom/Pan)
+    Hochauflösendes PNG eingebettet in eine HTML-Seite mit Touch-Zoom/Pan
+    (Panzoom). Pixelgenaue Darstellung identisch mit WysiQ-Bildschirm.
+    Empfohlen für mobile Freigabe und Präsentationen.
+  Plotly hover/zoom (~3.5 MB, offline)
+    Eigenständiger interaktiver Plotly-Graph — Hover, Zoom, Pan, Serienumschalter.
+    Enthält die vollständige Plotly-Bibliothek (~3.5 MB). Funktioniert ohne Internet.
+  Plotly hover/zoom (~500 KB, Internet erforderlich)
+    Leichtgewichtiger interaktiver Plotly-Graph — Bibliothek wird vom CDN geladen.
+    Erfordert eine Internetverbindung beim Öffnen.
+
+Transparenter Hintergrund
+  Transparenter Hintergrund (nur PNG und HTML+PNG).
+
+GITTER-TICKS — Schaltfläche Style und Farbfelder
+──────────────────────────────────────
+
+TX  Anzahl der Hauptticks auf der X-Achse
+  "auto" = matplotlib entscheidet. Ganzzahl = Fixwert (z.B. 12 = monatlich).
+
+tX  Unterteilungen X-Nebenachse
+  Leer = deaktiviert. Ganzzahl = Unterteilungen pro Hauptintervall.
+
+TY / tY  Gleiche Regeln für die Y-Achse.
+
+X-ACHSE
+──────────────────────────────────────
+
+X-Achse (Datumsformat)
+  Datums-/Uhrzeitformat für X-Achsenbeschriftungen in der exportierten Datei.
+  TT.MM → 31.12     TT.MM HH:MM → 31.12 23:59     JJJJ-MM-TT → 2025-12-31
+
+AUFLÖSUNG
+──────────────────────────────────────
+
+Linie (kartesisch)  W px / H px — Abmessungen des kartesischen Graphen.
+Polar               W px / H px — Abmessungen des Polargraphen.
+DPI                 Punkte pro Zoll. 150 = Standard. 300 = Hochqualitätsdruck.
+Tight layout        Entfernt Leerraum um den Graphen.
+
+SCHALTFLÄCHEN
+──────────────────────────────────────
+
+Abbrechen  Schließt den Dialog — Werte werden für das nächste Mal gespeichert.
+Exportieren  Startet den Export (Datei-Speicherdialog).

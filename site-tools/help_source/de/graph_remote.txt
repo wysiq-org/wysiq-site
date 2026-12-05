@@ -1,0 +1,226 @@
+Graph-Palette — Fernbedienung
+
+Die Graph-Fernbedienung ist eine einzige Palette, die von allen offenen
+Graphfenstern gemeinsam genutzt wird. Sie wirkt immer auf den aktiven Graphen
+(den zuletzt angeklickten). Sie umfasst das Öffnen der Paletten, den Modus
+LINE / POLAR, die Navigation, Aufnahmen, das Hintergrundbild, Achsenstile,
+die Graphverknüpfung und die Liste der offenen Graphen.
+
+Ein Klick auf die Titelleiste der Fernbedienung holt den aktiven Graphen in
+den Vordergrund (nützlich, wenn ein anderes Fenster ihn verdeckt).
+Die Schaltfläche Graph in der Kopfzeile eines Graphen öffnet die
+Fernbedienung wieder.
+Zum Verschieben der Fernbedienung einen beliebigen nicht anklickbaren
+Bereich ziehen (Abschnittstitel, Hintergrund): nützlich, wenn die
+Titelleiste außerhalb des Bildschirms liegt. Gilt für alle Paletten.
+
+
+ INFOLEISTE (oben in der Palette)
+
+Links ein Textstreifen, rechts das WysiQ-Logo.
+Die Farbe zeigt die Art der Meldung:
+  • Weiß    → normale Information
+  • Orange  → Warnung
+  • Rot     → Fehler oder blockierender Zustand
+
+Im Modus LINE:
+  Zeigt das sichtbare Xmin und Xmax der aktuellen Ansicht.
+  Ist die X-Achse ein Datum, wird das vollständige Tabellenformat verwendet
+  (Params > Core > „Date format (tables)“): auch bei starkem Zoom auf Stunden
+  bleiben Tag, Monat und Jahr sichtbar.
+  Der Streifen wird bei jedem Zoom, Pan oder Scrollen aktualisiert.
+
+Im Modus POLAR:
+  Scope   Länge des Polarfensters (z. B. 365.0 days)
+  Step    aktiver Drehschritt (Window = ein ganzes Fenster)
+  X000    Anfang des Fensters (X0)
+  X360    Ende des Fensters (X360)
+  Decken X0 und X360 den gesamten Datenbereich ab, ist die Drehung
+  << X / X >> nicht möglich → roter Hintergrund
+  „⚠ Adjust X0 & X360 for rotation“.
+  Verkleinern Sie das Polarfenster, um die Drehung wieder zu aktivieren.
+
+Kurze Bestätigungen (Snap, REC, Overlay, NewRec, Export…) erscheinen hier
+ebenfalls etwa 4 Sekunden lang, danach kehrt der übliche Kontext zurück.
+
+
+ RUNDE SCHALTFLÄCHEN — PALETTEN DES AKTIVEN GRAPHEN
+
+Eine Reihe runder Schaltflächen öffnet oder schließt jedes Fenster
+des aktiven Graphen. Grün = offen, grau = geschlossen. Ein Klick auf eine
+grüne Schaltfläche schließt das Fenster, ein Klick auf eine graue öffnet es.
+Der Zustand wird bei jeder Rückkehr zur Fernbedienung aktualisiert.
+
+  Gr   Kopfzeile des aktuellen Graphen (Leiste Table / Graph / Schaltflächen):
+       ein Klick blendet sie aus — nur der Plot bleibt, z. B. ein
+       transparenter Polar über einem Liniengraphen — ein zweiter Klick zeigt
+       sie wieder an. Grün = Kopfzeile sichtbar.
+  Se   Serien-Palette (Serien, Stile, Metriken, X/Y-Achsen)
+  PC   PCA-Werkstatt (Hauptkomponentenanalyse)
+  Ta   Tabellen-Palette (Spalten, Sortierung, WHERE-Filter, Export)
+  Ar   Area-Palette (Rechteck, Statistik, Tests, PCA, Identify/Fit)
+  Te   Fenster Statistische Tests
+  Si   Signal-Palette (Rauheit, Variabilitätsdynamik)
+  Sc   Szenario-Palette (von Hand gezeichnete Zielkurven)
+  Le   Legenden-Editor
+
+
+ BEFEHLSZEILE
+
+LINE / POLAR   Schaltet den aktiven Graphen zwischen kartesischem und polarem
+               Modus um. Die Beschriftung zeigt den aktuellen Modus.
+PLOT           Zeichnet den aktiven Graphen neu und setzt die Ansicht zurück
+               (Grenzen der Serien-Palette oder automatische Skalierung).
+               Rechtsklick: Kontakte / Kanäle schnell ein- und ausschalten.
+?              Öffnet diese Hilfe.
+
+
+ INTERAKTIONSMODUS (Modus LINE)
+
+Area   Klicken und Ziehen auf dem Graphen: zeichnet ein Zoom- /
+       Auswahlrechteck (Standard). Das Rechteck speist auch die Area-Palette.
+Pan    Klicken und Ziehen: verschiebt die Ansicht.
+Zoom   Mausrad: Zoom um den Mauszeiger.
+Die gedrückte Schaltfläche zeigt den aktiven Modus.
+
+
+ MODUS POLAR: << X / X >> / Zoom
+
+Im Polarmodus werden die drei Schaltflächen zu:
+<< X    Verschiebt das Polarfenster um einen Schritt zurück.
+X >>    Verschiebt das Polarfenster um einen Schritt vor.
+        Umschalt+Klick oder Rechtsklick auf << X / X >>: Schritt wählen
+        (Window, 1 Jahr, 6 Monate, 3 Monate, 1 Monat, 10 Tage, 7 Tage,
+        1 Tag, Stunden, Minuten, Sekunden bei einer Datumsachse; sonst
+        numerische Schritte). Window = Verschiebung um ein ganzes Fenster.
+Zoom    Radialer Zoom mit dem Mausrad oder durch senkrechtes Ziehen (der
+        Mindestradius bleibt fest).
+Der radiale Zoom wird gespeichert und bei den folgenden Neuzeichnungen
+wieder angewendet.
+
+
+ HISTORY — NAVIGATION
+
+⌂      Startansicht: vollständige Ansicht mit automatischer Skalierung
+       (im Polarmodus: Drehung auf 0 und radialer Zoom gelöscht; das
+       Fenster X0/X360 bleibt erhalten).
+Prev   Geht in der Ansichtshistorie zurück.
+Next   Geht in der Ansichtshistorie vor.
+
+
+ CAPTURE — AUFNAHME
+
+Print    Öffnet den PNG/PDF-Exportdialog (Auflösung, Ränder, Layout).
+Snap     Linksklick: Aufnahme des Graphen (+ Area-Ansicht, wenn ein
+         Area-Rechteck definiert ist). Rechtsklick: nur die Area.
+         Dateien im Ordner snapshots/ des Workspace. Ist REC aktiv, werden
+         die Aufnahmen auch der PowerPoint-Präsentation hinzugefügt.
+NewRec   Erstellt eine neue PowerPoint-Präsentation und aktiviert REC.
+● REC    Klick auf den Punkt: Aufnahme EIN / AUS.
+         Rot = EIN: jedes PLOT und jeder Snap fügt eine Folie hinzu, auch
+         beim Wechsel des Graphen im Graph-Combo (der Graphname erscheint in
+         der Kopfzeile der Folie).
+         Grün = AUS.
+
+
+ BACKGROUND — HINTERGRUNDBILD
+
+Overlay ...   Zeigt / verbirgt die Einstellungen des Hintergrundbilds:
+              W, H (Exportgröße), PNG (Datei), Zoom, X, Y (Position)
+              und α (Transparenz).
+Save          Speichert nur die Kurven des MAIN-Graphen als PNG in overlays/
+              (als Hintergrund für eine andere Query wiederverwendbar).
+Load          Lädt ein PNG und legt es als Hintergrund des MAIN-Graphen an.
+Clear         Entfernt das Hintergrundbild des MAIN-Graphen.
+
+
+ ACHSEN — STILE
+
+X: Top     Zeigt die X-Achse zusätzlich oben im Graphen.
+X: Y=0     Zeichnet eine waagerechte Linie bei Y = 0.
+Y: right   Zeigt die Y-Beschriftung zusätzlich rechts.
+
+
+ POLAR — EINSTELLUNGEN (im Polarmodus sichtbar)
+
+Tx / Ty   Feines Winkelraster (Tx) und radiales Raster (Ty).
+X0        Anfang des Polarfensters (Schieberegler + Eingabefeld).
+X360      Ende des Polarfensters.
+          Rechtsklick auf die Beschriftung X360: legt die Fensterlänge fest
+          (1 Jahr, 6 Monate, 1 Monat, 7 Tage, 1 Tag, Stunden…).
+Scheibe   Horizontale Position der Scheibe: Legenden-Editor ▸ Disk
+          (0 = links, 0,5 = zentriert, 1 = rechts).
+Ymin      Mindestradius (Mitte des Graphen).
+Ymax      Höchstradius (Rand des Graphen).
+Synchron mit der Series-Palette: X0/X360 = X Min/Max und
+Ymin/Ymax = Y Min/Max. Jede Änderung in der Remote (Regler, Feld,
+X >>, Mausrad-Zoom) erscheint sofort in der Series-Palette; Enter /
+PLOT in der Series-Palette überträgt ihre Werte ins Polarfenster.
+Ein Klick auf die Beschriftung X0 oder X360 öffnet einen Kalender, wenn
+die X-Achse ein Datum ist. Ymin / Ymax (Radius) sind numerisch: ihre
+Beschriftung öffnet nur dann einen Kalender, wenn das Feld ein Datum enthält.
+Der Kalender öffnet sich neben der Fernbedienung, auf Höhe des angeklickten
+Feldes. Der Tooltip einer Beschriftung zeigt ihre Funktion (📅 = Kalender).
+Enter oder Verlassen des Feldes übernimmt den Wert.
+
+
+ GRAPH LINK — SYNCHRONISIERUNG DER ANSICHTEN
+
+ON   Aktiviert die Synchronisierung zwischen den in der Liste angehakten
+     Graphen.
+X    Synchronisiert die X-Achse.
+Y    Synchronisiert die Y-Achse.
+Der MAIN-Graph (grüner Punkt) führt: die angehakten Graphen folgen seinen Zooms,
+Verschiebungen, Home und Neuzeichnungen.
+Die Übertragungsverzögerung ist unter Settings > Globals > Display > Linked & transparent graphs > Link delay (ms) einstellbar. Standard: 50 ms; 0 = sofortige Synchronisierung.
+Im Polarmodus « << X » oder « X >> » gedrückt halten, um kontinuierlich zu scrollen; die Wiederholung verwendet dieselbe Verzögerung.
+
+LINK funktioniert nur zwischen Graphen desselben Typs:
+  Linie mit Linie    X und Y synchronisieren die Achsen (Zoom, Scrollen).
+  Polar mit Polar    X synchronisiert das Fenster X0/X360, die Drehung und
+                     den Winkel-Pan; Y synchronisiert den radialen Zoom
+                     (Ymin/Ymax).
+Ein Liniengraph und ein Polargraph werden nie miteinander verknüpft (die
+polare X-Achse ist ein Winkel, die Y-Achse ein Radius). Im Polarmodus
+erscheint der Abschnitt GRAPH LINK unter dem Abschnitt POLAR.
+
+Tipp: Rechtsklick auf das Graph-Combo in der Kopfzeile eines Graphen
+▸ Duplicate = dieselbe Query in einem 2. Fenster auf einem anderen Graphen;
+mit LINK X bewegen sich beide Ansichten gemeinsam. ▸ Detach to new process =
+eine Kopie des angezeigten Graphen wird parallel in einem anderen Prozess
+berechnet (P2 · …); dieses Fenster behält seinen Graphen.
+
+
+ LISTE DER OFFENEN GRAPHEN
+
+Eine Zeile pro Graphfenster, nur mit dem angezeigten Graphen (die anderen
+Ansichten, z. B. eine zum Graphen gewordene Area, bleiben im Graph-Combo):
+  ☐       LINK-Kästchen: dieser Graph folgt dem MAIN-Graphen, wenn LINK
+          eingeschaltet ist
+  Name    Name der Query und angezeigter Graph, z. B. „PPE · Graph 2“
+          (Klick: macht diesen Graphen aktiv und klappt die Liste seiner
+          gezeichneten Serien auf; Doppelklick: aktiv machen). Langer
+          Name: das Ende bleibt sichtbar, das Mausrad scrollt den Namen,
+          Überfahren zeigt den vollständigen Namen.
+  nS      Anzahl der gezeichneten Serien
+  ●       grüner Punkt = MAIN-Graph (führt den LINK); Klick auf einen
+          grauen Punkt, um diesen Graphen zum MAIN zu machen
+In der aufgeklappten Liste öffnet ein Klick (links oder rechts) auf eine
+Serie deren Stilfenster.
+
+
+ BILDSCHIRM 2
+
+Die Schaltfläche Screen2 befindet sich in der Kopfzeile jedes Graphen (nicht
+mehr in der Fernbedienung). Linksklick: schickt den Graphen auf den zweiten
+Bildschirm oder holt ihn zurück. Rechtsklick: zentriert alle Fenster neu.
+Einrichtung: Params → Globals → Screen.
+
+
+ TIPPS
+
+• Die Fernbedienung bleibt sichtbar, auch wenn das Hauptfenster minimiert ist.
+• LINK X vergleicht zwei Graphen über denselben Zeitraum bei unabhängigen
+  Y-Skalen.
+• Snap ist schneller als Print für eine Aufnahme ohne Dialog.
+• Beim Zoom auf Stunden zeigt die Infoleiste immer das vollständige Datum.

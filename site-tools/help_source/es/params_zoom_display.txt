@@ -1,0 +1,112 @@
+UMBRALES DE ZOOM FECHA  (Globals → Display)
+==========================================
+
+Controla las etiquetas y la densidad de ticks del eje X datetime al
+hacer zoom o pan. Los umbrales y Auto switch están siempre en DÍAS.
+
+
+CÓMO FUNCIONAN LAS ZONAS
+------------------------
+Seis filas (Zoom 1 … Zoom 6). El span visible elige la primera zona donde:
+
+  span ≥ umbral de esa fila
+  (y por debajo del umbral de la zona superior)
+
+Ejemplos por defecto:
+  Zoom 1  ≥ 365 d     ~ vista año
+  Zoom 2  ≥ 30 d      ~ vista mes
+  Zoom 3  ≥ 1 d       ~ vista día
+  Zoom 4  ≥ 1/24      ~ 1 hora    (0.041667 d)
+  Zoom 5  ≥ 1/1440    ~ 1 minuto  (0.000694 d)
+  Zoom 6  ≥ 1/86400   ~ 1 segundo (≈ 0.000012 d)
+  else    < Zoom 6    subsegundo
+
+
+COLUMNAS
+--------
+
+threshold
+  Punto de cambio en días. Fracciones para subdía (1 h ≈ 0.041667).
+
+Auto switch
+  También en días. Solo dentro de la zona ACTUAL: si el span visible es
+  MENOR que este valor, fuerza ticks subdía más densos (horas / minutos)
+  antes de alcanzar el siguiente umbral.
+  0 = desactivado.
+  Ejemplos con valores por defecto:
+    Zoom 3 Auto switch = 3.0 → vista < 3 días → ticks tipo horario
+    Zoom 4 Auto switch = 0.5 → vista < 12 h  → ticks más finos
+
+format
+  strftime para etiquetas X de la zona.
+  auto = Core → Date format (eje X).
+  Los formatos posibles son los propuestos para las fechas base de la
+  pestaña Core (y sus adaptaciones). Ver la ayuda Globals / Ajustes
+  para la referencia strftime completa.
+  Típico: %d/%m %H:%M, %H:%M, %H:%M:%S.
+
+X ticks
+  Número objetivo de ticks MAYORES de la zona.
+  0 = « Tick X » de la paleta Series.
+  Prefiera ~10–12 para etiquetas legibles y ancladas al reloj
+  (00:00, horas en punto). No deje 0 si Tick X es alto (p. ej. 24):
+  el zoom heredaría esa densidad y saturaría el eje.
+
+X minor
+  Subdivisiones ENTRE ticks mayores (rejilla menor), usadas cuando el
+  « Tx » de la paleta Series vale 0 o 1. Un Tx Series ≥ 2 siempre
+  prevalece.
+  0 = auto calendario (por defecto): cada paso mayor se divide de forma
+      natural — 1 año → 4 (trimestres), 3 años → 3 (años), 1 mes → 4,
+      1 semana → 7 (días), 1 día → 4 (6 h), 1 h → 4 (15 min),
+      30 min → 6 (5 min), 1 min → 4 (15 s).
+  7 = modo semana (mayores en lunes + rejilla diaria). Con « start X
+      axis » marcado, 0 también significa modo semana, pero solo para
+      vistas de 3 días a 1 año (nunca horas/minutos).
+  Zoom ≤ ~4 semanas (o más denso que 7 días/tick): etiquetas en cada día
+  (lun–dom) aunque X minor = 7.
+
+else format
+  Formato si span < Zoom 6 (p. ej. %H:%M:%S.%f).
+
+
+ALINEACIÓN AL RELOJ
+-------------------
+Los mayores se colocan en límites de calendario/reloj (medianoche, horas
+en punto, minutos redondos), no en offsets arbitrarios (:16, 04:51…).
+
+
+PALETA SERIES vs ESTOS PARÁMETROS
+---------------------------------
+X ticks: en zoom, Zoom X ticks (> 0) fija la densidad, con los mismos
+ticks de calendario tanto si el « Tick X » de Series es auto como un
+número. Vista Home: « Tick X » de Series (o auto).
+X minor: un « Tx » de Series ≥ 2 siempre prevalece; Tx 0/1 → X minor de
+la zona.
+
+X ticks por defecto: Zoom 1 → 12, Zoom 2 → 10, Zoom 3 → 7 (una semana =
+un tick por día), Zoom 4 → 12, Zoom 5 → 10, Zoom 6 → 10. X minor: 0
+(auto) en todas. Los workspaces existentes conservan sus valores:
+escribirlos, o Restore defaults (ORI) tras actualizar params_ORI.json.
+
+
+ETIQUETAS Y CALENDARIO
+----------------------
+  • Si el formato de la zona (o Core en la vista Home) mostrara la misma
+    etiqueta en varios ticks — p. ej. ticks horarios con %d/%m/%y, ticks
+    de 30 s con %H:%M —, se usa un formato más fino solo para esa vista
+    (fecha + hora, luego segundos, luego milisegundos). Se conserva el
+    orden día/mes de su formato.
+  • Los ticks diarios caen en días fijos del mes (1, 3, 5… / 1, 6, 11…) y
+    los plurianuales en años múltiplos del paso: ya no saltan al
+    desplazar, y los menores siguen a los mayores mostrados.
+  • Por debajo del segundo, los mayores bajan al milisegundo
+    (09:00:00.200).
+
+
+CONSEJOS
+--------
+  • Sus ajustes activos están en {user}_params.json (raíz del workspace).
+  • Para que los mismos umbrales de zoom sirvan a otros usuarios de este
+    workspace, copie sus valores zoom en params_ORI.json — serán la base
+    Restore defaults (ORI) para todos.

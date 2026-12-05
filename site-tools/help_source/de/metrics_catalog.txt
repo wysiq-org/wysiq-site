@@ -1,0 +1,112 @@
+METRIKEN-FENSTER — Hilfe
+
+OWNER / WORLD (SEE)
+In der Metrics-Liste steht nur das Kennzeichen O oder W, keine Augen-Spalte.
+Kopf See: All Owner / All World fuer Ihre angezeigten Metrics.
+Rechtsklick auf eine Metric: Owner / World nur fuer dieses Objekt.
+Neue Metrics sind standardmaessig privat (Owner). Regeln und Variablen
+koennen mit freigegeben werden, NIEMALS jedoch Tabellen.
+
+
+Das Metriken-Fenster verwaltet den WysiQ-Metrikkatalog.
+Eine Metrik ist eine virtuelle Serie, gespeichert als:
+  workspace/metrics/metrikname__tabellenname.json
+
+WERKZEUGLEISTE
+Refresh       Katalog vom Datenträger neu laden.
+Search        Vorhandene Query-JSON-Dateien nach Metriken durchsuchen.
+Create Metric Leeren Metric Editor öffnen.
+?             Diese Hilfe öffnen.
+
+LINKES PANEL: FILTER UND LISTEN
+
+Katalogfilter
+  Metric like    Metrikliste nach Namensteil filtern.
+  Series like    Metriken filtern die mindestens eine bestimmte Serie verwenden.
+
+Metrikliste
+  Einfachklick      Auswählen und Detail rechts anzeigen.
+  Doppelklick       Im Metric Editor öffnen.
+  Rechtsklick       Kontextmenü: Rename… | Duplicate | Purge duplicates (keep this one) | Delete.
+
+Sortierung:
+  Linksklick auf "Metrics"   → alphabetisch (A-Z / Z-A).
+  Rechtsklick auf "Metrics"  → nach Datum (neu/alt).
+
+Purge-Regel:
+  Duplikate werden nach metric+table (metric__table) bewertet, nicht nur nach
+  Metrikname. Gleicher Name auf verschiedenen Tabellen bleibt erhalten.
+
+Verwendete Serien
+  Spalten: Serie | In (Punkt wenn in mindestens einer Metrik verwendet).
+
+RECHTES PANEL: METRIKINFORMATIONEN
+
+Metric-Block
+  Metric   Name der ausgewählten Metrik.
+  Created  Erstellungsdatum aus JSON.
+  Table    Referenztabelle der Metrik.
+
+Find Queries
+  Queries suchen, die die ausgewählte Metrik verwenden.
+  include history: auch Archivdateien einbeziehen.
+
+Metrikdetail
+  Strukturierte Anzeige des Metrikinhalts.
+  Zusätzlich:
+  - Zeile Group by X (ON/OFF, Modus, Fenstergröße, Aggregat, ggf. lag/step)
+  - Where-Indikator je Komponente (● wenn ein Serien-WHERE aktiv ist).
+
+JSON
+  Roher JSON-Inhalt der ausgewählten Metrik.
+
+METRIC EDITOR
+-------------
+Der Metric Editor erstellt/ändert Metriken über Komponentenzeilen.
+Jede Komponente kann enthalten:
+  - Quellserie, Koeffizient, Offset, Shift, Aggregation
+  - komponentenbezogenen WHERE-Filter
+  - aktiv/inaktiv-Status
+
+WHERE-Logik:
+  - Komponenten-WHERE wird pro Zeile definiert.
+  - „Serie Where" ist der globale ON/OFF-Schalter für alle Komponenten-WHERE.
+  - „Metric Scope on X" fügt X-Achsen-WHERE für die Berechnung hinzu.
+  - Globales Endfilter der resultierenden Metrik erfolgt über Table-Palette WHERE.
+
+ZUGRIFF AUS DEM HAUPTFENSTER
+Metric → Catalog           Dieses Fenster öffnen.
+Metric → Import…           Metriken aus ZIP oder .json importieren.
+Metric → Export…           Alle Workspace-Metriken in ZIP exportieren.
+
+TIPPS
+• Find Queries vor dem Umbenennen oder Löschen einer Metrik verwenden.
+• Refresh nach externen Änderungen am Metriken-Ordner.
+• Dateinamen folgen dem Muster: name__tabelle.json
+
+NEUE METRIC-X0-OPTIONEN
+=======================
+Der Metric Editor speichert jetzt X0-Positionierungsoptionen mit jeder Metrik.
+
+Default
+  Behält die normale Position der Metrik im Graphen bei.
+
+Table X0
+  Richtet den ersten nicht-leeren Metrikpunkt am X0 der Quell-Tabelle/Query aus.
+  Bei Multi-Table-Queries behalten sequenzielle Tabellen ihren Offset; überlagerte
+  Tabellen teilen sich das globale X0.
+
+Free X0
+  Platziert den ersten nicht-leeren Metrikpunkt an der eingegebenen X-Position.
+  Nützlich zum Vergleichen von Quartalen, Kampagnen, Szenarien oder Zeitabschnitten.
+
+Metric Scope on X definiert weiterhin den ausgewählten Zeitraum. X0 verschiebt nur
+sein Ergebnis. Ein Szenario kann verschoben werden, indem seine Szenario-Serie in
+einer Metrik benutzt und dort X0 angewendet wird.
+
+METRIK IN EINE MULTI-TABELLEN-QUERY KOPIERT
+
+Aus einer Query kopiert Apply des Editors die Metrik in die Query und
+speichert sie im Katalog (Tooltips weisen darauf hin). Bei mehreren
+Tabellen landet sie im aktiven Tab: einfache Spalten (« Nucleaire »)
+werden zu dessen Spalten (« RTE2023_2.Nucleaire »).

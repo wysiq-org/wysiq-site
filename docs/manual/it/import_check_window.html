@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FINESTRA CHECK FILE — Preparare un file prima dell&#x27;importazione — WysiQ</title>
+<meta name="description" content="FINESTRA CHECK FILE — Preparare un file prima dell&#x27;importazione">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/import_check_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/import_check_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/import_check_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/import_check_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/import_check_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/import_check_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="FINESTRA CHECK FILE — Preparare un file prima dell&#x27;importazione — WysiQ"><meta property="og:description" content="FINESTRA CHECK FILE — Preparare un file prima dell&#x27;importazione"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/import_check_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "FINESTRA CHECK FILE — Preparare un file prima dell'importazione — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/import_check_window.html"}</script>
+</head>
+<body data-page="manual:import_check_window">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/import_check_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/import_check_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/import_check_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/import_check_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/import_check_window.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../world-it.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-it.html">WysiQ Enterprise</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../help-it.html" aria-current="page">Documentazione</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-it.html">Documentazione</a> / Tabelle e file</p><p class="product">Guida integrata di WysiQ</p><h1>FINESTRA CHECK FILE — Preparare un file prima dell&#x27;importazione</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Questa finestra prepara un file (CSV, XLS, XLSX, TXT…) prima di importarlo in WysiQ.</p>
+<h2>BARRA SUPERIORE</h2>
+<pre>File…        Selezionare o cambiare il file sorgente.
+Separator    Separatore CSV: Auto, ; , Tab, Pipe.
+Sheet        (Solo XLS/XLSX) Selezionare il foglio da elaborare.
+First N      Limitare il numero di righe lette.
+Mask         Applicare una configurazione di colonne/tipi salvata.
+Reload       Rileggere il file con le impostazioni correnti.</pre>
+<h2>COLONNE DI OUTPUT</h2>
+<pre>Sel    Includere/escludere la colonna dall&#x27;esportazione.
+Name   Rinominare la colonna cliccando sulla cella.
+Type   Tipo per colonna al caricamento. Cliccare per scegliere:
+  Auto                WysiQ rileva automaticamente il tipo migliore.
+  Text                Mantenere come stringa.
+  Integer (nullable)  Convertire in intero nullable.
+  Decimal             Convertire in float (float64).
+  Time HH:MM → h      Convertire stringhe HH:MM in ore decimali.
+  Date/time           Analizzare come datetime. Popup con formati.</pre>
+<pre>Inferred   Sola lettura. Tipo rilevato automaticamente.</pre>
+<pre>Empty/NaN  Criterio per valori vuoti o NaN:
+  (keep)      Mantenere NaN/vuoto così com&#x27;è (predefinito).
+  &quot;&quot; empty    Sostituire NaN con stringa vuota.
+  NaN         Forzare float NaN.
+  0           Sostituire NaN con intero 0.
+  0.0         Sostituire NaN con float 0.0.
+  drop row    Eliminare l&#x27;intera riga se questa colonna è vuota/NaN.
+  fill prev   Riempimento in avanti: propagare l&#x27;ultimo valore valido.
+  fill next   Riempimento all&#x27;indietro: propagare il prossimo valore valido.</pre>
+<h2>PULSANTI INFERIORI</h2>
+<pre>Save mask   Salvare la configurazione corrente come maschera riutilizzabile.
+Preview     Mostrare anteprima dei dati puliti.
+&gt;&gt; File     Esportare la tabella pulita in file (CSV o XLSX).
+&gt;&gt; Table    Copiare la tabella pulita direttamente in WysiQ come tabella DuckDB.
+Cancel      Chiudere senza salvare.</pre>
+<h2>SELEZIONE E RIMOZIONE DELLE RIGHE</h2>
+<p>In Raw preview selezionare una o più righe (Ctrl/Maiusc), quindi clic destro → Delete selected row(s). Le righe restano contrassegnate nella vista originale ma sono escluse dall’anteprima pulita e dall’importazione. Per ripristinare una riga esclusa (indicata come &quot;numero x&quot; in Raw preview), selezionarla e scegliere con il clic destro Restore selected row(s). È possibile ripristinare più righe anche dopo aver ricaricato una maschera salvata, senza modificare altre esclusioni. Canc elimina le righe; Ctrl+Z (Cmd+Z su macOS) annulla l’ultima rimozione. Dopo il ripristino, usare di nuovo Save mask per memorizzare la maschera aggiornata. Il file sorgente non viene modificato. Save mask salva gli indici delle righe originali in &quot;excluded_rows&quot; per applicarli a file con la stessa struttura.</p>
+<p>Importazione Excel: XLS (97-2003) e XLSX; esportazione XLS non disponibile.</p>
+<p>Formati di importazione: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT e Parquet. Il filtro iniziale di Esplora file WysiQ mostra tutti i formati supportati. Per ODT e DOCX, selezionare una tabella come un foglio; vengono importate solo le tabelle. Le tabelle annidate e le celle Word unite vengono rifiutate. Le macro non vengono mai eseguite.</p>
+<p>File Parquet: i nomi delle colonne provengono dallo schema del file. Header è disattivato finché la tabella non viene trasposta. La prima riga rimane un dato; Top permette di rimuovere intenzionalmente delle righe. Verificare e salvare di nuovo le vecchie maschere con nomi ricavati dalla prima osservazione.</p></article><p style="margin-top:34px"><a href="../../../help-it.html#manual">Torna alla documentazione</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../world-it.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">IA locale e cloud</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

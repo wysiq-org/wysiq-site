@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATELIER PCA — Analyse en composantes principales — WysiQ</title>
+<meta name="description" content="ATELIER PCA — Analyse en composantes principales">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/pca_workbench.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/pca_workbench.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/pca_workbench.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/pca_workbench.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/pca_workbench.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/pca_workbench.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="ATELIER PCA — Analyse en composantes principales — WysiQ"><meta property="og:description" content="ATELIER PCA — Analyse en composantes principales"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/pca_workbench.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ATELIER PCA — Analyse en composantes principales — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/pca_workbench.html"}</script>
+</head>
+<body data-page="manual:pca_workbench">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/pca_workbench.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/pca_workbench.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/pca_workbench.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/pca_workbench.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/pca_workbench.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Analyse et simulation</p><p class="product">Aide intégrée de WysiQ</p><h1>ATELIER PCA — Analyse en composantes principales</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>Rôle</h2>
+<p>L&#x27;atelier PCA réduit plusieurs séries corrélées à quelques axes synthétiques appelés composantes principales (PC1, PC2, PC3...), classés par variance décroissante. Chaque axe est une combinaison pondérée des séries d&#x27;origine. WysiQ s&#x27;en sert comme d&#x27;une loupe : les axes résument la structure dominante du graphe, puis font ressortir les groupes, les oppositions, les dérives et les anomalies.</p>
+<h2>Choisir les séries</h2>
+<p>Dans la palette Series, cochez la colonne A pour chaque série à inclure. Il en faut au moins deux. Ouvrez ensuite l&#x27;atelier PCA depuis la barre de boutons du graphe. Le calcul se relance automatiquement dès que vous changez un réglage de configuration, et le bouton Refresh PCA force une relecture complète de l&#x27;état courant du graphe : cocher ou décocher une série, changer un coefficient, un shrink ou un offset, ajouter ou retirer une table.</p>
+<h2>Modes de projection</h2>
+<ul class="defs"><li>Le mode décide comment plusieurs tables sont combinées, et il fixe la colonne X offset du tableau Multi-table.</li><li><strong>Sequence (concaténé)</strong> : les tables sont vues comme des périodes successives des mêmes variables et empilées l&#x27;une après l&#x27;autre. Le X offset est l&#x27;offset calendaire réel du graphe (par exemple 0, 17520, 35040). Utile pour suivre une dérive ou repérer une rupture entre deux périodes.</li><li><strong>Overlay (superposition)</strong> : les tables décrivent les mêmes variables et sont superposées dans le même espace pour comparer les populations. Les tables partageant le même espace, tous les X offset valent 0. Utile pour comparer des années et voir si une table ne suit plus les autres.</li><li><strong>Reference (référence)</strong> : la première table calcule les axes ; les autres sont seulement projetées dessus, sans recalcul des composantes. Les X offset valent 0. Utile pour mesurer l&#x27;écart d&#x27;une période récente par rapport à une référence, ou pour de la détection d&#x27;anomalies.</li><li><strong>Fusion (espace commun)</strong> : toutes les tables participent simultanément au calcul, fusionnées en une seule population. Le X offset reprend l&#x27;offset réel du graphe. Utile pour construire un référentiel commun robuste.</li></ul>
+<p>Le nombre de lignes réellement utilisées par table (colonne Rows used) est toujours le vrai décompte de chaque table, quel que soit le mode ; il n&#x27;est jamais multiplié par le nombre de tables.</p>
+<h2>Standardisation</h2>
+<p>Z-score (mean=0, std=1) met toutes les séries à la même échelle et évite qu&#x27;une série de grande amplitude écrase les autres. C&#x27;est le choix par défaut, recommandé quand les unités diffèrent. Center only retire seulement la moyenne et conserve les variances d&#x27;origine. None utilise les données brutes, sans recentrage ni mise à l&#x27;échelle.</p>
+<h2>Valeurs manquantes</h2>
+<p>Interpolate linear comble les trous par interpolation linéaire le long des lignes. Mean imputation remplace chaque manquant par la moyenne de sa colonne. Drop complete rows retire toute ligne comportant au moins un manquant.</p>
+<h2>Lire les résultats</h2>
+<p>Explained variance donne la variance portée par chaque composante et le cumul. Un PC1 très fort (au-delà de 70 %) signale des séries qui bougent surtout ensemble ; un PC1 moyen avec un PC2 fort révèle deux logiques distinctes ; des PC1/PC2/PC3 proches indiquent une structure plus complexe, souvent multi-régimes. PCA loadings montre le poids de chaque série sur chaque axe, la norme du vecteur de charges et la composante dominante. Une charge élevée en valeur absolue signale une série centrale de l&#x27;axe ; deux séries de même signe vont dans le même sens, deux signes opposés structurent une opposition. PCA scores place chaque table dans le plan PC1 vs PC2, avec sa distance à l&#x27;origine et à la référence ; la projection à droite reprend ces points. Des points proches traduisent des comportements proches, un point éloigné une population atypique ou une anomalie. Quality indicators résume les critères de sélection : Kaiser retient les composantes de valeur propre supérieure à 1 ; broken-stick compare la variance de chaque PC à un modèle de référence ; le conditionnement signale une quasi-colinéarité ; le résidu moyen et la qualité de reconstruction mesurent la perte d&#x27;information des axes retenus.</p>
+<h2>Tableaux interactifs</h2>
+<p>Tous les tableaux se font défiler verticalement et horizontalement. Tirez le bord d&#x27;un titre de colonne pour la redimensionner. Cliquez sur un titre pour trier les lignes ; un second clic inverse l&#x27;ordre. La flèche indique le sens du tri, croissant ou décroissant.</p>
+<h2>Détail d&#x27;une composante</h2>
+<p>Dans le tableau Explained variance, un double-clic ou un clic droit sur une ligne PC ouvre une petite fenêtre listant, pour cette composante, chaque série avec son loading et sa contribution. Le loading est le coefficient signé de la série dans la combinaison linéaire de l&#x27;axe ; la contribution est son poids relatif absolu, en pourcentage. La fenêtre affiche cinq lignes à la fois et se fait défiler pour les suivantes ; ses colonnes sont redimensionnables et la fenêtre elle-même est redimensionnable. Un signe opposé entre deux séries traduit une opposition de comportement sur cet axe.</p>
+<h2>Vues et exports</h2>
+<p>Scree plot affiche les valeurs propres composante par composante. Cumulative variance trace le pourcentage cumulé expliqué. Loadings heatmap montre les charges par série et par composante : plus une case est foncée, plus la valeur absolue du loading est forte. Ces trois vues restent au-dessus de l&#x27;atelier PCA. Une seule fenêtre de chaque type peut être ouverte ; cliquer de nouveau sur son bouton ramène au premier plan la fenêtre existante.</p>
+<h2>Repères d&#x27;interprétation</h2>
+<p>Une PCA montre une structure, pas une causalité. Le signe des axes peut s&#x27;inverser sans changer le sens de l&#x27;analyse. Une série de très grande échelle domine si l&#x27;on ne standardise pas. Trop de variables redondantes peuvent écraser les signaux rares, et une PCA sur des périodes mélangées peut masquer une dérive temporelle : dans ce cas, préférez le mode Sequence pour la rendre visible.</p>
+<h2>Grille de décision rapide</h2>
+<ul class="defs"><li><strong>Comparer plusieurs années</strong> : Overlay ou Fusion.</li><li><strong>Suivre une dérive dans le temps</strong> : Sequence. Contrôler un nouveau jeu face à un historique : Reference.</li><li><strong>Construire un modèle global</strong> : Fusion.</li><li><strong>Trouver une population atypique</strong> : Scores et distance PCA.</li><li><strong>Comprendre quelles séries dominent</strong> : Loadings et contribution.</li></ul></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

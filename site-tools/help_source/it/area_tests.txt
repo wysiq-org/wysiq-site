@@ -1,0 +1,58 @@
+AREA — PANNELLO TEST
+
+Scopo
+Eseguire test statistici sulle serie selezionate nella tavolozza Area
+(quelle con interruttore A = ATTIVO). I test vengono calcolati sulla
+selezione rettangolare corrente o sull'intera serie (Scope: All).
+
+Controlli
+Area / All     Ambito dei dati utilizzati per i test.
+               • Area  : solo punti all'interno del rettangolo corrente.
+               • All   : serie completa indipendentemente dal rettangolo.
+
+Max            Numero massimo di confronti a coppie calcolati.
+               Aumentare questo valore se ci sono molte serie A.
+
+pAdj           Metodo di correzione per test multipli applicato a tutti i
+               p-valori nelle colonne Pair e p_adj:
+               • BH    Benjamini–Hochberg (FDR). Predefinito raccomandato.
+               • Holm  Holm–Bonferroni a passi. Più conservativo.
+               • Bonf  Bonferroni. Il più conservativo.
+
+Mode           Quale famiglia di test calcolare:
+               • Pairwise  Test per ogni coppia di serie A.
+               • Group     ANOVA / Kruskal / Tukey / Dunn (≥ 3 serie).
+               • Both      Eseguire entrambe le famiglie.
+
+ReCalc         Avviare il calcolo. I test NON vengono eseguiti automaticamente
+               per evitare rallentamenti su grandi dataset.
+               Cliccare sempre ReCalc dopo aver cambiato scope, mode o
+               selezione delle serie.
+
+Tabella dei risultati
+Test     Nome del test o della metrica.
+Pair     Serie coinvolte (es. "S1 vs S2").
+stat     Statistica del test (r, t, W, F, H …).
+p        p-valore grezzo.
+p_adj    p-valore aggiustato (metodo scelto nel campo pAdj).
+n        Dimensione del campione (numero di punti corrispondenti).
+note     Informazioni aggiuntive (es. "paired", "non-param").
+
+Test a coppie (Mode = Pairwise o Both)
+Pearson r     Coefficiente di correlazione lineare + p-valore bilaterale.
+Spearman r    Correlazione di rango + p-valore.
+t-test        t-test accoppiato su X allineato.
+Wilcoxon      Test dei ranghi con segno di Wilcoxon (accoppiato, non parametrico).
+MAE           Errore assoluto medio (nessun p-valore).
+RMSE          Radice dell'errore quadratico medio (nessun p-valore).
+Cohen d       Dimensione dell'effetto per la differenza accoppiata (nessun p-valore).
+
+Test di gruppo (Mode = Group o Both, ≥ 3 serie A)
+Levene / Bartlett   Test di uguaglianza delle varianze.
+ANOVA (una via)     Test parametrico per medie uguali tra tutti i gruppi.
+Kruskal             Alternativa non parametrica ad ANOVA.
+
+Suggerimenti
+• Selezionare righe specifiche nella tabella statistica prima di cliccare ReCalc.
+• Usare Scope = Area per confrontare serie in una finestra temporale specifica.
+• La colonna p_adj è sempre mostrata; usare BH per analisi esplorative.

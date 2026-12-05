@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>METRICS WINDOW — Help — WysiQ</title>
+<meta name="description" content="METRICS WINDOW — Help">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/metrics_catalog.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/metrics_catalog.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/metrics_catalog.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/metrics_catalog.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/metrics_catalog.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/metrics_catalog.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="METRICS WINDOW — Help — WysiQ"><meta property="og:description" content="METRICS WINDOW — Help"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/metrics_catalog.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "METRICS WINDOW — Help — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/metrics_catalog.html"}</script>
+</head>
+<body data-page="manual:metrics_catalog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/metrics_catalog.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/metrics_catalog.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/metrics_catalog.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/metrics_catalog.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/metrics_catalog.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Analysis and simulation</p><p class="product">WysiQ built-in help</p><h1>METRICS WINDOW — Help</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>OWNER / WORLD (SEE)</h2>
+<p>The existing Metrics list shows a single O or W prefix, not an extra column. The See header opens All Owner / All World for your displayed Metrics. Right-click a Metric to change Owner/World for that Metric alone. Saved Metrics are Owner (private) by default. Sharing a Metric can also share its dependent Rules &amp; Vars, NEVER the tables it uses.</p>
+<p>The Metrics window manages the WysiQ metrics catalogue. A metric is a virtual series, usually a combination of existing series with coefficients, offsets, shifts and aggregations. It is stored in the workspace as:</p>
+<p>workspace/metrics/metric_name__table_name.json</p>
+<p>This window is used to create, edit, find, import and inspect metrics without opening the JSON files directly.</p>
+<p>Text zoom (help): Ctrl + mouse wheel or A− / A+ buttons.</p>
+<h2>TOOLBAR</h2>
+<pre>Refresh
+  Reloads the catalogue from disk. Use it when metric files have been added,
+  removed or changed outside this window.</pre>
+<pre>Search
+  Searches existing query JSON files for metrics. WysiQ opens a directory
+  selector, scans all .json files recursively and extracts combined series.</pre>
+<pre>Create Metric
+  Opens an empty Metric Editor to create a new metric. Series already known
+  by the catalogue are proposed as possible components.</pre>
+<p>? Opens this help in the standard WysiQ help window.</p>
+<p>LEFT PANEL: FILTERS AND LISTS</p>
+<h2>Catalog filters</h2>
+<pre>  Metric like
+    Filter the metrics list on part of the name.</pre>
+<pre>  Series like
+    Filter metrics that use at least one series whose name contains the
+    typed text.</pre>
+<p>Both filters can be used together.</p>
+<h2>Metrics list</h2>
+<pre>  Shows the metrics matching the active filters.
+  Single click    → select and show detail on the right.
+  Double-click    → open the metric in the Metric Editor.
+  Right-click     → context menu: Rename… | Duplicate | Purge duplicates (keep this one) | Delete.</pre>
+<pre>  Sorting:
+    Left-click on &quot;Metrics&quot; header  → alphabetical sort (A-Z / Z-A).
+    Right-click on &quot;Metrics&quot; header → date sort (newest/oldest first).</pre>
+<pre>  Purge rules:
+    Duplicates are evaluated by metric+table identity (metric__table), not by
+    metric name alone. Same metric name on different tables is intentionally kept.</pre>
+<pre>  Rename…
+    Opens a name/table entry dialog. The JSON file is renamed and the
+    internal alias updated accordingly.</pre>
+<h2>Series used list</h2>
+<p>Shows available series and those already used by metrics.</p>
+<pre>  Columns:
+    Serie  column or series name.
+    In     dot if the series is used in at least one metric.</pre>
+<pre>  Series come from JSON definitions of local and remote tables, plus
+  metrics already in the catalogue.</pre>
+<pre>  Clicking a series automatically fills the Series like filter to show
+  metrics that use it.</pre>
+<p>RIGHT PANEL: METRIC INFORMATION</p>
+<h2>Metric block</h2>
+<pre>  Metric   name of the selected metric.
+  Created  creation date read from the JSON, or the file modification date
+           if the creation date is absent.
+  Table    reference table of the metric.</pre>
+<h2>Find Queries</h2>
+<p>Expands a section that searches for queries using the selected metric.</p>
+<pre>  include history
+    Also includes query archives and history sub-directories.</pre>
+<pre>  Queries
+    List of queries referencing the metric.</pre>
+<pre>  Tables
+    Tables associated with the found queries.</pre>
+<pre>  → Use Find Queries before renaming or deleting a metric to check the
+    impact on existing queries.</pre>
+<h2>Metric detail</h2>
+<pre>  Displays a structured reading of the metric content: name, table, date,
+  number of components, list of used series and detail of each component.
+  It also shows:
+  - Group by X line (ON/OFF, mode, window size, aggregation, lag/step when present)
+  - Where indicator per component (● when a series-level WHERE is active).</pre>
+<h2>JSON</h2>
+<pre>  Displays the raw JSON of the selected metric. This area is for
+  inspection and diagnostics; editing should be done via the Metric Editor.</pre>
+<h2>METRIC EDITOR</h2>
+<p>Window for creating and editing metrics. Opened by Create Metric or by double-clicking an existing metric.</p>
+<pre>Each component can carry:
+  - a source series;
+  - a coefficient;
+  - an offset;
+  - a shift;
+  - an aggregation;
+  - a per-component WHERE filter (operators + conditions);
+  - an active/inactive status depending on available options.</pre>
+<pre>WHERE behavior in Metric Editor:
+  - Per-component WHERE is configured on each component row.
+  - &quot;Serie Where&quot; is a global ON/OFF switch for all component WHERE filters.
+  - &quot;Metric Scope on X&quot; adds X-axis WHERE conditions for metric computation.
+  - Final/global filtering of the resulting metric is done in Table palette WHERE.</pre>
+<p>Apply Saves the metric. A Save dialog confirms the name and reference table.</p>
+<h2>Save dialog</h2>
+<pre>  Metric name
+    Final metric name.</pre>
+<pre>  Table
+    Reference table. Used in the JSON file name.</pre>
+<pre>  Hint
+    Indicates whether the action will overwrite an existing file or create
+    a new one.</pre>
+<pre>  Save    Confirms writing the JSON.
+  Cancel  Cancels the save.</pre>
+<h2>If the name or table changes, WysiQ creates a new file</h2>
+<p>metric_name__table_name.json. If the name is unchanged and overwrite is confirmed, the existing file is replaced.</p>
+<p>SEARCH: IMPORT METRICS FROM QUERIES</p>
+<p>The Search button recovers metrics already embedded in existing queries.</p>
+<pre>Process:
+  1. Click Search.
+  2. Choose a directory, typically workspace/queries.
+  3. WysiQ scans all .json files in the directory and its sub-folders.
+  4. Combined series found are converted into metric files.
+  5. The catalogue is refreshed.</pre>
+<pre>WysiQ looks for:
+  - y_cfg blocks with expr_type=&quot;combo&quot;;
+  - blocks containing combo_items;
+  - series keys containing combo_items;
+  - combo_items present at the root of a JSON.</pre>
+<p>Files are written to workspace/metrics. Duplicates that already exist are skipped to avoid overwriting a metric without confirmation.</p>
+<h2>ACCESS FROM THE MAIN WINDOW</h2>
+<pre>Menu Metric → Catalog           opens this window.
+Menu Metric → Import…           imports metrics from a ZIP or .json file
+                                 (duplicates are skipped).
+Menu Metric → Export…           exports all workspace metrics to a
+                                 timestamped ZIP.</pre>
+<h2>USAGE TIPS</h2>
+<ul><li>Use short but descriptive metric names.</li><li>Keep the reference table consistent with the series used.</li><li>Use Find Queries before renaming or deleting a metric.</li><li>Use Refresh after external changes to the metrics folder.</li><li>Avoid editing JSON files by hand except for diagnostics.</li><li>The JSON file name follows the pattern: name__table.json → changing the table in the Save dialog therefore creates a new file.</li></ul>
+<h2>RECENT METRIC X0 OPTIONS</h2>
+<p>The Metric Editor now stores X0 placement settings with each metric.</p>
+<p>Default Keeps the metric at its normal graph position.</p>
+<pre>Table X0
+  Aligns the first non-null metric point to the source table/query X0.
+  In multi-table queries, sequential tables keep their own offsets; superposed
+  tables share the global X0.</pre>
+<pre>Free X0
+  Places the first non-null metric point at the entered graph X position.
+  This is useful for comparing quarters, campaigns, scenarios or time slices.</pre>
+<p>Metric Scope on X still defines the selected time range. X0 only repositions that scoped result. A scenario can be shifted by using its scenario series inside a metric and applying the metric X0 settings.</p>
+<h2>METRIC COPIED INTO A MULTI-TABLE QUERY</h2>
+<p>From a query, the editor&#x27;s Apply copies the metric into the query and saves it in the catalog (tooltips say so). In a multi-table query it goes to the active tab: its plain columns (« Nucleaire ») become that tab&#x27;s columns (« RTE2023_2.Nucleaire »).</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

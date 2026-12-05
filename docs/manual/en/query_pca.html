@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUERY — Last PCA / Axes — WysiQ</title>
+<meta name="description" content="QUERY — Last PCA / Axes">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/query_pca.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/query_pca.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/query_pca.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/query_pca.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/query_pca.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/query_pca.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="QUERY — Last PCA / Axes — WysiQ"><meta property="og:description" content="QUERY — Last PCA / Axes"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/query_pca.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "QUERY — Last PCA / Axes — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/query_pca.html"}</script>
+</head>
+<body data-page="manual:query_pca">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/query_pca.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/query_pca.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/query_pca.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/query_pca.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/query_pca.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Analysis and simulation</p><p class="product">WysiQ built-in help</p><h1>QUERY — Last PCA / Axes</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>Role</h2>
+<p>This area documents the latest PCA computed from Area. It does not replace Area: Area computes, Query documents.</p>
+<h2>Query as a PCA recipe</h2>
+<p>The query.json file keeps the process that produced the latest PCA: - work table, - source columns, - Metrics defined in the Query, - A-enabled series in the Series palette, - X/Y bounds used, - number of PCs, - explained variance, - coefficients and contributions.</p>
+<p>The Query is therefore a PCA analytical recipe, not only a SQL query.</p>
+<h2>Stored</h2>
+<p>WysiQ stores only a compact summary of the latest PCA: - number of rows used, - number of input series, - Area bounds used, - computed PCs, - explained percentage for each PC, - cumulative percentage, - main contributing series, - coefficients and contributions.</p>
+<h2>Not stored</h2>
+<p>AXIS_* values are not written into query.json: - AXIS_PC1, AXIS_PC2, ... - AXIS_RECONSTRUCTION_ERROR - AXIS_DIST_PCA</p>
+<p>To use them in Metrics, Signals or Table, create them from Area with Create PCA. To keep them permanently, export/materialize a work table.</p>
+<h2>Display</h2>
+<p>The variance table shows PC1, PC2, etc. and the cumulative information. The loadings table displays the main contributing series for each PC to avoid flooding the user with every series.</p>
+<p>P1%, P2%, ... show the relative contribution of the series in each PC. Dom.PC shows the dominant PC for the series. Σ|coef| gives a compact global-importance indicator.</p>
+<h2>WysiQ rule</h2>
+<p>Area computes. Query stores the latest summary. Post-it/PPTX keep multiple states. A materialized table keeps PC values permanently.</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

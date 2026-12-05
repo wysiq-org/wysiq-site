@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOGS — Diagnostics and logging — WysiQ</title>
+<meta name="description" content="LOGS — Diagnostics and logging">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/params_logs.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/params_logs.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/params_logs.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_logs.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/params_logs.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_logs.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="LOGS — Diagnostics and logging — WysiQ"><meta property="og:description" content="LOGS — Diagnostics and logging"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/params_logs.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "LOGS — Diagnostics and logging — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/params_logs.html"}</script>
+</head>
+<body data-page="manual:params_logs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/params_logs.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/params_logs.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/params_logs.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/params_logs.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/params_logs.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Getting started</p><p class="product">WysiQ built-in help</p><h1>LOGS — Diagnostics and logging</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Select each type of information independently. Apply live applies your choices without restarting. All selects everything; None disables traces. Errors and warnings remain logged.</p>
+<h2>Startup — Startup</h2>
+<p>Metrics — Metric saving and editing Multi-tables — Multi-table materialization and composition Polar graphs — Polar navigation SQL / DuckDB — SQL connection tests and polling Graphs — Graph type changes and exports Workspace — Workspace preparation Queries — Query reading and writing WWW connectors — HTTP requests AI / LLM — AI request dispatch MQTT — MQTT connection and publishing Remote / Graph Hub — Graph routing and direct messaging MCP — MCP discovery and reading Workers — Worker launch</p>
+<h2>BUTTONS — Trace settings</h2>
+<ul class="defs"><li><strong>All</strong> : selects all 14 trace categories without applying the changes immediately.</li><li><strong>None</strong> : clears all categories. Errors and warnings remain logged.</li><li><strong>Apply live</strong> : applies the selected categories, level, outputs, retention and threshold without restarting. Saves the configuration in debug.json.</li><li><strong>Restore defaults</strong> : clears all categories, restores DEBUG level, enables file output, disables console output, sets retention to 30 days and threshold to 0 ms. Applies and saves these values immediately.</li><li><strong>?</strong> : opens this help.</li></ul>
+<h2>BUTTONS — Log files</h2>
+<ul class="defs"><li><strong>Browse logs</strong> : opens the WysiQ file picker in the workspace logs folder. Select a log (.log or rotated .log.*) to view it in the integrated reader. Graph Hub logs and trace files can also be selected.</li><li><strong>Current log</strong> : opens the diagnostic log of the current WysiQ process.</li><li><strong>Previous log</strong> : opens the most recently modified diagnostic log belonging to another PID, which may be another active instance. If no matching log exists, no window opens.</li><li><strong>Clean old logs</strong> : removes aged WYSIQ diagnostic logs according to the displayed retention period, preserving logs of active processes. 0 = no deletion. Does not clean every trace type or Graph Hub logs.</li><li><strong>Copy SET</strong> : copies a single text containing four blocks: Windows CMD/BAT, Windows PowerShell, macOS and Linux. Keep only the block for your terminal. Commands reflect the selected categories and file/console outputs. Does not launch WysiQ or copy API keys, level, retention or threshold.</li></ul>
+<h2>LOG READER</h2>
+<p>The reader displays the full file with automatic line wrapping. Search finds text; &lt;&lt; and &gt;&gt; navigate matches. ↺ reloads the file; A− and A+ change text size. Close closes the reader. Refresh is manual.</p>
+<p>Error logs are WYSIQ_date_PID.log, rotated at 8 MiB with 3 backups. Trace files are per PID. Error retention defaults to 30 days, 0 unlimited. Cleanup preserves active processes. The slow threshold applies to central tracer end events, not all traces. Trace rotation is not implemented yet. Precedence: defaults, JSON, SET, then Apply live. SET applies at the next launch. Configuration and trace paths are restricted to logs. STARTUP VARIABLES — see reference below. API keys are secrets: never put them in shared BAT files or logs. Known environment values are masked, but inspect every file before sharing. AI profiles can specify additional environment names.</p>
+<h2>Name | Value | Purpose</h2>
+<p>Internal worker variables: do not set manually. WYSIQ_DEBUG | 0/1 | Master traces / traces globales WYSIQ_TRACE | 0/1 | Global trace gate WYSIQ_DEBUG_CONSOLE | 0/1 | Console WYSIQ_DEBUG_FILE | 0/1 | File WYSIQ_DEBUG_LOG | filename | Trace basename + PID WYSIQ_DEBUG_JSON / WysiQ_DEBUG_JSON | filename | JSON in logs WYSIQ_DEBUG_STARTUP | 0/1 | Startup WYSIQ_DEBUG_METRIC | 0/1 | Metric saving and editing WYSIQ_DEBUG_MULTI_TABLE | 0/1 | Multi-table materialization and composition WYSIQ_DEBUG_POLAR | 0/1 | Polar navigation WYSIQ_DEBUG_SQL | 0/1 | SQL connection tests and polling WYSIQ_DEBUG_GRAPH | 0/1 | Graph type changes and exports WYSIQ_DEBUG_WORKSPACE | 0/1 | Workspace preparation WYSIQ_DEBUG_OPEN_QUERY | 0/1 | Query reading and writing WYSIQ_DEBUG_WWW | 0/1 | HTTP requests WYSIQ_DEBUG_AI | 0/1 | AI request dispatch WYSIQ_DEBUG_MQTT | 0/1 | MQTT connection and publishing WYSIQ_DEBUG_REMOTE | 0/1 | Graph routing and direct messaging WYSIQ_DEBUG_MCP | 0/1 | MCP discovery and reading WYSIQ_DEBUG_WORKER | 0/1 | Worker launch WYSIQ_OPEN_QUERY_LOG | 0/1 | Open query trace filter WysiQ_TRACE_METRIC / WYSIQ_POLAR_NAV_DEBUG | 0/1 | Legacy opt-in; DEBUG WYSIQ_DIAGNOSTICS | 1 | Legacy startup switch; errors always active after workspace WYSIQ_EDITION | FREE/STANDARD/EXPERT/ENTERPRISE | Source edition WYSIQ_GRAPH_HUB | 0/1 | Graph hub (1) WYSIQ_GRAPH_HUB_PORT | TCP port | Automatic default WYSIQ_ROOT / WYSIQ_HELP_ROOT | path | Help resources WYSIQ_LANG | language | Activity language WYSIQ_HDBCLI_PATH | path | SAP HANA driver WYSIQ_SUPPORT_LICENSE | secret | AI support WYSIQ_BETA_GUARD | internal | Reserved OLLAMA_MODELS | path | Ollama models TWELVE_DATA_API_KEY | secret | Finance connector WYSIQ_ACTIVITY_HOST | host | 0.0.0.0 WYSIQ_ACTIVITY_PORT | port | 8088 WYSIQ_ACTIVITY_DATA | path | server_data</p>
+<h2>WYSIQ_WORKER</h2>
+<p>WYSIQ_WORKER_QUERY WYSIQ_WORKER_QUERY_TEMP WYSIQ_WORKER_ROOT WYSIQ_WORKER_PARAMS WYSIQ_WORKER_PARENT_PID WYSIQ_WORKER_TOKEN WYSIQ_WORKER_LAUNCHER</p>
+<h2>API / AI</h2>
+<p>OPENAI_API_KEY — OpenAI ANTHROPIC_API_KEY — Anthropic GEMINI_API_KEY — Google Gemini XAI_API_KEY — xAI DEEPSEEK_API_KEY — DeepSeek DASHSCOPE_API_KEY — Qwen OPENROUTER_API_KEY — OpenRouter CURSOR_API_KEY — Cursor MOONSHOT_API_KEY — Moonshot ZAI_API_KEY — Z.AI MINIMAX_API_KEY — MiniMax OPEN_WEBUI_API_KEY — Open WebUI WYSIQ_AI_API_KEY — OpenAI-compatible</p>
+<h2>ENVIRONMENT VARIABLE SYNTAX — WINDOWS, macOS, LINUX</h2>
+<p>Define variables in the terminal before starting WysiQ. Child processes inherit them. API key examples are placeholders: replace with your key and do not share it. Without debug.json, WYSIQ_DEBUG=1 enables all categories by default; setting a category variable to 0 disables it. Apply live settings take priority.</p>
+<p>Launch WysiQ from the same terminal (or BAT file) in which you defined the variables. Launching from a Windows shortcut, macOS Finder or the Linux application menu may not inherit these variables.</p>
+<p>Windows: change to the folder containing WysiQ.exe before running the commands.</p>
+<h2>Windows — CMD / .bat</h2>
+<p>SET &quot;WYSIQ_DEBUG=1&quot; SET &quot;WYSIQ_DEBUG_METRIC=1&quot; SET &quot;WYSIQ_DEBUG_FILE=1&quot; SET &quot;WYSIQ_DEBUG_CONSOLE=0&quot; SET &quot;WYSIQ_HELP_ROOT=C:\WysiQ Help&quot; SET &quot;OPENAI_API_KEY=YOUR_API_KEY&quot; WysiQ.exe</p>
+<p>Remove a variable (not the same as setting it to 0). SET &quot;WYSIQ_DEBUG_METRIC=&quot;</p>
+<h2>Windows — PowerShell</h2>
+<p>$env:WYSIQ_DEBUG = &#x27;1&#x27; $env:WYSIQ_DEBUG_METRIC = &#x27;1&#x27; $env:WYSIQ_DEBUG_FILE = &#x27;1&#x27; $env:WYSIQ_DEBUG_CONSOLE = &#x27;0&#x27; $env:WYSIQ_HELP_ROOT = &#x27;C:\WysiQ Help&#x27; $env:OPENAI_API_KEY = &#x27;YOUR_API_KEY&#x27; .\WysiQ.exe</p>
+<p>Remove a variable (not the same as setting it to 0). Remove-Item Env:WYSIQ_DEBUG_METRIC -ErrorAction SilentlyContinue</p>
+<h2>macOS (zsh / bash) — Linux (bash / sh)</h2>
+<p>export WYSIQ_DEBUG=1 export WYSIQ_DEBUG_METRIC=1 export WYSIQ_DEBUG_FILE=1 export WYSIQ_DEBUG_CONSOLE=0 export WYSIQ_HELP_ROOT=&quot;$HOME/WysiQ Help&quot; export OPENAI_API_KEY=&#x27;YOUR_API_KEY&#x27;</p>
+<p>macOS: if WysiQ is installed in Applications (Intel or Apple Silicon): /Applications/WysiQ.app/Contents/MacOS/WysiQ</p>
+<p>If WysiQ.app is elsewhere, adjust the path.</p>
+<p>Linux: change to the extracted folder containing WysiQ: ./WysiQ</p>
+<p>Remove a variable (not the same as setting it to 0). unset WYSIQ_DEBUG_METRIC</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

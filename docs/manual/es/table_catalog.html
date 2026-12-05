@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WysiQ - Catalogo de tablas — WysiQ</title>
+<meta name="description" content="WysiQ - Catalogo de tablas">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/table_catalog.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/table_catalog.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/table_catalog.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/table_catalog.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/table_catalog.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/table_catalog.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="es">
+<meta property="og:title" content="WysiQ - Catalogo de tablas — WysiQ"><meta property="og:description" content="WysiQ - Catalogo de tablas"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/es/table_catalog.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "WysiQ - Catalogo de tablas — WysiQ", "inLanguage": "es", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/es/table_catalog.html"}</script>
+</head>
+<body data-page="manual:table_catalog">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../es.html">Inicio</a><a href="../../../world-es.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-es.html">WysiQ Enterprise</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../help-es.html" aria-current="page">Documentación</a><a href="../../../downloads-es.html">Descarga</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Idioma">ES</summary><div class="drop-panel"><a href="../../../docs/manual/fr/table_catalog.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/table_catalog.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/table_catalog.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/table_catalog.html" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../../docs/manual/it/table_catalog.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menú</summary><div class="drop-panel"><a href="../../../es.html">Inicio</a><a href="../../../world-es.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-es.html">WysiQ Enterprise</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../help-es.html" aria-current="page">Documentación</a><a href="../../../downloads-es.html">Descarga</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-es.html">Documentación</a> / Tablas y archivos</p><p class="product">Ayuda integrada de WysiQ</p><h1>WysiQ - Catalogo de tablas</h1></div></section><section class="section"><div class="wrap"><article class="prose"><h2>FUNCION</h2>
+<p>Muestra las tablas y columnas del workspace. En WysiQ, Host incluye tablas locales, WysiQ Folders y conexiones a bases de datos remotas. Las tablas WWW residen en el workspace y no son Hosts SQL de Internet.</p>
+<h2>LISTA IZQUIERDA</h2>
+<ul class="defs"><li><strong>Type</strong> : codigo del origen, por ejemplo WWP para WWW.</li><li><strong>Source name</strong> : nombre de la tabla. Pase el cursor para ver la ayuda del</li><li><strong>clic derecho. See</strong> : O = Owner/privado, W = World/compartido, — = tecnico. Clic derecho para permisos y acciones. Espacio activa/desactiva la seleccion en Main; Ctrl+Espacio actua sobre fuentes locales. Las cabeceras ordenan.</li></ul>
+<h2>PANEL DERECHO</h2>
+<p>WysiQ name, Rows, Cols, Owner, Created, Modified: metadatos. Policy: REUSABLE o ANALYSIS ONLY. Import source indica archivo, SQL o WWW. Se pueden mostrar/ocultar columnas y modificar los permisos O/W. Ocultarlas no borra los datos de DuckDB.</p>
+<h2>ACCIONES</h2>
+<p>Drop elimina tras confirmacion; Rename cambia el nombre autorizado. DB): adquisicion detenida, retirada de las pestanas de las consultas abiertas y eliminada. Una tabla WWW aun cargando o en Live se detiene antes. Rechazado solo para la tabla principal de una consulta abierta. Refresh vuelve a leer la lista y el detalle de la tabla seleccionada: Rows de una tabla Live (L, WL, RL) da su numero real de filas en ese momento. Refresh relee la lista/definiciones; no recarga los datos. Close cierra; ? muestra la ayuda. WysiQ carga las tablas al iniciar, por lo que no se necesita Reload DuckDB. Las recetas SQL se gestionan en SQL Assistant.</p>
+<h2>TABLAS WWW Y LIVE</h2>
+<p>WWW Connection &gt; WWW tables permite ajustar fechas, polling y convertir Static a Live. Seleccione la tabla en el arbol y pulse Save. Un unico boton alterna Start live / Stop live segun el estado. Automatic inicia con WysiQ; On demand solo funciona cuando una Query usa la tabla. Session only limita la regla a la sesion actual; desmarcada se conserva para las siguientes sesiones. Para las fuentes SQL remotas, use DB Connection / Live Sources para SQL remoto.</p>
+<h2>VISIBILIDAD DE COLUMNAS</h2>
+<p>Show / Hide y Show all / Hide all cambian la visualización de las columnas sin borrar datos.</p>
+<p>Archivos: workspace/tables/*.json; proveedores WWW en workspace/WWW/connectors/*.json; Live en workspace/live/live_tables.json.</p>
+<h2>AYUDA DEL CLIC DERECHO Y LIVE REAL</h2>
+<p>Pase el cursor por una fila (Type, Source name o See) para ver las acciones. Cada opcion del menu contextual ofrece ayuda y texto en la barra de estado. Las tablas LO/locales estaticas no se convierten a Live simulado. Create DB Live solo aparece para bases SQL externas conectadas. WWW Live se actualiza mediante el conector real de WWW Connection.</p></article><p style="margin-top:34px"><a href="../../../help-es.html#manual">Volver a la documentación</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principal previsto: www.wysiq.net. Los dominios wysiq.fr, wysiq.eu y wysiq.org redirigirán a él.</p></div>
+ <div><h2>Producto</h2><ul><li><a href="../../../world-es.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-es.html">WysiQ Enterprise</a></li><li><a href="../../../features-es.html">Funcionalidades</a></li><li><a href="../../../decision-es.html">Del dato a la decisión</a></li><li><a href="../../../ai-es.html">IA local y en la nube</a></li><li><a href="../../../downloads-es.html">Descarga</a></li></ul></div>
+ <div><h2>Datos</h2><ul><li><a href="../../../catalog-es.html">Catálogo de datos</a></li><li><a href="../../../examples-es.html">Ejemplos y análisis</a></li><li><a href="../../../store-es.html">Plantillas de conectores descargables</a></li><li><a href="../../../ecosystem-es.html">WysiNetData y ecosistema</a></li></ul></div>
+ <div><h2>Recursos</h2><ul><li><a href="../../../help-es.html">Documentación</a></li><li><a href="../../../changes-es.html">Novedades</a></li><li><a href="../../../papers-es.html">Libros blancos</a></li><li><a href="../../../videos-es.html">Vídeos</a></li><li><a href="../../../benchmarks-es.html">Demostraciones medidas</a></li></ul></div>
+ <div><h2>Información</h2><ul><li><a href="../../../legal-es.html">Información legal y licencias</a></li><li><a href="../../../legal-es.html#producers">Menciones de los productores</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Los datos pertenecen a sus productores. WysiQ facilita su acceso respetando sus licencias y condiciones de uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

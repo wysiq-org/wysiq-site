@@ -1,0 +1,109 @@
+GLOBALS — WysiQ Einstellungen
+=============================
+
+Untertabs: Core | Display | Output | Style | List values | Screens | Logs | Help
+
+Workspace-weite Einstellungen (params.json). Scr2 verschiebt nur Graph-Fenster.
+
+
+CORE
+====
+
+Workspace wechseln: Switch Workspace (ohne Transfer) oder Transfer / Update
+Workspace (Objekte zusammenfuehren und danach wechseln). Vorheriger Workspace
+wird geschlossen; keine alten Objekte bleiben im Speicher. Laufende Live- /
+WWW-Erfassungen werden zuerst gestoppt (erfasste Zeilen bleiben erhalten).
+
+Workspace, Datumsformate, Tabellenzeilen, Hilfesprache.
+Oranger Hinweis: Workspace in einem synchronisierten Ordner (OneDrive,
+Google Drive, Dropbox…) oder Remote-Desktop-Sitzung (Cloud-VM, Citrix):
+siehe Hilfe des Hauptfensters, Abschnitt WYSIQ IN DER CLOUD.
+
+Dates & numbers
+---------------
+  Date format (Min Max)    X Min / X Max Felder in Series, Area, Signal und
+                           anderen Fenstern mit Datumsgrenzen.
+  Date format (cursor)     Cursor-Tooltip im Graph: Datum/Uhrzeit mit den
+                           Serienwerten.
+  Date format (X axis)     Beschriftung der X-Achse. Zoom-Datumsschwellen
+                           können je nach sichtbarem Bereich feinere Formate
+                           wählen.
+  Date format (tables)     Datumszellen in Table windows, Main window
+                           (LAST MODIFIED für geladene und nicht geladene
+                           Tabellen/Queries), Area, Signal, Kataloge und
+                           Export-Vorschau.
+  Week 1st day             Mon=0 … Sun=6.
+  Decimals (default)       Dezimalstellen Table / Area für große Zahlen.
+  Small number             Dezimalstellen für Beträge unter 1 (PCA, Area, Signale, Tests). Nicht das Feld Dec.
+
+
+DISPLAY
+
+  Linked, transparent & large graphs
+  Link delay (ms)  Verzögerung vor der Übertragung von Verschieben, Zoom oder
+                   Polarrotation auf LINKED-Graphen sowie für die Wiederholung
+                   beim Halten von « << X » / « X >> ». 0 = sofort; Standard = 50 ms.
+  Hide when transparent  was ein Graph bei transparentem Hintergrund
+                   (Schaltfläche ▧ des Graphfensters) ausblendet: Grid
+                   (standardmäßig aktiv), Legend (Legende, Titel, Kommentar),
+                   Scale (Achsenwerte, Daten, Achsenrahmen / Polarkreis).
+                   Standard für alle Graphen; jeder Graph kann eine eigene
+                   Einstellung haben (Rechtsklick auf ▧), die in der Query
+                   gespeichert wird. Änderungen gelten sofort.
+  Keep on top      ein transparenter Graph bleibt vor den vollen Graphen,
+                   auch ohne Fokus (standardmäßig aktiv). Paletten und die
+                   anderen Fenster bleiben vor ihm. Seine transparenten
+                   Bereiche zeigen das Darunterliegende und lassen es anklicken.
+  Large graphs     Fast drawing (standardmäßig aktiv): eine Punktwolke aus
+                   mehreren tausend Punkten zeichnet nur die Punkte in der
+                   Ansicht, einen pro Bildschirmzelle in Markergröße. Pan,
+                   Zoom und Größenänderung werden schneller; das Bild bleibt
+                   gleich. Daten, Cursor, Table, Area und Statistiken nutzen
+                   immer alle Punkte. Deaktivieren = jeder Punkt wird
+                   gezeichnet.
+=======
+Plot-Standards, Ränder.
+  Render-Werte: line, point, both, fill, bar. "bar" zeichnet je X-Wert einen Strich von Y=0 bis zum Messwert; Line width steuert die Dicke. "fill" füllt von 0 bis zu jedem Wert
+  Im Polarmodus werden daraus gefüllte Winkelsektoren mit Radius Y; keine Prozent-Normalisierung.
+  und nutzt Linienstärke und -farbe als Kontur (der Render pro Serie bleibt im
+  Serien-Stil-Popup änderbar).
+
+Zoom-Datumsschwellen
+--------------------
+  Sechs Zonen nach sichtbarer Spanne (Tage): threshold, Auto switch,
+  format, X ticks, X minor, else format.
+  Ausführlich: ? auf diesem Panel (Topic params_zoom_display).
+
+
+SCREENS (Scr2)
+=============
+
+Sekundärer Untertab von Globals, nach List values und direkt vor Help.
+Bildschirmfotos erstellt PrtScr im Graphen; hier wird nur die Fensterposition eingerichtet.
+Nur das aktive Graph-Fenster auf 2. Monitor (HDMI, Miracast, erweiterter Desktop).
+Paletten und Tabellen bleiben auf dem Hauptbildschirm.
+
+  auto / monitor / custom (WxH+X+Y)
+  Monitor → geom — Größe und Position des gewählten Monitors übernehmen.
+  Graph → geom — Größe und Position des aktiven Graphen übernehmen;
+                  keine Bildaufnahme. Für die exakte Fenstergröße
+                  "Maximise on target" deaktivieren.
+  Refresh displays — Windows: Erweitern (Win+P), nicht nur Duplizieren.
+  Test Scr2 — aktiven Graph testweise verschieben.
+
+
+OUTPUT
+======
+Export, Snapshot, Overlay, PPT-Aufzeichnung.
+
+PrtScr — Anwendung zum Öffnen gespeicherter PNG-Bildschirmfotos wählen. Windows default nutzt die vorhandene Windows-Zuordnung. Die Liste zeigt registrierte PNG-Anwendungen; Refresh aktualisiert sie, Browse… wählt eine .exe-Datei. Die Windows-Zuordnung und der Ordner snapshots/ bleiben unverändert. Rechtsklick auf PrtScr erfasst weiterhin den gesamten Desktop.
+
+
+STYLE
+=====
+Farbpanel, Achsen, Gitterlinien, UI-Farben und Theme.
+
+
+LIST VALUES
+===========
+Polar-Schritt-Menüs (CSV) und Sort-X-Modi (CSV).

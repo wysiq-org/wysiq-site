@@ -1,0 +1,120 @@
+SEUILS DE ZOOM DATE  (Globals → Display)
+========================================
+
+Contrôle l’affichage des libellés et de la densité des ticks sur l’axe X
+datetime quand vous zoomez ou pannez. Les seuils et Auto switch sont
+toujours en JOURS.
+
+
+FONCTIONNEMENT DES ZONES
+------------------------
+Six lignes (Zoom 1 … Zoom 6). La plage visible choisit la première zone
+où :
+
+  span ≥ seuil de la ligne
+  (et en dessous du seuil de la zone supérieure)
+
+Exemples de défauts :
+  Zoom 1  ≥ 365 j     ~ vue année
+  Zoom 2  ≥ 30 j      ~ vue mois
+  Zoom 3  ≥ 1 j       ~ vue jour
+  Zoom 4  ≥ 1/24      ~ 1 heure   (0.041667 j)
+  Zoom 5  ≥ 1/1440    ~ 1 minute  (0.000694 j)
+  Zoom 6  ≥ 1/86400   ~ 1 seconde (≈ 0.000012 j)
+  else    < Zoom 6    sous-seconde
+
+
+COLONNES
+--------
+
+threshold (seuil)
+  Point de bascule en jours. Fractions pour le sous-jour
+  (1 h ≈ 0.041667).
+
+Auto switch
+  Toujours en jours. Dans la zone COURANTE seulement : si la plage
+  visible est PLUS PETITE que cette valeur, densifie les locateurs
+  (heures / minutes) — le format, X ticks et X minor restent ceux
+  de cette ligne (pas ceux de Zoom 4/5/6).
+  0 = désactivé.
+  Exemples avec les défauts :
+    Zoom 3 Auto switch = 3.0 → vue < 3 jours → ticks style horaire
+    Zoom 4 Auto switch = 0.5 → vue < 12 h   → ticks plus fins
+
+format
+  strftime pour les libellés X de la zone (toujours la zone du span).
+  auto = utilise Core → Date format (axe X).
+  Pour des heures en Zoom 3, mettez un format explicite
+  (ex. %d/%m %H) — ne laissez pas « auto » si Core n’a pas l’heure.
+  Les formats possibles sont ceux proposés pour les dates de base
+  de l’onglet Core (et leurs adaptations). Voir l’aide Globals /
+  Paramètres pour la référence strftime complète.
+  Typique : %d/%m %H:%M (heures), %H:%M (minutes), %H:%M:%S (secondes).
+
+X ticks
+  Nombre cible de ticks MAJEURS pour la zone.
+  0 = utilise « Tick X » de la palette Series.
+  Préférer ~10–12 pour des libellés lisibles et calés sur l’horloge
+  (00:00, heures rondes). Ne laissez pas 0 si Tick X est élevé (ex. 24) :
+  le zoom hériterait de cette densité et surchargerait l’axe.
+
+X minor
+  Subdivisions ENTRE deux majeurs (grille mineure), utilisées quand le
+  « Tx » de la palette Series vaut 0 ou 1. Un Tx Series ≥ 2 l'emporte
+  toujours.
+  0 = auto calendrier (défaut) : chaque pas majeur est découpé
+      naturellement — 1 an → 4 (trimestres), 3 ans → 3 (années),
+      1 mois → 4, 1 semaine → 7 (jours), 1 jour → 4 (6 h),
+      1 h → 4 (15 min), 30 min → 6 (5 min), 1 min → 4 (15 s).
+  7 = mode semaine (majeurs le lundi + grille journalière). Avec
+      « start X axis » coché, 0 signifie aussi mode semaine, mais
+      seulement pour des vues de 3 jours à 1 an (jamais heures/minutes).
+  Zoom ≤ ~4 semaines (ou plus dense que 7 j/tick) : libellés sur chaque
+  jour (lun–dim) même si X minor = 7.
+
+else format
+  Format si span < Zoom 6 (ex. %H:%M:%S.%f).
+
+
+ALIGNEMENT HORLOGE
+------------------
+Les majeurs sont placés sur les bornes calendrier / horloge (minuit,
+heures pleines, minutes rondes), pas sur des offsets arbitraires
+(:16, 04:51…).
+
+
+PALETTE SERIES vs CES PARAMÈTRES
+--------------------------------
+X ticks : au zoom, Zoom X ticks (> 0) fixe la densité, avec les mêmes
+ticks calendaires que le « Tick X » Series soit auto ou un nombre.
+Vue Home : « Tick X » Series (ou auto).
+X minor : un « Tx » Series ≥ 2 l'emporte toujours ; Tx 0/1 → X minor de
+la zone.
+
+X ticks par défaut : Zoom 1 → 12, Zoom 2 → 10, Zoom 3 → 7 (une semaine =
+un tick par jour), Zoom 4 → 12, Zoom 5 → 10, Zoom 6 → 10. X minor : 0
+(auto) partout. Les workspaces existants gardent leurs valeurs : les
+saisir, ou Restore defaults (ORI) après mise à jour de params_ORI.json.
+
+
+LIBELLÉS ET CALENDRIER
+----------------------
+  • Si le format de la zone (ou Core en vue Home) afficherait le même
+    libellé sur plusieurs ticks — ex. ticks horaires en %d/%m/%y, ticks de
+    30 s en %H:%M — un format plus fin est pris pour cette vue seulement
+    (date + heure, puis secondes, puis millisecondes). L'ordre jour/mois
+    de votre format est conservé.
+  • Les ticks journaliers tombent sur des jours fixes du mois (1, 3, 5… /
+    1, 6, 11…) et les ticks pluriannuels sur des années multiples du pas :
+    ils ne sautent plus pendant un déplacement, et les mineurs suivent
+    les majeurs affichés.
+  • Sous la seconde, les majeurs descendent à la milliseconde
+    (09:00:00.200).
+
+
+ASTUCES
+-------
+  • Vos réglages actifs sont dans {user}_params.json (racine workspace).
+  • Pour que les mêmes seuils de zoom servent aux autres utilisateurs
+    de ce workspace, copiez vos valeurs zoom dans params_ORI.json —
+    elles deviennent la base Restore defaults (ORI) pour tous.

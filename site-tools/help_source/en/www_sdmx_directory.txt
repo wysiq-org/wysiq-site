@@ -1,0 +1,42 @@
+SDMX worldwide directory — Help
+===============================
+
+PURPOSE
+Find a statistical dataset published in SDMX by an official agency
+(Eurostat, ECB, OECD, IMF, ILO, BIS, national statistics offices…) and
+add it to WWW Connection. The window reads the official SDMX Global
+Discovery Service (GDS) registry: it discovers, it never downloads data.
+
+STEPS
+1. Agencies are listed when the window opens (Refresh agencies reads the
+   registry again).
+2. Select an agency: its SDMX services (endpoints) appear under it.
+3. Select a service, then Explore dataflows (or double-click the service):
+   its dataflows (published datasets) are listed.
+4. Filter flows keeps the dataflows whose name or code contains the text.
+5. Select a dataflow, then Add selected dataset (or double-click it).
+   The dataset is added to WWW Connection as a BETA, untested dataset.
+6. Back in WWW Connection: choose the dimensions / series key, run Test,
+   then Load (WS table) or Live (WL table).
+
+SELECTED ITEM
+Full name, type, code, agency / service and the description published
+by the registry for the selected row.
+
+BUTTONS
+Refresh agencies   Read the agencies of the registry again.
+Explore dataflows  List the dataflows of the selected service.
+Fit names          Widen the Name column to the longest label.
+?                  This help.
+Copy service URL   Copy the address of the selected SDMX service.
+Add selected dataset
+                   Add the selected dataflow to WWW Connection.
+Close              Close the window (nothing is loaded).
+
+NOTES
+A dataflow describes data; it is not a set of observations. Nothing is
+loaded before Test and Load in WWW Connection.
+When the registry advertises only the STRUCTURE API of a service (not its
+DATA API), WysiQ asks before creating the dataset: the dataflow exists,
+but numeric observations may be unavailable.
+Usage rights are those of the data provider.

@@ -1,0 +1,27 @@
+WORKSPACE / LIVE
+OWNER-FELD: Im Dialog Copy Table bezeichnet OWNER einen Speicherpfad,
+nicht das Zugriffsrecht Owner/World. O/W gehoert zu den Metadaten und
+wird im Tabellenkatalog ueber See geaendert.
+
+TABELLE KOPIEREN — Hilfe
+
+Kopiert die ausgewählte Tabelle oder Ansicht in eine neue Tabelle im
+lokalen DuckDB-Workspace.
+
+Felder
+Quellname     Name der zu kopierenden Tabelle oder Ansicht.
+Zielname      Name der neuen Tabelle. Muss eindeutig im Workspace sein.
+              Nur alphanumerische Zeichen und Unterstriche erlaubt.
+
+Optionen
+Nur Struktur  Nur das Schema kopieren, keine Daten.
+Shrink        Dieselben Shrink-Parameter wie beim Original anwenden.
+
+Schaltflächen
+Copy          Kopiervorgang ausführen.
+Cancel        Abbrechen ohne Kopieren.
+
+Hinweise
+• Die Kopie ist eine eigenständige Tabelle — Änderungen an der Quelle
+  beeinflussen die Kopie nicht.
+• Recipe und Column-Sel werden in die neue Tabelle übernommen.

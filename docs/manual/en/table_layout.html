@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TABLE LAYOUT - SETTINGS &gt; QUERY — WysiQ</title>
+<meta name="description" content="TABLE LAYOUT - SETTINGS &gt; QUERY">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/table_layout.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/table_layout.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/table_layout.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/table_layout.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/table_layout.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/table_layout.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="TABLE LAYOUT - SETTINGS &gt; QUERY — WysiQ"><meta property="og:description" content="TABLE LAYOUT - SETTINGS &gt; QUERY"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/table_layout.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "TABLE LAYOUT - SETTINGS > QUERY — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/table_layout.html"}</script>
+</head>
+<body data-page="manual:table_layout">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/table_layout.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/table_layout.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/table_layout.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/table_layout.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/table_layout.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Tables and files</p><p class="product">WysiQ built-in help</p><h1>TABLE LAYOUT - SETTINGS &gt; QUERY</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Graph axes and table layout share ONE Query page. Table settings belong to the current query; they never change the physical DuckDB source tables. Two instances of one source table can have independent settings.</p>
+<p>The MAIN table (first Series tab) is the reference: its date column is the graph X clock, and the graph is bound to it (Table combo, rows counter). Right-click a tab &gt; Set as main: the graph switches to that table, its date becomes the X axis, X min / X max follow its calendar and the resampling it had as a secondary table is removed (a time Adjust such as 30mn is kept).</p>
+<ol><li>X AXIS - BOUNDS BY TABLE</li></ol>
+<pre>Table    Query instance name. Adding the same source twice creates separate
+         instances, for example spot2225 and spot2225_2.
+X min    First date/time included in this instance.
+X max    Last date/time included in this instance.
+         Format DD/MM/YYYY [HH:MM] or ISO date. A date-only upper bound
+         includes the ENTIRE final day. Empty means no bound.
+Rows     Selected source rows BEFORE Shrink / Expand. A limited selection
+         is shown as selected/total.
+Step     Typical gap between two dates of this table (30mn, 1h...).
+Start    First resulting position on the composite X axis.
+End      Last resulting position on the composite X axis.
+         Start and End are inclusive ZERO-BASED indices: 0..70127 means
+         70128 positions. For tables placed by their dates (see 4), they are
+         the rows of their first and last dates on the main clock.</pre>
+<p>Press Enter to apply a bound, or move focus out of BOTH X fields. Editing query bounds never changes the physical table. Automatic calendar offsets may be recalculated; manually typed offsets stay unchanged.</p>
+<ol><li>ALIGN SERIES ACROSS TABLES</li></ol>
+<p>One row per table. This row aligns that table&#x27;s series with the others (main table first).</p>
+<pre>X place (rows)   Where this table&#x27;s series starts on the shared X, in ROWS.
+                 0 = start with the main table.
+                 Auto (calendar) = place computed from the real dates.
+                 A table preset places this series after the named table.
+                 Type a row count and press Enter to place it by hand.
+Y shift          Value added to every series of this table.
+Y scale          Multiplier of every series (1 = unchanged).
+Align mode       How the series line up. Examples: « Keep series as is »,
+                 « Expand — Step (last) », « Shrink AVG + Expand —
+                 Interpolate », « Match dates → RTE_2012_2025 ».
+                 Click to open Align mode (see 3).
+Point count      Points kept after Shrink / Expand for THIS table.
+                 Greyed when Step is filled. Match dates shows « on dates ».
+Step             2 / 3...  : with Expand, N points per source row; otherwise
+                             keep one point out of N.
+                 30mn, 1h... : a time step. Needs one Shrink AND one Expand
+                             in Align mode.
+                 Blank = off.
+Exec             Apply this row and replot with a full view. With Match dates,
+                 Exec also opens the alignment report (see 5).</pre>
+<ol><li>ALIGN MODE</li></ol>
+<p>Click Align mode: a movable window opens without blocking Settings. A single click selects or clears a method; a second method of the same family replaces the first. Active choices are shown in bold. OK applies. One Shrink and one Expand can be active together (used by Match dates and by a duration in Step). Such a pair, chosen before Step is typed, is kept even if the Settings window is rebuilt in the meantime.</p>
+<pre>MATCH DATES            Put each point of this table on the dates of another
+                       query table (see 5). Not offered for the main table.
+Keep series as is      Do not change the selected points.
+Shrink                 Downsample by selecting rows.
+Shrink AVG             Average of the values in each destination interval.
+Shrink SUM             Sum (for additive quantities, e.g. energy).
+Shrink MIN / MAX       Minimum / maximum in each interval.
+Drop empty X           Remove a date, or an X value, when every series on
+                       that row is NaN. Also a checkbox on the Align bar.
+Expand - Interpolate   Linear interpolation in time between two samples.
+Expand - Step (last)   Hold the last known value until the next one.
+Expand - Next          Use the next known value.
+Expand - Smooth        Interpolate then smooth.
+Expand - Spline        Spline interpolation when enough values exist.
+Expand - Zero-fill     Fill the added slots with zero.
+Expand - NaN-fill      Keep the added slots missing (NaN).</pre>
+<p>AVG/SUM/MIN/MAX use every selected measurement and real time intervals when valid timestamps exist. An empty interval stays NaN, never an invented zero. Use AVG rather than SUM for prices (EUR/MWh).</p>
+<ol><li>HOW SERIES ARE PLACED ON THE X AXIS</li></ol>
+<pre>Align on chooses the shared X, and sets the series-palette X0 to the same choice:
+  Real dates       each series stays on its own dates.
+  Sequence         tables follow each other. Dates are ignored (no date,
+                   a numeric series, or years that must not be compared).
+  Drop year        same month, day and time, on the reference year.
+  Drop month       same day of month and time, on the reference month.
+  Same weekday     same weekday and time, on the reference week.
+  Same time of day same clock time, on the reference day.
+A typed X place still uses row position and overrides that choice for one table.</pre>
+<pre>Placement ↔↔↔ (series follow each other; X place not typed by hand):
+  A secondary table with a date X is placed by its REAL DATES on the main
+  clock, whatever its Align mode:
+    Keep series as is  each value on the row of the same instant; a missing
+                       instant stays NaN and never shifts the next values.
+    Expand / Shrink    computed on the main table&#x27;s step (e.g. hourly prices
+                       held on two 30mn rows; quarter-hours averaged per 30mn).
+    Shrink + Point count  N time intervals over the table&#x27;s own period, each
+                       value drawn at its interval date.
+    Step N             one point in N, each at its own date.
+  If the secondary goes on after the main table&#x27;s last date, the main clock
+  continues at the same step (X max is extended accordingly).
+  A table entirely BEFORE the main table&#x27;s first date is not shown: make the
+  oldest table the main table, or start the series together.</pre>
+<pre>Placement ↔ (series start together) and a typed X place:
+  Points are placed by ROW position from X place (deliberate, e.g. to put
+  several years on top of each other). Shrink / Expand then work on point
+  counts: check the dates if cadences differ.</pre>
+<pre>X axis of a secondary tab:
+  A new secondary tab shows the main table&#x27;s X (e.g. RTE_2012_2025.Date):
+  each table is aligned on its own dates. The X Axis list still offers every
+  series of every table (Table.Series); choosing the main X again on a
+  secondary tab simply returns to the default. A series of another table
+  chosen as X (e.g. FR wind vs DE wind) is the graph X for all tabs.</pre>
+<ol><li>MATCH DATES - ALIGN SERIES ON REAL DATES, AND THE REPORT</li></ol>
+<pre>Align mode &gt; MATCH DATES &gt; Match dates → &lt;table&gt; resamples this table&#x27;s series
+on the actual dates of the chosen table, even when BOTH change cadence over
+time (no row multiplier, no Point count). Step is disabled; Point count shows
+« on dates ». The default methods are Shrink AVG and Expand Step (last); click
+others in Align mode to change them.
+  Source coarser than reference -&gt; EXPAND (e.g. 1 hourly price -&gt; 2 rows of 30mn)
+  Source finer than reference   -&gt; SHRINK (e.g. 2 quarter-hours -&gt; 1 row of 30mn)
+  Same step                     -&gt; 1:1 copy
+Instants repeated when daylight-saving time ends (02:00-02:59 twice in local
+time) keep their first row; the repeated hour stays NaN instead of stopping
+the alignment. Missing source intervals stay NaN.</pre>
+<p>Report « Align to — what was done »: opens when Match dates is set or changed, and on Exec. For each date range it lists the source and reference steps (with irregular steps such as gaps or DST), the operation applied (EXPAND, SHRINK or 1:1 with the ratio), the ranges without source data (NaN) and, when the reference is the main table, the continuation of its clock after its end. The window does not block Settings; Close dismisses it.</p>
+<ol><li>RESET AND PLACEMENT</li></ol>
+<pre>Reset &gt; series follow each other   Restore that remembered placement.
+Reset &gt; series start together      Restore that remembered placement.
+Reset &gt; Y shift / Y scale          Y shift = 0, Y scale = 1.
+Reset &gt; Align mode                 Keep series as is, and clear Step.
+Reset &gt; X min/max                  Use the entire physical table.
+Reset all                          Sequential placement and the other defaults,
+                                   including the X bounds.
+Placement: custom                  At least some X places were typed by hand.</pre>
+<p>Switching placement restores manual X places, each table&#x27;s Align mode, Step, Point count and X bounds. Each placement remembers its own edits. Only Reset &gt; Align mode or Reset all clears the alignment methods. SaveQuery stores both placements, including the current one.</p>
+<ol><li>EXAMPLE: RTE 30mn + SPOT 1h THEN 15mn</li></ol>
+<pre>RTE_2012_2025: main table, one value every 30 minutes, 2012 to 2025.
+SPOT20_26: prices every hour from 31/12/2019, every 15 minutes from 10/2025,
+  until 10/2026.
+Recommended: SPOT Align mode = Match dates → RTE_2012_2025
+  (Shrink AVG + Expand Step).
+  Report: hourly range -&gt; EXPAND 1 -&gt; 2 rows; 15mn range -&gt; SHRINK 2 -&gt; 1 row;
+  after 31/12/2025 the 30mn clock continues until the end of SPOT.
+Also correct when series follow each other: Expand - Step (last), Step 1 or 2.
+A metric RTE x SPOT exists only from 31/12/2019 (both values needed).</pre>
+<ol><li>GOOD TO KNOW</li></ol>
+<p>Rows = selected source rows / original rows BEFORE resampling. Nb in Table / Metric counts the non-NaN values after alignment. Hiding a graph table (grey dot) does not remove it from Query settings: its bounds, X place and Align mode remain editable. Settings reopens on the last used tab during the session. A time step in Step (30mn) requires a datetime X; prefer UTC timestamps. SaveQuery persists bounds, X place, Align mode (including Match dates and Step) and both placements of every instance.</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

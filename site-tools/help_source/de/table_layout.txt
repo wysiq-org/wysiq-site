@@ -1,0 +1,197 @@
+TABLE LAYOUT - EINSTELLUNGEN > QUERY
+====================================
+
+Graph-Achsen und Tabellen-Layout teilen sich EINE Query-Seite. Die
+Einstellungen gehören zur aktuellen Query; sie ändern nie die physischen
+DuckDB-Tabellen. Zwei Instanzen derselben Quelltabelle können unabhängige
+Einstellungen haben.
+
+Die HAUPTtabelle (erster Series-Tab) ist die Referenz: ihre Datumsspalte ist
+der X-Takt des Graphen, und der Graph ist an sie gebunden (Table-Liste,
+Zeilenzähler). Rechtsklick auf einen Tab > Set as main: der Graph wechselt auf
+diese Tabelle, ihr Datum wird zur X-Achse, X min / X max folgen ihrem Kalender
+und die Neuabtastung, die sie als Sekundärtabelle hatte, wird entfernt (eine
+Zeitanpassung wie 30mn bleibt erhalten).
+
+
+1. X AXIS - BOUNDS BY TABLE
+---------------------------
+Table    Name der Instanz in der Query. Dieselbe Quelle zweimal hinzufügen
+         erzeugt zwei Instanzen, z. B. spot2225 und spot2225_2.
+X min    Erstes Datum/Uhrzeit dieser Instanz.
+X max    Letztes Datum/Uhrzeit dieser Instanz.
+         Format TT/MM/JJJJ [HH:MM] oder ISO-Datum. Eine Obergrenze ohne
+         Uhrzeit schließt den GANZEN letzten Tag ein. Leer = keine Grenze.
+Rows     Ausgewählte Quellzeilen VOR Shrink / Expand; eine Teilauswahl
+         wird als ausgewählt/gesamt angezeigt.
+Step     Üblicher Abstand zwischen zwei Daten dieser Tabelle (30mn, 1h...).
+Start    Erste Position auf der zusammengesetzten X-Achse.
+End      Letzte Position auf der zusammengesetzten X-Achse.
+         Start und End sind inklusive, AB 0 gezählte Indizes: 0..70127 =
+         70128 Positionen. Für nach Datum platzierte Tabellen (siehe 4) sind
+         es die Zeilen ihres ersten und letzten Datums auf dem Haupttakt.
+
+Eine Grenze mit Enter übernehmen oder BEIDE X-Felder verlassen.
+Query-Grenzen ändern nie die physische Tabelle. Automatische Kalender-Offsets
+können neu berechnet werden; manuell eingegebene Offsets bleiben unverändert.
+
+
+2. ALIGN SERIES ACROSS TABLES
+-----------------------------
+Eine Zeile pro Tabelle (Haupttabelle zuerst). Sie richtet die Serien
+dieser Tabelle an den anderen aus.
+
+X place (rows)   Wo die Serien dieser Tabelle auf der gemeinsamen X-Achse
+                 beginnen, in ZEILEN. 0 = gleicher Start wie die Haupttabelle.
+                 Auto (calendar) = Platz aus den echten Daten.
+                 Eine Vorgabe setzt die Serien hinter die genannte Tabelle.
+                 Zeilenzahl eingeben und Enter.
+Y shift          Wert, der zu jeder Serie dieser Tabelle addiert wird.
+Y scale          Multiplikator jeder Serie (1 = unverändert).
+Align mode       Wie die Serien zueinander stehen. Beispiele: « Keep series
+                 as is », « Expand — Step (last) », « Match dates →
+                 RTE_2012_2025 ». Ein Klick öffnet Align mode (siehe 3).
+Point count      Behaltene Punkte nach Shrink / Expand für DIESE Tabelle.
+                 Ausgegraut, wenn Step gefüllt ist. Match dates zeigt
+                 « on dates ».
+Step             2 / 3...   : mit Expand N Punkte pro Quellzeile; sonst
+                              jeder N-te Punkt.
+                 30mn, 1h... : Zeitschritt. Braucht ein Shrink UND ein Expand
+                              in Align mode.
+                 Leer = aus.
+Exec             Zeile übernehmen und neu zeichnen. Bei Match dates öffnet
+                 Exec auch den Bericht (siehe 5).
+
+
+3. MODE-FENSTER UND NEUABTASTUNGSMETHODEN
+-----------------------------------------
+Ein Klick auf das Mode-Feld öffnet ein verschiebbares Fenster, das Settings
+nicht blockiert. Ein einfacher Klick wählt eine Methode oder hebt sie auf; eine
+zweite Methode derselben Familie ersetzt die erste. Aktive Wahl = fett. OK
+übernimmt. Ein Shrink und ein Expand können gemeinsam aktiv sein (für Align to
+und eine Dauer in Every). Ein solches Paar, gewählt bevor Every eingegeben
+wird, bleibt erhalten, auch wenn das Settings-Fenster inzwischen neu aufgebaut
+wird.
+
+MATCH DATES            Diese Tabelle auf die Daten einer anderen Query-Tabelle
+                       ausrichten (siehe 5). Nicht für die Haupttabelle.
+Keep series as is      Punkte unverändert.
+Shrink                 Ausdünnen durch Zeilenauswahl.
+Shrink AVG             Mittelwert je Zielintervall.
+Shrink SUM             Summe (additive Größen, z. B. Energie).
+Shrink MIN / MAX       Minimum / Maximum je Intervall.
+Drop empty X           Entfernt ein Datum oder einen X-Wert, wenn alle Serien
+                       der Zeile NaN sind. Kontrollkästchen in der Align-Leiste.
+Expand - Interpolate   Lineare Interpolation in der Zeit zwischen zwei Werten.
+Expand - Step (last)   Letzter bekannter Wert bis zum nächsten gehalten.
+Expand - Next          Nächster bekannter Wert.
+Expand - Smooth        Interpolation, dann Glättung.
+Expand - Spline        Spline-Interpolation bei genügend Werten.
+Expand - Zero-fill     Hinzugefügte Positionen = null.
+Expand - NaN-fill      Hinzugefügte Positionen bleiben leer (NaN).
+
+AVG/SUM/MIN/MAX nutzen alle ausgewählten Messungen und echte Zeitintervalle,
+wenn gültige Daten vorhanden sind. Ein leeres Intervall bleibt NaN, nie eine
+erfundene Null. Für Preise (EUR/MWh) AVG statt SUM verwenden.
+
+
+4. PLATZIERUNG DER TABELLEN AUF DER X-ACHSE
+-------------------------------------------
+Align on wählt die gemeinsame X und setzt dasselbe X0 in der Serienpalette:
+  Real dates, Sequence (Tabellen nacheinander, Daten ignoriert),
+  Drop year, Drop month, Same weekday, Same time of day.
+Ein von Hand gesetzter X place bleibt eine Zeilenposition.
+
+Sequenzielles Layout (<-><-><->, Offsets nicht manuell eingegeben):
+  Eine Sekundärtabelle mit Datums-X wird nach ihren ECHTEN DATEN auf dem
+  Haupttakt platziert, unabhängig vom Align mode:
+    Keep series as is  jeder Wert auf der Zeile desselben Zeitpunkts; ein
+                     fehlender Zeitpunkt bleibt NaN und verschiebt nie die
+                     folgenden Werte.
+    Expand / Shrink  im Schritt der Haupttabelle berechnet (z. B. Stundenpreise
+                     auf zwei 30mn-Zeilen gehalten; Viertelstunden je 30mn
+                     gemittelt).
+    Shrink + Point count  N Zeitintervalle über den Zeitraum der Tabelle, jeder
+                     Wert am Datum seines Intervalls.
+    Step N           jeder N-te Punkt, jeweils an seinem eigenen Datum.
+  Läuft die Sekundärtabelle nach dem letzten Datum der Haupttabelle weiter,
+  läuft der Haupttakt im gleichen Schritt weiter (X max wird verlängert).
+  Eine Tabelle vollständig VOR dem Beginn der Haupttabelle wird nicht
+  angezeigt: die älteste Tabelle zur Haupttabelle machen oder Überlagerung
+  verwenden.
+
+Überlagerung (<->) und manuelle X-Offsets:
+  Zeilen werden nach POSITION ab dem Offset platziert (gewollt, z. B. um
+  mehrere Jahre übereinanderzulegen). Shrink / Expand arbeiten dann auf
+  Zeilenzahlen: bei unterschiedlichen Takten die Daten prüfen.
+
+X-Achse eines Sekundär-Tabs:
+  Ein neuer Sekundär-Tab zeigt das X der Haupttabelle (z. B.
+  RTE_2012_2025.Date): jede Tabelle richtet sich nach ihren eigenen Daten aus.
+  Die Liste X Axis bietet weiterhin alle Serien aller Tabellen
+  (Tabelle.Serie); das Haupt-X auf einem Sekundär-Tab erneut zu wählen kehrt
+  einfach zum Standard zurück. Eine Serie einer anderen Tabelle als X (z. B.
+  Wind FR über Wind DE) ist das Graph-X für alle Tabs.
+
+
+5. MATCH DATES - SERIEN AUF ECHTE DATEN AUSRICHTEN, UND DER BERICHT
+------------------------------------------------------------------
+Align mode > MATCH DATES > Match dates → <Tabelle> tastet die Serien dieser
+Tabelle auf die echten Daten der gewählten Tabelle um, auch wenn BEIDE ihren
+Takt ändern (kein Zeilenmultiplikator, kein Point count). Step ist deaktiviert;
+Point count zeigt « on dates ». Standardmethoden: Shrink AVG und Expand Step
+(last); in Align mode andere anklicken, um sie zu ändern.
+  Quelle gröber als Referenz -> EXPAND (z. B. 1 Stundenpreis -> 2 Zeilen à 30mn)
+  Quelle feiner als Referenz -> SHRINK (z. B. 2 Viertelstunden -> 1 Zeile à 30mn)
+  Gleicher Schritt           -> 1:1-Kopie
+Zeitpunkte, die sich beim Ende der Sommerzeit wiederholen (02:00-02:59 zweimal
+in Ortszeit), behalten ihre erste Zeile; die wiederholte Stunde bleibt NaN,
+statt die Ausrichtung abzubrechen. Fehlende Quellintervalle bleiben NaN.
+
+Bericht « Align to — what was done »: öffnet sich, wenn Align to gesetzt oder
+geändert wird, und bei Exec. Für jeden Datumsbereich zeigt er die Schritte von
+Quelle und Referenz (mit unregelmäßigen Schritten: Lücken, Sommerzeit), die
+angewandte Operation (EXPAND, SHRINK oder 1:1 mit Verhältnis), die Bereiche
+ohne Quelldaten (NaN) und, wenn die Referenz die Haupttabelle ist, die
+Fortsetzung ihres Takts nach ihrem Ende. Das Fenster blockiert Settings nicht;
+Close schließt es.
+
+
+6. RESET UND LAYOUTS
+--------------------
+Reset > Sequential  Gespeichertes sequenzielles Layout wiederherstellen.
+Reset > Overlay     Gespeichertes Überlagerungs-Layout wiederherstellen.
+Reset > Y shift / Y scale   Y shift = 0, Y scale = 1.
+Reset > Align mode  Keep series as is, Step leeren.
+Reset > X min/max   Ganze physische Tabelle verwenden.
+Reset all           Sequenzielle Offsets und alle anderen Standardwerte,
+                    einschließlich der X-Grenzen.
+Layout: Custom      Mindestens ein Offset ist angepasst.
+
+Wechsel Sequential -> Overlay -> Sequential stellt manuelle Offsets, Modi je
+Instanz, Step, Point count und X-Grenzen wieder her. Jedes Placement speichert
+seine eigenen Einstellungen. Nur Reset > Mode oder Reset all löschen die
+Neuabtastung. SaveQuery speichert beide Layouts, auch das aktuelle.
+
+
+7. BEISPIEL: RTE 30mn + SPOT 1h, DANN 15mn
+------------------------------------------
+RTE_2012_2025: Haupttabelle, ein Wert alle 30 Minuten, 2012 bis 2025.
+SPOT20_26: Stundenpreise ab 31/12/2019, Viertelstunde ab 10/2025, bis 10/2026.
+Empfohlen: Mode von SPOT = Align to -> RTE_2012_2025 (Shrink AVG + Expand Step).
+  Bericht: Stundenbereich -> EXPAND 1 -> 2 Zeilen; 15mn-Bereich -> SHRINK
+  2 -> 1 Zeile; nach dem 31/12/2025 läuft der 30mn-Takt bis zum Ende von SPOT.
+Im sequenziellen Layout ebenfalls korrekt: Expand - Step (last), Every 1 oder 2.
+Eine Metrik RTE x SPOT existiert erst ab 31/12/2019 (beide Werte nötig).
+
+
+8. GUT ZU WISSEN
+----------------
+Rows = ausgewählte Quellzeilen / ursprüngliche Zeilen VOR der Neuabtastung.
+Nb in Table / Metric zählt die Nicht-NaN-Werte nach der Ausrichtung.
+Eine im Graph ausgeblendete Tabelle (grauer Punkt) bleibt in den
+Query-Einstellungen: Grenzen, Offsets und Neuabtastung bleiben bearbeitbar.
+Settings öffnet während der Sitzung den zuletzt benutzten Tab.
+Ein Zeitschritt in Every (30mn) erfordert ein Datums-X; UTC-Daten bevorzugen.
+SaveQuery speichert Grenzen, Offsets, Modi (einschließlich Align to und Every)
+und beide Layouts jeder Instanz.

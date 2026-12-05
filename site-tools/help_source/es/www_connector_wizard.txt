@@ -1,0 +1,20 @@
+CREAR UN CONECTOR WWW — GUÍA DE USUARIO
+
+OBJETIVO
+Crear un conector independiente desde el catálogo WysiQ o una API HTTPS personalizada. Describe la fuente y las selecciones; la tabla de destino solo se crea al cargar. ? abre esta ayuda en cualquier paso.
+
+1 — FUENTE
+WysiQ provider catalogue (recomendado): Search filtra proveedores y conjuntos; Theme limita el catálogo. Elegir Provider y Dataset. Revisar descripción, acceso y licencia. Crear otro conector no modifica los existentes.
+Custom HTTPS API: para un punto de acceso no incluido en el catálogo. Next abre la configuración.
+
+2 — CONFIGURACIÓN
+Para datos del catálogo, indicar Connector name y New table name (letras, números y guiones bajos). Los parámetros dependen del conjunto: Dataflow identifica, por ejemplo, un conjunto SDMX; Series key restringe sus series. Choose… permite elegir opciones disponibles. «all» no es válido en todas las API.
+Choose series… selecciona columnas de salida declaradas, independientemente de países, tickers y otros parámetros. Si las series dinámicas aún se desconocen, el botón está desactivado; elegirlas después de Test en los ajustes. Ninguna columna seleccionada no equivale a todas.
+Para Custom HTTPS API, introducir proveedor, conjunto, tema y URL HTTPS real de los datos, no la documentación. Elegir formato de respuesta y seguir el ejemplo. Records (objetos o filas): campo de fecha, opcionalmente campo numérico y de agrupación (la agrupación requiere un campo numérico: una serie de ese valor por grupo; sin campo numérico, cada campo numérico se convierte en una serie); Rows path es la ruta con puntos hacia los datos o vacío para toda la respuesta. Columns: matriz de fechas y matrices numéricas. Keyed: fechas como claves. SDMX-CSV usa columnas de periodo y observación; SDMX-XML tiene su propio mapeo. Archivos: CSV (separador detectado; con «;» o tabulador se reconoce la coma decimal), Excel XLSX/XLSM/XLSB/XLS, OpenDocument ODS, tabla de un documento ODT o DOCX, XML con filas repetidas. Se leen como una lista de objetos: la primera fila da los nombres de los campos. En un libro o documento, Rows path pasa a ser el nombre de hoja o tabla (vacío = la primera, 2 = la segunda); en XML el elemento fila es obligatorio (p. ej. row o .//record). Las macros nunca se ejecutan; el XLS antiguo requiere el paquete opcional xlrd. No se utilizan campos desactivados.
+Query parameters: una línea clave=valor solo si la API lo requiere. {start} y {end} se sustituyen por el periodo de Test. Otros marcadores de la URL se convierten en parámetros. Autenticación: No key, consulta URL o cabecera; introducir el nombre del parámetro/cabecera, no el secreto. Guardar la clave después en Account. No incluir secretos en URL ni en definiciones compartidas.
+
+3 — REVISIÓN
+Comprobar Provider, Dataset, Connector, Target table, parámetros y columnas de salida; para API propia, URL, mapeo y autenticación. Back permite corregir. Cancel cierra sin crear. Create connector guarda la definición y abre los ajustes; no descarga datos ni crea o sustituye tablas.
+
+DESPUÉS DE CREAR
+En WWW table settings elegir periodo y series de salida, configurar Account si hace falta y ejecutar Test. Comprobar fechas, números, unidades, cobertura y límites del proveedor. Load crea o llena la tabla; activar Live solo si se desea y se admite la consulta periódica. Crear un conector no valida los datos. Si Test falla, revisar la traza, URL, parámetros, credenciales y límites antes de repetir.

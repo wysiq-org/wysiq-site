@@ -1,0 +1,209 @@
+AJUSTES DE TABLAS WWW — GUÍA DE LA PANTALLA
+
+APERTURA Y AYUDA
+El botón ? junto al dataset o a un parámetro abre esta guía.
+Puede elegir Español, English, Français, Deutsch o Italiano.
+La guía explica las cuatro pestañas de la ventana.
+
+WWW TABLE — DATOS Y PERIODO
+Dataset: conjunto de datos exacto de este conector, aunque se haya
+seleccionado otra fila en el catálogo.
+Symbols (tickers): códigos del proveedor separados por comas.
+El botón de lista permite marcar o desmarcar símbolos. Los grupos Yahoo
+(NASDAQ, NYSE, CAC 40, DAX 40...) facilitan la selección; algunos son
+muestras, no la composición oficial y completa de un índice.
+Clic derecho en un grupo: marcar o desmarcar sus símbolos. Clic derecho
+en un símbolo: acciones disponibles. Los símbolos ocultos se pueden
+restaurar desde el menú contextual del dataset.
+Bar interval: intervalo de cotizaciones (1d, 1h, 1m, etc.). Los
+intervalos breves pueden tener un histórico limitado.
+Series values: columnas de salida (open, high, low, close, volume,
+dividend, split_ratio...). Símbolos y columnas son DOS selecciones
+distintas, sin selección automática. Hay que escoger al menos una
+columna; si falta, Load abre directamente el selector.
+From: fecha inicial. To / Live until: fecha final u horizonte Live.
+Vacío: Live sin fecha límite; una fecha pasada: periodo estático.
+Pulse las etiquetas de fecha para usar el calendario. Las fechas se
+guardan con cuatro dígitos de año (AAAA-MM-DD).
+Time: Local usa el contexto horario del proveedor; UTC usa UTC.
+
+WWW TABLE — DESTINO Y ADQUISICIÓN
+Table: nombre de la tabla en el workspace actual.
+New table: crea o recarga la tabla. Revise el destino: el contenido
+anterior podría sustituirse según las reglas del conector.
+Append table: añade observaciones de fechas ausentes, si se admite.
+Polling (min): frecuencia de actualización Live; 0 desactiva la
+consulta periódica. NO es la pausa entre peticiones HTTP.
+Request gap (s): pausa entre llamadas al proveedor, respetando el
+mínimo configurado y los límites de la API.
+Live mode: cuándo iniciar o reanudar la captura (al iniciar WysiQ,
+bajo demanda o durante la sesión, según las opciones disponibles).
+Session only: no guardar de forma permanente la regla Live.
+API limits: límites del proveedor; Docs abre su documentación si existe.
+Load: crea, recarga o completa la tabla con las opciones elegidas.
+Stop load: detiene la descarga sin borrar las filas ya guardadas.
+Background: descarga por bloques sin bloquear la interfaz.
+Start live / Stop live: inicia o detiene la adquisición continua.
+Delete: elimina la tabla tras confirmación, no el conector.
+Messages / trace: progreso, errores y avisos; Copy o Clear.
+Arrastre el separador para ampliar los mensajes.
+
+PESTAÑA CONNECTOR
+Name: nombre del conector. Site: proveedor. Data: dataset usado.
+Series: selección explícita de las series del conector.
+Account: credenciales, claves API y proxy compartidos por los conectores
+del mismo proveedor. API Docs / Website abren sus páginas.
+Duplicate crea otro conector sin copiar el histórico de la tabla.
+
+PESTAÑA HISTORY
+Muestra descargas anteriores, periodos, tablas y número de filas.
+Doble clic en una fila: recuperar sus fechas y revisarlas antes de Load.
+
+PESTAÑA HELP Y PRECAUCIONES
+La ayuda es una ventana redimensionable: cambie el idioma o tamaño de
+letra y ciérrela sin modificar el conector. Las API no oficiales no
+garantizan disponibilidad ni cuotas. HTTP 200 sin dividendos/splits
+puede ser un resultado vacío válido, no un fallo. La adquisición Live
+necesita que el servicio de WysiQ esté funcionando. Pruebe el conector
+antes de descargar históricos muy grandes.
+
+WysiQ — WWW Connection | Ayuda
+
+INTERFAZ WWW COMPACTA
+Para crear un conector, abrir Add WWW connector y pulsar ? para la guía de los tres pasos.
+WYSIQ FOLDERS Y PERMISOS DE ACCESO
+Las tablas tienen permisos Owner (O) o All / World (W).
+Una conexión WysiQ Folder lee tablas DuckDB de una carpeta accesible sin copiarlas.
+Las bases de datos remotas se configuran en DB Connection.
+
+CONEXIONES WWW — TABLAS Y ADQUISICIÓN
+WWW tables muestra las tablas WS y WL como Sitio → Conector → Tabla.
+La selección muestra origen, estado, filas y última carga.
+
+Al pulsar las etiquetas Start y End se abre el calendario de las otras
+paletas WysiQ. Las fechas se guardan en YYYY-MM-DD con año de cuatro cifras.
+Vacío significa que no se ha establecido un límite. End futuro o vacío
+activa Live (WL); End pasado define una tabla estática (WS).
+Polling indica la frecuencia en minutos para WL.
+
+Start, End, Polling y Run se guardan automáticamente. No hay botón Save
+ni confirmación para volver a cargar. Un único botón Start / Stop controla
+la adquisición: Start recarga WS con la última selección guardada o inicia
+WL; Stop conserva las observaciones existentes. Una descarga interrumpida
+puede reanudarse. Settings abre la configuración completa del conector.
+Tabla Archived (su conector alimenta ahora otra tabla): Start,
+Start / End y Settings siguen activos. En el primer Start o cambio,
+WysiQ le crea su propio conector, con los parámetros, series y Xmax de
+la tabla, y reanuda la carga donde se detuvo (o el sondeo Live).
+El conector anterior conserva su tabla.
+Eliminar una tabla sigue requiriendo confirmación; una actualización del
+estado no debe sobrescribir campos mientras se editan.
+En WysiQ se adquieren datos WWW mientras WysiQ está abierto.
+Live polling (min) controla solo WL; no programa descargas WS.
+
+SELECCIÓN MÚLTIPLE — ÁRBOL Y VENTANA
+En Data / resources marque los códigos directamente (☑ / ☐) en el árbol o en la ventana del parámetro. Todos los valores enumerados, incluido Indicator, tienen casillas independientes. Ambas vistas comparten la selección. Cuando la API solo admite un código por petición, WysiQ hace varias peticiones y reúne las series por Date. Se bloquean combinaciones excesivas antes de descargar.
+Para INSEE BDM, Discover series lee primero la DSD y sus dimensiones, antes de consultar observaciones. Un error de DSD no significa que falte Series key; compruebe el endpoint e inténtelo de nuevo.
+
+CLIC DERECHO E INFORMACIÓN EMERGENTE — SUBLISTAS
+Clic derecho en una lista de códigos (parámetro o dimensión) o en uno de sus códigos: Select all / Deselect all de esa lista, Keep only this value, Select values…. Cualquier preselección puede desmarcarse, incluso el último valor: Test y Load rechazan entonces una lista vacía (« No value selected ») en lugar de volver al valor por defecto. Se ha suprimido la columna B de la lista de sitios. En Fields / Series: Select all, Keep only this series (Deselect all solo para series IDBANK). En un dataset o una zona vacía: Select all / Deselect all datasets of this site para Download selection (un dataflow sin filtro debe seguir marcándose explícitamente), Expand all / Collapse all. Los mismos menús existen en el popup de valores (clic derecho en un título de lista), en Download selection (toda la lista o un proveedor / dataflow), en el selector de dimensiones SDMX, en Updates… y para los sensores openSenseMap.
+Al pasar el ratón sobre una fila aparece una información emergente: nombre completo, código, lista, descripción. Igual para temas y sitios.
+Las definiciones propias de cada proveedor (directorio SDMX GDS, plantillas de URL, etiquetas ENTSO-E, direcciones de actualización…) son JSON incluidos en assets/www/engine; el código Python solo conserva el motor.
+
+OBJETIVO
+WWW Connection descubre conjuntos de datos en Internet, permite seleccionar series y crea tablas fechadas de WysiQ. Estas tablas pueden utilizarse en Query, Graph, Table, Metrics, Rules & Vars, Area y Scenario. Se siguen aplicando las licencias del proveedor.
+
+CATÁLOGO PRINCIPAL
+Search busca en todos los sitios y recursos indexados. Where AND exige todas las palabras; OR acepta cualquiera de ellas. La búsqueda es local y no consulta las API mientras se escribe.
+Seleccione un proveedor y una conexion guardada. Account gestiona las credenciales y Test connection verifica esa seleccion exacta. En Connection / Test, New crea otra conexion a partir de la configuracion mostrada, con nueva tabla y sin datos, historial ni estado Ready heredado.
+En Data / resources, Show filtra los tipos de elementos. Discover datasets consulta el catálogo del proveedor; Discover series obtiene dimensiones, códigos y series del dataset elegido. Estas acciones no crean una tabla.
+Marque los datasets o las series que necesite. Download selection abre la lista final para revisarla y desmarcar cualquier serie antes de descargar.
+
+VARIAS SERIES EN UNA TABLA
+Download selection muestra las series, el nombre de tabla y las fechas From / To. Download descarga las fuentes y alinea las observaciones por Date mediante una unión externa. Las fechas sin datos permanecen vacías, nunca se rellenan con cero. Se crea una sola tabla WS estática. Si falla una fuente, no se guarda una tabla incompleta.
+Compruebe las frecuencias y unidades antes de comparar series de diferentes fuentes.
+
+LAS CUATRO PESTAÑAS DEL EDITOR DE CONEXIÓN
+
+1. SINGLE DATA / LIVE (Download / Live en versiones anteriores)
+Para UN dataset de una conexión guardada, en modo WS o WL.
+Indique parámetros, From / To y zona horaria Local / UTC. Seleccione Table, Replace / Append y WS (instantánea) o WL (actualización incremental). Live y Polling every se aplican solo a recursos compatibles; 0 desactiva la actualización.
+Between requests se expresa en SEGUNDOS ENTEROS y respeta el mínimo del proveedor. Default recupera la recomendación del proveedor.
+Load descarga; Clear vacía las filas; Drop elimina la tabla; Cancel interrumpe; Background permite una descarga progresiva si está disponible.
+
+2. CONNECTION / TEST
+Name identifica la conexion; Site y Data indican su fuente. New conserva parametros, dimensiones, periodo y series, pero no copia los datos ni el estado Ready. Test connection comprueba observaciones numericas reales antes de descargar.
+Series limita las series descargadas. Para SDMX se eligen los códigos de dimensiones del DSD. Algunas API, como INSEE BDM, aceptan posiciones vacías en la clave. Una consulta sin filtro puede ser enorme y requiere confirmación.
+
+3. HISTORY
+Muestra las descargas anteriores de la conexión seleccionada: fecha, período, filas y modo. Un doble clic recupera el período en Single Data / Live. Este historial no es la selección temporal de múltiples series.
+
+4. HELP
+Este documento único describe la ventana WWW y sus pestañas. Language permite elegir francés, inglés, alemán, español o italiano. A−/A+ ajustan la fuente y ↺ recarga el archivo. Edit abre el editor integrado; Save guarda solamente www_connection.txt del idioma seleccionado y Cancel descarta los cambios.
+
+SDMX WORLDWIDE E INSEE
+SDMX worldwide utiliza un registro internacional de proveedores. Descubrir un dataflow solo confirma sus metadatos, no la disponibilidad de observaciones numéricas. Para INSEE BDM, Discover datasets enumera dataflows y Discover series muestra sus dimensiones y códigos. Una serie IDBANK se selecciona por su identificador. Dataset, dataflow, clave SDMX y tabla WysiQ son conceptos distintos.
+
+SEGURIDAD Y PROCEDENCIA
+Un timeout o Test fallido no demuestra que los datos estén vacíos. Verifique el endpoint y vuelva a intentarlo; no fuerce Ready. No comparta claves API. Respete las licencias y conserve la procedencia de los datos.
+
+FLUJO Y CLAVES SDMX
+Bajo las conexiones: Account y Test connection. En Connection / Test: solo New. Los mensajes y trazas se muestran en campos blancos desplazables al pie del catalogo y del editor, incluso despues de cerrar Test. Clic derecho: Copy all o Clear messages.
+En Data / resources: Show, Discover datasets, Discover series y Download selection. Marque datasets o series individuales y revise la selección antes de Download. Las series IDBANK se reúnen en una tabla WS con eje Date; los valores ausentes permanecen vacíos.
+UNData admite consultas sin clave de serie. Series filter es opcional: elija códigos con Dimensions o confirme All series explícitamente. WysiQ omite el segmento de clave en la URL de UNdata; INSEE BDM utiliza /all. Nunca se solicita un dataflow completo sin confirmación. Para descargarlo de UNdata se requiere un Test con datos numéricos válido.
+Between requests usa segundos enteros. Docs se oculta si el proveedor no proporciona un enlace de documentación de cuotas.
+
+NUEVO FLUJO: con openSenseMap seleccionado, Browse stations… y Choose sensors… abren el explorador, nunca los metadatos SDMX/DSD. Test y Download de una plantilla sin identificadores tambien abren el explorador. Se buscan automaticamente 20 estaciones como maximo; filtre por nombre o zona. Elija estacion y sensores; Import WS / Import WL completa los dos IDs. Despues, use Test y Load en la conexion importada.
+Los modelos y las personalizaciones se guardan en JSON; los cambios del usuario se conservan al redescubrir. Los datos publicos no requieren clave API; la licencia de los datos es PDDL 1.0 segun el proveedor.
+
+ESTILO DEL LIVE
+Elija Auto u On demand, opcionalmente Session only. Los tres modos JSON antiguos siguen compatibles; consulte MODOS LIVE al final.
+
+TABLA LIVE EN LOS GRÁFICOS
+Cuando una consulta WWW Live añade filas, cada gráfico / query abierto que muestra la tabla se redibuja de inmediato (se conservan el zoom y el rango X): no hace falta PLOT. Una consulta sin filas nuevas (p. ej. mercado cerrado en Yahoo Finance, cuya última barra es el cierre a las 20:00 UTC) no cambia nada: la tabla, su snapshot y « Modified » quedan igual; el estado del conector indica « no new data ».
+Esto vale para toda escritura: Load (paso a paso), Download selection, carga en segundo plano y Live. Si X Min / X Max de la paleta Series son la primera / última fecha de la tabla (rellenadas al abrirla), siguen los nuevos límites de los datos; los X Min / X Max escritos de otro modo se conservan. Un Load en curso aparece como running (Connections, ventana Running) y puede detenerse allí.
+
+CRYPTO - NUEVO TEMA WWW LIVE
+En Themes, elija Crypto: Kraken, Coinbase, Binance, Bitstamp y CoinGecko. Seleccione el par de negociacion o la moneda, guarde la conexion y use Test connection antes de activar una tabla WL. Los precios pueden variar entre mercados.
+CoinGecko requiere una clave API Demo en Account (cabecera x-cg-demo-api-key). Los nuevos conectores son beta: compruebe las mediciones reales con Test y las condiciones de uso y limites antes del uso comercial. No se envian ordenes de negociacion.
+
+MENSAJES WWW Y METADATOS INSEE
+Al cambiar de proveedor o conexion, los mensajes anteriores de WWW se borran automaticamente en ambas ventanas. Clear limpia los dos registros y Copy sigue disponible. Arrastre la barra horizontal entre el arbol de recursos y los mensajes para ajustar la altura del registro sin cambiar las columnas.
+En INSEE BDM, Discover series usa la referencia DSD publicada por el dataflow. Si persiste un HTTP 404, se muestran el ID del dataflow y la ruta solicitada. Vuelva a Discover datasets y elija un dataflow disponible. Un error de metadatos nunca dispara una descarga sin filtro.
+
+Grupos de Yahoo Finance: directamente bajo el conjunto de datos, expandir NASDAQ, NYSE o una bolsa europea y su índice principal (CAC 40, DAX 40, AEX, FTSE 100, FTSE MIB, IBEX 35, BEL 20, SMI). CAC 40 y DAX 40 incluyen 40 códigos cada uno; los demás grupos son muestras, no una composición oficial actualizada automáticamente. Solo las diez acciones tecnológicas de EE. UU. anteriores están marcadas (ORCL cotiza en NYSE). Clic derecho en un grupo: seleccionar o desmarcar solo sus códigos. Desmarcar no elimina la sugerencia; clic derecho en un código para ocultarla. Las adiciones y eliminaciones personales permanecen tras reinicios y actualizaciones. Todos los símbolos marcados van a UNA sola tabla WWW. Arriba a la derecha se muestran conectores y pruebas; filas y fechas de carga están en WWW tables.
+
+Find symbols busca empresas o símbolos bursátiles. 
+
+
+SELECCIÓN DE PARÁMETROS Y CARGA ESTÁTICA
+Un parametro WWW puede declarar min_selected/max_selected en JSON. Yahoo Finance requiere exactamente un Bar interval. Al llenar una tabla WS estatica por lotes, los graficos, contadores de filas y ventanas Table abiertos se actualizan sin activar Live.
+
+
+WWW — selección de series de salida
+Para los conectores que declaran series_selection.enabled en JSON, el catálogo muestra «Series values» directamente debajo del conjunto de datos. Las casillas open, high, low, close, adjusted_close y volume determinan qué columnas se guardan para todos los símbolos seleccionados, independientemente de la bolsa. La selección de símbolos y la de series son independientes. «Select values...» abre la lista completa.
+«WWW table settings» muestra el mismo selector sin realizar una consulta HTTP. En un conector nuevo no se marca ninguna serie automáticamente; hay que elegir al menos una antes de Test o Load. Las preferencias se guardan en el JSON de la conexión (columns); [] significa ninguna serie de salida seleccionada. Para cambiar las columnas de una tabla ya cargada, se requiere una sustitución confirmada o una nueva tabla. La ordenación «LAST MODIFIED» utiliza la fecha y hora internas completas.
+
+MODOS LIVE (INTERFAZ ACTUAL)
+- Automatic inicia ahora y cada vez que se abre WysiQ.
+- When a Query uses this table funciona solo mientras haya una Query abierta.
+- Only this session sirve con Auto (ahora, sin reinicio automatico)
+  o Query (solo durante esta sesion).
+Un unico boton alterna Start live / Stop live.
+Los identificadores JSON now, query y keep_query se conservan.
+
+MODOS RUN Y ARBOL DE TABLAS
+El árbol Sitio / Conector / Tabla dispone de más espacio.
+Run ofrece cuatro opciones: Auto (ahora y al reiniciar); Session only
+(ahora, sin reinicio automático); Mientras una Query la muestra (esta sesión);
+y Guardado, mientras una Query la muestra (sesiones futuras).
+Los antiguos identificadores JSON now, query y keep_query no cambian.
+El nuevo session_now inicia ahora, pero no automáticamente al reiniciar.
+
+OPENSENSEMAP — DATOS DE ESTACIONES WWW
+Seleccione openSenseMap entre los proveedores WWW y busque estaciones por
+nombre o ubicación. Elija las series, verifique los valores con Test y
+cargue una tabla Static o active actualizaciones Live mediante HTTPS.
+Las fechas y los valores proceden del proveedor; compruebe la licencia
+y las cuotas del servicio.
+

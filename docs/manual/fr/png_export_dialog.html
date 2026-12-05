@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export (PNG/PDF/HTML) — Aide — WysiQ</title>
+<meta name="description" content="Export (PNG/PDF/HTML) — Aide">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/png_export_dialog.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/png_export_dialog.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/png_export_dialog.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/png_export_dialog.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/png_export_dialog.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/png_export_dialog.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="Export (PNG/PDF/HTML) — Aide — WysiQ"><meta property="og:description" content="Export (PNG/PDF/HTML) — Aide"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/png_export_dialog.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Export (PNG/PDF/HTML) — Aide — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/png_export_dialog.html"}</script>
+</head>
+<body data-page="manual:png_export_dialog">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/png_export_dialog.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/png_export_dialog.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/png_export_dialog.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/png_export_dialog.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/png_export_dialog.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../world-fr.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-fr.html">WysiQ Enterprise</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../help-fr.html" aria-current="page">Documentation</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-fr.html">Documentation</a> / Prise en main</p><p class="product">Aide intégrée de WysiQ</p><h1>Export (PNG/PDF/HTML) — Aide</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Génère des rendus haute résolution du graphique courant en PNG, PDF et/ou HTML interactif, avec contrôle complet sur la résolution, le style de grille, le format de date, le nombre de ticks et le placement des étiquettes.</p>
+<h2>BLOC OUTPUT</h2>
+<pre>Format
+  PNG      Raster sans perte — fichier léger, universel.
+  PDF      Document vectoriel, qualité infinie — idéal impression/rapports.
+  BOTH     Exporte PNG et PDF simultanément.
+  HTML     Fichier HTML interactif seul (zoom/pan).
+  HTML+PNG Fichier HTML interactif + PNG haute résolution.</pre>
+<pre>Type HTML
+  Print quality (export res., zoom/pan)
+    PNG haute résolution intégré dans une page HTML avec zoom/pan tactile
+    (Panzoom). Rendu pixel-perfect identique à l&#x27;écran WysiQ. Recommandé
+    pour partage mobile et présentation.
+  Plotly hover/zoom (~3.5 Mo, hors-ligne)
+    Graphe Plotly interactif autonome — hover, zoom, pan, bascule de séries.
+    Inclut la bibliothèque Plotly complète (~3.5 Mo). Fonctionne sans internet.
+  Plotly hover/zoom (~500 Ko, internet requis)
+    Graphe Plotly interactif léger — bibliothèque chargée depuis CDN.
+    Nécessite une connexion internet à l&#x27;ouverture.</pre>
+<pre>Fond transparent
+  Fond du graphique transparent (PNG et HTML+PNG uniquement).
+  Utile pour insérer le graphique sur un fond coloré (diapo, web).</pre>
+<p>? (ce bouton)  Ouvre cette fenêtre d&#x27;aide.</p>
+<h2>TICKS DE GRILLE — Bouton Style et swatches couleur</h2>
+<pre>Bouton [Style]
+  Ouvre une fenêtre 2×2 pour les quatre combinaisons de grille :
+    X axe Majeur  |  X axe Mineur
+    Y axe Majeur  |  Y axe Mineur
+  Chaque panneau : Couleur (swatch + palette), Taille, Alpha.</pre>
+<p>TX  Nombre de ticks majeurs axe X &quot;auto&quot; = matplotlib décide. Entier = valeur forcée (ex. 12 = mensuel).</p>
+<p>tX  Subdivisions mineures X Vide = désactivés. Entier = subdivisions par intervalle majeur.</p>
+<p>TY / tY  Mêmes règles pour l&#x27;axe Y.</p>
+<h2>AXE X</h2>
+<pre>Axe X (format date)
+  Format date/heure pour les étiquettes dans le fichier exporté.
+  Indépendant du format affiché à l&#x27;écran.
+  JJ/MM → 31/12     JJ/MM HH:MM → 31/12 23:59     AAAA-MM-JJ → 2025-12-31</pre>
+<pre>X labels (étiquettes X)
+  Bottom     Étiquettes sous le graphique (standard).
+  Zero(Y=0)  Étiquettes supplémentaires sur la ligne Y=0.
+  Top        Deuxième rang d&#x27;étiquettes au-dessus du graphique.</pre>
+<pre>Minor Grid lines (grille mineure)
+  X — lignes verticales mineures.   Y — lignes horizontales mineures.</pre>
+<h2>RÉSOLUTION</h2>
+<pre>Line (cartésien)  W px / H px — dimensions du graphique cartésien.
+Polar             W px / H px — dimensions du graphique polaire.
+  Link W &amp; H      Force largeur = hauteur (graphe polaire carré).
+DPI               Points par pouce. 150 = usage courant. 300 = impression HQ.
+Tight layout      Supprime les espaces blancs autour du graphique.</pre>
+<p>Ligne de statut (colorée) Vert &lt; 500 MP · Orange 500–2 000 MP (lent) · Rouge &gt; 2 000 MP (risque OOM).</p>
+<h2>BOUTONS</h2>
+<pre>Annuler  Ferme le dialog — les valeurs sont sauvegardées pour la prochaine fois.
+Export   Lance l&#x27;export (dialog de sauvegarde de fichier).</pre></article><p style="margin-top:34px"><a href="../../../help-fr.html#manual">Retour à la documentation</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../world-fr.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">IA locale et cloud</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>

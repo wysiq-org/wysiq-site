@@ -1,0 +1,20 @@
+WWW-KONNEKTOR ERSTELLEN — BENUTZERHANDBUCH
+
+ZWECK
+Einen unabhängigen Konnektor aus dem WysiQ-Katalog oder einer eigenen HTTPS-API erstellen. Er beschreibt Quelle und Auswahl; die Zieltabelle entsteht erst beim Laden. ? öffnet diese Hilfe in jedem Schritt.
+
+1 — QUELLE
+WysiQ provider catalogue (empfohlen): Search filtert Anbieter und Datensätze, Theme schränkt den Katalog ein. Provider und Dataset auswählen. Beschreibung, Zugang und Lizenz prüfen. Bestehende Konnektoren bleiben unverändert.
+Custom HTTPS API: für einen Datenendpunkt außerhalb des Katalogs. Next öffnet die Konfiguration.
+
+2 — KONFIGURATION
+Bei Katalogdaten Connector name und New table name eingeben (Buchstaben, Ziffern, Unterstriche). Die Parameter sind datensatzabhängig: Dataflow bezeichnet etwa einen SDMX-Datensatz, Series key schränkt Reihen ein. Choose… bietet vorhandene Optionen an. „all“ ist nicht bei jeder API gültig.
+Choose series… wählt deklarierte Ausgabespalten unabhängig von Ländern, Tickern und anderen Parametern. Bei unbekannten dynamischen Reihen ist die Schaltfläche deaktiviert; nach Test in den Einstellungen auswählen. Keine Auswahl bedeutet nicht alle Spalten.
+Bei Custom HTTPS API Anbieter, Datensatz, Thema und echte HTTPS-Datenadresse eingeben, nicht die Dokumentationsseite. Antwortformat wählen und Beispiel beachten. Records (Objekte oder Zeilen): Datumsfeld, optional numerisches Feld und Gruppierungsfeld (die Gruppierung benötigt ein numerisches Feld: eine Reihe dieses Werts pro Gruppe; ohne numerisches Feld wird jedes numerische Feld zu einer Reihe); Rows path ist der Punktpfad zu den Daten oder leer für die gesamte Antwort. Columns: Datumsarray und numerische Arrays. Keyed: Datum als Objektschlüssel. SDMX-CSV nutzt Perioden- und Beobachtungsspalten; SDMX-XML eine eigene Zuordnung. Dateien: CSV (Trennzeichen wird erkannt; bei „;“ oder Tabulator wird das Dezimalkomma erkannt), Excel XLSX/XLSM/XLSB/XLS, OpenDocument ODS, Tabelle eines ODT- oder DOCX-Dokuments, XML mit wiederholten Zeilen. Sie werden wie eine Objektliste gelesen: die erste Zeile enthält die Feldnamen. Bei Arbeitsmappen oder Dokumenten wird Rows path zum Blatt- bzw. Tabellennamen (leer = erstes, 2 = zweites); bei XML ist das Zeilenelement Pflicht (z. B. row oder .//record). Makros werden nie ausgeführt; altes XLS benötigt das optionale Paket xlrd. Deaktivierte Felder werden nicht benutzt.
+Query parameters: eine Zeile Schlüssel=Wert, nur wenn die API dies verlangt. {start} und {end} werden durch den Testzeitraum ersetzt. Andere Platzhalter in der URL werden Konnektorparameter. Authentifizierung: No key, URL-Abfrage oder Header wählen; Parameter-/Headername statt Geheimnis eingeben. Schlüssel später in Account hinterlegen. Keine Geheimnisse in URLs oder freigegebenen Definitionen speichern.
+
+3 — PRÜFEN
+Provider, Dataset, Connector, Target table, Parameter und Ausgabespalten prüfen; bei eigener API auch URL, Zuordnung und Authentifizierung. Back korrigiert, Cancel schließt ohne Erstellung. Create connector speichert die Definition und öffnet die Einstellungen; keine Daten werden geladen und keine Tabelle erstellt oder ersetzt.
+
+NACH DER ERSTELLUNG
+In WWW table settings Zeitraum und Ausgabereihen wählen, bei Bedarf Account konfigurieren und Test ausführen. Datum, Zahlenwerte, Einheiten, Abdeckung und Anbietergrenzen prüfen. Load erstellt oder füllt die Zieltabelle; Live nur bei gewünschter und unterstützter regelmäßiger Abfrage aktivieren. Eine erfolgreiche Erstellung ist kein erfolgreicher Datentest. Bei Fehlern Trace, URL, Parameter, Zugangsdaten und API-Grenzen prüfen.

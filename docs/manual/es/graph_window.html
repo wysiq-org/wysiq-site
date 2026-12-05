@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventana Gráfico — Ayuda — WysiQ</title>
+<meta name="description" content="Ventana Gráfico — Ayuda">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/graph_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/graph_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/graph_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/graph_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="es">
+<meta property="og:title" content="Ventana Gráfico — Ayuda — WysiQ"><meta property="og:description" content="Ventana Gráfico — Ayuda"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ventana Gráfico — Ayuda — WysiQ", "inLanguage": "es", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/es/graph_window.html"}</script>
+</head>
+<body data-page="manual:graph_window">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../es.html">Inicio</a><a href="../../../world-es.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-es.html">WysiQ Enterprise</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../help-es.html" aria-current="page">Documentación</a><a href="../../../downloads-es.html">Descarga</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Idioma">ES</summary><div class="drop-panel"><a href="../../../docs/manual/fr/graph_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/graph_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/graph_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/graph_window.html" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../../docs/manual/it/graph_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menú</summary><div class="drop-panel"><a href="../../../es.html">Inicio</a><a href="../../../world-es.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-es.html">WysiQ Enterprise</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../help-es.html" aria-current="page">Documentación</a><a href="../../../downloads-es.html">Descarga</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-es.html">Documentación</a> / Primeros pasos</p><p class="product">Ayuda integrada de WysiQ</p><h1>Ventana Gráfico — Ayuda</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>La Ventana Gráfico es el área de trazado principal. Muestra una o más series Y sobre un eje X común. Una única barra de herramientas en la parte superior da acceso a todos los controles; todas las configuraciones detalladas residen en paletas flotantes abiertas desde la barra.</p>
+<p>BARRA DE HERRAMIENTAS (barra superior)</p>
+<pre>Table (lado izquierdo)
+  Table     Lista desplegable (solo lectura): tabla principal de la query y
+            luego las tablas secundarias de una query multitabla. Sirve para
+            ver las tablas usadas; la visualización vuelve siempre a la tabla
+            principal.</pre>
+<pre>Combo Rules &amp; params  (tras Table, antes del selector Graph)
+  Agrupa los ajustes de la query en una lista compacta.
+  Cerrado: « Rules &amp; params » (más « · LOG » si Log está activo).
+  Al abrir aparece brevemente « Click an option ».
+  rows      Número de filas cargadas (solo lectura).
+  X axis    Columna X activa (solo lectura; se cambia en Series).
+  Y unit    Seleccionar y EDITAR la unidad directamente en el combo.
+  Y scale   Seleccionar y EDITAR el factor directamente en el combo.
+            Intro confirma, Esc cancela. Sin ventana de edición.
+  Log       ON / OFF: seleccionar para alternar y redibujar.
+  Rules &amp; Vars…  Abre la ventana Rules &amp; Vars.
+  Thresholds…    Abre la ventana de umbrales.</pre>
+<pre>Selector Graph  (Graph: [combo]  New  Del)
+  Varios gráficos por query: cada gráfico guarda su propio conjunto de
+  series G (ver GRÁFICOS MÚLTIPLES más abajo).
+  Combo    Elige el gráfico mostrado (Graph 1 por defecto). El nombre se
+           puede editar directamente en el combo; Intro para validar.
+  New      Crea un nuevo gráfico a partir de los ajustes del gráfico actual.
+  Del      Elimina el gráfico actual (confirmación; el último se conserva).
+  Clic derecho en el combo: Duplicate (2.ª ventana, mismo proceso) o
+           Detach to new process (ver más abajo).</pre>
+<pre>Botones de visualización (a la derecha de Del)
+  ▧        Fondo transparente para este gráfico (clic = activa / desactiva,
+           Windows): curvas y textos siguen visibles. Un gráfico transparente
+           permanece delante de los gráficos opacos; las paletas quedan
+           delante de él (Params ▸ Keep on top).
+           Clic derecho:
+             Bring forward / Send backward  adelanta / atrasa este gráfico un
+                            nivel entre los gráficos transparentes.
+             Hide grid / Hide legend / Hide scale  marcado = oculto en
+                            transparencia. Por defecto: Settings ▸ Display ▸
+                            Linked &amp; transparent graphs; cada cambio se
+                            conserva para este gráfico y se guarda en la query.
+  ▯▯       Coloca todas las ventanas de gráficos lado a lado.
+  ⧉        Alinea exactamente esta ventana sobre el gráfico situado debajo
+           (mismo tamaño, mismas escalas) — usar con ▧ para superponer.</pre>
+<pre>Botones de paletas (lado derecho)
+  PrtScr     Captura todas las ventanas WysiQ visibles, en todas las
+             pantallas (gráfico, paletas, tablas, leyendas, botones). El PNG
+             se guarda en snapshots/ y después se abre en el visor de imágenes
+             (Microsoft Photos en Windows si está asociado).
+             Clic derecho: captura todo el escritorio.
+  Graph      Abre el mando Graph (paletas, LINE / POLAR, navegación,
+             captura, imagen de fondo, ejes, vínculo entre gráficos). El
+             mando es compartido por todos los gráficos abiertos.
+  Series     Abre la paleta Series (series, estilos, métricas, ejes).
+  PCA        Abre el taller PCA (análisis de componentes principales).
+  Table      Abre la paleta Tabla (columnas, orden, filtros, exportación).
+  Area       Abre la paleta Area (rectángulo, estadísticas, pruebas, PCA,
+             Identify/Fit).
+  Tests      Abre la ventana de Tests estadísticos (normalidad, correlación…).
+  Signals    Abre la paleta Signal (rugosidad / dinámica de variabilidad).
+  Scenario   Abre la paleta Escenario (curvas objetivo dibujadas a mano).
+  Legend     Abre el editor de leyenda.
+  Screen2    Envía el gráfico a la pantalla secundaria (clic derecho:
+             recentrar todas las ventanas).
+  ?          Abre esta ayuda.</pre>
+<p>MODOS DE VISUALIZACIÓN</p>
+<pre>Line (predeterminado)
+  Trazado cartesiano estándar — X horizontal, Y vertical.
+  Las series se representan como polilíneas, barras, puntos de dispersión
+  o áreas rellenas según el estilo por serie definido en la paleta Series.
+  Es el modo predeterminado al abrir una Ventana Gráfico.</pre>
+<pre>Polar
+  Trazado circular — X se convierte en ángulo (theta), Y en radio.
+  El modo polar se activa desde el mando a distancia Graph
+  (botón LINE / POLAR).
+  En modo polar el mando muestra una sección POLAR dedicada con
+  controles deslizantes X0/X360 y controles de rotación.
+  Para volver al modo línea, volver a alternar en el mando.</pre>
+<pre>Eje Y logarítmico
+  El interruptor Log se aplica en los modos línea y polar.
+  En modo polar se aplica la escala logarítmica al radio.</pre>
+<pre>Formatos de fecha
+  Las fechas siguen Settings ▸ Globals ▸ Core, en LINE y en POLAR:
+  « Date format (X axis) » para las marcas X (borde del disco en polar) y
+  « Date format (cursor) » para el cursor. Un cambio en Params se aplica en
+  el siguiente trazado.</pre>
+<p>INTERACCIONES CON EL RATÓN (modo línea)</p>
+<pre>El modo de interacción activo se elige en el mando (botones Area / Pan / Zoom):
+  Area    Clic-arrastrar para dibujar un rectángulo de zoom/selección (defecto).
+  Pan     Clic-arrastrar para desplazar la vista.
+  Zoom    Rueda del ratón para acercar centrado en el cursor.</pre>
+<pre>Recuadro del cursor
+  X / Y del ratón y luego el valor de cada serie en esa X: « nombre  valor »,
+  en el orden de la leyenda. Las series sin valor en esa X (NaN, fuera de su
+  tabla) no se listan. En multi-tabla los valores se agrupan por tabla
+  ([RTE2023]…) y una serie « One per name » toma el valor de la tabla presente
+  en esa X.
+  La serie situada directamente bajo el puntero se resalta en negrita y
+  con un tono legible de su color; las otras filas no cambian.
+  La misma serie se resalta tambien en la leyenda hasta alejar el puntero.</pre>
+<p>Clic derecho en el gráfico Abre un menú contextual con opciones de exportación y anotación.</p>
+<p>Ctrl + rueda del ratón Escala el tamaño de fuente de la interfaz.</p>
+<p>Teclado ← / → Desplaza las posiciones de las marcas principales del eje X un paso menor.</p>
+<p>GRÁFICOS MÚLTIPLES (Graph 1, Graph 2, …)</p>
+<p>Una query puede contener varios gráficos. No son ventanas separadas: es siempre el mismo gráfico principal (pan, zoom, Area, recording, Escenario y exportación siguen disponibles); solo cambia el conjunto de series mostradas.</p>
+<pre>Guardado por gráfico
+  G          Series trazadas.
+  Yr         Series en el eje Y derecho (una serie puede estar a la izquierda
+             en un gráfico y a la derecha en otro).
+  Leyenda    Series ocultas en el editor de leyenda. Las series no trazadas
+             nunca aparecen en la leyenda.
+  Y Min/Max  Y Min / Y Max / Yr Min / Yr Max de la paleta Series (vacíos =
+             escala automática).
+  Tipo       LINE o POLAR: cada gráfico recuerda su propio tipo.
+  Disco      Posición horizontal y tamaño del disco polar (Legend ▸ Disk).
+             En LINE el mismo tamaño reduce el rectángulo del gráfico (Legend ▸
+             Plot ▸ Size), p. ej. para que todos los valores sigan visibles.
+  Leyenda    Posición del título y de la lista de series (Legend ▸ Position),
+             una para LINE y otra para POLAR.
+  Tablas     Query multitabla: modo secuencia / superpuesto (↔↔↔ / ↔),
+             desplazamientos de las tablas y X Min / X Max correspondientes.
+  Transparencia  Elementos ocultos cuando el gráfico es transparente, si se
+             ajustaron con clic derecho en ▧ (si no, valores de Params).</pre>
+<pre>Común a todos los gráficos
+  Estilo de las series (color, marcador…), X Min / X Max (salvo multitabla),
+  WHERE, T / A,
+  texto del título de la leyenda, Areas.</pre>
+<h2>Funcionamiento</h2>
+<ul><li>Cambiar de gráfico en el combo: las casillas actuales se guardan en el gráfico que se deja y luego se restaura el gráfico elegido y se redibuja como con PLOT: las escalas Y e Yr se ajustan automáticamente a sus series (salvo Y Min/Max introducidos para ese gráfico). El zoom actual no se conserva. Su tipo LINE / POLAR y la posición del disco también se restauran (un gráfico guardado con una versión anterior, sin tipo, conserva el tipo actual).</li><li>La grabación PPT (REC) continúa de un gráfico a otro; cada cambio de gráfico añade una diapositiva, con el nombre del gráfico en el encabezado ({graph_name} utilizable en la plantilla de encabezado).</li><li>Marcar / desmarcar G o Yr solo modifica el gráfico seleccionado.</li><li>New parte de G / Yr / leyenda del gráfico actual.</li><li>Los gráficos se guardan en query.json junto con el gráfico activo. Una query con un solo gráfico «Graph 1» no cambia.</li></ul>
+<h2>¿Duplicate o Detach to new process?</h2>
+<ul><li>Duplicate: una 2.ª ventana en el MISMO proceso WysiQ. Ambas ventanas comparten un núcleo de CPU y la memoria: un cálculo pesado en una ralentiza la otra. Se abre al instante (tablas ya cargadas). La ventana original conserva su gráfico.</li><li>Detach to new process: una copia del gráfico mostrado se abre en un NUEVO proceso WysiQ con su propio núcleo de CPU y memoria. Recarga sus tablas (splash) y luego calcula en paralelo sin ralentizar los demás gráficos. La ventana de origen conserva su gráfico.</li><li>En ambos casos: se parte del estado en memoria (aunque no esté guardado), una única remote Graph lo pilota todo (P1 · …, P2 · …) y LINK X / Y funciona.</li><li>En la práctica: Duplicate para comparar rápido; Detach para un gráfico pesado (tablas grandes, muchas métricas) o que debe seguir calculando mientras se trabaja en otro.</li></ul>
+<h2>Duplicate — comparar dos gráficos lado a lado</h2>
+<ul><li>Clic derecho en el combo Graph ▸ Duplicate abre la misma query (estado en memoria, aunque no esté guardado) en una nueva ventana que muestra una copia solo del gráfico actual, o un nuevo «Graph 2» si solo hay uno. La ventana original conserva todos sus gráficos en su combo.</li><li>Para pan / zoom sincronizado: mando Graph ▸ Link, preferiblemente solo X (cada ventana conserva su escala Y). LINK solo funciona entre gráficos del mismo tipo (line con line, polar con polar).</li><li>Para ver lado a lado un gráfico en line y otro en polar: dar a cada gráfico su tipo (LINE / POLAR se recuerda por gráfico) y luego Duplicate — el clon se abre directamente en el tipo del gráfico que muestra. Dos ventanas polar pueden vincularse entre sí.</li><li>El clon es una copia: datos y cálculos son idénticos en el momento del Duplicate y luego cada ventana evoluciona por separado (métricas, WHERE…).</li><li>El clon conserva el nombre de la query; el título de cada ventana y la lista del mando indican el gráfico mostrado («… · Graph 1»).</li><li>El clon no está guardado: su Save propone &lt;nombre&gt;_G2 (&lt;nombre&gt;_G2_2… si ese nombre ya existe) y crea una nueva query, sin sobrescribir nunca la original.</li></ul>
+<h2>Superponer dos gráficos (transparencia)</h2>
+<ul><li>Duplicar el gráfico que se quiere superponer y, en la ventana de arriba: ▧ (fondo transparente) y ⧉ (alineación exacta sobre el gráfico de debajo).</li><li>Las dos ventanas tienen entonces la misma zona de gráfico: con los mismos X Min/Max e Y Min/Max, escalas y rejillas coinciden, en LINE como en POLAR (en POLAR el centro del disco sigue Y Min aunque todas las series mostradas sean positivas).</li><li>Para dejar solo el trazado, el punto Gr del mando oculta la cabecera del gráfico actual (segundo clic: vuelve).</li><li>Lo que se oculta en transparencia (rejilla, leyenda, escala) se ajusta globalmente en Params, o por gráfico con clic derecho en ▧.</li><li>En el mando, los gráficos de una query conservan su orden (Graph 1, Graph 2 y luego las copias); el punto verde indica el MAIN.</li></ul>
+<h2>Detach to new process — calcular en paralelo</h2>
+<ul><li>Clic derecho en el combo Graph ▸ Detach to new process: una COPIA del gráfico mostrado se abre en un nuevo proceso WysiQ (su propio núcleo CPU y su propia memoria), con su estado actual (aunque no esté guardado), su ventana polar X0/X360 y su zoom.</li><li>Esta ventana conserva su gráfico y sigue abierta a la izquierda; la copia separada se abre a la derecha. Es un Duplicate, pero en otro proceso.</li><li>La copia sigue las reglas de Duplicate: una ventana con un solo gráfico da una copia llamada «Graph 2», y su Save propone un nuevo nombre de query, sin sobrescribir nunca el original.</li><li>El nuevo proceso carga sus propias tablas (se ve el splash) y no tiene ventana principal; se cierra con su último gráfico o al cerrar WysiQ.</li><li>Un único mando Graph controla todos los procesos; su lista indica P1 · …, P2 · …</li></ul>
+<p>SERIES Y PALETAS</p>
+<p>Solo las series con G (Gráfico) activado en la paleta Series se trazan. T (Tabla) y A (Area) controlan qué series aparecen en la paleta Tabla y se incluyen en el análisis Area/Signal.</p>
+<p>El conjunto de casillas G (y Yr) pertenece al gráfico seleccionado en el combo Graph de la barra de herramientas (ver GRÁFICOS MÚLTIPLES).</p>
+<p>Las paletas (Series, Tabla, Area, Signal, Escenario) son ventanas flotantes que se pueden reposicionar libremente. Su visibilidad se controla con los botones de la barra de herramientas y los botones redondos del mando Graph.</p>
+<p>Las posiciones de las paletas se guardan automáticamente y se restauran en la siguiente apertura.</p>
+<p>EDITOR DE LEYENDA</p>
+<p>El botón Legend abre el editor de leyenda. Permanece en primer plano mientras tiene el foco (como Settings).</p>
+<pre>Position
+  A la izquierda, deslizadores horizontales:
+    X Title / X Series   posición horizontal del título y de la lista de
+                         series (coordenadas relativas a los ejes, -1 a 3).
+    Disk X / Size        modo POLAR: posición horizontal del disco (0 =
+                         izquierda, 0,5 = centrado, 1 = derecha) y tamaño.
+                         Las fechas del borde siempre quedan visibles.
+    Plot Size            modo LINE: tamaño del rectángulo del gráfico.
+  A la derecha, dos deslizadores verticales:
+    Y Title / Y Series   posición vertical del título y de la lista de series
+                         (arriba del deslizador = arriba del gráfico).
+  Cada deslizador tiene flechas (clic = un paso, mantener = repetición) y un
+  campo de entrada (Intro para aplicar).
+  Link Title / Series  marcado: mover uno mueve el otro en la misma cantidad.
+Display     Opciones (pantalla y exportaciones PNG/PDF):
+            Series legend — mostrar/ocultar las series numeradas.
+            Query variables — segunda lista con cada ref &amp; y su valor.
+            One per name — multitabla: una sola entrada por nombre de serie
+            (RTE2022.Eolien, RTE2023.Eolien… → « Eolien ») en la leyenda y en la
+            lista inferior; ● actúa sobre todo el grupo.
+Series columns  De 1 a 8 columnas para la lista de series de la leyenda.
+            La lista de valores del cursor utiliza automáticamente
+            la misma disposición (X e Y permanecen arriba). Las entradas
+            se distribuyen de arriba abajo y luego de izquierda a derecha.
+            Se conservan los colores y el resaltado de la serie bajo el ratón.
+            Se guarda por gráfico en query.json; consultas antiguas: 1 columna.
+            La serie bajo el cursor se enmarca con fondo amarillo claro en ambas listas.
+            Se detecta la curva más próxima (tolerancia de 16 píxeles).
+Title       Título multilínea de la leyenda (campo con barra de desplazamiento).
+            Una tabla abierta en gráfico toma su nombre como título (tamaño 16).
+Font sizes  Tamaño y color del título y del texto; tamaño de los símbolos ●/—.
+Series      ● muestra/oculta una serie en la leyenda; doble clic para
+            renombrarla.</pre>
+<p>Posiciones, disco y tamaño se guardan en query.json (por gráfico, una posición para LINE y otra para POLAR).</p>
+<p>VARIABLES DE LA QUERY</p>
+<pre>Rules &amp; params ▸ Rules &amp; Vars… abre la ventana Variables (el mismo selector que el
+clic derecho en un campo de métrica):
+  IN         ✓ = variable usada por las métricas de la query.
+  Value      Clic en el valor: edición directa (valor simulado, « * »),
+             aplicada al instante a las métricas; Save lo escribe en el tema
+             del workspace.
+  Vars series  Modo simulación: solo las variables IN, un deslizador por
+             variable; la ventana se reduce a su contenido y recupera su
+             tamaño al volver a la lista.
+  New…       Crea una variable (tema, nombre, valor, unidad, descripción) sin
+             pasar por el Variables Catalog; un nombre de tema nuevo crea el
+             tema. Si hay un campo destino (métrica, WHERE…), se inserta la
+             ref de la nueva variable.
+  PLOT       Redibuja el gráfico.
+  ?          Ayuda detallada del selector.</pre>
+<p>En la Composición de una métrica, una variable se muestra en su forma compacta &amp;x.y; al pasar el ratón por el campo se ven tema, nombre, valor y unidad.</p>
+<p>GUARDAR / IMPORTAR</p>
+<pre>SaveQuery (paleta Series)
+  La query se guarda en su sitio: si ya existe una query con el mismo nombre
+  (sea cual sea la escritura de la carpeta), se actualiza y la versión
+  anterior va al historial. No más duplicados en la ventana principal.
+  La query guarda también la definición de las variables que usa.</pre>
+<pre>Importar una query (Import from workspace / Import query)
+  Las variables que faltan se recrean en el workspace (las existentes se
+  conservan). Con Settings ▸ Core ▸ « Query import: add its metrics &amp;
+  scenarios to workspace catalogs » (marcada por defecto), sus métricas y
+  escenarios se añaden también a los catálogos: una definición idéntica se
+  ignora, una definición distinta con el mismo nombre se añade como duplicado
+  (nombre_2).
+  Al abrir una query también se recrean las variables que faltan.</pre>
+<p>CONSEJOS</p>
+<ul><li>Usar el mando a distancia Graph (botón Graph) para alternar entre modos línea y polar, navegar en el historial, sincronizar varios gráficos y capturar capturas de pantalla.</li><li>La paleta Signal analiza las series con A activado sobre el rango X del rectángulo Area (o todo X si no existe un rectángulo válido).</li><li>Ctrl + rueda amplía la fuente de la interfaz — útil en pantallas de alta resolución.</li><li>Después de un zoom o desplazamiento, hacer clic en ⌂ Home en el mando para volver a la vista completa con escala automática.</li><li>PLOT fuerza una re-ejecución completa del WysiQuery; usarlo después de cambiar la columna X o después de una actualización de datos.</li></ul></article><p style="margin-top:34px"><a href="../../../help-es.html#manual">Volver a la documentación</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — From World Data to Business Intelligence.</p><p>Dominio principal previsto: www.wysiq.net. Los dominios wysiq.fr, wysiq.eu y wysiq.org redirigirán a él.</p></div>
+ <div><h2>Producto</h2><ul><li><a href="../../../world-es.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-es.html">WysiQ Enterprise</a></li><li><a href="../../../features-es.html">Funcionalidades</a></li><li><a href="../../../decision-es.html">Del dato a la decisión</a></li><li><a href="../../../ai-es.html">IA local y en la nube</a></li><li><a href="../../../downloads-es.html">Descarga</a></li></ul></div>
+ <div><h2>Datos</h2><ul><li><a href="../../../catalog-es.html">Catálogo de datos</a></li><li><a href="../../../examples-es.html">Ejemplos y análisis</a></li><li><a href="../../../store-es.html">Plantillas de conectores descargables</a></li><li><a href="../../../ecosystem-es.html">WysiNetData y ecosistema</a></li></ul></div>
+ <div><h2>Recursos</h2><ul><li><a href="../../../help-es.html">Documentación</a></li><li><a href="../../../changes-es.html">Novedades</a></li><li><a href="../../../papers-es.html">Libros blancos</a></li><li><a href="../../../videos-es.html">Vídeos</a></li><li><a href="../../../benchmarks-es.html">Demostraciones medidas</a></li></ul></div>
+ <div><h2>Información</h2><ul><li><a href="../../../legal-es.html">Información legal y licencias</a></li><li><a href="../../../legal-es.html#producers">Menciones de los productores</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Los datos pertenecen a sus productores. WysiQ facilita su acceso respetando sus licencias y condiciones de uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+</body>
+</html>
