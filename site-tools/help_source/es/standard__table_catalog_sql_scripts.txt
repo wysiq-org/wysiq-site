@@ -1,0 +1,16 @@
+WysiQ - Scripts SQL del catalogo (tecnico)
+===========================================
+
+1. Tablas remotas: xiquery/connexions/bundled/<connector>/list_tables.sql
+2. Columnas y estadisticas: xiquery/connexions/bundled/dialect_lexicon.json
+   apartado catalog_sql.
+3. Ejecucion: xiquery/connexions/catalog_sql_runner.py y
+   xiquery/connexions/table_column_rows.py.
+
+Sel y Recipe se guardan en workspace/tables/*.json, no en los scripts SQL.
+Las fuentes WWW usan workspace/WWW/connectors/ y source/www_source;
+no son conexiones SQL. Las fuentes tecnicas L usan
+workspace/live/live_tables.json.
+
+La ayuda Catalogo de tablas (?) explica LO/RS/RL/WS/WL/L. No existe
+una conversion Static / Live directa. Los objetos V antiguos son aparte.

@@ -1,0 +1,42 @@
+SDMX worldwide directory — Aiuto
+================================
+
+SCOPO
+Trovare un insieme di dati statistici pubblicato in SDMX da un ente
+ufficiale (Eurostat, BCE, OCSE, FMI, OIL, BRI, istituti statistici
+nazionali…) e aggiungerlo a WWW Connection. La finestra legge il registro
+ufficiale SDMX Global Discovery Service (GDS): scopre, non scarica mai
+dati.
+
+PASSI
+1. Gli enti appaiono all'apertura (Refresh agencies rilegge il registro).
+2. Selezionare un ente: i suoi servizi SDMX (endpoint) appaiono sotto.
+3. Selezionare un servizio, poi Explore dataflows (o doppio clic sul
+   servizio): sono elencati i suoi dataflow (insiemi di dati pubblicati).
+4. Filter flows mantiene i dataflow il cui nome o codice contiene il testo.
+5. Selezionare un dataflow, poi Add selected dataset (o doppio clic).
+   L'insieme è aggiunto a WWW Connection come BETA, non testato.
+6. In WWW Connection: scegliere dimensioni / chiave di serie, eseguire
+   Test, poi Load (tabella WS) o Live (tabella WL).
+
+SELECTED ITEM
+Nome completo, tipo, codice, ente / servizio e la descrizione pubblicata
+dal registro per la riga selezionata.
+
+PULSANTI
+Refresh agencies   Rilegge gli enti del registro.
+Explore dataflows  Elenca i dataflow del servizio selezionato.
+Fit names          Allarga la colonna Name all'etichetta più lunga.
+?                  Questo aiuto.
+Copy service URL   Copia l'indirizzo del servizio SDMX selezionato.
+Add selected dataset
+                   Aggiunge il dataflow selezionato a WWW Connection.
+Close              Chiude la finestra (non si carica nulla).
+
+NOTE
+Un dataflow descrive dei dati; non è un insieme di osservazioni. Nulla è
+caricato prima di Test e Load in WWW Connection.
+Se il registro annuncia solo l'API STRUCTURE di un servizio (non la sua
+API DATA), WysiQ chiede prima di creare l'insieme: il dataflow esiste, ma
+le osservazioni numeriche possono mancare.
+I diritti d'uso sono quelli del fornitore dei dati.

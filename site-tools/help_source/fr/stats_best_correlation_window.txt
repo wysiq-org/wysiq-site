@@ -18,6 +18,8 @@ Metric résiduelle éditable dans WysiQ.
                 le Metric Editor pour la vérifier ou la modifier.
   Clear         Vide les résultats.
   Export        Copie la grille dans le presse-papiers.
+  → AI          Envoie les lignes sélectionnées, ou toute la grille si
+                aucune ligne n'est sélectionnée, vers AI Feed.
 
 La ligne choisie dans la grille détermine le lag, la pente et
 l'intercept utilisés par See residual et Create Serie. Sans sélection,
@@ -85,6 +87,10 @@ mais l'objet créé est bien une Metric (série combinée virtuelle).
 5) INTERPRÉTATION ET LIMITES
 ══════════════════════════════════════
 
+La Metric résiduelle sert à étudier la part propre à la cible : anomalie,
+tendance restante, rupture, saisonnalité ou événement non expliqué par
+la source. Elle peut ensuite être analysée dans le graphe, Area, Signals,
+les tests statistiques, PCA ou envoyée à l'IA.
 
 • Corrélation ne signifie pas causalité.
 • Le lag est exprimé en points, pas automatiquement en secondes ou jours.

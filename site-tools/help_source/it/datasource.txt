@@ -17,7 +17,7 @@ data warehouse cloud, archiviazione a oggetti, API e archivi NoSQL. Un profilo
 viene poi riutilizzato dall'Assistente SQL, dal Catalogo tabelle e dai flussi di
 importazione ed esportazione.
 
-Le impostazioni non sensibili vengono salvate in data_sources.json, nel suo
+Le impostazioni non sensibili vengono salvate in connections/<nome>/profile.json, nel suo
 workspace. Le password e i token restano solo in sessione per impostazione
 predefinita — vedere «Salvataggio delle password» più avanti.
 
@@ -97,7 +97,7 @@ Test      Apre una connessione breve ed esegue una sonda innocua (di norma
           scritto nulla. Un pannello di traccia mostra ogni passaggio: import
           del driver, connessione, versione, conteggio tabelle, chiusura.
 
-Save      Scrive il profilo in data_sources.json, nel workspace. Le password
+Save      Scrive il profilo in connections/<nome>/profile.json, nel workspace. Le password
           seguono la casella PWD descritta più avanti.
 
 Connect   Contrassegna il profilo come attivo per questa sessione, così le
@@ -119,7 +119,7 @@ occorre reinserirli.
 La casella PWD accanto a Save modifica questo comportamento:
 
   deselezionata   «Passwords are session-only — never saved to disk.»
-                  Nulla di sensibile raggiunge data_sources.json.
+                  Nulla di sensibile raggiunge connections/<nome>/profile.json.
 
   selezionata     La password viene scritta nel profilo come password_enc, in
                   forma offuscata (mai in chiaro).
@@ -171,8 +171,8 @@ apertamente invece di simulare un successo.
 
 File del workspace
 --------------------------------------------------
-data_sources.json
-  Un oggetto per profilo: identità del connettore (family, provider,
+connections/<nome>/profile.json
+  Un file per profilo: identità del connettore (family, provider,
   connector_service, connector_label, engine_type) e i parametri non sensibili.
 
 connection_type/<connettore>/
@@ -219,8 +219,8 @@ invece di compilare un modulo.
 
 Cosa si può modificare qui
 --------------------------------------------------
-data_sources.json
-  Un oggetto per profilo di connessione. Ogni profilo porta l'identità del suo
+connections/<nome>/profile.json
+  Un file per profilo di connessione. Ogni profilo porta l'identità del suo
   connettore — family, provider, connector_service, connector_label,
   engine_type — e i parametri non sensibili (host, port, database, schema,
   username, modalità SSL, ...).
@@ -322,8 +322,8 @@ applicano invariati.
 
 2) Riferimento dei file
 --------------------------------------------------
-data_sources.json (workspace)
-  Un oggetto per nome di profilo. Ogni profilo conserva i cinque campi di
+connections/<nome>/profile.json (workspace)
+  Un file per nome di profilo. Ogni profilo conserva i cinque campi di
   identità (family, provider, connector_service, connector_label, engine_type)
   e i parametri non sensibili del connettore. Chiavi opzionali assenti dal
   modulo possono essere aggiunte con il pulsante JSON:

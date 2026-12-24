@@ -5,8 +5,18 @@ Settings > Query mostra assi e disposizione delle tabelle insieme su
 UN'UNICA pagina. Senza un grafico attivo usa i valori di base degli assi.
 
 AXES / Y AXIS
-  Unit label      Etichetta dell'unità Y (MW, EUR, ecc.).
-  Scale (x)      Moltiplicatore delle unità Y; 1 = invariato.
+  Unit label      Etichetta dell'unità Y (MW, EUR, ecc.),
+                  unità della scala Y sinistra (Yr e X: Legend ▸ Units).
+  Y scale        Moltiplicatore dei valori scritti sulle scale Y
+                 (es. 0.001 per MW → GW); 1 = invariato. Dati, cursore
+                 e Tabella invariati; il grafico viene ridisegnato.
+                 Anche nella lista Rules & params ▸ Y scale.
+  X scale        Lo stesso per un asse X numerico (Rules & params ▸
+                 X scale); un asse X di date non viene mai scalato.
+  Scale Y        Numeri completi fino a « Nb digits for Exp notation »
+                 (Settings ▸ Globals ▸ Core); oltre, 1.50e+13. La scala
+                 destra usa valori tondi, sulle linee della griglia
+                 sinistra quando possibile.
   Decimal        Decimali visualizzati.
   Period factor  Fattore per i calcoli dipendenti dal periodo.
   X min / X max    Limiti visibili dell'asse X globale, NON filtro di
@@ -17,6 +27,18 @@ AXES / Y AXIS
 Fare clic sull'etichetta X min/X max per scegliere la data.
 Confermare con Invio o lasciando il campo.
 
+DATE FORMATS (THIS QUERY)
+  Date Min Max   Campi X min / X max della query e della palette Series.
+  Date Cursor    Data mostrata dal cursore del grafico.
+  Date X axis    Etichette dell'asse X (grafico e default degli export).
+  Date Tables    Date di Table, Area, Signal e AI Feed.
+  Core (...)     Predefinito: segue Settings > Globals > Core (in diretta).
+  Un'altra scelta vale solo per QUESTA query ed è salvata con essa: una
+  sorgente con date molto diverse (broker MQTT in millisecondi, dati
+  mensili...) non cambia i valori predefiniti del workspace.
+  Scegliere un preset o digitare un formato strftime
+  (es. %d.%m.%Y %H:%M:%S.%f), poi Invio. Scegliere di nuovo Core per
+  togliere il formato proprio.
 
 X AXIS - BOUNDS BY TABLE
   X min / X max  Periodo di ogni ISTANZA della query.

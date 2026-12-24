@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EINSTELLUNGEN — AI Analyst  (Einstellungen › Reiter AI) — WysiQ</title>
+<meta name="description" content="EINSTELLUNGEN — AI Analyst  (Einstellungen › Reiter AI)">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_ai.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/params_ai.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/params_ai.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_ai.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/params_ai.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/params_ai.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="EINSTELLUNGEN — AI Analyst  (Einstellungen › Reiter AI) — WysiQ"><meta property="og:description" content="EINSTELLUNGEN — AI Analyst  (Einstellungen › Reiter AI)"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_ai.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "EINSTELLUNGEN — AI Analyst  (Einstellungen › Reiter AI) — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_ai.html"}</script>
+</head>
+<body data-page="manual:params_ai">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/params_ai.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/params_ai.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/params_ai.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/params_ai.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/params_ai.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / KI und Expertenwerkzeuge (vollstaendiges Quellhandbuch)</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>EINSTELLUNGEN — AI Analyst  (Einstellungen › Reiter AI)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">EINSTELLUNGEN — AI Analyst  (Einstellungen › Reiter AI)
+
+Dieses Fenster konfiguriert die AI-Profile für die Schaltfläche AI Analyst
+im Grafikfenster. Jedes Profil verweist auf einen Anbieter und ein Modell.
+Mehrere Profile können gleichzeitig existieren; nur eines ist aktiv.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TYP, PROFIL, NAME, MODELL — WARUM SO VIELE FELDER?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Vier Ebenen, vom Allgemeinen zum Präzisen:
+
+  Typ      WIE mit einem Anbieter sprechen (Protokoll, Standard-URL, Schlüssel).
+           Wiederverwendbare Vorlage — ein Typ für viele Profile.
+           Beispiele: ollama_openai, openai_cloud. Dateien in WysiQ/AI/types/.
+
+  Profil   EINE konfigurierte Verbindung in WysiQ (Ihre Instanz).
+           Typ + Base URL + Modell + Timeout + Schlüssel + Optionen.
+           Dateien in WysiQ/AI/profiles/ (ein JSON pro Profil).
+
+  Name     Lesbares Label für Sie — im Combo mit Badge angezeigt.
+           Kann vom Modell abweichen: Name « Ollama balanced », Modell llama3.1:8b.
+           Nach Scan LLM… oft Name = Modell — umbenennen erlaubt.
+
+  Modell   Exakte Kennung für den API-Aufruf — muss zum Anbieter passen.
+           Ollama: Tag aus « ollama list ». OpenAI: gpt-5.5, usw.
+
+Warum Typ und Profil trennen?
+  Gleicher Typ, mehrere Profile — z. B. Ollama auf localhost, qwen auf LAN,
+  oder gleiches Modell mit anderem Timeout. Cloud: ein openai_cloud-Typ,
+  mehrere Profile mit verschiedenen Modellen/Schlüsseln.
+
+Combo [LAN 192.168.8.101] qwen3-coder:30b ist kein fünftes Feld:
+  Badge + Name. IP kommt aus der Base URL.
+
+Für einfaches Ollama LAN reichen: Base URL, Modell, Timeout.
+  « Server-Memory nutzen » wirkt bei Ollama/LM Studio nicht — lokal abwählen.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OLLAMA LOKAL — EINRICHTUNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Kostenlose lokale KI über Ollama (OpenAI-kompatibler Endpunkt). Kein API-
+Schlüssel, kein Internet. Läuft auf Ihrem Rechner — GPU empfohlen ab 8B.
+
+Install / setup:
+
+1. Ollama installieren — https://ollama.com
+
+2. Modell laden (Größe / RAM beachten):
+     ollama pull llama3.2:3b       ~2 GB  schnell, einfache Aufgaben
+     ollama pull llama3.1:8b       ~5 GB  empfohlen ✓
+     ollama pull mistral:7b        ~4 GB  starke Analyse
+     ollama pull gemma2:9b         ~6 GB  sehr leistungsfähig
+     ollama pull phi3:mini         ~2 GB  ultra-schnell, leicht
+     ollama pull qwen2.5:7b        ~5 GB  exzellent mehrsprachig
+     ollama pull deepseek-r1:8b    ~5 GB  starkes Reasoning
+     ollama pull qwen3-coder:30b   ~18 GB Coding (GPU/RAM, LAN OK)
+
+3. Endpunkt automatisch: http://localhost:11434/v1
+
+4. In WysiQ Settings › AI:
+     Typ = Ollama lokal · Modell = llama3.1:8b · Timeout = 180 s
+
+Hinweis: erster Aufruf lädt das Modell (~20 s). Danach schnell.
+
+Einfacher: Scan LLM… findet Modelle auf diesem PC oder im LAN
+(z. B. 192.168.8.101) — siehe Abschnitt unten.
+
+Profilauswahl
+Combo Profile   Listet alle Profile mit kompaktem Label:
+                  [Cloud] Gemini 3.5 Flash
+                  [Local Ollama] Ollama balanced
+                  [LAN 192.168.8.101] qwen3-coder:30b
+                Das Badge zeigt, wo das Modell läuft — Cloud-API, dieser PC
+                oder ein anderer Rechner im LAN.
+
+New blank…      Erstellt ein Profil aus dem aktuellen Formular (Typ, URL,
+                Modell…). Eingabeaufforderung für eine eindeutige ID.
+
+Duplicate…      Kopiert das ausgewählte Profil-JSON in eine neue ID.
+
+Delete          Löscht das Profil endgültig (JSON-Datei wird entfernt).
+                Mitgelieferte Standardprofile (z. B. My Favorite Profile 1/2/3)
+                werden nach dem Löschen nicht wieder angelegt.
+
+Felder des ausgewählten Profils
+Enabled         Profil in AI Analyst sichtbar machen.
+Name            Name im Profil-JSON; zusammen mit dem Badge im Combo angezeigt.
+Type            Anbieter-Vorlage; legt Protokoll, Standard-URL und Modell fest.
+Base URL        HTTP-Adresse des AI-Servers (vom Typ vorausgefüllt).
+                  Ollama lokal   : http://localhost:11434/v1
+                  LM Studio      : http://localhost:1234/v1
+                  OpenAI         : https://api.openai.com/v1
+                  usw.
+                Für Ollama auf einem LAN-PC: http://192.168.x.x:11434/v1
+                oder Profil via Scan LLM… anlegen.
+
+Model           Exakte Modell-ID für den API-Aufruf.
+Max tokens      Maximale Antwortlänge (Standard 10000).
+Temperature     Zufälligkeit (0,2 empfohlen für Analysen).
+Timeout (s)     Wartezeit. Ollama auf CPU: 120–180 s.
+
+API-Schlüssel
+Provider / Key / Get ↗   wie bei Cloud-Anbietern beschrieben.
+Kein Schlüssel nötig für Ollama oder LM Studio auf dem eigenen Rechner.
+
+Schaltflächenleiste
+Save / Save key 🔓 / 🧭 Assistant… / Discover… / Scan LLM… / Catalog… /
+AI folder / Test / ?
+🧭 Assistant… = Einrichtung Schritt für Schritt (Modelle auf diesem PC, im
+Netzwerk und in der Cloud finden, testen, Profile anlegen).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MY FAVORITE PROFILE 1 / 2 / 3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Drei leere Platzhalter mit WysiQ geliefert, um einen eigenen lokalen
+OpenAI-kompatiblen Server zu konfigurieren (Base http://localhost:8000/v1,
+Model your-model-name). Standardmäßig deaktiviert.
+
+Typische Nutzung: Ollama-Profil duplizieren oder Typ «OpenAI-compatible»,
+Base URL und Model eintragen, Enabled aktivieren wenn fertig.
+
+Mit Delete entfernen — sie werden nicht neu erstellt.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCAN LOCAL LLMs… — KURZÜBERSICHT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  • Servertypen — Ollama (11434), LM Studio (1234), Other (8000).
+  • Hosts — 127.0.0.1, localhost, LAN-IP, Rechnername.
+    Cloud-URLs werden automatisch abgelehnt.
+  • LAN-Subnetz-Scan — optional, langsam.
+  • Fortschrittsbalken während des Scans.
+  • Apply selection — ein Profil pro angehaktem Modell.
+    LAN-Profile: [LAN ip] im Combo-Label.
+
+? in diesem Dialog öffnet die vollständige Hilfe (scan_local_llms).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NEUEN AI-ZUGANG HINZUFÜGEN (JSON)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Stufe 1 — Neues Profil auf bestehendem Typ (New blank… / Duplicate…).
+Stufe 2 — Neuer OpenAI-kompatibler Anbieter via JSON in WysiQ/AI/types/
+und WysiQ/AI/profiles/. WysiQ neu starten.
+
+
+TEST AI CAPABILITIES
+Führt kleine echte Aufgaben mit bekannter Antwort für das gewählte Profil aus:
+korrekter Tool-Aufruf (compute, Name und Parameter), exakte Rechnung auf einer
+kleinen bekannten Tabelle, korrekte Ablehnung, wenn die Daten fehlen, und ein
+pandas-Lauf auf einer hochgeladenen Datei nur, wenn die Plattform eine Sandbox
+meldet. Die Datei-API wird ebenfalls erkannt. Das Ergebnis wird im Profil
+gespeichert und von « Add AI access… » für Warnungen genutzt. Das Modell
+bestimmt die Qualität, die Plattform (AI/types/*.json, Block capabilities) die
+Fähigkeiten.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

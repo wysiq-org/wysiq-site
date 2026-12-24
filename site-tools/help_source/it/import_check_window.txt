@@ -1,11 +1,11 @@
 FINESTRA CHECK FILE — Preparare un file prima dell'importazione
 
-Questa finestra prepara un file (CSV, XLS, XLSX, TXT…) prima di importarlo in WysiQ.
+Questa finestra prepara un file (CSV, XLSX, XLS, TXT…) prima di importarlo in WysiQ.
 
 BARRA SUPERIORE
 File…        Selezionare o cambiare il file sorgente.
 Separator    Separatore CSV: Auto, ; , Tab, Pipe.
-Sheet        (Solo XLS/XLSX) Selezionare il foglio da elaborare.
+Sheet        (XLSX e XLS) Selezionare il foglio da elaborare. Il formato è riconosciuto automaticamente: openpyxl per .xlsx, xlrd per .xls (Excel 97-2003). Numeri, date, ore e celle vuote sono conservati nel caricamento DuckDB. Il file può essere locale o in una cartella condivisa.
 First N      Limitare il numero di righe lette.
 Mask         Applicare una configurazione di colonne/tipi salvata.
 Reload       Rileggere il file con le impostazioni correnti.
@@ -50,3 +50,5 @@ Importazione Excel: XLS (97-2003) e XLSX; esportazione XLS non disponibile.
 Formati di importazione: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT e Parquet. Il filtro iniziale di Esplora file WysiQ mostra tutti i formati supportati. Per ODT e DOCX, selezionare una tabella come un foglio; vengono importate solo le tabelle. Le tabelle annidate e le celle Word unite vengono rifiutate. Le macro non vengono mai eseguite.
 
 File Parquet: i nomi delle colonne provengono dallo schema del file. Header è disattivato finché la tabella non viene trasposta. La prima riga rimane un dato; Top permette di rimuovere intenzionalmente delle righe. Verificare e salvare di nuovo le vecchie maschere con nomi ricavati dalla prima osservazione.
+
+Database DuckDB: scegliere la tabella o la vista in Sheet / Table. I nomi delle colonne provengono dallo schema del database (Header disattivato; la prima riga rimane un dato), Separator non è usato e l'anteprima legge solo le righe richieste. Tables… apre la finestra Database DuckDB per importare più tabelle o viste insieme con i loro tipi DuckDB esatti.

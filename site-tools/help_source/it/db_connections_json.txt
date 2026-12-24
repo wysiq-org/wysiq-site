@@ -3,13 +3,18 @@ Origini dati e connessioni DB (WysiQ)
 
 WORKSPACE E ACCESSO DISTRIBUITO
 Workspace locali e remoti usano gli stessi oggetti Owner (O) / World (W);
+i nuovi oggetti sono privati. WysiBroker puo raccogliere MQTT, SQL, WWW e
 Social. DuckDB V2 (Quack) espone righe confermate; WysiQ Folder legge gli
 snapshot Parquet pubblicati tramite cartella condivisa. DB Connection non
 crea copie permanenti senza Mirror esplicito. Mai aprire direttamente un
+.duckdb Live scritto da WysiBroker. O/W richiede diritti sul server.
 Change Workspace chiude il precedente; Transfer / Update fonde in modo
 permanente, senza conservare oggetti solo in memoria.
 
+DUCKDB V2, COMMIT MQTT E LATENZA LIVE (WYSIBROKER)
+WysiBroker esegue il commit per tabella dopo al massimo 500 misure OPPURE
 200 ms, secondo l'evento che arriva prima. Sono RIGHE, non pacchetti di
+rete a dimensione fissa. ACK MQTT QoS 1 solo dopo il commit. Con DuckDB V2
 (Quack) la query DB Live legge i dati confermati senza attendere gli
 snapshot Parquet; il grafico dipende anche dal polling DB Live (500 ms di
 default, intervallo 100–60000 ms). WysiQ Folder legge snapshot Parquet
@@ -32,7 +37,7 @@ data warehouse cloud, archiviazione a oggetti, API e archivi NoSQL. Un profilo
 viene poi riutilizzato dall'Assistente SQL, dal Catalogo tabelle e dai flussi di
 importazione ed esportazione.
 
-Le impostazioni non sensibili vengono salvate in data_sources.json, nel suo
+Le impostazioni non sensibili vengono salvate in connections/<nome>/profile.json, nel suo
 workspace. Le password e i token restano solo in sessione per impostazione
 predefinita — vedere «Salvataggio delle password» più avanti.
 
@@ -112,7 +117,7 @@ Test      Apre una connessione breve ed esegue una sonda innocua (di norma
           scritto nulla. Un pannello di traccia mostra ogni passaggio: import
           del driver, connessione, versione, conteggio tabelle, chiusura.
 
-Save      Scrive il profilo in data_sources.json, nel workspace. Le password
+Save      Scrive il profilo in connections/<nome>/profile.json, nel workspace. Le password
           seguono la casella PWD descritta più avanti.
 
 Connect   Contrassegna il profilo come attivo per questa sessione, così le
@@ -134,7 +139,7 @@ occorre reinserirli.
 La casella PWD accanto a Save modifica questo comportamento:
 
   deselezionata   «Passwords are session-only — never saved to disk.»
-                  Nulla di sensibile raggiunge data_sources.json.
+                  Nulla di sensibile raggiunge connections/<nome>/profile.json.
 
   selezionata     La password viene scritta nel profilo come password_enc, in
                   forma offuscata (mai in chiaro).
@@ -186,8 +191,8 @@ apertamente invece di simulare un successo.
 
 File del workspace
 --------------------------------------------------
-data_sources.json
-  Un oggetto per profilo: identità del connettore (family, provider,
+connections/<nome>/profile.json
+  Un file per profilo: identità del connettore (family, provider,
   connector_service, connector_label, engine_type) e i parametri non sensibili.
 
 connection_type/<connettore>/
@@ -234,8 +239,8 @@ invece di compilare un modulo.
 
 Cosa si può modificare qui
 --------------------------------------------------
-data_sources.json
-  Un oggetto per profilo di connessione. Ogni profilo porta l'identità del suo
+connections/<nome>/profile.json
+  Un file per profilo di connessione. Ogni profilo porta l'identità del suo
   connettore — family, provider, connector_service, connector_label,
   engine_type — e i parametri non sensibili (host, port, database, schema,
   username, modalità SSL, ...).
@@ -337,8 +342,8 @@ applicano invariati.
 
 2) Riferimento dei file
 --------------------------------------------------
-data_sources.json (workspace)
-  Un oggetto per nome di profilo. Ogni profilo conserva i cinque campi di
+connections/<nome>/profile.json (workspace)
+  Un file per nome di profilo. Ogni profilo conserva i cinque campi di
   identità (family, provider, connector_service, connector_label, engine_type)
   e i parametri non sensibili del connettore. Chiavi opzionali assenti dal
   modulo possono essere aggiunte con il pulsante JSON:

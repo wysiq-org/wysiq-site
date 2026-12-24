@@ -1,0 +1,83 @@
+AREA — TESTS PANEL
+══════════════════════════════════════
+
+Purpose
+──────────────────────────────────────
+Run statistical tests on the series selected in the Area palette
+(those with toggle A = ON).  Tests are computed either on the
+current rectangle selection or on the full series (Scope: All).
+
+Controls
+──────────────────────────────────────
+Area / All     Scope of the data used for tests.
+               • Area  : only points inside the current rectangle.
+               • All   : full series regardless of the rectangle.
+
+Max            Maximum number of pairwise comparisons computed.
+               Raise this value if you have many A-series.
+
+pAdj           Multiple-testing correction method applied to all
+               p-values that appear in the Pair and p_adj columns:
+               • BH    Benjamini–Hochberg (FDR).  Recommended default.
+               • Holm  Step-down Holm–Bonferroni.  More conservative.
+               • Bonf  Bonferroni.  Most conservative.
+
+Mode           Which test family to compute:
+               • Pairwise  Tests for each pair of A-series.
+               • Group     ANOVA / Kruskal / Tukey / Dunn (≥ 3 series).
+               • Both      Run both families.
+
+ReCalc         Trigger computation.  Tests do NOT run automatically
+               to avoid slowdowns on large datasets or many series.
+               Always click ReCalc after changing scope, mode or
+               selecting series in the Stats table.
+
+Results table
+──────────────────────────────────────
+Test     Name of the test or metric.
+Pair     Series involved (e.g. "S1 vs S2").
+stat     Test statistic (r, t, W, F, H …).
+p        Raw p-value.
+p_adj    Adjusted p-value (method chosen in pAdj field).
+n        Sample size (number of matched points).
+note     Additional information (e.g. "paired", "non-param").
+
+Pairwise tests (Mode = Pairwise or Both)
+──────────────────────────────────────
+Pearson r     Linear correlation coefficient + two-tailed p-value.
+Spearman r    Rank correlation + p-value.
+t-test        Paired t-test on aligned X (requires SciPy).
+Wilcoxon      Wilcoxon signed-rank test (paired, non-parametric).
+MAE           Mean Absolute Error  (no p-value).
+RMSE          Root Mean Square Error (no p-value).
+Cohen d       Effect size for the paired difference (no p-value).
+
+Series X values are matched by proximity using the Tolerance (Tol)
+value in the Area palette header.
+
+Group tests (Mode = Group or Both, ≥ 3 A-series)
+──────────────────────────────────────
+Levene / Bartlett   Variance-equality tests.
+ANOVA (one-way)     Parametric test for equal means across all groups.
+Kruskal             Non-parametric alternative to ANOVA.
+Tukey HSD           Post-hoc pairwise comparisons (needs statsmodels).
+Dunn                Non-parametric post-hoc (needs scikit-posthocs).
+
+Requirements
+──────────────────────────────────────
+• Basic tests (Pearson, MAE, RMSE, Cohen d): only NumPy needed.
+• Parametric tests (t-test, Wilcoxon, ANOVA …): SciPy required.
+• Tukey HSD: statsmodels required.
+• Dunn: scikit-posthocs required.
+Missing packages produce an INFO row explaining what is absent.
+
+Tips
+──────────────────────────────────────
+• Select specific rows in the Stats table before clicking ReCalc to
+  restrict tests to those series only.
+• Use Scope = Area to compare series within a specific time window
+  without changing the series selection.
+• The p_adj column is always shown; use BH for exploratory analysis
+  and Bonferroni when a single false positive would be critical.
+• Results are cached: clicking ReCalc is only needed when data,
+  scope, mode, or the rectangle changes.

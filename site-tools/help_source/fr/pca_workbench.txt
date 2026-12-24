@@ -3,6 +3,8 @@ ATELIER PCA — Analyse en composantes principales
 Rôle
 L'atelier PCA réduit plusieurs séries corrélées à quelques axes synthétiques appelés composantes principales (PC1, PC2, PC3...), classés par variance décroissante. Chaque axe est une combinaison pondérée des séries d'origine. WysiQ s'en sert comme d'une loupe : les axes résument la structure dominante du graphe, puis font ressortir les groupes, les oppositions, les dérives et les anomalies.
 
+Le graphe comme source de données
+Contrairement à une PCA classique qui relit un fichier, WysiQ ne relit jamais les tables. Le moteur travaille directement sur les séries affichées dans le graphe, après application du coefficient, des masques et des filtres. Le coefficient, le shrink, les offsets et les NaN déjà présents à l'écran sont repris tels quels. Le moteur reste indépendant de l'interface : il ne renvoie que des objets Python et des tableaux numériques, réutilisables par l'IA, les exports et les rapports.
 
 Choisir les séries
 Dans la palette Series, cochez la colonne A pour chaque série à inclure. Il en faut au moins deux. Ouvrez ensuite l'atelier PCA depuis la barre de boutons du graphe. Le calcul se relance automatiquement dès que vous changez un réglage de configuration, et le bouton Refresh PCA force une relecture complète de l'état courant du graphe : cocher ou décocher une série, changer un coefficient, un shrink ou un offset, ajouter ou retirer une table.
@@ -41,6 +43,7 @@ Dans le tableau Explained variance, un double-clic ou un clic droit sur une lign
 Vues et exports
 Scree plot affiche les valeurs propres composante par composante. Cumulative variance trace le pourcentage cumulé expliqué. Loadings heatmap montre les charges par série et par composante : plus une case est foncée, plus la valeur absolue du loading est forte. Ces trois vues restent au-dessus de l'atelier PCA. Une seule fenêtre de chaque type peut être ouverte ; cliquer de nouveau sur son bouton ramène au premier plan la fenêtre existante.
 
+Copy (loadings + scores) place les deux tableaux dans le presse-papiers ; Export CSV (loadings + scores) les enregistre dans un seul fichier, section loadings puis section scores ; Export plot (PNG) enregistre la projection. PCA HTML produit un rapport autonome. Le bouton → AI envoie l'analyse courante dans le panier de ressources de l'IA.
 
 Repères d'interprétation
 Une PCA montre une structure, pas une causalité. Le signe des axes peut s'inverser sans changer le sens de l'analyse. Une série de très grande échelle domine si l'on ne standardise pas. Trop de variables redondantes peuvent écraser les signaux rares, et une PCA sur des périodes mélangées peut masquer une dérive temporelle : dans ce cas, préférez le mode Sequence pour la rendre visible.

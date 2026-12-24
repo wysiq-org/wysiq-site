@@ -1,0 +1,113 @@
+SOGLIE ZOOM DATA  (Globals → Display)
+=====================================
+
+Controlla etichette e densità dei tick sull’asse X datetime quando si
+esegue zoom o pan. Soglie e Auto switch sono sempre in GIORNI.
+
+
+COME FUNZIONANO LE ZONE
+-----------------------
+Sei righe (Zoom 1 … Zoom 6). Lo span visibile sceglie la prima zona in cui:
+
+  span ≥ soglia della riga
+  (e sotto la soglia della zona superiore)
+
+Esempi di default:
+  Zoom 1  ≥ 365 g     ~ vista anno
+  Zoom 2  ≥ 30 g      ~ vista mese
+  Zoom 3  ≥ 1 g       ~ vista giorno
+  Zoom 4  ≥ 1/24      ~ 1 ora     (0.041667 g)
+  Zoom 5  ≥ 1/1440    ~ 1 minuto  (0.000694 g)
+  Zoom 6  ≥ 1/86400   ~ 1 secondo (≈ 0.000012 g)
+  else    < Zoom 6    sotto-secondo
+
+
+COLONNE
+-------
+
+threshold
+  Punto di passaggio in giorni. Frazioni per il sotto-giorno
+  (1 h ≈ 0.041667).
+
+Auto switch
+  Sempre in giorni. Solo nella zona CORRENTE: se lo span visibile è
+  PIÙ PICCOLO di questo valore, forza tick sotto-giorno più densi
+  (ore / minuti) prima della soglia successiva.
+  0 = disattivato.
+  Esempi con i default:
+    Zoom 3 Auto switch = 3.0 → vista < 3 giorni → tick stile orario
+    Zoom 4 Auto switch = 0.5 → vista < 12 h   → tick più fini
+
+format
+  strftime per le etichette X della zona.
+  auto = Core → Date format (asse X).
+  I formati possibili sono quelli proposti per le date di base della
+  scheda Core (e relative adattamenti). Vedere l’help Globals /
+  Impostazioni per il riferimento strftime completo.
+  Tipico: %d/%m %H:%M, %H:%M, %H:%M:%S.
+
+X ticks
+  Numero obiettivo di tick MAGGIORI per la zona.
+  0 = « Tick X » della palette Series.
+  Preferire ~10–12 per etichette leggibili e allineate all’orologio
+  (00:00, ore piene). Non lasciare 0 se Tick X è alto (es. 24):
+  lo zoom erediterebbe quella densità e affollerebbe l’asse.
+
+X minor
+  Suddivisioni TRA tick maggiori (griglia minore), usate quando il
+  « Tx » della palette Series vale 0 o 1. Un Tx Series ≥ 2 prevale
+  sempre.
+  0 = auto calendario (default): ogni passo maggiore è diviso in modo
+      naturale — 1 anno → 4 (trimestri), 3 anni → 3 (anni), 1 mese → 4,
+      1 settimana → 7 (giorni), 1 giorno → 4 (6 h), 1 h → 4 (15 min),
+      30 min → 6 (5 min), 1 min → 4 (15 s).
+  7 = modalità settimana (maggiori al lunedì + griglia giornaliera). Con
+      « start X axis » spuntato, 0 significa anche settimana, ma solo per
+      viste da 3 giorni a 1 anno (mai ore/minuti).
+  Zoom ≤ ~4 settimane (o più denso di 7 giorni/tick): etichette su ogni
+  giorno (lun–dom) anche se X minor = 7.
+
+else format
+  Formato se span < Zoom 6 (es. %H:%M:%S.%f).
+
+
+ALLINEAMENTO OROLOGIO
+---------------------
+I maggiori sono su confini calendario/orologio (mezzanotte, ore piene,
+minuti tondi), non su offset arbitrari (:16, 04:51…).
+
+
+PALETTE SERIES vs QUESTI PARAMETRI
+----------------------------------
+X ticks: in zoom, Zoom X ticks (> 0) fissa la densità, con gli stessi
+tick di calendario sia che il « Tick X » di Series sia auto sia un
+numero. Vista Home: « Tick X » di Series (o auto).
+X minor: un « Tx » di Series ≥ 2 prevale sempre; Tx 0/1 → X minor della
+zona.
+
+X ticks di default: Zoom 1 → 12, Zoom 2 → 10, Zoom 3 → 7 (una settimana =
+un tick al giorno), Zoom 4 → 12, Zoom 5 → 10, Zoom 6 → 10. X minor: 0
+(auto) ovunque. I workspace esistenti mantengono i loro valori:
+inserirli, o Restore defaults (ORI) dopo aver aggiornato params_ORI.json.
+
+
+ETICHETTE E CALENDARIO
+----------------------
+  • Se il formato della zona (o Core nella vista Home) mostrasse la
+    stessa etichetta su più tick — es. tick orari con %d/%m/%y, tick di
+    30 s con %H:%M —, si usa un formato più fine solo per quella vista
+    (data + ora, poi secondi, poi millisecondi). L'ordine giorno/mese del
+    formato è mantenuto.
+  • I tick giornalieri cadono su giorni fissi del mese (1, 3, 5… /
+    1, 6, 11…) e quelli pluriennali su anni multipli del passo: non
+    saltano più durante lo spostamento, e i minori seguono i maggiori
+    visualizzati.
+  • Sotto il secondo, i maggiori scendono al millisecondo (09:00:00.200).
+
+
+SUGGERIMENTI
+------------
+  • Le impostazioni attive sono in {user}_params.json (root workspace).
+  • Per condividere le stesse soglie zoom con altri utenti di questo
+    workspace, copiare i valori zoom in params_ORI.json — diventano la
+    base Restore defaults (ORI) per tutti.

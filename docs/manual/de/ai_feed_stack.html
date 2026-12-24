@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI FEED STACK — Analyseblöcke für den nächsten Prompt vorbereiten — WysiQ</title>
+<meta name="description" content="AI FEED STACK — Analyseblöcke für den nächsten Prompt vorbereiten">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_feed_stack.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/ai_feed_stack.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_feed_stack.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_feed_stack.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/ai_feed_stack.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_feed_stack.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="AI FEED STACK — Analyseblöcke für den nächsten Prompt vorbereiten — WysiQ"><meta property="og:description" content="AI FEED STACK — Analyseblöcke für den nächsten Prompt vorbereiten"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_feed_stack.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI FEED STACK — Analyseblöcke für den nächsten Prompt vorbereiten — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_feed_stack.html"}</script>
+</head>
+<body data-page="manual:ai_feed_stack">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/ai_feed_stack.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/ai_feed_stack.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/ai_feed_stack.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/ai_feed_stack.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/ai_feed_stack.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / KI und Expertenwerkzeuge (vollstaendiges Quellhandbuch)</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>AI FEED STACK — Analyseblöcke für den nächsten Prompt vorbereiten</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AI FEED STACK — Analyseblöcke für den nächsten Prompt vorbereiten
+
+Der AI Feed Stack ist das dedizierte Fenster, in dem Sie die Analyseblöcke
+zusammenstellen, die Ihren nächsten KI-Prompt begleiten. Öffnen Sie ihn aus dem
+AI Command Center (Panel AI Feed Stack) oder aus dem Prompt-Fenster. Jeder Feed
+ist eine kompakte JSON-Beschreibung eines Teils des aktiven Graphen — niemals
+ein Rohdaten-Abzug.
+
+WERKZEUGLEISTE
+
++ Add feed
+    Fügt einen Feed aus den aktiven Modulen hinzu: Table, Area, PCA, Signals,
+    Stats, Correlations, Scenario. Der Handshake (Feed 0) wird automatisch neu
+    aufgebaut, damit das Modell stets das benötigte Protokoll erhält.
+
+Clear
+    Deaktiviert alle Feeds (bei Bedarf auch den Handshake).
+
+Refresh
+    Lädt die Liste aus dem aktuellen Korb neu.
+
+JSON
+    Blendet die JSON-Vorschau des ausgewählten Feeds ein oder aus (wie in
+    Knowledge Setup). Standardmäßig ausgeblendet, um das Fenster kompakt zu
+    halten. Damit prüfen Sie genau, was gesendet wird, bevor Sie Tokens
+    ausgeben.
+
+Play
+    Aktiviert den Abspielplan: Nummerieren Sie die Feeds mit der Spalte Send #
+    und gehen Sie sie dann mit Play Next im Command Center einzeln durch.
+
+?
+    Diese Hilfe.
+
+SPALTE SEND #
+
+    Linksklick auf eine Zelle: vergibt die nächste Nummer; erneuter Klick
+    entfernt sie.
+    Rechtsklick auf Send #: einer bereits vergebenen Nummer beitreten (gleiche
+    Gruppe = ein gebündelter Versand — nötig für Profile ohne Speicher, die
+    mehrere Areas in einer Nachricht vergleichen müssen).
+    Klick auf die Kopfzeile Send #: alle aktivieren / alle deaktivieren.
+    Rechtsklick sonst auf der Zeile: den Feed aus dem Stack entfernen.
+
+PROTOKOLL vs STACK
+
+    Nur die drei CORE-Schemata (000-002) werden bei Connect gesendet (Knowledge
+    Setup). Die übrigen Protokolldateien (PCA, Signals, Stats...) werden
+    automatisch mit dem JSON AI Feed mitgeschickt, sobald eine passende Art
+    hier bereitsteht — ein Signals-Feed sendet zum Beispiel auch die
+    Signal-Schemata. Protokolldateien verwalten Sie nie von Hand; der Stack
+    erledigt das für Sie.
+
+ORIGINAL- vs AKTUELLE DATEN
+
+    Ein aus einem AI Case wiederabgespielter Feed kann auf den ursprünglich
+    gesendeten Daten laufen oder mit demselben Rezept (gleiche Grenzen und
+    Shrink) auf den aktuellen Daten neu aufgebaut werden. Rechtsklick auf die
+    Spalte Send # eines AI-Case-Feeds wechselt Original data / Current data;
+    ein Tooltip zeigt den aktuellen Modus. Rechtsklick auf die Spalte Feed für
+    Delete oder Duplicate. Duplicate fügt einen zweiten Eintrag im
+    ENTGEGENGESETZTEN Datenmodus hinzu, sodass Sie Original- und aktuelle
+    Version nebeneinander senden können (etwa zwei Jahre vergleichen). Feeds,
+    die über die AI-Schaltfläche eines Fensters hinzugefügt wurden, laufen
+    stets auf aktuellen Daten und bieten diese Wahl nicht.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

@@ -66,6 +66,7 @@ Boutons palettes (côté droit)
              télécommande est partagée entre tous les graphes ouverts.
   Series     Ouvre la palette Séries (séries, styles, métriques, axes).
   PCA        Ouvre l'atelier PCA (analyse en composantes principales).
+  AI Center  Ouvre l'AI Command Center.
   Table      Ouvre la palette Table (colonnes, tri, filtres, export).
   Area       Ouvre la palette Area (rectangle, statistiques, tests, PCA,
              Identify/Fit).
@@ -249,6 +250,9 @@ Detach graph — calculer en parallèle
     fermeture de WysiQ.
   • Une seule télécommande Graph pilote tous les processus ; sa liste
     indique P1 · …, P2 · …
+  • P1 / P2 (numéro de processus) n'apparaît dans les titres que lorsque
+    plusieurs processus tournent ; avec un seul processus, le titre montre
+    seulement le nom de la query.
 
 Area devenue graphe
   • Palette Area ▸ → Graph ajoute une vue de graphe ordinaire (Area 1, Area 2…)
@@ -302,6 +306,13 @@ Display     Options (écran et exports PNG/PDF) :
             One per name — multi-tables : une seule entrée par nom de série
             (RTE2022.Eolien, RTE2023.Eolien… → « Eolien ») dans la légende et
             dans la liste ci-dessous ; ● agit sur tout le groupe.
+Units       Unités des échelles, en textes flottants comme le titre :
+            Y (échelle de gauche), Yr (échelle de droite, son unité propre)
+            et X (utile si X n'est pas une date). Champ vide = pas de texte.
+            Fenêtre Legend ouverte, chaque unité se déplace à la souris ;
+            texte, position et affichage sont enregistrés dans la requête.
+            Reset pos les remet en haut des échelles (X : en bas à droite).
+            Size et la pastille de couleur : taille et couleur des trois unités.
 Series columns  De 1 à 8 colonnes pour les séries de la légende.
             Le curseur reprend automatiquement la même disposition
             pour ses valeurs (X et Y restent au-dessus). Les séries se

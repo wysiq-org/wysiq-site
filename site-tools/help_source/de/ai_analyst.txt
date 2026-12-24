@@ -1,0 +1,51 @@
+AI-PROFILE-FENSTER — Analytischer Austausch mit der KI
+
+Zweck
+Das AI-Profile-Fenster erstellt eine strukturierte analytische WysiQ-Nutzlast (Payload) und tauscht sie mit einem oder mehreren KI-Profilen aus. Es sendet niemals die Rohdaten der Tabelle: nur die analytischen Ergebnisse, die Sie ausdrücklich auswählen, werden übertragen (No Fat AI Feed). Jeder Austausch wird automatisch in der aktiven Sitzung archiviert (siehe AI Session).
+
+Eine Sitzung, mehrere Profile
+Eine einzige Sitzung fasst alle aktiven KI-Profile zusammen. Es gibt keine Sitzung pro Profil: alle teilen denselben Sitzungsordner, dieselbe Historie und denselben angezeigten Namen.
+
+Hauptprofil: das erste in einer Sitzung verbundene Profil wird zum Hauptprofil. Seine Fragen (JSON AI Feed, Data AI Feed, Send) sind die Referenzereignisse der Sitzung — jene, die automatisch auf Sekundärprofilen wiederholt werden können.
+
+Sekundärprofile: jedes Profil, das nach dem Hauptprofil derselben Sitzung hinzugefügt wird, ist sekundär. Bei der Verbindung erhält es automatisch als Replay die bereits vom Hauptprofil gestellten Fragen, um seine eigene Antwort auf denselben analytischen Feed zu erzeugen. Jedes Profil behält seinen eigenen Antwort-Tab.
+
+Tab wechseln: die Auswahl eines AI-Interpretation-Tabs wechselt zu diesem Profil, seiner eigenen Replay/Next-Warteschlange und seiner Historie innerhalb der gemeinsamen Sitzung. Die Sitzung selbst ändert sich nicht.
+
+AI Session
+Das obere Feld ist eine editierbare AI-Session-Combo: geben Sie einen Namen ein; sie schlägt den Query-Namen als Ausgangspunkt vor.
+Create erstellt die Sitzung (gemeinsam für alle Profile) oder öffnet sie erneut, falls sie bereits existiert. Vor dem Erstellen muss ein KI-Profil ausgewählt sein.
+Close fragt „Keep session data?“: Yes behält den Sitzungsordner (Ereignisse, JSON, Antworten aller Profile); No löscht ihn. Das Schließen des Fensters ohne Klick auf Close löscht die Sitzung ebenfalls.
+
+Connect / Disconnect / Protocol
+Connect sendet die ausgewählten Protokoll-JSON-Dateien und den Query-/Sitzungskontext als Handshake für das aktuelle Profil. Es sendet nicht die analytische Nutzlast (siehe JSON AI Feed).
+Das Verbinden eines Sekundärprofils löst automatisch das Replay der bereits vom Hauptprofil in dieser Sitzung gestellten Fragen aus.
+Protocol öffnet AI Knowledge Setup, um zu wählen, welche Protokollschemata Connect sendet. Reset stellt die Standardauswahl wieder her, falls Sie versehentlich alles abgewählt haben.
+Disconnect trennt das aktuelle Profil, lässt aber die Sitzung offen und die anderen Profile aktiv.
+
+Nutzlast und Senden
+Die Payload-Kontrollkästchen (Graph context, Tests, Signals, Corr, PCA) bestimmen den Inhalt des analytischen JSON.
+Build stellt das JSON zusammen, ohne es zu senden. → AI Feed (JSON AI Feed) sendet es an das aktuelle Profil und archiviert das Ereignis in der gemeinsamen Sitzung.
+Select Data… konfiguriert ein Stichprobenrezept (Spalten, Modus First/Last/Every/Max, Zeilenanzahl). Data AI Feed sendet diese Stichprobe getrennt vom analytischen JSON. Nur das Rezept wird archiviert, niemals die Zeilenwerte: Replay erzeugt eine frische Stichprobe aus den zum Replay-Zeitpunkt aktiven Daten.
+▶ Send sendet die Prompt-Frage. Es erfordert ein bereits gesendetes und unverändertes JSON AI Feed oder Data AI Feed für das aktuelle Profil.
+
+Datenintegrität: die Protokollschemata verpflichten die KI, ausschließlich die in den WysiQ-Nutzlasten erhaltenen Daten zu verwenden. Sie darf niemals Werte, Namen, Beträge oder Bezeichner erfinden, extrapolieren oder erdenken, die in der Nutzlast fehlen. Fehlt eine Angabe, muss die KI dies ausdrücklich sagen.
+
+Replay / Next
+Replay/Next wiederholt die in der Warteschlange stehenden Fragen Schritt für Schritt für das aktuelle Profil. Die Warteschlange wird in AI Session erstellt.
+Wenn ein Sekundärprofil verbunden ist, wird das Replay der Fragen des Hauptprofils automatisch ausgelöst: für diesen Grundfall muss die Warteschlange nicht manuell erstellt werden.
+Sekundärprofile können auch eine eigene manuelle Replay-Warteschlange für profilspezifische Zusatzfragen haben.
+Nur die Fragen des Hauptprofils werden automatisch auf die Sekundärprofile dupliziert. Direkt auf einem Sekundärprofil gestellte Fragen bleiben diesem Profil vorbehalten.
+
+Token-Zähler
+„Last req“ (obere Leiste) zeigt die Tokens des letzten Austauschs über alle Profile hinweg.
+„Session Tokens“ ist die kumulierte Summe für die aktive Sitzung über alle Profile hinweg. Beide werden bei jedem Create und Close zurückgesetzt.
+Der kleine Zähler über den AI-Interpretation-Tabs zeigt die Tokens der letzten Anfrage für das Profil, dessen Tab geöffnet ist.
+
+Antworten und Einsicht
+Ein AI-Interpretation-Tab pro verbundenem Profil. Der Tab-Wechsel stellt dieses Profil, seinen Zweig in der gemeinsamen Sitzung und seine Warteschlange wieder her.
+Jeder Sendevorgang wird durch eine Fragezeile vor der Antwort markiert, damit sichtbar bleibt, was tatsächlich gesendet wurde.
+Open JSON öffnet den Editor für das Query Core JSON der aktiven Sitzung.
+Open Nav öffnet den HTML-Antwortbetrachter.
+Clear leert den sichtbaren Antwort-Tab, ohne die Sitzung zu löschen.
+AI Params öffnet Params > AI zur Verwaltung der Profile (Schlüssel, Modelle, Optionen).

@@ -4,6 +4,8 @@ WysiQ - Tabellenkatalog
 ZWECK
 Der Katalog zeigt Tabellen und Spalten des Workspace. In WysiQ
 bietet Host lokale Tabellen, WysiQ Folders und externe Datenbanken.
+Eine externe Datenbank erscheint erst nach Connect. Ein offline Profil
+steht nicht in diesem Menü.
 WWW-Tabellen liegen im Workspace und sind keine eigenen Internet-SQL-Hosts.
 
 LINKE LISTE
@@ -21,6 +23,7 @@ Das Ausblenden loescht keine DuckDB-Daten.
 
 BEFEHLE
 Drop: bestaetigte Loeschung; Rename: erlaubte Umbenennung.
+Drop gilt fuer alle Tabellen, auch Live (MQTT, lokaler Sensor, Dateien, DB):
 Erfassung gestoppt, aus den Tabs offener Abfragen entfernt, dann geloescht.
 Eine WWW-Tabelle, die noch laedt oder Live ist, wird zuerst gestoppt.
 Abgelehnt nur fuer die Haupttabelle einer offenen Abfrage.
@@ -33,21 +36,22 @@ SQL Assistant und nicht in den Tabellenkatalog.
 
 WWW UND LIVE
 WWW Connection > WWW tables verwaltet WWW-Tabellen, Von/Bis, Polling
-und den Wechsel Static / Live. Im Baum Site > Connector >
+und den Wechsel WS (statisch) / WL (Live). Im Baum Site > Connector >
 Tabelle waehlen, Parameter aendern und Save klicken. Ein Button zeigt
 Start live oder Stop live. Automatic startet mit WysiQ; On demand laeuft
 nur, solange eine Query die Tabelle benutzt. Session only bedeutet,
 dass diese Nachfrage-Regel nicht fuer spaetere Sitzungen gilt.
-Fuer entfernte SQL-Quellen DB Connection / Live Sources verwenden.
+Fuer entfernte SQL-Quellen (FULL) DB Connection / Live Sources verwenden.
 
-SPALTENSICHTBARKEIT
-Show / Hide und Show all / Hide all aendern nur die Anzeige
-der Spalten, ohne Daten zu loeschen.
+KOMPATIBILITAET UND ANZEIGE
+LO / RS / RL / WS / WL bleiben interne Speichermodi und sind nicht der
+Herkunfts-Type. Show / Hide und Show all / Hide all im Spalten-Rechtsklick
+aendern nur die Sichtbarkeit.
 
 Dateien: workspace/tables/*.json; WWW-Connectoren in
 workspace/WWW/connectors/*.json; Live in workspace/live/live_tables.json.
 
-
+Static / Live: acquisition status, not a Host and not a Type click.
 
 RECHTSKLICK-HILFE UND ECHTE LIVE-QUELLEN
 Ueber eine Tabellenzeile fahren: Tooltip fuer Rechtsklick-Aktionen.

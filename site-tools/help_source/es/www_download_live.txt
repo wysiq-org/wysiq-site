@@ -16,3 +16,12 @@ Para un dataflow INSEE descubierto, pulse Dimensions…. WysiQ lee la DSD
 y crea la clave SDMX a partir de los códigos elegidos. Las dimensiones sin
 seleccionar actúan como comodines. All series solicita explícitamente todas
 las series; la descarga puede ser grande. Ejecute Test antes de Load.
+
+MODOS LIVE (INTERFAZ ACTUAL)
+WWW, DB Connections y MQTT separan el inicio de la permanencia:
+- Automatic inicia ahora y cada vez que se abre WysiQ.
+- When a Query uses this table funciona solo mientras haya una Query abierta.
+- Only this session limita la regla a la sesion actual; desmarcada,
+  se guarda para las siguientes sesiones.
+Un unico boton alterna Start live / Stop live.
+Los identificadores JSON now, query y keep_query se conservan.

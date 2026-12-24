@@ -101,6 +101,14 @@ Align on sceglie la X comune e imposta lo stesso X0 nella palette serie:
   Real dates, Sequence (tabelle una dopo l'altra, date ignorate),
   Drop year, Drop month, Same weekday, Same time of day.
 Un X place digitato resta una posizione di riga.
+Con Drop year / Drop month / Same weekday / Same time of day:
+  - X Min / X Max digitati DENTRO il periodo ripiegato fanno zoom sul
+    grafico (date del periodo di riferimento); i limiti fuori sono ignorati.
+  - Una tabella con un proprio passo (Shrink AVG/SUM/MIN/MAX, Expand, uno
+    Step di tempo o Match dates) viene ricampionata sul calendario
+    ripiegato, ad es. RTE2025 (15mn) mediato sull'orologio 30mn di RTE2022.
+  - Il 29 febbraio viene ripiegato sul 28 febbraio quando l'anno di
+    riferimento non è bisestile.
 
 Disposizione sequenziale (<-><-><->, offset non digitati a mano):
   Una tabella secondaria con X data è posizionata secondo le sue DATE REALI

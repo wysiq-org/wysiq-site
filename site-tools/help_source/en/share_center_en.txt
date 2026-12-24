@@ -1,0 +1,137 @@
+SHARE & PUBLISH CENTER
+══════════════════════════════════════════════
+
+NEW AUTOMATED INTERFACE
+──────────────────────────────────────────────
+The center is now organized into 4 tabs: Send, Channels, Advanced and Help.
+
+Channels detects and reuses existing settings automatically.
+  • Auto configure: automatically selects a valid Telegram bot when possible,
+    verifies it and tries to detect a recent channel/group.
+  • Check channels: checks Telegram, the Discord webhook and the Gallery folder.
+  • LinkedIn, Reddit and X are marked Assisted: WysiQ prepares the text
+    and opens the browser; final submission remains manual.
+
+The former Publish, Gallery/Feeds, Social drafts and Setup pages remain available
+under Advanced and are only needed for detailed settings.
+
+WORKFLOW
+  1. Prep  — click 📦 in the graph remote palette.
+     Record an optional voice comment, then click Prep.
+     The graph HTML (+ voice WAV) is staged in:
+       workspace/share/outbox/graphs/
+
+  2. Send  — open Share Center → Outbox tab.
+     Select staged files, choose recipients, click Send.
+     Automatic channels (Publish tab) also run on Send.
+
+──────────────────────────────────────────────
+OUTBOX TAB
+──────────────────────────────────────────────
+  Lists all files in:
+    share/outbox/graphs/   → HTML graphs + voice WAV
+    share/outbox/queries/  → Query ZIP bundles
+
+  Click a row to select / deselect (☑ / ☐).
+
+  Channel      Email | Telegram | Both
+  Recipients   all enabled contacts by default;
+               click a name to restrict to that contact.
+  Send         delivers selected files to selected recipients.
+  Refresh      rescans the outbox folders.
+  📂 Outbox    opens the outbox folder in Explorer.
+
+──────────────────────────────────────────────
+PUBLISH TAB
+──────────────────────────────────────────────
+Automatic channels (run on every Send):
+
+  Telegram   broadcast to channel + direct contact send
+  Discord    webhook post — HTML/ZIP + voice + caption
+  Gallery    copy HTML/ZIP to local / public gallery folder
+  RSS feed   update wysiq_feed.xml
+  JSON feed  update wysiq_feed.json for site / API reuse
+
+  TG channel ID    broadcast channel or group chat ID
+  TG bot id        optional — from workspace/share/bots.json
+  Discord webhook  https://discord.com/api/webhooks/…
+
+Social networks (semi-automatic, browser-assisted):
+
+  LinkedIn   copy post text + open LinkedIn in browser
+  Reddit     prepare title / body; you submit manually
+  X/Twitter  open intent tweet with text and link
+
+Message identity:
+
+  Site base URL  base address linked in all posts
+                 e.g. https://wysiq.org
+  Signature      footer text in generated posts
+  Default tags   hashtags added to social drafts
+
+Click Save after any change.
+
+──────────────────────────────────────────────
+GALLERY / FEEDS TAB
+──────────────────────────────────────────────
+Site gallery:
+  Local folder    destination for exported HTML / ZIP
+                  empty = workspace/share/outbox/graphs
+  Public base URL e.g. https://wysiq.org/visualizations
+
+RSS / JSON feeds:
+  RSS title / description   channel metadata for the XML feed
+  JSON filename             default: wysiq_feed.json
+
+Generated files: lists current files in outbox, feeds, drafts.
+Click Refresh to update.
+
+──────────────────────────────────────────────
+SOCIAL DRAFTS TAB
+──────────────────────────────────────────────
+Test draft templates before publishing.
+
+  Title / URL / Insight → select channel in Preview combo
+    → draft text appears in the preview area.
+
+  Copy          copies the draft to clipboard.
+  Save drafts   writes .txt files in workspace/share/drafts/.
+  Open combo    opens the selected network with the draft text.
+
+──────────────────────────────────────────────
+SETUP TAB
+──────────────────────────────────────────────
+  Contacts     add / edit recipients (name, email, phone, TG ID).
+  Email        SMTP credentials for graph HTML delivery.
+  Telegram     bot token, scan contacts, send test message.
+  HTTP Server  upload HTML/ZIP to a web server (SFTP/FTP/PUT/local).
+  Send log     history of all Email and Telegram sends.
+
+HTML FORMAT SENT BY EMAIL / TELEGRAM / OUTBOX
+  Cartesian graphs → Plotly interactive (hover, zoom, pan)
+  Polar graphs     → PNG + Panzoom touch zoom / pan
+
+PRINT EXPORT (PNG_Export dialog — separate from Share):
+  Print quality    → high-resolution PNG embedded in HTML
+  Plotly offline   → Plotly (~3.5 MB, fully offline)
+  Plotly CDN       → Plotly (~500 KB, requires internet)
+
+──────────────────────────────────────────────
+CONTACT COLUMNS
+──────────────────────────────────────────────
+  On    global enable / disable for this contact
+  ✉ on  email channel active
+  ✈ on  Telegram channel active
+  📱 on  phone reference (manual WhatsApp)
+  TG    ✓ if Telegram Chat ID is registered
+
+TELEGRAM SETUP (quick)
+  1. Open Telegram → @BotFather → /newbot → get token.
+  2. Setup tab → Telegram → paste token → Verify & Save.
+  3. Each recipient sends /start to your bot once.
+  4. Click "Scan new contacts" → Chat IDs registered automatically.
+  5. Click "Send test message" to verify.
+
+GMAIL APP PASSWORD
+  myaccount.google.com → Security → 2-Step Verification
+  → App passwords → Create "WysiQ" → use the 16-char code.

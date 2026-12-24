@@ -1,0 +1,45 @@
+SDMX worldwide directory — Aide
+===============================
+
+PRINCIPE
+Trouver un jeu de données statistiques publié en SDMX par une agence
+officielle (Eurostat, BCE, OCDE, FMI, OIT, BRI, instituts statistiques
+nationaux…) et l'ajouter à WWW Connection. La fenêtre lit le registre
+officiel SDMX Global Discovery Service (GDS) : elle découvre, elle ne
+télécharge jamais de données.
+
+ÉTAPES
+1. Les agences s'affichent à l'ouverture (Refresh agencies relit le
+   registre).
+2. Sélectionner une agence : ses services SDMX (points d'accès)
+   apparaissent dessous.
+3. Sélectionner un service, puis Explore dataflows (ou double-clic sur le
+   service) : ses dataflows (jeux de données publiés) sont listés.
+4. Filter flows garde les dataflows dont le nom ou le code contient le
+   texte saisi.
+5. Sélectionner un dataflow, puis Add selected dataset (ou double-clic).
+   Le jeu de données est ajouté à WWW Connection, en BETA, non testé.
+6. Dans WWW Connection : choisir les dimensions / la clé de série, lancer
+   Test, puis Load (table WS) ou Live (table WL).
+
+SELECTED ITEM
+Nom complet, type, code, agence / service et description publiés par le
+registre pour la ligne sélectionnée.
+
+BOUTONS
+Refresh agencies   Relit les agences du registre.
+Explore dataflows  Liste les dataflows du service sélectionné.
+Fit names          Élargit la colonne Name au libellé le plus long.
+?                  Cette aide.
+Copy service URL   Copie l'adresse du service SDMX sélectionné.
+Add selected dataset
+                   Ajoute le dataflow sélectionné à WWW Connection.
+Close              Ferme la fenêtre (rien n'est chargé).
+
+REMARQUES
+Un dataflow décrit des données ; ce n'est pas un ensemble d'observations.
+Rien n'est chargé avant Test et Load dans WWW Connection.
+Quand le registre n'annonce que l'API STRUCTURE d'un service (pas son API
+DATA), WysiQ demande avant de créer le jeu de données : le dataflow
+existe, mais les observations numériques peuvent être indisponibles.
+Les droits d'utilisation sont ceux du fournisseur des données.

@@ -1,0 +1,22 @@
+WORKSPACE / LIVE
+CAMPO OWNER: En Copy Table organiza el almacenamiento; no es el
+permiso Owner/World. Los permisos O/W son metadatos del objeto y se
+modifican desde See en Table Catalog.
+
+COPIAR TABLA — Ayuda
+
+Copia la tabla o vista seleccionada en una nueva tabla en el workspace
+local de DuckDB.
+
+Campos
+Nombre fuente   Nombre de la tabla o vista a copiar.
+Nombre destino  Nombre de la nueva tabla. Debe ser único en el workspace.
+                Solo caracteres alfanuméricos y guiones bajos permitidos.
+
+Opciones
+Solo estructura   Copiar solo el esquema, sin datos.
+Shrink            Aplicar los mismos parámetros de Shrink que el original.
+
+Botones
+Copy      Ejecutar la operación de copia.
+Cancel    Cancelar sin copiar.

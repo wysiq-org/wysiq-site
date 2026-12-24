@@ -1,0 +1,88 @@
+AI Knowledge Setup
+
+This standalone window manages the JSON protocol/knowledge files sent to
+the AI at Connect time (AI Analyst). Open it from the main toolbar:
+AI > Knowledge.
+
+
+PROTOCOL SCHEMAS TAB
+
+Knowledge files are JSON files sent to the AI at each connection. They
+give the AI the permanent context of your domain: business definitions,
+interpretation rules, nomenclatures, conventions, sector ontologies —
+on top of WysiQ's own technical protocol schemas (handshake, response
+format, metric/PCA/signal/stat request schemas).
+
+Single directory: WysiQ/AI/protocol/
+    WysiQ's default technical schemas (000_protocol_handshake_generic…,
+    001_ai_response_required_format… etc., present from installation)
+    and your own business-context JSON files coexist in the same
+    directory. Every JSON file found there is listed here with its own
+    Send state.
+
+Send column
+    Click the symbol to toggle a file:
+    ✓ = sent at Connect time, ○ = ignored. Each file's state is
+    remembered between sessions in WysiQ/AI/protocol_send_selection.json.
+    Only ✓ files are included in the WysiQ Protocol handshake transmitted
+    at the start of each AI session.
+
+★ CORE schemas (000, 001, 002)
+    The three ★ files are the minimal protocol vocabulary. They default
+    to ✓. For simple chat without the WysiQ protocol (prompts and data
+    only), turn all three off (○) before Connect.
+    The "Reset (recommended)" button restores the recommended set.
+
+Other protocol files (010, 020, 040…)
+    Not sent at Connect. They are shipped automatically with the JSON AI
+    Feed when the matching kind is staged in the AI Feed Stack (e.g.
+    Signals feed → signal schemas). The Send column here applies to Connect
+    only.
+
+JSON button
+    Show or hide the preview of the selected file (hidden by default).
+
+Schema file list (left) / JSON preview (right)
+    Select a file on the left to preview its content on the right.
+
+Install from ZIP…
+    Choose a .zip bundle of protocol/knowledge JSON files; every
+    top-level *.json entry in the archive is extracted into
+    WysiQ/AI/protocol/. Useful for sharing a ready-made set of business
+    knowledge files between workstations or with a colleague.
+
+Open protocol folder
+    Opens WysiQ/AI/protocol/ in the system file explorer — to add,
+    inspect or edit knowledge JSON files directly with any editor.
+
+Language of Knowledge files
+    Knowledge files have no predefined language: write them in the
+    working language of your domain. WysiQ's default schemas are in
+    English.
+
+
+WORKSPACE LAYOUT  (AI/ folder)
+
+AI/protocol/
+    JSON protocol + knowledge files selectable with the Send column
+    above. They are sent at Connect time.
+
+AI/protocol_send_selection.json
+    Stores the Send toggles for every protocol/knowledge JSON file.
+
+AI/Feed/<lang>/
+    Question dictionary used by the AI Questions screen
+    (main toolbar: AI > Questions).
+
+AI/sessions/
+    AI exchanges archived per query/session
+    (main toolbar: AI > Activity).
+
+Metric definitions, series metadata, PCA results, correlations, tests
+and signals are sent with the query analysis JSON at question time, not
+from this Knowledge screen — this screen only controls the *protocol /
+business-context* files sent once at Connect time.
+
+PCA interpretation rules, or any other domain-specific rule, can be
+added as a normal JSON file directly in AI/protocol/ — give it a
+descriptive file name and check it in the Send column above.

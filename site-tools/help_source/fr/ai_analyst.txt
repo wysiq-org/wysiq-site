@@ -1,0 +1,119 @@
+AI Analyst - WysiQ
+
+La fenêtre AI Analyst construit un payload analytique WysiQ structuré et l'échange
+avec un ou plusieurs profils IA. Chaque échange est archivé automatiquement dans la
+session active (voir AI Session Center).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SESSION UNIQUE MULTI-PROFILS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Une seule session regroupe tous les profils IA actifs. Il n'y a pas une session
+par profil : tous les profils partagent le même dossier de session, le même
+historique, et le même nom affiché.
+
+  Profil principal (main)
+    Le premier profil connecté dans une session devient le profil principal.
+    Ses questions (JSON AI Feed, Data AI Feed, Send) sont les événements
+    de référence de la session. Ce sont ces événements qui pourront être
+    rejoués automatiquement sur les profils secondaires.
+
+  Profils secondaires
+    Tout profil ajouté à la même session après le profil principal est
+    secondaire. Il reçoit automatiquement en replay les questions du profil
+    principal déjà posées, pour produire sa propre réponse sur le même feed
+    analytique. Chaque profil conserve son propre onglet de réponse.
+
+  Changer d'onglet (profil)
+    Sélectionner un onglet AI Interpretation bascule vers ce profil, sa
+    propre file Replay/Next et son historique de réponses dans la session
+    commune. La session elle-même ne change pas.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AI SESSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Le champ du haut est un combo éditable nommé AI Session : tapez un nom,
+  il propose le nom de la query comme base.
+- Create crée la session (commune à tous les profils) ou la rouvre si elle
+  existe déjà. Un profil IA doit être sélectionné avant de créer.
+- Close demande « Keep session data ? » : Yes conserve le dossier de session
+  (événements, JSON, réponses de tous les profils) ; No le supprime.
+  Fermer la fenêtre sans cliquer Close supprime aussi la session.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONNECT / DISCONNECT / PROTOCOL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Connect envoie les fichiers JSON de protocole sélectionnés et le contexte
+  query/session en handshake, pour le profil courant. Il n'envoie pas le
+  payload analytique (voir JSON AI Feed).
+- Connecter un profil secondaire déclenche automatiquement le replay des
+  questions déjà posées par le profil principal dans cette session.
+- La sélection des schémas de protocole envoyés par Connect se fait dans
+  AI Knowledge Setup (colonne Send). Utilisez Reset (recommended) pour
+  rétablir la sélection par défaut (les 3 schémas ★ CORE : 000, 001, 002)
+  si vous avez tout décoché par erreur.
+- Disconnect déconnecte le profil courant mais laisse la session ouverte
+  et les autres profils actifs.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAYLOAD ET ENVOI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Les cases Payload (Graph context, Tests, Signals, Corr, PCA) décident
+  de ce que contient le JSON d'analyse.
+- Build assemble le JSON sans l'envoyer. JSON AI Feed l'envoie au profil
+  courant et archive l'événement dans la session commune.
+- Select Data... configure une recette d'échantillon (colonnes, mode,
+  nombre de lignes). Data AI Feed envoie cet échantillon séparément du
+  JSON d'analyse. Seule la recette est archivée, jamais les valeurs des
+  lignes — Replay régénère un échantillon frais à partir des données
+  actives au moment du rejeu.
+- Send envoie la question du prompt. Nécessite un JSON AI Feed ou un
+  Data AI Feed déjà envoyé et inchangé pour le profil courant.
+
+  INTÉGRITÉ DES DONNÉES
+  Les schemas de protocole imposent à l'IA de n'utiliser que les données
+  reçues dans les payloads WysiQ. Elle ne doit jamais inventer, extrapoler
+  ou imaginer des valeurs, noms, montants ou identifiants absents du payload.
+  Si une donnée est absente, l'IA doit le dire explicitement.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPLAY / NEXT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Replay/Next (ici) rejoue pas à pas les questions en file pour le profil
+  courant. La file est construite dans AI Session Center.
+- Quand un profil secondaire est connecté, le replay des questions du
+  profil principal est déclenché automatiquement — pas besoin de construire
+  la file manuellement pour ce cas de base.
+- Les profils secondaires peuvent aussi avoir leur propre file de replay
+  manuelle (pour des questions complémentaires spécifiques à un profil).
+- Seules les questions du profil principal sont automatiquement dupliquées
+  sur les profils secondaires. Les questions posées directement sur un
+  profil secondaire restent propres à ce profil.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMPTEURS DE TOKENS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- « Last req » (barre du haut) affiche les tokens du dernier échange,
+  tous profils confondus.
+- « Session Tokens » est le total cumulé pour la session active, tous
+  profils confondus. Les deux sont remis à zéro à chaque Create et Close.
+- Le petit compteur au-dessus des onglets AI Interpretation affiche les
+  tokens de la dernière requête pour le profil dont l'onglet est ouvert.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RÉPONSES ET CONSULTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Un onglet AI Interpretation par profil connecté. Changer d'onglet
+  restaure ce profil, sa branche dans la session commune et sa file.
+- Chaque envoi est marqué par une ligne de question avant la réponse,
+  pour que ce qui a été réellement envoyé reste visible.
+- Open JSON ouvre l'éditeur du Query Core JSON de la session active.
+- Open Nav ouvre le visualiseur HTML des réponses.
+- Clear vide l'onglet de réponse visible (n'efface pas la session).
+- AI Params ouvre Params > AI pour gérer les profils (clés, modèles...).

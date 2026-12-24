@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Knowledge Setup — WysiQ</title>
+<meta name="description" content="AI Knowledge Setup">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_knowledge_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/ai_knowledge_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_knowledge_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_knowledge_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/ai_knowledge_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_knowledge_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="AI Knowledge Setup — WysiQ"><meta property="og:description" content="AI Knowledge Setup"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_knowledge_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI Knowledge Setup — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_knowledge_window.html"}</script>
+</head>
+<body data-page="manual:ai_knowledge_window">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/ai_knowledge_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/ai_knowledge_window.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/ai_knowledge_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/ai_knowledge_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/ai_knowledge_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-en.html">Guides</a> / AI and expert tools (full source manual)</p><p class="product">WysiQ built-in help</p><h1>AI Knowledge Setup</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AI Knowledge Setup
+
+This standalone window manages the JSON protocol/knowledge files sent to
+the AI at Connect time (AI Analyst). Open it from the main toolbar:
+AI &gt; Knowledge.
+
+
+PROTOCOL SCHEMAS TAB
+
+Knowledge files are JSON files sent to the AI at each connection. They
+give the AI the permanent context of your domain: business definitions,
+interpretation rules, nomenclatures, conventions, sector ontologies —
+on top of WysiQ&#x27;s own technical protocol schemas (handshake, response
+format, metric/PCA/signal/stat request schemas).
+
+Single directory: WysiQ/AI/protocol/
+    WysiQ&#x27;s default technical schemas (000_protocol_handshake_generic…,
+    001_ai_response_required_format… etc., present from installation)
+    and your own business-context JSON files coexist in the same
+    directory. Every JSON file found there is listed here with its own
+    Send state.
+
+Send column
+    Click the symbol to toggle a file:
+    ✓ = sent at Connect time, ○ = ignored. Each file&#x27;s state is
+    remembered between sessions in WysiQ/AI/protocol_send_selection.json.
+    Only ✓ files are included in the WysiQ Protocol handshake transmitted
+    at the start of each AI session.
+
+★ CORE schemas (000, 001, 002)
+    The three ★ files are the minimal protocol vocabulary. They default
+    to ✓. For simple chat without the WysiQ protocol (prompts and data
+    only), turn all three off (○) before Connect.
+    The &quot;Reset (recommended)&quot; button restores the recommended set.
+
+Other protocol files (010, 020, 040…)
+    Not sent at Connect. They are shipped automatically with the JSON AI
+    Feed when the matching kind is staged in the AI Feed Stack (e.g.
+    Signals feed → signal schemas). The Send column here applies to Connect
+    only.
+
+JSON button
+    Show or hide the preview of the selected file (hidden by default).
+
+Schema file list (left) / JSON preview (right)
+    Select a file on the left to preview its content on the right.
+
+Install from ZIP…
+    Choose a .zip bundle of protocol/knowledge JSON files; every
+    top-level *.json entry in the archive is extracted into
+    WysiQ/AI/protocol/. Useful for sharing a ready-made set of business
+    knowledge files between workstations or with a colleague.
+
+Open protocol folder
+    Opens WysiQ/AI/protocol/ in the system file explorer — to add,
+    inspect or edit knowledge JSON files directly with any editor.
+
+Language of Knowledge files
+    Knowledge files have no predefined language: write them in the
+    working language of your domain. WysiQ&#x27;s default schemas are in
+    English.
+
+
+WORKSPACE LAYOUT  (AI/ folder)
+
+AI/protocol/
+    JSON protocol + knowledge files selectable with the Send column
+    above. They are sent at Connect time.
+
+AI/protocol_send_selection.json
+    Stores the Send toggles for every protocol/knowledge JSON file.
+
+AI/Feed/&lt;lang&gt;/
+    Question dictionary used by the AI Questions screen
+    (main toolbar: AI &gt; Questions).
+
+AI/sessions/
+    AI exchanges archived per query/session
+    (main toolbar: AI &gt; Activity).
+
+Metric definitions, series metadata, PCA results, correlations, tests
+and signals are sent with the query analysis JSON at question time, not
+from this Knowledge screen — this screen only controls the *protocol /
+business-context* files sent once at Connect time.
+
+PCA interpretation rules, or any other domain-specific rule, can be
+added as a normal JSON file directly in AI/protocol/ — give it a
+descriptive file name and check it in the Send column above.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-en.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../editions-en.html">Editions</a></li><li><a href="../../../discover-en.html">Discover</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Expert AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../guides-en.html">Guides</a></li><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

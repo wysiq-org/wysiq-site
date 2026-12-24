@@ -171,6 +171,26 @@ RAMP_CONC = sqrt(TVAR2) / TVAR  (dimensionslos, in (0, 1] begrenzt)
   → 1         : eine einzige Bewegung trägt die gesamte Energie.
   Misst die geometrische Konzentration der Bewegung — ergänzt SPIKE_RATIO.
 
+Werkzeugleiste und Kurvenerstellung
+──────────────────────────────────────
+ReCalc: Kennzahlen neu berechnen. Transpose: Zeilen und Spalten tauschen. Signals...: Settings > Signal (28 Kennzahlen und HF-Fenster). Export stats: sichtbare Kennzahlen exportieren. Post-it: Momentaufnahme. → AI (falls verfügbar): Ergebnisse für KI vorbereiten, keine Kurven erstellen. ?: Hilfe.
+
+Create Series: In der Normalansicht einen S-Punkt anklicken, um die Standardtransformation zu wählen (◉); Rechtsklick für Alternativen. Quellspaltenköpfe anklicken (✓), dann Create Series. Clear löscht nur die Auswahl. Die Statuszeile zeigt Transformation, Anzahl und Ergebnis ohne Dialog. Für Rolling correlation eine andere Referenz im integrierten Auswahlfeld wählen. Die vollständigen Quellvektoren erscheinen als temporäre Kurven in Series (∿, G/T/A aktiv), nicht in query.json gespeichert. Rechtsklick auf eine Datenzelle konvertiert direkt.
+
+Weitere Transformationen
+Rolling slope: lokale Regressionssteigung.
+Rolling growth: relative Änderung in %, nicht annualisiert.
+Drawdown: vorzeichenbehafteter Abstand unter dem laufenden Maximum.
+Run-up: Abstand über dem laufenden Minimum.
+
+Signal → Series (ein Signal in eine Serie umwandeln)
+──────────────────────────────────────
+Ein Rechtsklick auf eine Zelle der Tabelle wandelt dieses Signal in eine Serie
+voller Länge um, die wie jede andere Serie im Diagramm gezeichnet wird. Anders als die
+skalaren Metriken der Tabelle (eine Zahl pro Serie) sind diese vektoriell: sie
+liefern einen Wert pro X-Punkt, das Ergebnis ist also eine Kurve, die man
+zeichnen, mit Metrics versehen, per PCA analysieren, mit Areas auswählen oder an
+die KI senden kann.
 
 Nur umwandelbare Signale erscheinen im Menü. Rein skalare Metriken
 (z. B. dominante FFT-Frequenz, globale Entropie) sind bewusst ausgeschlossen, da
@@ -208,18 +228,6 @@ Signal-Parameter
 - eps: lokaler Schwellenwert zum Ignorieren kleiner Bewegungen in SIGN_CHG, PEAKS und VALLEYS.
 - X-Rechteck verwenden: begrenzt die Analyse auf den X-Bereich des Area-Rechtecks;
   ohne gültigen Bereich wird das gesamte X analysiert.
-
-Werkzeugleiste und Kurvenerstellung
-──────────────────────────────────────
-ReCalc: Kennzahlen neu berechnen. Transpose: Zeilen und Spalten tauschen. Signals...: Settings > Signal (28 Kennzahlen und HF-Fenster). Export stats: sichtbare Kennzahlen exportieren. Post-it: Momentaufnahme. → AI (falls verfügbar): Ergebnisse für KI vorbereiten, keine Kurven erstellen. ?: Hilfe.
-
-Create Series: In der Normalansicht einen S-Punkt anklicken, um die Standardtransformation zu wählen (◉); Rechtsklick für Alternativen. Quellspaltenköpfe anklicken (✓), dann Create Series. Clear löscht nur die Auswahl. Die Statuszeile zeigt Transformation, Anzahl und Ergebnis ohne Dialog. Für Rolling correlation eine andere Referenz im integrierten Auswahlfeld wählen. Die vollständigen Quellvektoren erscheinen als temporäre Kurven in Series (∿, G/T/A aktiv), nicht in query.json gespeichert. Rechtsklick auf eine Datenzelle konvertiert direkt.
-
-Weitere Transformationen
-Rolling slope: lokale Regressionssteigung.
-Rolling growth: relative Änderung in %, nicht annualisiert.
-Drawdown: vorzeichenbehafteter Abstand unter dem laufenden Maximum.
-Run-up: Abstand über dem laufenden Minimum.
 
 Signal → Series: Rolling slope (lokale Regression), Rolling growth (relative Änderung in %, nicht annualisiert), Drawdown (Abstand zum laufenden Maximum), Run-up (Abstand zum laufenden Minimum). Gleitende Fenster sind zentriert und an den Rändern gekürzt; fehlende Werte bleiben fehlend. Drawdown/Run-up in Y-Einheiten, nicht Prozent. Zentrierte Fenster nutzen zukünftige Werte und sind keine kausalen Echtzeit-Alarme.
 

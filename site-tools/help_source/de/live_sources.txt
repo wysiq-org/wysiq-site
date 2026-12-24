@@ -3,6 +3,13 @@ Die Neuanlage eines Live aus einer historischen lokalen DuckDB/Parquet-Tabelle
 ist entfernt. Gespeicherte alte Replay-Quellen bleiben lesbar und loeschbar.
 DB Live erfordert eine aktive externe SQL-Verbindung oder eine lokale WWW-
 Tabelle mit nachgewiesenem Connector und aktivierter Live-Aktualisierung.
+Ueberwachte Dateien, MQTT und echtes WWW Live (WL) bleiben verfuegbar.
+
+WORKSPACE / LIVE
+WYSIBROKER / DUCKDB V2: MQTT-Commit nach maximal 500 Messungen oder
+200 ms. DB Live ueber Quack liest committete Daten, ohne auf den Parquet-
+Snapshot (WysiQ Folder: normalerweise 30 s) zu warten. Polling standard
+500 ms (100-60000 ms einstellbar).
 
 WysiQ Live Sources — Hilfe
 
@@ -126,7 +133,8 @@ BESCHREIBUNG OPTIONAL IN stream.json (Beispiel)
   "csv_header": "auto", "xlsx_sheet": "Daten"
 }
 "separator" und "decimal" gelten fuer CSV. "xlsx_sheet" waehlt das
-Excel-Arbeitsblatt (Standard: das erste Blatt). Fuer nicht-ISO-Daten kann
+Excel-Arbeitsblatt von .xlsx und .xls (Standard: das erste Blatt).
+.xlsx wird mit openpyxl gelesen, .xls (Excel 97-2003) mit xlrd. Fuer nicht-ISO-Daten kann
 "format": "%d.%m.%Y %H:%M" innerhalb von "x" angegeben werden.
 Empfehlung: ISO 8601, beispielsweise 2026-10-10T20:00:00.
 
@@ -281,3 +289,10 @@ Die obere Liste zeigt nur die Lives der aktuellen Abfrage. Rate, Min und Max wer
 
 
 Live Sources Fenster: Groesse, Position, Sichtbarkeit und aufgeklappter Live werden in query.json bei Save Query gespeichert und beim erneuten Oeffnen wiederhergestellt. Standardmaessig kompakt und jederzeit skalierbar.
+
+MQTT-BROKER UND GERÄTE (DATABASE ▸ MQTT CONNECTION)
+MQTT Live abonniert Topics; jede Serie hat Topic-Filter und JSON-Pfad. Verbindung bei Start, Trennung bei Stop. QoS 1 garantiert KEINEN verlustfreien Empfang: Wiederzustellung braucht eine passende persistente Broker-Sitzung und kann Duplikate erzeugen; QoS 0 liefert verlorene Nachrichten nicht nach. Edit MQTT… nur bei gestoppter Live.
+Unter Database > MQTT Connection > Equipment catalog… vorhandenen Broker und Gerätemodell wählen, echte ID eingeben, Preview topics, Register equipment und Discover IoT. Modelle erzeugen keine erfundenen Werte; Aktionen sind reine Vorschau. ? im Gerätekatalog erklärt die Einrichtung, JSON ? im Editor die Dateistruktur. Im Millisekundenbereich Sendeintervall, Verarbeitung und Graph-Refresh trennen.
+
+MQTT — BROKER-ZEILE
+Eine Live MQTT zeigt über Tempo / refresh Antwortzeit, Push-Intervall der Topics DIESER Live (Median, Min–Max) und Testdatum im Date-Tables-Format. Test misst ca. 10 Sekunden ohne die laufende Live zu unterbrechen; der Tooltip zeigt dieselben Werte. Wie Database > MQTT Connection > Test.

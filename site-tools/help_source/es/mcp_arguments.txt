@@ -1,0 +1,28 @@
+ARGUMENTOS MCP — FORMULARIO GUIADO
+=================================
+Cada herramienta MCP define su propio esquema JSON. Required * es obligatorio;
+Use habilita parámetros opcionales. Tipos: texto, entero, número, booleano,
+lista y objeto JSON. Default procede del proveedor, no de WysiQ.
+Ejemplo: {"city":"atlanta","radius":3}; use esas claves solo si aparecen
+en el esquema. Lista: ["a","b"], objeto: {"key":"value"}.
+El formulario comprueba tipos básicos y modifica JSON arguments, pero NO
+llama al servidor. Pulse Test / Read data para realizar la lectura.
+Cambiar de herramienta borra los argumentos anteriores. No guarde claves
+secretas en conexiones compartidas. read-only no garantiza seguridad.
+From/To son filtros locales y no se envían automáticamente al servicio.
+
+SELECCION DE CIUDADES Y CATEGORIAS
+---------------------------------
+Si el servidor enumera ciudades en JSON Schema (enum, oneOf) o en una
+descripcion 'One of: ...', Cities... muestra un arbol alfabetico con
+buscador. Busque por nombre o codigo y elija con doble clic. WysiQ envia
+el codigo exacto del servidor. Las categorias cortas usan un desplegable.
+La eleccion activa Use. Desmarque un campo opcional para omitirlo. Si no
+hay lista, se permite introducir texto libre.
+
+SEGURIDAD DE HERRAMIENTAS
+-------------------------
+[read] lectura declarada; [verify] busqueda sin anotacion que requiere
+confirmacion expresa para cada llamada, sin Live automatico; [blocked]
+escritura declarada u operacion desconocida. read-only no garantiza
+seguridad: utilice servidores fiables.

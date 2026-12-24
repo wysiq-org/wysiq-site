@@ -9,10 +9,10 @@ Settings  Button: öffnet einen Auswahlbaum. Die Leiste bekommt keine weiteren F
           Decimals (angezeigte Dezimalstellen 0–12), Tolerance, Adjust (Apply und Unit factor), Stats, Percentile
           (Show und List), PCA, Identify (Show, Distribution, Curve, Fit-Schalter).
 <<  >>    Vorherige oder nächste gespeicherte Area.
-Graph     Fügt eine Ansicht Area 1, Area 2, … neben dem aktuellen Graphen
+→ Graph  Fügt eine Ansicht Area 1, Area 2, … neben dem aktuellen Graphen
           hinzu. Der Basisgraph bleibt in der Graph-Liste. Die neue Ansicht
           zeigt die Serien der Area (Schalter A), im aktuellen Rechteck.
-Refresh   Linksklick: Grenzen neu anwenden. Rechtsklick: Auto — Live bei
+Refresh   Linksklick: Grenzen neu anwenden. Rechtsklick: Manual, Live — on change, 1 sec oder 5 sec. Live — on change bei
           Datenänderung, oder alle 1 s / 5 s. Manual ist wieder ein Einzelrefresh.
 Post-it / Hide/Show  Schnappschuss, bzw. alle Post-its ein- oder ausblenden.
 ?         Dieses Hilfefenster.
@@ -49,6 +49,10 @@ MAD    Medianer absoluter Abweichung (Stats-Schalter).
 skew   Schiefe (Stats-Schalter).
 kurt   Überschuss-Kurtosis (Stats-Schalter).
 Pxx    Perzentil auf Niveau xx (Pct-Schalter; z.B. P10, P75).
+Corr P.S1  Pearson-Korrelation mit der Serie in Zeile 1.
+Corr P.S2  Pearson-Korrelation mit der Serie in Zeile 2.
+Corr P.S3  Pearson-Korrelation mit der Serie in Zeile 3.
+           Die Punkte werden mit Tolerance auf denselben X-Gruppen gepaart.
 
 ΔT und ΔT % sind immer sichtbar. Tabelle mit Ctrl+C oder Post-it kopieren.
 
@@ -91,7 +95,7 @@ Tastatur
 Ctrl+C     Ausgewählte Zeilen (oder alle Zeilen) der Statistiktabelle als TSV kopieren.
 
 Tipps
-• Neues Rechteck mit rechter Maustaste auf dem Graphen zeichnen: es erzeugt
+• Neues Rechteck mit der linken Maustaste im Mausmodus Area auf dem Graphen zeichnen: es erzeugt
   eine neue Area (A1, A2…).
 • Zum Verschieben/Größenändern eines bestehenden Rechtecks Edit klicken und
   das Rechteck auf dem Graphen ziehen.
@@ -142,7 +146,7 @@ Zoom IN / Zoom Out
 
 Edit
   Visuelles Verschieben/Größenändern des Area-Rechtecks auf dem Graphen.
-  Eine Area muss bereits existieren (mit rechter Maustaste gezeichnet oder
+  Eine Area muss bereits existieren (mit der linken Maustaste im Mausmodus Area gezeichnet oder
   aus einem Grenzen-Combo geladen).  Innen ziehen zum Verschieben; Ränder
   oder Ecken ziehen zum Skalieren.  Grenzfelder und Statistiktabelle
   synchronisieren sich während der Bearbeitung.  Danach Save für eine neue
@@ -185,6 +189,12 @@ Best model   Name des besten Kandidaten.
 Fit %        Qualitätswert (R² bei Curve, KS bei Distribution).
 Param 1..3   Bis zu drei Parameter (label=Wert).
 
+Tipps
+──────────────────────────────────────
+• Alterspyramide, Kohortenprofile: Curve, nicht Distribution.
+• Mindestens ~8 Punkte (Distribution) bzw. ~5 (Curve) in der Area.
+• Ergebnisse im JSON AI Feed wenn Identify AN und Fit an ist.
+• Add Fit / → Scenario im Distribution-Modus ausgeblendet.
 
 AUSWAHL AUSSERHALB DES DIAGRAMMS (mehrere Graphen)
 ──────────────────────────────────────

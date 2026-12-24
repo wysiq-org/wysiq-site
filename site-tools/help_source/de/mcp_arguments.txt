@@ -1,0 +1,28 @@
+MCP-ARGUMENTE — GEFÜHRTE EINGABE
+================================
+Jedes MCP-Werkzeug besitzt ein eigenes JSON-Schema. Required * ist Pflicht.
+Use aktiviert optionale Parameter. Typen: Text, Ganzzahl, Zahl, Boolean,
+Liste, JSON-Objekt. Default stammt vom Server, nicht von WysiQ.
+Beispiel: {"city":"atlanta","radius":3}; diese Namen nur verwenden, wenn
+das Schema sie wirklich kennt. Liste: ["a","b"], Objekt: {"key":"value"}.
+Der Dialog prüft einfache Typen und übernimmt JSON arguments, führt aber
+KEINEN Serveraufruf aus. Erst Test / Read data sendet die Leseanforderung.
+Werkzeugwechsel setzt die Argumente zurück. Keine Zugangsdaten in geteilte
+Profile eintragen. read-only ist keine Sicherheitsgarantie. From/To sind
+lokale Filter, keine automatisch gesendeten Serverparameter.
+
+STADT- UND KATEGORIEAUSWAHL
+---------------------------
+Wenn der Server Staedte per JSON-Schema (enum, oneOf) oder in einer Liste
+'One of: ...' nennt, oeffnet Cities... eine alphabetische Suchliste.
+Nach Name oder Stadtcode suchen, per Doppelklick auswaehlen. WysiQ sendet
+den urspruenglichen Code. Kurze Kategorien erscheinen als Dropdown.
+Die Auswahl aktiviert Use; nicht benoetigte Felder abwaehlen. Falls der
+Server keine Liste angibt, bleibt die freie Eingabe moeglich.
+
+WERKZEUGSICHERHEIT
+------------------
+[read] explizit als lesend markiert; [verify] Suche ohne Annotation mit
+Bestätigung fuer jeden einzelnen Aufruf, nie automatisches Live-Polling;
+[blocked] explizit schreibende oder unbekannte Operation. Angaben zu
+'read-only' sind nur Hinweise: nur vertrauenswuerdige Server verwenden.

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Setup / Bench — Guida — WysiQ</title>
+<meta name="description" content="AI Setup / Bench — Guida">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_setup_wizard.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/ai_setup_wizard.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_setup_wizard.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_setup_wizard.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/ai_setup_wizard.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_setup_wizard.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="AI Setup / Bench — Guida — WysiQ"><meta property="og:description" content="AI Setup / Bench — Guida"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_setup_wizard.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI Setup / Bench — Guida — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_setup_wizard.html"}</script>
+</head>
+<body data-page="manual:ai_setup_wizard">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/ai_setup_wizard.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/ai_setup_wizard.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/ai_setup_wizard.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/ai_setup_wizard.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/ai_setup_wizard.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-it.html">Guide</a> / IA e strumenti esperti (manuale sorgente completo)</p><p class="product">Guida integrata di WysiQ</p><h1>AI Setup / Bench — Guida</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AI Setup / Bench — Guida
+
+L&#x27;assistente trova i modelli di IA utilizzabili — su questo PC, sugli altri
+computer della rete e nel cloud —, li prova con una vera domanda e crea i
+profili. Scegliete un modello, o più modelli per confrontarli fianco a
+fianco (bench).
+
+Si apre con l&#x27;AI Command Center (togliete la spunta a «Open this assistant
+when the AI Command Center opens» per evitarlo), dalla barra laterale
+(🧭 AI Setup / Bench), da Settings › AI (🧭 Assistant…) e da ⚡ Analyze graph
+quando nessun profilo è ancora utilizzabile.
+
+1 · DOVE SONO LE VOSTRE IA?
+  This PC        Ollama (porta 11434) e LM Studio (porta 1234) su questo
+                 computer.
+  Ollama start script
+                 Il vostro .bat (o .cmd) che avvia Ollama. L&#x27;assistente
+                 cerca un *ollama*.bat nel workspace, nella cartella
+                 WysiQ, nella cartella utente, sul Desktop e in Documenti;
+                 Browse… per sceglierne un altro. Viene ricordato.
+  Start Ollama if it is not running
+                 Se nulla risponde sulla porta 11434 viene eseguito lo
+                 script (console ridotta a icona) — o «ollama serve» se
+                 non c&#x27;è uno script — e l&#x27;assistente attende fino a 30 s.
+  Local network  Altri computer, ad es. un Mac con Ollama. Scrivete i loro
+                 IP o nomi (MacBook-Pro.local) separati da virgole.
+                 Vengono ricordati.
+  Scan the whole subnet
+                 Interroga tutti gli indirizzi della sottorete (≈ 10 s).
+  Cloud APIs     Provider la cui chiave è già salvata (o in una variabile
+                 d&#x27;ambiente). Aggiungere una chiave: incollatela — il
+                 provider viene riconosciuto dal prefisso quando possibile
+                 (sk-ant- → Anthropic, sk-or- → OpenRouter, AIza → Gemini,
+                 xai- → Grok) — poi Add.
+  ↻ Last selection — test →
+                 Salta la ricerca e riprova i modelli dell&#x27;ultimo bench.
+
+2 · SCEGLIERE I MODELLI
+  I modelli sono raggruppati per luogo (This PC, LAN &lt;host&gt;, Cloud —
+  provider). Un clic su una riga (o Spazio) la spunta. Più modelli
+  spuntati = un bench. Colonna Profile: il profilo esistente riutilizzato,
+  o «new profile». L&#x27;ultima selezione viene rispuntata automaticamente.
+
+3 · PROVA E CONNESSIONE
+  Ogni modello riceve una piccola domanda reale, in parallelo. ✔ = ha
+  risposto (con il tempo), ✖ = errore, con un suggerimento. Doppio clic su
+  una riga per l&#x27;errore completo.
+  Corretto automaticamente (🔧): /v1 mancante (Anthropic, OpenAI,
+  Ollama…), /api/v1 di OpenRouter, /v1beta/openai di Gemini, un URL che
+  termina con /chat/completions, «Bearer » o virgolette incollate con la
+  chiave.
+  Connect       Salva e attiva i profili che hanno risposto, li connette
+                (una scheda ciascuno) e rende il primo il profilo
+                predefinito.
+  ⚡ Connect &amp; analyze graph
+                Come sopra, poi invia la domanda Analyze graph a ogni
+                modello connesso: ogni risposta arriva nella sua scheda. I
+                Send successivi vanno solo alla scheda attiva.
+  Retry failed  Riprova i modelli in errore (un modello locale caricato per
+                la prima volta può essere lento).
+
+ERRORI FREQUENTI
+  Nulla risponde su questo PC  Ollama / LM Studio non è avviato.
+  Computer della LAN irraggiungibile
+                               Su quel computer Ollama deve ascoltare in
+                               rete: OLLAMA_HOST=0.0.0.0 (Mac: launchctl
+                               setenv OLLAMA_HOST 0.0.0.0, poi riavviare
+                               Ollama), e il firewall deve accettare le
+                               connessioni in entrata.
+  Chiave API rifiutata (401/403)
+                               Ricopiate la chiave per intero; verificate
+                               il provider.
+  Quota / credito (429)        Controllate la fatturazione del provider.
+  Modello non trovato (404)    Quel nome di modello non esiste più per il
+                               vostro account — sceglietene un altro.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-it.html#all-guides">Guide</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../editions-it.html">Edizioni</a></li><li><a href="../../../discover-it.html">Discover</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">Expert AI</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../guides-it.html">Guide</a></li><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

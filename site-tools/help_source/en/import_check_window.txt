@@ -6,6 +6,7 @@ Top area
 --------
 - File path shown at top — the source file being prepared.
 - Separator: choose the CSV reading separator (Auto, ; , Tab, Pipe).
+- Sheet: for .xlsx and .xls, select the worksheet. The format is detected automatically: openpyxl for .xlsx, xlrd for .xls (Excel 97-2003). Numbers, dates, times and empty cells are kept when loading into DuckDB. The file may be local or in a shared folder.
 - Auto is selected when WysiQ detected a likely separator.
 - First N: limit the number of rows read from the file.
 - Mask: apply a previously saved column/type configuration.
@@ -86,3 +87,5 @@ Excel import: XLS (97-2003) and XLSX; XLS export is not provided.
 Import formats: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT and Parquet. The initial WysiQ explorer filter shows all supported formats. For ODT and DOCX, select a table like a sheet; only tables are imported, not the entire document. Nested tables and merged Word cells are rejected. Macros are never executed.
 
 Parquet files: column names come from the file schema. Header is disabled unless the table is transposed. The first row remains an observation; use Top to intentionally remove rows. Review and resave old masks that used first-observation values as column names.
+
+DuckDB databases: choose the table or view in Sheet / Table. Column names come from the database schema (Header disabled; the first row stays an observation), Separator is not used and the preview reads only the requested rows. Tables… opens the DuckDB database window to import several tables or views at once with their exact DuckDB types.

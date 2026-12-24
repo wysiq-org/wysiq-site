@@ -1,0 +1,128 @@
+Table palette — Help
+
+The Table palette shows your data in a tabular form with per-series
+  aggregates
+(Sum, Avg, Min, Max, Delta) and a scrollable detail table below.
+
+══════════════════════════════════════
+1) Top toolbar
+
+• rows / total
+  Number of rows displayed in the detail table. Edit and press Enter to
+    apply.
+  The total count (after WHERE filters) appears to the right of "/".
+
+• Dec
+  Number of decimal places shown in the detail table cells.
+  Press Enter or lose focus to refresh.
+
+• UF  (Unit Factor)
+  Multiplies all values before display. Useful for unit conversion
+  (e.g. 0.001 to convert Wh → kWh).
+
+• Adj  (Apply UF on aggregates)
+  When checked, the UF is also applied to the per-series aggregate row
+  (Sum/Avg/Min/Max/Delta in the top box).
+
+• Sort
+  Open the sort configuration popup: choose one or more columns and
+  ascending/descending order.
+
+• SQL
+  Preview the SQL query currently used to build the table.
+
+• Save
+  Export the table to a file (CSV, Excel…).
+
+• PLOT
+  Re-plot the graph from the current table data. Equivalent to the
+  PLOT button in the Series palette.
+
+• ?   (this help)
+  Opens this help window.
+
+══════════════════════════════════════
+2) Top summary box
+
+One row per visible series showing aggregates computed over the visible
+  data
+(respecting zoom / WHERE filters).
+
+Columns: Series name | Sum | Avg | Min | Max | Δ (Delta = Max−Min)
+
+First: first valid value in ascending X order.
+Last: last valid value in ascending X order.
+ΔT: signed change, Last − First.
+ΔT %: relative change, 100 × ΔT / |First| (undefined if First = 0).
+
+• Click a series name to open the WHERE filter editor for that series.
+• Click a column header to sort by that column (anywhere in the header cell, not only on its title; dragging a separator resizes).
+• The WHERE toggle enables/disables the per-series row filter.
+
+══════════════════════════════════════
+3) GLOBAL WHERE toggle
+
+When enabled, all active per-series WHERE conditions are combined (AND)
+  and
+applied as a row filter to the detail table. Rows that do not match any
+  series
+condition are hidden.
+
+══════════════════════════════════════
+4) Detail table (bottom)
+
+The scrollable Treeview shows raw data rows.
+
+• Click any column header to sort ascending; click again to sort
+  descending.
+• Drag column separators to resize columns.
+• Ctrl+C  copies the selected rows to the clipboard (tab-separated).
+• Mouse wheel scrolls vertically; Shift+wheel scrolls horizontally.
+
+══════════════════════════════════════
+5) WHERE filter editor (popup)
+
+Click a series name in the top box to open the WHERE editor for that
+  column.
+
+• Operator: =  !=  <  <=  >  >=  ~ (contains)  ^ (starts with)  $ (ends
+  with)
+• Value: the threshold or pattern to compare against.
+• The filter is applied to the raw column values before unit factor.
+• Multiple filters (one per series) are combined with AND when GLOBAL
+  WHERE
+  is enabled.
+
+Metrics note:
+• A metric (computed series) is handled as a normal series here: its global
+  WHERE filter is configured in this Table palette.
+• WHERE options in the Metric Editor apply to component series and to metric
+  scope on the X axis.
+
+Tips
+──────────────────────────────────────
+• Leave Dec=0 for integer data, increase for float precision.
+• Use UF=0.001 to display kWh when your data is in Wh.
+• Sort + Save let you quickly export a ranked subset of your data.
+
+
+══════════════════════════════════════
+ ALERTS MODE ⚠•
+
+When the Series palette alert button is on ⚠•, the Table keeps only the
+alert instants: the rows where a series of the same table is in alert (all
+columns of that table stay, including series without alert). Header
+statistics (nb, sum, avg, min, max, Δ) and Export use those rows. Back to △
+or ⚠ restores all rows.
+
+
+Filter missing values
+  In WHERE, enter NaN with = to match missing values (NaN, NULL, NaT),
+  or with != to match present values, including zeros.
+  NaN is distinct from numeric zero. The filter can only select existing rows;
+  it never invents entirely missing time positions.
+  DuckDB SQL predicates handle NULL and numeric IEEE NaN.
+
+Time evolution — First and Last are the first and last valid values in ascending X order after filtering. ΔT = Last − First (signed); ΔT % = 100 × ΔT / |First|, undefined if First = 0. Existing Δ remains Max − Min. Missing values are never replaced with zero. Evolution requires two observations; display sorting does not change the calculation.
+
+Export stats saves the displayed statistics grid (all rows and active columns, displayed precision) to CSV or XLSX. In XLSX, values are real numbers (usable in formulas) shown with the displayed precision; names, dates and WHERE text stay text. Raw data export remains separate.

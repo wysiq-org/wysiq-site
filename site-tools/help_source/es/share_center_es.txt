@@ -1,0 +1,116 @@
+CENTRO DE COMPARTIR Y PUBLICAR
+══════════════════════════════════════════════
+
+NUEVA INTERFAZ AUTOMATIZADA
+──────────────────────────────────────────────
+El centro se organiza ahora en 4 pestanas: Send, Channels, Advanced y Help.
+
+Channels detecta y reutiliza automaticamente la configuracion existente.
+  • Auto configure: selecciona automaticamente un bot de Telegram valido cuando
+    es posible, lo verifica e intenta detectar un canal/grupo reciente.
+  • Check channels: comprueba Telegram, el webhook de Discord y la carpeta Gallery.
+  • LinkedIn, Reddit y X aparecen como Assisted: WysiQ prepara el texto
+    y abre el navegador; el envio final sigue siendo manual.
+
+Las antiguas paginas Publish, Gallery/Feeds, Social drafts y Setup se conservan
+en Advanced y solo son necesarias para ajustes detallados.
+
+FLUJO DE TRABAJO
+  1. Preparar  — hacer clic en 📦 en la paleta graph remote.
+     Grabar un comentario de voz opcional, luego hacer clic en Prep.
+     El HTML del gráfico (+ WAV de voz) se deposita en:
+       workspace/share/outbox/graphs/
+
+  2. Enviar  — abrir Share Center → pestaña Outbox.
+     Seleccionar archivos, elegir destinatarios, hacer clic en Send.
+     Los canales automáticos (pestaña Publish) también se ejecutan al enviar.
+
+──────────────────────────────────────────────
+PESTAÑA OUTBOX
+──────────────────────────────────────────────
+  Muestra todos los archivos en:
+    share/outbox/graphs/   → HTML de gráficos + WAV de voz
+    share/outbox/queries/  → paquetes ZIP de Query
+
+  Hacer clic en una fila para seleccionar / deseleccionar (☑ / ☐).
+
+  Canal        Email | Telegram | Ambos
+  Destinatarios  todos los contactos activos por defecto;
+                 hacer clic en un nombre para restringir.
+  Send         entrega los archivos seleccionados.
+  Refresh      vuelve a leer las carpetas outbox.
+  📂 Outbox    abre la carpeta en el explorador.
+
+──────────────────────────────────────────────
+PESTAÑA PUBLISH
+──────────────────────────────────────────────
+Canales automáticos (ejecutados en cada Send):
+
+  Telegram   difusión al canal + envío directo a contactos
+  Discord    webhook — HTML/ZIP + voz + pie de foto
+  Gallery    copiar HTML/ZIP a carpeta de galería local / pública
+  Feed RSS   actualizar wysiq_feed.xml
+  Feed JSON  actualizar wysiq_feed.json
+
+  ID canal TG     canal de difusión o ID de grupo
+  ID bot TG       opcional — desde workspace/share/bots.json
+  Webhook Discord  https://discord.com/api/webhooks/…
+
+Redes sociales (semiautomáticas):
+
+  LinkedIn   copiar texto + abrir LinkedIn en el navegador
+  Reddit     preparar título / cuerpo; enviar manualmente
+  X/Twitter  abrir intent tweet con texto y enlace
+
+Identidad del mensaje:
+
+  URL del sitio    dirección base en todos los posts
+  Firma            pie de texto en los posts generados
+  Etiquetas        hashtags en los borradores sociales
+
+Hacer clic en Save después de cualquier cambio.
+
+──────────────────────────────────────────────
+PESTAÑA GALLERY / FEEDS
+──────────────────────────────────────────────
+Galería del sitio:
+  Carpeta local    destino para HTML / ZIP exportados
+                   vacío = workspace/share/outbox/graphs
+  URL pública base  p. ej. https://wysiq.org/visualizations
+
+Feeds RSS / JSON:
+  Título / descripción RSS  metadatos del canal XML
+  Nombre archivo JSON       por defecto: wysiq_feed.json
+
+Archivos generados: lista archivos en outbox, feeds, drafts.
+Hacer clic en Refresh para actualizar.
+
+──────────────────────────────────────────────
+PESTAÑA SOCIAL DRAFTS
+──────────────────────────────────────────────
+Probar plantillas de borradores antes de publicar.
+
+  Título / URL / Insight → seleccionar canal en Preview
+    → aparece el texto del borrador.
+
+  Copy          copia el borrador al portapapeles.
+  Save drafts   escribe archivos .txt en workspace/share/drafts/.
+  Combo Open    abre la red seleccionada con el texto.
+
+──────────────────────────────────────────────
+PESTAÑA SETUP
+──────────────────────────────────────────────
+  Contacts     agregar / editar destinatarios.
+  Email        credenciales SMTP para entrega HTML.
+  Telegram     token del bot, escanear contactos, mensaje de prueba.
+  HTTP Server  subir HTML/ZIP a un servidor web.
+  Send log     historial de todos los envíos.
+
+FORMATO HTML ENVIADO (Email / Telegram / Outbox)
+  Gráficos cartesianos → Plotly interactivo (hover, zoom, pan)
+  Gráficos polares     → PNG + Panzoom zoom/pan táctil
+
+EXPORTAR IMPRESIÓN (diálogo PNG_Export — separado del Share)
+  Calidad impresión  → PNG alta resolución en HTML
+  Plotly offline     → Plotly (~3,5 MB, totalmente sin conexión)
+  Plotly CDN         → Plotly (~500 KB, requiere Internet)

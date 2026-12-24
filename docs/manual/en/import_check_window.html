@@ -17,32 +17,61 @@
 <meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../assets/favicon.ico">
 <link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Check file window — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/import_check_window.html"}</script>
 </head>
 <body data-page="manual:import_check_window">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
  <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
- <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></nav>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></nav>
  <div class="head-tools">
   <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/import_check_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/import_check_window.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/import_check_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/import_check_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/import_check_window.html" lang="it" hreflang="it">Italiano</a></div></details>
-  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../world-en.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-en.html">WysiQ Enterprise</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../help-en.html" aria-current="page">Documentation</a><a href="../../../downloads-en.html">Download</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></div></details>
  </div>
 </div></header>
 <main id="main">
-<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-en.html">Documentation</a> / Tables and files</p><p class="product">WysiQ built-in help</p><h1>Check file window</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>This window prepares a file before import into WysiQ.</p>
-<h2>Top area</h2>
-<ul><li>File path shown at top — the source file being prepared.</li><li>Separator: choose the CSV reading separator (Auto, ; , Tab, Pipe).</li><li>Auto is selected when WysiQ detected a likely separator.</li><li>First N: limit the number of rows read from the file.</li><li>Mask: apply a previously saved column/type configuration.</li><li>Reload: re-read the file with current separator and First N settings.</li></ul>
-<h2>Raw preview</h2>
-<p>Shows up to First N rows from the raw file as read from disk. Top / Prev / Next / Bottom navigate the raw preview only. These buttons do not affect trims or cleaning parameters.</p>
-<h2>Cleaning parameters</h2>
-<ul><li>Top: rows removed from the top of the raw file.</li><li>Bottom: rows removed from the bottom.</li><li>Left: columns removed from the left.</li><li>Right: columns removed from the right.</li><li>Header: row index (within the trimmed area) used as the column header row.</li><li>Shrink: optional row reduction applied at export (Every N or Auto target).</li><li>Transpose: swap rows and columns. Click again to revert.</li><li>Apply: rebuild the cleaned preview with current settings.</li></ul>
-<h2>Cleaned preview</h2>
-<p>Shows the result after trimming, header detection, column selection, type conversion, and optional transpose.</p>
-<h2>Column names (bottom grid)</h2>
-<p>Lists all columns found after cleaning. Four columns:</p>
-<pre>  #         Column position (original order).
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-en.html">Guides</a> / Tables and files</p><p class="product">WysiQ built-in help</p><h1>Check file window</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">Check file window
+
+This window prepares a file before import into WysiQ.
+
+Top area
+--------
+- File path shown at top — the source file being prepared.
+- Separator: choose the CSV reading separator (Auto, ; , Tab, Pipe).
+- Sheet: for .xlsx and .xls, select the worksheet. The format is detected automatically: openpyxl for .xlsx, xlrd for .xls (Excel 97-2003). Numbers, dates, times and empty cells are kept when loading into DuckDB. The file may be local or in a shared folder.
+- Auto is selected when WysiQ detected a likely separator.
+- First N: limit the number of rows read from the file.
+- Mask: apply a previously saved column/type configuration.
+- Reload: re-read the file with current separator and First N settings.
+
+Raw preview
+-----------
+Shows up to First N rows from the raw file as read from disk.
+Top / Prev / Next / Bottom navigate the raw preview only.
+These buttons do not affect trims or cleaning parameters.
+
+Cleaning parameters
+-------------------
+- Top: rows removed from the top of the raw file.
+- Bottom: rows removed from the bottom.
+- Left: columns removed from the left.
+- Right: columns removed from the right.
+- Header: row index (within the trimmed area) used as the column header row.
+- Shrink: optional row reduction applied at export (Every N or Auto target).
+- Transpose: swap rows and columns. Click again to revert.
+- Apply: rebuild the cleaned preview with current settings.
+
+Cleaned preview
+---------------
+Shows the result after trimming, header detection, column selection,
+type conversion, and optional transpose.
+
+Column names (bottom grid)
+--------------------------
+Lists all columns found after cleaning. Four columns:
+
+  #         Column position (original order).
   Sel       Check/uncheck to include or exclude the column from export.
             Click the Sel header to select all / deselect all.
   Name      Click the cell to rename the column.
@@ -68,9 +97,11 @@
               &quot;&quot; empty  — replace NaN with an empty string.
               NaN       — force float NaN.
               0         — replace NaN with integer 0.
-              0.0       — replace NaN with float 0.0.</pre>
-<h2>Bottom buttons</h2>
-<pre>Save mask   Save the current column names, types, and empty policies
+              0.0       — replace NaN with float 0.0.
+
+Bottom buttons
+--------------
+Save mask   Save the current column names, types, and empty policies
             as a reusable mask for this file.
 &gt;&gt; File     Export the cleaned table to a file (CSV or XLSX).
             The Parquet option is not available from Check file
@@ -78,24 +109,32 @@
 &gt;&gt; Table    Copy the cleaned table directly into the WysiQ workspace
             as a DuckDB table. The shrink is applied before the copy.
             The source file is recorded in the Import files list.
-Cancel      Close without saving.</pre>
-<h2>SELECT / REMOVE SOURCE ROWS</h2>
-<p>In Raw preview, select one or more rows (Ctrl/Shift) and right-click → Delete selected row(s). Removed rows remain marked in the raw source view but disappear from Cleaned preview and export, including rows selected on other preview pages. Right-click any marked row (displayed as &quot;row x&quot; in Raw preview) and choose Restore selected row(s) to include it again immediately. You can restore one or several excluded rows, even after loading a saved mask, without affecting the other excluded rows. Delete also works from the keyboard; Ctrl+Z (Cmd+Z on macOS) undoes the last deletion. After restoring, click Save mask again to persist the revised exclusion list. The source file is never modified. Save mask saves the original 1-based row numbers under &quot;excluded_rows&quot;; applying the same mask repeats the removals on files with the same structure.</p>
-<p>Excel import: XLS (97-2003) and XLSX; XLS export is not provided.</p>
-<p>Import formats: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT and Parquet. The initial WysiQ explorer filter shows all supported formats. For ODT and DOCX, select a table like a sheet; only tables are imported, not the entire document. Nested tables and merged Word cells are rejected. Macros are never executed.</p>
-<p>Parquet files: column names come from the file schema. Header is disabled unless the table is transposed. The first row remains an observation; use Top to intentionally remove rows. Review and resave old masks that used first-observation values as column names.</p></article><p style="margin-top:34px"><a href="../../../help-en.html#manual">Back to documentation</a></p></div></section>
+Cancel      Close without saving.
+
+SELECT / REMOVE SOURCE ROWS
+
+In Raw preview, select one or more rows (Ctrl/Shift) and right-click → Delete selected row(s). Removed rows remain marked in the raw source view but disappear from Cleaned preview and export, including rows selected on other preview pages. Right-click any marked row (displayed as &quot;row x&quot; in Raw preview) and choose Restore selected row(s) to include it again immediately. You can restore one or several excluded rows, even after loading a saved mask, without affecting the other excluded rows. Delete also works from the keyboard; Ctrl+Z (Cmd+Z on macOS) undoes the last deletion. After restoring, click Save mask again to persist the revised exclusion list. The source file is never modified. Save mask saves the original 1-based row numbers under &quot;excluded_rows&quot;; applying the same mask repeats the removals on files with the same structure.
+
+Excel import: XLS (97-2003) and XLSX; XLS export is not provided.
+
+Import formats: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT and Parquet. The initial WysiQ explorer filter shows all supported formats. For ODT and DOCX, select a table like a sheet; only tables are imported, not the entire document. Nested tables and merged Word cells are rejected. Macros are never executed.
+
+Parquet files: column names come from the file schema. Header is disabled unless the table is transposed. The first row remains an observation; use Top to intentionally remove rows. Review and resave old masks that used first-observation values as column names.
+
+DuckDB databases: choose the table or view in Sheet / Table. Column names come from the database schema (Header disabled; the first row stays an observation), Separator is not used and the preview reads only the requested rows. Tables… opens the DuckDB database window to import several tables or views at once with their exact DuckDB types.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-en.html#all-guides">Guides</a></p></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
  <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
- <p>WysiQ — From World Data to Business Intelligence.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
- <div><h2>Product</h2><ul><li><a href="../../../world-en.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Local and cloud AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../editions-en.html">Editions</a></li><li><a href="../../../discover-en.html">Discover</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Expert AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
  <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
- <div><h2>Resources</h2><ul><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../guides-en.html">Guides</a></li><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
  <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
 </div>
 <div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
 </div></footer>
-<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
 </body>
 </html>

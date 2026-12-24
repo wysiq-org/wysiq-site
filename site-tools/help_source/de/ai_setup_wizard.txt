@@ -1,0 +1,76 @@
+AI Setup / Bench — Hilfe
+
+Der Assistent findet die nutzbaren KI-Modelle — auf diesem PC, auf anderen
+Rechnern im Netzwerk und in der Cloud —, testet sie mit einer echten Frage
+und legt die Profile an. Wählen Sie ein Modell oder mehrere, um sie
+nebeneinander zu vergleichen (Bench).
+
+Er öffnet sich mit dem AI Command Center (Häkchen bei „Open this assistant
+when the AI Command Center opens“ entfernen, um das abzuschalten), über die
+Seitenleiste (🧭 AI Setup / Bench), über Settings › AI (🧭 Assistant…) und
+über ⚡ Analyze graph, wenn noch kein Profil nutzbar ist.
+
+1 · WO SIND IHRE KIs?
+  This PC        Ollama (Port 11434) und LM Studio (Port 1234) auf diesem
+                 Rechner.
+  Ollama start script
+                 Ihre .bat (oder .cmd), die Ollama startet. Der Assistent
+                 sucht eine *ollama*.bat im Workspace, im WysiQ-Ordner, im
+                 Benutzerordner, auf dem Desktop und in Dokumente; mit
+                 Browse… eine andere wählen. Sie wird gespeichert.
+  Start Ollama if it is not running
+                 Antwortet nichts auf Port 11434, wird das Skript gestartet
+                 (Konsole minimiert) — oder „ollama serve“, wenn es kein
+                 Skript gibt — und der Assistent wartet bis zu 30 s.
+  Local network  Andere Rechner, z. B. ein Mac mit Ollama. IPs oder Namen
+                 (MacBook-Pro.local) durch Kommas getrennt eingeben. Sie
+                 werden gespeichert.
+  Scan the whole subnet
+                 Prüft jede Adresse des Subnetzes (≈ 10 s).
+  Cloud APIs     Anbieter, deren Schlüssel gespeichert ist (oder in einer
+                 Umgebungsvariable steht). Schlüssel hinzufügen: einfügen —
+                 der Anbieter wird wenn möglich am Präfix erkannt (sk-ant-
+                 → Anthropic, sk-or- → OpenRouter, AIza → Gemini, xai- →
+                 Grok) — dann Add.
+  ↻ Last selection — test →
+                 Überspringt die Suche und testet die Modelle des letzten
+                 Bench erneut.
+
+2 · MODELLE WÄHLEN
+  Die Modelle sind nach Ort gruppiert (This PC, LAN <Host>, Cloud —
+  Anbieter). Klick auf eine Zeile (oder Leertaste) hakt sie an. Mehrere
+  angehakte Modelle = ein Bench. Spalte Profile: das wiederverwendete
+  Profil oder „new profile“. Die letzte Auswahl wird automatisch wieder
+  angehakt.
+
+3 · TESTEN & VERBINDEN
+  Jedes Modell erhält parallel eine kleine echte Frage. ✔ = geantwortet
+  (mit Zeit), ✖ = fehlgeschlagen, mit Hinweis. Doppelklick auf eine Zeile
+  zeigt den vollständigen Fehler.
+  Automatisch korrigiert (🔧): fehlendes /v1 (Anthropic, OpenAI,
+  Ollama…), OpenRouter /api/v1, Gemini /v1beta/openai, eine URL mit
+  /chat/completions am Ende, „Bearer “ oder Anführungszeichen im Schlüssel.
+  Connect       Speichert und aktiviert die Profile, die geantwortet
+                haben, verbindet sie (je ein Tab) und macht das erste zum
+                Standardprofil.
+  ⚡ Connect & analyze graph
+                Ebenso, dann geht die Analyze-graph-Frage an jedes
+                verbundene Modell: jede Antwort landet in ihrem Tab.
+                Spätere Sends gehen nur an den aktiven Tab.
+  Retry failed  Testet die fehlgeschlagenen Modelle erneut (ein lokales
+                Modell kann beim ersten Laden langsam sein).
+
+HÄUFIGE FEHLER
+  Nichts antwortet auf diesem PC
+                               Ollama / LM Studio ist nicht gestartet.
+  LAN-Rechner nicht erreichbar Auf diesem Rechner muss Ollama im Netzwerk
+                               lauschen: OLLAMA_HOST=0.0.0.0 (Mac:
+                               launchctl setenv OLLAMA_HOST 0.0.0.0, dann
+                               Ollama neu starten), und die Firewall muss
+                               eingehende Verbindungen erlauben.
+  API-Schlüssel abgelehnt (401/403)
+                               Schlüssel vollständig neu kopieren; Anbieter
+                               prüfen.
+  Kontingent / Guthaben (429)  Abrechnung beim Anbieter prüfen.
+  Modell nicht gefunden (404)  Dieser Modellname existiert für Ihr Konto
+                               nicht mehr — ein anderes wählen.

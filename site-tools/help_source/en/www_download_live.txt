@@ -11,3 +11,12 @@ WysiQ reads the DSD and builds the positional SDMX key from selected values.
 Unused dimensions remain blank (wildcards). All series explicitly requests
 the full dataflow and may be very large. Test this exact new connector before
 Load. An IDBANK is different from a dimensional series filter.
+
+LIVE MODES (CURRENT INTERFACE)
+WWW, DB Connections and MQTT separate when to start from how long to keep it:
+- Automatic: starts now and on every WysiQ launch.
+- When a Query uses this table: on demand; the last closing Query stops it.
+- Only this session: on-demand option; checked = current session only,
+  unchecked = saved for future sessions.
+A single dynamic button provides Start live / Stop live.
+Existing JSON modes now, query and keep_query remain compatible.

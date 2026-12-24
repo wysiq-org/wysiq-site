@@ -1,0 +1,259 @@
+ÉDITEUR DE MÉTRIQUE — Aide
+WysiQ
+
+L'Éditeur de Métrique (fenêtre Composition) construit une métrique calculée
+à partir de plusieurs séries avec des transformations par série, une
+agrégation, un post-traitement et un fenêtrage sur X.
+
+La métrique est sauvegardée dans  workspace/metrics/nom_metrique__table.json
+et est réutilisable dans toutes les requêtes sur la même table.
+
+
+BARRE DU HAUT
+
+Agg  [SUM | AVG | MIN | MAX | RANGE | MEDIAN | * | / | PROD | NORM-L1 |
+      NORM-L2 | RMS | STDDEV | VARIANCE | SUM-SQ | SUM-SQRT | ENTROPY]
+  Comment les composantes actives sont combinées en une seule valeur (étape 6).
+  Cette agrégation s'exécute APRÈS le Group Agg (étape 5), qui agrège chaque
+  série dans sa fenêtre temporelle. Les deux étapes sont totalement indépendantes.
+
+  Standard : SUM  AVG  MIN  MAX  RANGE  MEDIAN  *  /
+  Norme : NORM-L1 (S|xi|)  NORM-L2 (sqrt(S xi^2))  RMS (sqrt(moy(xi^2)))
+  Statistiques : STDDEV  VARIANCE
+    Note : STDDEV et VARIANCE n'ont de sens qu'avec au moins 3 à 5 composantes.
+    Avec 1 ou 2 composantes, le résultat est trivial (0 ou sqrt(diff/2)).
+  Non-linéaires : PROD  SUM-SQ  SUM-SQRT
+  Information : ENTROPY (entropie de Shannon : -S(pi * log2 pi))
+
+Post  [none | sqrt | ^2 | ^3 | ABS | LOG | LN | 100x | %]
+  Transformation sur le résultat final de l'agrégation (après Agg).
+  none   Aucune (défaut).
+  sqrt / ^2 / ^3 / ABS / LOG / LN   Fonctions mathématiques classiques.
+  100x   Multiplie par 100 (ex. 0.42 → 42%).
+  %      Normalise pour que la somme totale vaille 100%.
+
+Add [liste déroulante]
+  Choisir une série dans la liste l'ajoute comme composante.
+  Double-clic ou Entrée font la même chose.
+  Tant qu'une popup Where de composante est ouverte, Add n'ajoute pas
+  de composante : la série est insérée dans la valeur Where active.
+  Voir « Valeur = expression de séries » plus bas.
+
+Export / JSON / SQL / ?   Exporter, popup JSON, SQL, aide.
+
+
+GRILLE DES COMPOSANTES
+
+  Column     Nom de la série source.
+  Where      Indicateur du filtre (vert = actif). Clic pour ouvrir.
+  Sc         Mode de jointure (AND / OR) pour les filtres globaux.
+  Transform  Transformation appliquée AVANT le multiplicateur k.
+    sqrt ^2 ^3 ABS LOG LN EXP 1/x none % of sum Z-score RANK
+  k          Multiplicateur APRÈS la transformation (défaut 1.0).
+             Constante ou référence &1.4 — clic droit sur le champ.
+  +/-        Décalage constant APRÈS k (défaut 0.0). Clic droit → variables.
+  Min / Max  Bornes de valeur après transformation, k et offset.
+  Delta      Décalage en points sur X.
+  Fill       Valeur de remplissage. Clic droit → variables (&1.4).
+
+Group by X — Lag, Size, Step : clic droit pour insérer une variable.
+X0 Free : clic droit pour une variable.
+
+Clic gauche sur le nom → Popup WHERE (voir ci-dessous).
+Clic droit → Menu contextuel : Where / Dupliquer / Supprimer.
+
+
+POPUP WHERE PAR COMPOSANTE
+
+Clic gauche sur le nom d'une composante pour ouvrir sa popup WHERE.
+Le filtre s'applique AVANT la transformation et le multiplicateur k.
+
+  Where ON   Interrupteur. ON = actif. OFF = suspendu.
+
+  With other cols [NONE | AND | OR]
+    NONE   Mode local. Les valeurs qui échouent au filtre deviennent 0
+           (ou la valeur de l'offset). Les autres lignes ne sont pas
+           affectées. La métrique s'exécute sur toutes les lignes.
+    AND    Masque global. Les lignes qui échouent au masque combiné
+           AND/OR sont mises à NaN sur TOUTES les composantes avant
+           l'agrégation. Utilisez AND pour exclure des lignes entières
+           (ex. export négatif sur n'importe quelle composante).
+    OR     Comme AND mais en logique OR. Une ligne survit si elle passe
+           au moins un filtre OR.
+
+  c1   Première condition (toujours visible) : opérateur + valeur.
+  join [AND | OR]   Logique entre c1 et c2.
+  c2   Deuxième condition.
+  Bouton +   Affiche ou masque c3 (troisième condition).
+             Quand c3 est visible, il participe à la logique join.
+             Cliquez à nouveau pour masquer c3 et effacer sa valeur.
+  c3   Troisième condition (visible après avoir cliqué +).
+
+  Opérateurs : =  !=  <  <=  >  >=  ~ (contient)  ^ (commence par)  $ (finit par)  in
+
+Valeur = expression de séries
+  Le membre de gauche est toujours la série de la ligne. La valeur
+  (c1, c2 ou c3) peut être un nombre, une variable (&energie.seuil,
+  &1.4) ou une formule de séries, avec la même écriture qu'une variable
+  composée :
+
+    [Solaire]
+    ([Solaire]+[Eolien])
+    ([Solaire]+[Eolien])/0.1
+    [Consommation]*&energie.PourcentConso
+
+  Opérateurs de formule : +  -  *  /  **  //
+  Fonctions : abs()  min()  max()
+  [Série] désigne la colonne de la même table que la série filtrée.
+  [Table.Série] accepte n'importe quelle série, y compris une autre table
+  ou une autre année. Elle est lue même si elle n'est pas tracée.
+  Un nom sans table, présent dans plusieurs tables, ne garde aucune ligne.
+  Les points exclus deviennent des NaN.
+
+  Exemple : afficher Consommation lorsque Solaire + Eolien <= Consommation × 0.1.
+  Sur la ligne Consommation :
+    opérateur  >=
+    valeur     ([Solaire]+[Eolien])/0.1
+  Inutile de créer une variable « consommation × 0.1 » ni une métrique
+  intermédiaire « solaire + éolien ».
+
+Saisie assistée (popup Where ouverte)
+  Choisir une série dans Add (barre du haut) l'insère entre crochets dans
+  le champ valeur qui a le curseur (c1 si aucun champ n'a été cliqué).
+  La série n'est pas ajoutée à la liste des composantes. Entrée et le
+  double-clic sur Add font la même insertion. Where ON est activé.
+  Si un opérateur est juste avant le curseur, l'expression est parenthésée
+  pour rester valide, comme une variable composée de séries :
+    Add Solaire                         →  [Solaire]
+    taper +  puis Add Eolien            →  ([Solaire]+[Eolien])
+    taper /  puis Add Consommation      →  (([Solaire]+[Eolien])/[Consommation])
+  Fermer le Where pour que Add ajoute de nouveau une composante.
+  Apply du Where enregistre le filtre et recalcule le graphe et la Table :
+  les lignes exclues deviennent des NaN, comme le compteur Nb.
+
+Exemples courants :
+  c1 : > 0                Seules les valeurs positives entrent dans l'agrégation.
+  c1 : >= 10, join: AND, c2 : <= 100   Valeur bornée entre 10 et 100.
+  c1 : != 0               Exclure les zéros exacts (données manquantes).
+  With other cols : AND, c1 : <= 0    Exclure du metric les lignes où
+                                       cette série est <= 0.
+
+Le filtre WHERE s'applique AVANT la transformation et le multiplicateur k.
+Pour filtrer sur le résultat final calculé, voir la section Ordre d'application.
+
+
+GROUP BY X (fenêtrage)
+
+Agrège chaque composante dans une fenêtre temporelle (étape 5), appliqué
+AVANT l'agrégation cross-composante (Agg du haut, étape 6).
+
+Group by X   Active le calcul fenêtré.
+Moving       Fenêtre glissante de Size points.
+Fixed        Blocs non chevauchants de Size points.
+Lag          Points initiaux forcés à zéro.
+Size         Taille de la fenêtre en points.
+Step         Écart entre blocs (mode Fixed uniquement).
+
+Group Agg  [AVG | SUM | CUM | MIN | MAX | Delta | ABS(Delta) | RANGE | MEDIAN | STDVAR]
+  Réduction dans la fenêtre temporelle (intra-série).
+  Indépendant du Agg de la barre du haut (combinaison inter-séries).
+
+
+ORDRE D'APPLICATION
+
+  1. Metric Scope on X     Restriction à une plage de l'axe X.
+  2. Filtre WHERE          Filtrage des valeurs par composante.
+  3. Transform, k, offset, Min/Max, Delta   Par composante.
+  4. Agg (barre du haut)   Combinaison de toutes les composantes (cross-séries).
+  5. Post-transformation   Appliquée juste après Agg, AVANT le fenêtrage.
+                           Exemple : Agg=SUM-SQ + Post=sqrt → norme euclidienne.
+  6. Group Agg             Agrégation du résultat post-transformé dans les fenêtres X.
+  7. WHERE palette Table   Filtre global sur le résultat final.
+
+Les trois étapes d'agrégation/transformation en détail :
+
+  Agg (étape 4)
+    Opération CROSS-SÉRIES. Combine les N séries transformées ligne par ligne.
+    Exemples : SUM de trois séries d'énergie, NORM-L2 des composantes.
+
+  Post-transformation (étape 5)
+    Appliquée à la série combinée produite par Agg.
+    S'exécute AVANT Group Agg pour que le fenêtrage opère sur l'unité finale.
+    Exemple : Agg=SUM-SQ + Post=√ → norme euclidienne (L2).
+    Exemple : Agg=SUM + Post=100x → conversion en pourcentage.
+
+  Group Agg (étape 6)
+    Opération TEMPORELLE. Applique une fenêtre glissante ou fixe sur la série
+    déjà agrégée et post-transformée.
+    Exemple : moyenne mobile sur 48 points de la norme euclidienne.
+    Group Agg est optionnel (désactivé quand Size = 0).
+
+Appliquer un WHERE APRÈS la métrique (post-filtrage) :
+  Les filtres WHERE par composante agissent AVANT l'agrégation. Pour filtrer
+  sur le résultat final calculé, créez une seconde métrique qui inclut cette
+  métrique comme seule composante, et ajoutez un WHERE sur cette composante.
+  Exemple : la métrique A calcule une norme glissante ; la métrique B inclut
+  A avec WHERE > 100 pour ne garder que les instants où la norme dépasse 100.
+
+
+SERIE WHERE
+
+Interrupteur maître pour tous les filtres WHERE par composante.
+ON (défaut)   Tous les filtres actifs.
+OFF           Tous suspendus sans suppression (utile pour comparaison rapide).
+
+
+PERSISTANCE
+
+Tous les paramètres sont sauvegardés dans le JSON et restaurés au rechargement :
+  Agg, Post, Transform, k, +/-, Min, Max, Delta, Fill, filtres Where,
+  paramètres Group by X, Alias, type Output.
+  Les champs k, +/- et Fill peuvent contenir une référence &theme_id.var_id
+  (ex. &1.4) dans l'éditeur ; à l'Apply/Save, le JSON metric enregistre la forme
+  portable &theme.var (ex. &energie.seuil_kwh). La valeur est lue au tracé.
+  Dans le picker, double-clic Value simule en session (*); Save écrit le JSON workspace.
+  Fenêtre Variables (clic droit sur k, Min, Max, Δ, Fill…) : gardez-la ouverte (Stay open)
+  pour simuler tout le graphe de la query (sliders, mode Vars series, Min/Max/Δ).
+  Bouton Vars dans la palette Scénario pour tester des extrêmes pendant DRAW/MOVE.
+  L'état Freeze est uniquement en session (non persisté).
+
+---
+Colonne Nb et Metric nb
+
+Nb (par composant) compte les lignes de ce composant retenues dans la
+métrique, sur les lignes alignées de la query :
+  - son propre Where, s'il existe ;
+  - avec Where Series coché, le Where des autres composants dont la portée
+    (Sc) est AND / OR, qui filtre toute la métrique ;
+  - avec * ou / (ou NaN+x=NaN), uniquement les lignes où TOUS les
+    composants ont une valeur : une ligne n'existe dans la métrique que si
+    tous sont présents.
+Exemple : ech_physiques * price_France, Where ech_physiques > 0. RTE commence
+en 2012 et SPOT le 31/12/2019 : les deux Nb et « Metric nb » ne comptent que
+les lignes depuis le 31/12/2019 (avant, il n'y a pas de prix).
+Avec SUM / AVG... et NaN+x=x, chaque composant garde son propre compte.
+Changer l'opérateur, la NaN Policy ou Where Series rafraîchit tous les Nb.
+Remarque : avec Group by X = Fixed et Group Agg SUM, une fenêtre sans aucune
+valeur donne 0, compté alors dans « Metric nb ».
+
+Where Series et NaN Policy
+
+Where Series active les conditions Where portées par les séries de la composition. Ces conditions servent souvent à détecter un événement métier : par exemple PROD-CONSO < -15000 ET Solaire <= 0.
+
+NaN Policy contrôle ce qui arrive lorsqu'une série de condition filtre un point et produit un NaN dans le calcul final.
+
+NaN+0=0 : mode permissif. Les NaN sont ignorés dans la somme ; une série de condition avec k=0 peut donc créer des points à 0. Utile pour des additions classiques de séries partiellement vides.
+
+NaN+0=NaN : mode strict. Si une série de condition est filtrée ou vaut NaN, le point final reste absent. Recommandé pour les filtres AND, les séries helper à k=0 et les recherches d'événements.
+
+
+Valeur speciale NaN dans les WHERE
+  = NaN    Selectionne les positions avec une valeur manquante (NaN / NULL / NaT).
+  != NaN   Selectionne les positions avec une valeur presente, y compris zero.
+  = 0      Selectionne les vrais zeros ; 0 et NaN sont differents.
+  Les majuscules/minuscules sont ignorees (NaN, nan, NAN).
+  Seuls = et != sont acceptes avec NaN ; < NaN ou > NaN ne correspondent a rien.
+  Le Nb de chaque composante affiche combien de positions passent son WHERE.
+  Avec With other cols = AND/OR, on peut utiliser un WHERE = NaN sur une
+  composante pour limiter le calcul d'une autre composante a ces positions.
+  Aucun NaN n'est remplace par un zero et aucune ligne absente n'est creee.

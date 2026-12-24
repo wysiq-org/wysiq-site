@@ -1,7 +1,7 @@
-# WysiQ — déploiement du site (refonte World 1000, 3 décembre 2026)
+# WysiQ — déploiement du site (refonte Discover, 7 décembre 2026)
 
 Ce dépôt contient **le site public statique WysiQ**, pas le code de l'application.
-Porte d'entrée : **Essayer WysiQ World 1000**. Deux éditions : WysiQ World et WysiQ Enterprise.
+Porte d'entrée : **WysiQ Discover**. Deux éditions de base : Discover et Enterprise ; extension Expert AI envisagée pour chacune.
 
 ## 1. Publier sur GitHub Pages
 
@@ -9,7 +9,7 @@ Porte d'entrée : **Essayer WysiQ World 1000**. Deux éditions : WysiQ World et 
 2. Copier **le contenu** du dossier `wysiq-site/` livré à la racine du clone (ne pas créer un sous-dossier).
 3. Préserver `.git/` et `.github/` du clone.
 4. GitHub Desktop : vérifier les fichiers, **Commit to main**, puis **Push origin**.
-5. Contrôler `https://wysiq-org.github.io/wysiq-site/` puis `fr.html`, `world-fr.html`, `catalog-fr.html`, `help-fr.html`.
+5. Contrôler `https://wysiq-org.github.io/wysiq-site/` puis `fr.html`, `discover-fr.html`, `editions-fr.html`, `catalog-fr.html`, `guides-fr.html`, `help-fr.html`.
 
 Site entièrement statique : ni serveur, ni base de données, ni clé, ni cookie, ni script tiers.
 Les polices (Source Serif 4, Source Sans 3, licence SIL OFL) sont servies depuis `assets/fonts/`.
@@ -103,3 +103,7 @@ Les compléter avant la mise en ligne sur le domaine définitif, puis régénér
   sur mobile et grand écran, dans les cinq langues.
 - Modèles téléchargeables : recherche « NASA » → 1 modèle ; région France → 5 ; domaine Retraites → 2.
 - Aucun lien vers un exécutable tant qu'il n'est pas publié dans `site-config.json`.
+
+## Guides illustrés
+
+Les onze guides anglais fournis sont dans `docs/guides/`, avec leurs images et CSV. Le répertoire est généré dans les cinq langues par `site-tools/illustrated_guides.py`. Les 48 rubriques du manuel par langue restent disponibles. Aucun changement aux exécutables.

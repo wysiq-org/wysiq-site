@@ -1,0 +1,158 @@
+STATISTICAL TESTS — Reference Guide
+══════════════════════════════════════
+
+This help covers the statistical tests available in the Tests panel
+of the Area palette.  For interface controls (Scope, pAdj, Mode,
+ReCalc…) see the Area palette help (?).
+
+SCOPE & ALIGNMENT
+──────────────────────────────────────
+
+Scope Area / All
+  Tests can run on the rectangle selection (Area) or on the full
+  series (All).
+  • Area : uses only points inside the rectangle (Xmin..Xmax).
+  • All  : uses the whole series.
+  Tip: compare Area vs All to see if an effect is local or global.
+  If a result looks odd, toggle Area/All to understand the impact
+  of the selection.
+
+Tol (X matching)
+  Tol is the X matching tolerance used for pairwise tests (S1 vs S2).
+  formula : bucket(x) = round(x/tol)*tol  (approx.)
+  • tol=0 : strict alignment (often falls back to index alignment).
+  • tol>0 : matches close X values — useful when timestamps differ
+            slightly between series.
+  Always check n (matched points) in the Tests table.
+  Increase Tol when series share the same shape but not the exact
+  same timestamps.
+
+PAIRWISE TESTS
+──────────────────────────────────────
+
+Pearson  (linear correlation)
+  Measures linear relationship between two matched series.
+  r ∈ [-1, +1]
+  r close to +1 → strong positive linear correlation.
+  r close to  0 → no linear relation.
+  r close to -1 → strong negative linear correlation.
+  Use when the relationship is roughly linear and outliers are
+  limited.
+
+Spearman  (rank correlation)
+  Measures monotonic relationship using ranks (not necessarily
+  linear).
+  ρ ∈ [-1, +1]
+  More robust to outliers and non-linear monotonic relationships.
+  Prefer when the relationship is monotonic but not linear, or
+  when outliers are present.
+
+t-test  (paired)
+  Parametric test on the mean of differences d = S1 − S2.
+  H0: mean(d) = 0
+  Small p → significant mean difference between the two matched
+  series.
+  Valid if deltas are approximately normal (or n is large).
+
+Wilcoxon  (paired)
+  Non-parametric alternative to the paired t-test (on ranks of
+  deltas).
+  H0: median(d) = 0
+  More robust when deltas are not normally distributed or with
+  strong outliers.
+  Prefer with skewed deltas or heavy outliers.
+
+MAE / RMSE
+  Error metrics between S1 and S2 on matched points.
+  MAE  = mean(|d|)
+  RMSE = sqrt(mean(d²))
+  RMSE penalizes large errors more (outlier-sensitive).
+  Use for forecast vs actual performance measurement.
+
+Cohen d  (paired effect size)
+  Effect size on deltas in standard-deviation units.
+  d = mean(deltas) / std(deltas)
+  ≈ 0.2 small  |  0.5 medium  |  0.8 large  (rule of thumb)
+  Helps avoid the trap: "tiny p but negligible practical effect".
+
+GROUP TESTS  (≥ 3 series)
+──────────────────────────────────────
+
+ANOVA  (one-way)
+  Global parametric test (k series) for equality of means.
+  H0: mean(S1) = mean(S2) = … = mean(Sk)
+  Small p → at least one series differs from the others.
+  Follow up with Tukey HSD for pairwise identification.
+  Use when residuals are roughly normal and variances are
+  comparable across groups.
+
+Kruskal-Wallis
+  Global non-parametric test (k series) for equality of
+  distributions (rank-based).
+  H0: identical distributions
+  Small p → at least one series differs from the others.
+  Follow up with Dunn for pairwise identification.
+  Use when distributions are skewed/have outliers or normality
+  is doubtful.
+
+POST-HOC TESTS
+──────────────────────────────────────
+
+Tukey HSD  (post-hoc after ANOVA)
+  Pairwise comparisons after ANOVA; controls family-wise error
+  across all pairs.
+  Based on the studentized range (q) distribution.
+  Workflow:
+    1. Run ANOVA first.
+    2. If ANOVA is significant, read Tukey rows.
+    3. p_adj < alpha → significant difference for that pair.
+  Prefer Kruskal+Dunn if variances differ strongly or heavy
+  outliers are present.
+
+Dunn  (post-hoc after Kruskal)
+  Rank-based pairwise comparisons after Kruskal-Wallis.
+  z statistic on rank differences.
+  p_adj < alpha → significant difference (non-parametric).
+  Use when Kruskal is significant and/or data is not normal.
+
+MULTIPLE TESTING CORRECTION
+──────────────────────────────────────
+
+p_adj  (multiple testing correction)
+  Corrects p-values when running multiple comparisons to control
+  the false-positive rate.
+  • Bonf (Bonferroni) : very conservative — multiply each p by
+    number of tests.  Use when a single false positive is critical.
+  • Holm : step-down, less severe than Bonferroni.
+  • BH (Benjamini-Hochberg) : controls FDR — recommended default
+    for exploratory analysis.
+  Always read p_adj (not only p) when many pairs are tested.
+
+EFFECT SIZES
+──────────────────────────────────────
+
+eta²  (ANOVA effect size)
+  Share of total variance explained by the factor (which series).
+  eta² = SS_between / SS_total
+  Useful to quantify magnitude, not only significance (p).
+  Use when p is very small but the practical effect might still
+  be small.
+
+GLOSSARY
+──────────────────────────────────────
+
+paired      Test on same X points; compare d = S1 − S2.
+one-way     ANOVA with one factor (k groups = k series).
+post-hoc    Tests after a global test (ANOVA/Kruskal) to identify
+            which pairs differ.
+HSD         Honestly Significant Difference (Tukey).  p-values
+            already adjusted (family-wise control).
+FDR         False Discovery Rate — proportion of false positives
+            among all significant results.
+eta²        ANOVA effect size (explained variance share).
+n           Number of matched (paired) points used in the test.
+stat        Test statistic value (r, t, W, F, H, z depending on
+            the test).
+p           Raw (unadjusted) p-value.
+p_adj       Adjusted p-value after multiple-testing correction.
+note        Extra tag: "paired", "non-param", "post-hoc", etc.

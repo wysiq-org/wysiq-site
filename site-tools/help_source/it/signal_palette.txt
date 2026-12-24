@@ -170,6 +170,26 @@ RAMP_CONC = sqrt(TVAR2) / TVAR  (adimensionale, limitato in (0, 1])
   → 1         : un singolo movimento concentra tutta l'energia.
   Misura la concentrazione geometrica del movimento — complementa SPIKE_RATIO.
 
+Barra strumenti e creazione curve
+──────────────────────────────────────
+ReCalc: ricalcolare le metriche. Transpose: scambiare righe e colonne. Signals...: Settings > Signal (28 metriche e finestra HF). Export stats: esportare statistiche visibili. Post-it: istantanea. → AI (se disponibile): preparare risultati per IA, non creare curve. ?: guida.
+
+Create Series: nella vista normale, cliccare un punto S per attivare la trasformazione predefinita (◉); clic destro per alternative. Cliccare le intestazioni delle colonne sorgente (✓), poi Create Series. Clear azzera solo la selezione. La riga di stato mostra trasformazione, numero e risultato senza finestre di dialogo. Per Rolling correlation scegliere un altro riferimento nel combo integrato. Le curve usano il vettore completo e appaiono in Series (∿, G/T/A attivi); sono temporanee, non salvate in query.json. Clic destro su una cella per conversione diretta.
+
+Trasformazioni aggiuntive
+Rolling slope: pendenza di regressione locale.
+Rolling growth: variazione relativa in %, non annualizzata.
+Drawdown: distanza con segno sotto il massimo corrente.
+Run-up: distanza sopra il minimo corrente.
+
+Signal → Series (convertire un segnale in serie)
+──────────────────────────────────────
+Un clic destro su una cella della tabella trasforma quel segnale in una serie di
+lunghezza piena, tracciata sul grafico come qualsiasi altra serie. A differenza
+delle metriche scalari della tabella (un solo numero per serie), queste sono
+vettoriali: restituiscono un valore per punto X, quindi il risultato è una curva
+che si può tracciare, su cui costruire Metrics, eseguire una PCA, selezionare
+Areas o inviare all'IA.
 
 Nel menu compaiono solo i segnali convertibili. Le metriche puramente scalari
 (es. frequenza dominante FFT, entropia globale) sono escluse di proposito perché
@@ -207,18 +227,6 @@ Parametri Signal
 - eps: soglia locale per ignorare piccoli movimenti in SIGN_CHG, PEAKS e VALLEYS.
 - Usa rettangolo X: limita l'analisi all'intervallo X del rettangolo Area; senza
   zona valida, viene analizzato tutto X.
-
-Barra strumenti e creazione curve
-──────────────────────────────────────
-ReCalc: ricalcolare le metriche. Transpose: scambiare righe e colonne. Signals...: Settings > Signal (28 metriche e finestra HF). Export stats: esportare statistiche visibili. Post-it: istantanea. → AI (se disponibile): preparare risultati per IA, non creare curve. ?: guida.
-
-Create Series: nella vista normale, cliccare un punto S per attivare la trasformazione predefinita (◉); clic destro per alternative. Cliccare le intestazioni delle colonne sorgente (✓), poi Create Series. Clear azzera solo la selezione. La riga di stato mostra trasformazione, numero e risultato senza finestre di dialogo. Per Rolling correlation scegliere un altro riferimento nel combo integrato. Le curve usano il vettore completo e appaiono in Series (∿, G/T/A attivi); sono temporanee, non salvate in query.json. Clic destro su una cella per conversione diretta.
-
-Trasformazioni aggiuntive
-Rolling slope: pendenza di regressione locale.
-Rolling growth: variazione relativa in %, non annualizzata.
-Drawdown: distanza con segno sotto il massimo corrente.
-Run-up: distanza sopra il minimo corrente.
 
 Signal → Series: Rolling slope (regressione locale), Rolling growth (variazione relativa %, non annualizzata), Drawdown (distanza dal massimo corrente), Run-up (distanza dal minimo corrente). Finestre centrate e ridotte ai bordi; i dati mancanti restano mancanti. Drawdown e Run-up in unità Y, non %. Le finestre centrate usano dati futuri e non sono allarmi causali in tempo reale.
 

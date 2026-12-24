@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Observatory — WysiQ</title>
+<meta name="description" content="AI Observatory">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/activity_tracking.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/activity_tracking.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/activity_tracking.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/activity_tracking.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/activity_tracking.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/activity_tracking.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="AI Observatory — WysiQ"><meta property="og:description" content="AI Observatory"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/activity_tracking.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI Observatory — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/activity_tracking.html"}</script>
+</head>
+<body data-page="manual:activity_tracking">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/activity_tracking.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/activity_tracking.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/activity_tracking.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/activity_tracking.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/activity_tracking.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-it.html">Guide</a> / IA e strumenti esperti (manuale sorgente completo)</p><p class="product">Guida integrata di WysiQ</p><h1>AI Observatory</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AI Observatory
+
+Questa pagina configura l&#x27;AI Observatory di WysiQ: cosa conta WysiQ,
+cosa non invia mai e come alimentare l&#x27;osservatorio pubblico wysiq.org
+o il vostro server interno aziendale.
+
+Portata di questa versione
+---------------------------
+
+Questa versione del WysiQ Observatory tiene traccia dell&#x27;uso dell&#x27;IA
+(provider, modello, token, lingua, SO, versione, ID istanza anonimo)
+nella pagina AI observatory, ed è strutturalmente pronta a tracciare
+condivisioni ed esportazioni nella pagina separata Share observatory —
+ma nessuna funzione WysiQ chiama ancora quel contatore, quindi Share
+observatory mostrerà zero fino a quando quella strumentazione non sarà
+aggiunta in una versione futura.
+
+Scopo
+-----
+
+WysiQ può contabilizzare l&#x27;uso reale dell&#x27;IA senza trasmettere i dati
+analizzati. Ci sono due casi d&#x27;uso:
+
+1) www.wysiq.org / osservatorio pubblico WysiQ
+   - mostrare quali IA vengono realmente usate nei flussi WysiQ
+   - contare sessioni IA, modelli, token e versioni WysiQ
+   - mantenere solo contatori anonimi
+
+2) Server aziendale / intranet
+   - tracciare il consumo interno di IA
+   - consolidare i token per modello, provider, versione o utente
+   - mantenere tutti i dati su un server scelto dal cliente,
+     senza inviare nulla a wysiq.org
+
+Modalità pubblica WysiQ
+------------------------
+
+La modalità pubblica deve rimanere minimale. Campi inviati:
+
+- versione WysiQ
+- lingua WysiQ
+- sistema operativo
+- ID istanza anonimo
+- provider IA
+- modello IA
+- numero di richieste
+- token di ingresso / uscita / totale
+
+Mai inviati in modalità pubblica:
+
+- dati grezzi
+- nomi di tabelle
+- query SQL
+- prompt completi
+- risultati di analisi
+- nome utente Windows
+- nome del computer
+- email o identità personale
+- geolocalizzazione IP
+
+Modalità Enterprise opt-in
+---------------------------
+
+La modalità Enterprise consente a un&#x27;azienda di aggiungere campi
+aggiuntivi, ma SOLO sul PROPRIO server (mai su wysiq.org):
+
+- User / login
+- Nome query
+- Nome tabella
+- ID sessione IA
+- ID workspace
+- Progetto / unità di business
+
+Questi campi sono opzioni esplicite, da attivare una per una nella
+scheda &quot;Campi inviati&quot; della finestra di configurazione.
+
+File di configurazione locali WysiQ
+-------------------------------------
+
+   &lt;workspace&gt;/activity/activity_config.json
+
+Contiene:
+
+- enabled: attivare/disattivare il tracciamento
+- server_url: URL del server di attività di destinazione
+- instance_id: ID anonimo creato una volta per macchina
+- tracking_mode: anonymous o enterprise
+- fields: campi attivati nell&#x27;elenco di configurazione
+- send_errors_to_log: conservare gli errori di invio locali
+
+File di log locali:
+
+   &lt;workspace&gt;/activity/activity_sent.jsonl
+   &lt;workspace&gt;/activity/activity_errors.jsonl
+
+Server di test locale (su questa macchina)
+--------------------------------------------
+
+Il pulsante &quot;Test local server&quot; avvia, in una finestra CMD visibile,
+il server di test locale fornito con WysiQ:
+
+   py -m xiquery.activity.local_activity_server
+
+Pagine locali:
+
+   http://127.0.0.1:8088/ai.html       AI observatory (contatori uso IA)
+   http://127.0.0.1:8088/share.html    Share observatory (contatori condivisioni)
+   http://127.0.0.1:8088/ping          test di disponibilità
+
+Endpoint di ricezione:
+
+   http://127.0.0.1:8088/api/activity
+
+File di archiviazione del server locale:
+
+   &lt;workspace&gt;/activity/server_data/activity_events.jsonl
+
+Questo server locale è destinato solo ai test sulla macchina di sviluppo
+e non deve essere usato per un tracciamento reale in produzione.
+
+Server aziendale / intranet: attivazione
+------------------------------------------
+
+WysiQ include un server autonomo chiavi in mano per aziende che vogliono
+alimentare i propri contatori di attività IA WysiQ senza inviare nulla a
+wysiq.org. È un singolo file Python senza dipendenze WysiQ — richiede
+solo Python 3 standard.
+
+File in ogni workspace in:
+
+   &lt;workspace&gt;/techroom/WYSIQ_ACTIVITY_SERVER.py
+   &lt;workspace&gt;/techroom/WYSIQ_ACTIVITY_SERVER.bat
+   &lt;workspace&gt;/techroom/WYSIQ_ACTIVITY_SERVER_README_FR_EN.txt
+
+Passaggi per attivarlo:
+
+1) Ottenere i file dal workspace:
+      &lt;workspace&gt;/techroom/WYSIQ_ACTIVITY_SERVER.py
+      &lt;workspace&gt;/techroom/WYSIQ_ACTIVITY_SERVER.bat
+
+2) Copiarli sulla macchina server (server intranet o PC sempre acceso
+   e accessibile in rete).
+
+3) Avviare il server. Su Windows: doppio clic su WYSIQ_ACTIVITY_SERVER.bat.
+   Oppure da riga di comando:
+      py WYSIQ_ACTIVITY_SERVER.py
+
+   Variabili d&#x27;ambiente opzionali:
+      WYSIQ_ACTIVITY_HOST   default 0.0.0.0
+      WYSIQ_ACTIVITY_PORT   default 8088
+      WYSIQ_ACTIVITY_DATA   default ./server_data
+
+4) Verificare da un browser:
+      http://NOME_SERVER:8088/ping
+      http://NOME_SERVER:8088/ai.html
+      http://NOME_SERVER:8088/share.html
+
+5) Su OGNI macchina WysiQ che deve alimentare questo server, aprire:
+      Settings &gt; AI &gt; Observatory &gt; &quot;Observatory Settings...&quot;
+
+6) Scegliere il preset: Enterprise intranet
+
+7) Inserire l&#x27;URL di attività:
+      http://NOME_SERVER:8088/api/activity
+
+Da quel momento, ogni sessione IA terminata su quella macchina invia i
+suoi contatori a questo server aziendale. Le pagine /ai.html e /share.html
+si aggiornano automaticamente ogni 5 secondi.
+
+Regola sulla privacy
+----------------------
+
+Il server pubblico WysiQ sa che è avvenuta un&#x27;analisi IA, ma non sa
+mai di cosa trattava.
+
+User, Query, Table, Project e Workspace sono riservati ai server
+aziendali, devono essere sempre una scelta esplicita del cliente e non
+devono mai essere attivati per impostazione predefinita né inviati a
+www.wysiq.org.
+
+Rilevamento del tema di attività
+----------------------------------
+
+WysiQ può aggiungere un tema di attività compatto ai contatori di uso
+IA, ad esempio energy, finance_accounting o manufacturing. Il tema viene
+calcolato localmente da un elenco piatto di nomi di tabelle e colonne:
+
+  WysiQ/activity/domain_keywords.json     dizionario aziendale opzionale
+  xiquery/activity/domain_keywords.json   dizionario standard incluso
+
+Nessuna riga di dati, query SQL, prompt, DDL, chiave, relazione né
+elenco grezzo di colonne viene trasmesso all&#x27;Observatory WysiQ. Solo il
+tema calcolato, la sua etichetta e il suo livello di fiducia vengono
+inviati con i contatori di token.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-it.html#all-guides">Guide</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../editions-it.html">Edizioni</a></li><li><a href="../../../discover-it.html">Discover</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">Expert AI</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../guides-it.html">Guide</a></li><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+AI FEED STACK — Analyseblöcke für den nächsten Prompt vorbereiten
+
+Der AI Feed Stack ist das dedizierte Fenster, in dem Sie die Analyseblöcke
+zusammenstellen, die Ihren nächsten KI-Prompt begleiten. Öffnen Sie ihn aus dem
+AI Command Center (Panel AI Feed Stack) oder aus dem Prompt-Fenster. Jeder Feed
+ist eine kompakte JSON-Beschreibung eines Teils des aktiven Graphen — niemals
+ein Rohdaten-Abzug.
+
+WERKZEUGLEISTE
+
++ Add feed
+    Fügt einen Feed aus den aktiven Modulen hinzu: Table, Area, PCA, Signals,
+    Stats, Correlations, Scenario. Der Handshake (Feed 0) wird automatisch neu
+    aufgebaut, damit das Modell stets das benötigte Protokoll erhält.
+
+Clear
+    Deaktiviert alle Feeds (bei Bedarf auch den Handshake).
+
+Refresh
+    Lädt die Liste aus dem aktuellen Korb neu.
+
+JSON
+    Blendet die JSON-Vorschau des ausgewählten Feeds ein oder aus (wie in
+    Knowledge Setup). Standardmäßig ausgeblendet, um das Fenster kompakt zu
+    halten. Damit prüfen Sie genau, was gesendet wird, bevor Sie Tokens
+    ausgeben.
+
+Play
+    Aktiviert den Abspielplan: Nummerieren Sie die Feeds mit der Spalte Send #
+    und gehen Sie sie dann mit Play Next im Command Center einzeln durch.
+
+?
+    Diese Hilfe.
+
+SPALTE SEND #
+
+    Linksklick auf eine Zelle: vergibt die nächste Nummer; erneuter Klick
+    entfernt sie.
+    Rechtsklick auf Send #: einer bereits vergebenen Nummer beitreten (gleiche
+    Gruppe = ein gebündelter Versand — nötig für Profile ohne Speicher, die
+    mehrere Areas in einer Nachricht vergleichen müssen).
+    Klick auf die Kopfzeile Send #: alle aktivieren / alle deaktivieren.
+    Rechtsklick sonst auf der Zeile: den Feed aus dem Stack entfernen.
+
+PROTOKOLL vs STACK
+
+    Nur die drei CORE-Schemata (000-002) werden bei Connect gesendet (Knowledge
+    Setup). Die übrigen Protokolldateien (PCA, Signals, Stats...) werden
+    automatisch mit dem JSON AI Feed mitgeschickt, sobald eine passende Art
+    hier bereitsteht — ein Signals-Feed sendet zum Beispiel auch die
+    Signal-Schemata. Protokolldateien verwalten Sie nie von Hand; der Stack
+    erledigt das für Sie.
+
+ORIGINAL- vs AKTUELLE DATEN
+
+    Ein aus einem AI Case wiederabgespielter Feed kann auf den ursprünglich
+    gesendeten Daten laufen oder mit demselben Rezept (gleiche Grenzen und
+    Shrink) auf den aktuellen Daten neu aufgebaut werden. Rechtsklick auf die
+    Spalte Send # eines AI-Case-Feeds wechselt Original data / Current data;
+    ein Tooltip zeigt den aktuellen Modus. Rechtsklick auf die Spalte Feed für
+    Delete oder Duplicate. Duplicate fügt einen zweiten Eintrag im
+    ENTGEGENGESETZTEN Datenmodus hinzu, sodass Sie Original- und aktuelle
+    Version nebeneinander senden können (etwa zwei Jahre vergleichen). Feeds,
+    die über die AI-Schaltfläche eines Fensters hinzugefügt wurden, laufen
+    stets auf aktuellen Daten und bieten diese Wahl nicht.

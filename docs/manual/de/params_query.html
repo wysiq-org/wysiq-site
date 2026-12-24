@@ -17,24 +17,40 @@
 <meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../assets/favicon.ico">
 <link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261203">
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "QUERY - GRAPHACHSEN UND TABELLENANORDNUNG (Params) — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/params_query.html"}</script>
 </head>
 <body data-page="manual:params_query">
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-head"><div class="wrap">
  <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
- <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../world-de.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-de.html">WysiQ Enterprise</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../help-de.html" aria-current="page">Dokumentation</a><a href="../../../downloads-de.html">Download</a></nav>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
  <div class="head-tools">
   <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/params_query.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/params_query.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/params_query.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/params_query.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/params_query.html" lang="it" hreflang="it">Italiano</a></div></details>
-  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../world-de.html" class="nav-world">WysiQ World 1000</a><a href="../../../enterprise-de.html">WysiQ Enterprise</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../help-de.html" aria-current="page">Dokumentation</a><a href="../../../downloads-de.html">Download</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
  </div>
 </div></header>
 <main id="main">
-<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../help-de.html">Dokumentation</a> / Abfragen und Reihen</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>QUERY - GRAPHACHSEN UND TABELLENANORDNUNG (Params)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><p>Settings &gt; Query zeigt Achsen und Tabellenanordnung auf EINER Seite. Ohne aktiven Graphen werden die allgemeinen Achsen-Standardwerte genutzt.</p>
-<pre>AXES / Y AXIS
-  Unit label      Beschriftung der Y-Einheit (MW, EUR usw.).
-  Scale (x)      Umrechnungsfaktor für Y, 1 = unverändert.
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / Abfragen und Reihen</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>QUERY - GRAPHACHSEN UND TABELLENANORDNUNG (Params)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><div class="note info"><p>Historische Verweise auf MQTT, IoT und WysiBroker in diesem Quellhandbuch sind keine Funktionen der neuen WysiQ-Editionen. WysiBroker übernimmt den Transport; WysiQ behält Analyse und Datenaktualisierung.</p></div><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">QUERY - GRAPHACHSEN UND TABELLENANORDNUNG
+========================================
+
+Settings &gt; Query zeigt Achsen und Tabellenanordnung auf EINER Seite.
+Ohne aktiven Graphen werden die allgemeinen Achsen-Standardwerte genutzt.
+
+AXES / Y AXIS
+  Unit label      Beschriftung der Y-Einheit (MW, EUR usw.),
+                  Einheit der linken Y-Skala (Yr und X: Legend ▸ Units).
+  Y scale        Faktor für die an den Y-Skalen geschriebenen Werte
+                 (z. B. 0.001 für MW → GW); 1 = unverändert. Daten,
+                 Cursor und Tabelle unverändert; der Graph wird neu
+                 gezeichnet. Auch in der Liste Rules &amp; params ▸ Y scale.
+  X scale        Dasselbe für eine numerische X-Achse
+                 (Rules &amp; params ▸ X scale); eine Datumsachse wird
+                 nie skaliert.
+  Y-Skalen       Volle Zahlen bis « Nb digits for Exp notation »
+                 (Settings ▸ Globals ▸ Core), darüber 1.50e+13. Die rechte
+                 Skala nutzt runde Werte, wenn möglich auf den
+                 Gitterlinien der linken Skala.
   Decimal        Angezeigte Dezimalstellen.
   Period factor  Faktor für periodenabhängige Berechnungen.
   X min / X max    Sichtbare Grenzen der gesamten X-Achse, KEIN
@@ -43,14 +59,28 @@
   X/Y ticks      Anzahl Hauptmarkierungen; auto = automatisch.
   x/y minor      Unterteilungen zwischen Hauptmarkierungen (0 = keine).
 Mit Klick auf X min oder X max wird die Datumsauswahl geöffnet.
-Änderungen mit Enter oder Verlassen des Feldes bestätigen.</pre>
-<pre>X AXIS - BOUNDS BY TABLE
+Änderungen mit Enter oder Verlassen des Feldes bestätigen.
+
+DATE FORMATS (THIS QUERY)
+  Date Min Max   Felder X min / X max der Query und der Series-Palette.
+  Date Cursor    Datum, das der Graph-Cursor anzeigt.
+  Date X axis    Beschriftung der X-Achse (Graph und Export-Vorgabe).
+  Date Tables    Datumsangaben in Table, Area, Signal und AI Feed.
+  Core (...)     Standard: folgt Settings &gt; Globals &gt; Core (live).
+  Eine andere Wahl gilt nur für DIESE Query und wird mit ihr gespeichert.
+  So ändert eine Quelle mit ganz anderen Daten (MQTT-Broker mit
+  Millisekunden, Monatsdaten...) die Workspace-Vorgaben nicht.
+  Preset wählen oder strftime-Muster eingeben (z. B. %d.%m.%Y %H:%M:%S.%f),
+  dann Enter. Core erneut wählen, um die Überschreibung zu entfernen.
+
+X AXIS - BOUNDS BY TABLE
   X min / X max  Zeitfenster je TABELLENINSTANZ dieser Query.
   Rows           Quellzeilen vor der Resampling-Methode.
   Start / End    Start/Ende auf der gemeinsamen X-Achse.
   Eine zweite Instanz (spot2225_2) darf ein anderes Zeitfenster
-  auswählen, ohne die physische Quelltabelle zu ändern.</pre>
-<pre>ALIGN SERIES ACROSS TABLES
+  auswählen, ohne die physische Quelltabelle zu ändern.
+
+ALIGN SERIES ACROSS TABLES
   X place (rows) Wo die Serien dieser Tabelle auf der gemeinsamen X-Achse beginnen.
                  0 = gleicher Start wie die Haupttabelle.
                  Auto (calendar) schlägt den Platz aus den echten Daten vor.
@@ -67,9 +97,12 @@ Mit Klick auf X min oder X max wird die Datumsauswahl geöffnet.
                  (Operation je Datumsbereich).
   Placement      ↔↔↔ Serien folgen aufeinander, nach echten Daten.
                  ↔ Serien starten zusammen; ein getippter X place nutzt die Zeile.
-  Reset          Ein Placement wiederherstellen, oder Y shift / Y scale / Align mode leeren.</pre>
-<p>Das ? im Ausrichtungsblock öffnet table_layout: Placement, Align mode, RTE/SPOT. Alle querybezogenen Einstellungen mit SaveQuery sichern.</p>
-<pre>SICHTBARKEIT UND ZEILENANZAHL
+  Reset          Ein Placement wiederherstellen, oder Y shift / Y scale / Align mode leeren.
+
+Das ? im Ausrichtungsblock öffnet table_layout: Placement, Align mode, RTE/SPOT.
+Alle querybezogenen Einstellungen mit SaveQuery sichern.
+
+SICHTBARKEIT UND ZEILENANZAHL
   Settings oeffnet den zuletzt benutzten Reiter (in dieser Sitzung).
   Ausgeblendete Graph-Tabellen bleiben in Query mit bearbeitbaren
   Zeitgrenzen, Offsets und Sampling-Einstellungen sichtbar.
@@ -82,19 +115,20 @@ Mit Klick auf X min oder X max wird die Datumsauswahl geöffnet.
   Im sequenziellen Layout wird jede datierte Sekundaertabelle nach ihren
   echten Daten platziert (As is, Every, Shrink, Expand, Align to); nur
   Ueberlagerung und manuelle Offsets platzieren nach Zeilennummer, dann
-  koennen zwei Instanzen abweichen.</pre></article><p style="margin-top:34px"><a href="../../../help-de.html#manual">Zurück zur Dokumentation</a></p></div></section>
+  koennen zwei Instanzen abweichen.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
  <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
- <p>WysiQ — From World Data to Business Intelligence.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
- <div><h2>Produkt</h2><ul><li><a href="../../../world-de.html">WysiQ World 1000</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Lokale und Cloud-KI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
  <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
- <div><h2>Ressourcen</h2><ul><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
  <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
 </div>
 <div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
 </div></footer>
-<script defer src="../../../assets/wysiq.js?v=20261203"></script>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
 </body>
 </html>

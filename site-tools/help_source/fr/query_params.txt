@@ -6,8 +6,18 @@ et la disposition de ses tables. Sans graphe actif, les champs d'axes
 utilisent les valeurs par défaut prévues par WysiQ.
 
 AXES / Y AXIS
-  Unit label      Libellé de l'unité verticale (MW, EUR, etc.).
-  Scale (x)      Coefficient de conversion verticale ; 1 = inchangé.
+  Unit label      Libellé de l'unité verticale (MW, EUR, etc.) :
+                  unité de l'échelle Y de gauche (Yr et X : Legend ▸ Units).
+  Y scale        Multiplicateur des valeurs écrites sur les échelles Y
+                 (ex. 0.001 pour MW → GW) ; 1 = inchangé. Données,
+                 curseur et Table inchangés ; le graphe est redessiné.
+                 Aussi dans la liste Rules & params ▸ Y scale du graphe.
+  X scale        Idem pour un axe X numérique (Rules & params ▸ X scale) ;
+                 un axe X en dates n'est jamais mis à l'échelle.
+  Échelles Y     Nombres complets jusqu'à « Nb digits for Exp notation »
+                 (Settings ▸ Globals ▸ Core), au-delà 1.50e+13. L'échelle
+                 de droite prend des valeurs rondes, sur les lignes de la
+                 grille de gauche quand c'est possible.
   Decimal        Nombre de décimales d'affichage.
   Period factor  Facteur utilisé pour les calculs tenant compte de la période.
   X min / X max    Bornes de l'axe X affiché (vue globale), pas une coupe
@@ -18,6 +28,18 @@ AXES / Y AXIS
 Les libellés X min et X max donnent accès au choix de date.
 Valider les champs d'axes par Entrée ou en quittant le champ.
 
+DATE FORMATS (THIS QUERY)
+  Date Min Max   Champs X min / X max de la query et de la palette Series.
+  Date Cursor    Date affichée par le curseur du graphe.
+  Date X axis    Graduations de l'axe X (graphe et défaut des exports).
+  Date Tables    Dates des fenêtres Table, Area, Signal et AI Feed.
+  Core (...)     Par défaut : suit Settings > Globals > Core (en direct).
+  Un autre choix s'applique à CETTE query seulement et est enregistré
+  avec elle : une source aux dates très différentes (broker MQTT en
+  millisecondes, données mensuelles...) ne modifie pas les défauts du
+  workspace. Choisir un preset ou saisir un format strftime
+  (ex. %d.%m.%Y %H:%M:%S.%f), puis Entrée. Rechoisir Core pour revenir
+  au format par défaut.
 
 X AXIS - BOUNDS BY TABLE
   X min / X max  Période de chaque INSTANCE de table dans cette query.

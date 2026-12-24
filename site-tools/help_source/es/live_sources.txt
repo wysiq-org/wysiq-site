@@ -3,6 +3,13 @@ Ya no se puede crear Live reproduciendo una tabla historica DuckDB/Parquet.
 Los replay antiguos guardados siguen disponibles para lectura y borrado.
 DB Live requiere SQL externo conectado, o una tabla DuckDB local que reciba
 actualizaciones reales de un conector WWW activo y verificado.
+Se mantienen carpetas vigiladas, MQTT y WWW Live (WL).
+
+WORKSPACE / LIVE
+WYSIBROKER / DUCKDB V2: MQTT confirma como maximo 500 mediciones o
+200 ms. DB Live con Quack lee los registros confirmados sin esperar al snapshot
+Parquet de WysiQ Folder (normalmente 30 s). Polling 500 ms por defecto
+(configurable de 100 a 60000 ms).
 
 WysiQ Live Sources — Ayuda
 
@@ -122,10 +129,11 @@ DESCRIPCION OPCIONAL: stream.json
   "csv_header": "auto", "xlsx_sheet": "Datos"
 }
 "separator" y "decimal" sirven para CSV. "xlsx_sheet" indica la hoja de
-Excel (por defecto, la primera). Las fechas no ISO pueden indicar
+Excel en .xlsx y .xls (por defecto, la primera). .xlsx se lee con
+openpyxl y .xls (Excel 97-2003) con xlrd. Las fechas no ISO pueden indicar
 "format": "%d/%m/%Y %H:%M" en "x". Se recomienda ISO 8601.
 
-ARCHIVOS: JSON, JSONL, CSV, XLSX
+ARCHIVOS: JSON, JSONL, CSV, XLSX, XLS
 Un archivo JSON puede contener muchas tuplas:
 {"records": [
   {"x": "2026-10-10T20:00:00", "values": {"Consumo": 100, "Produccion": 90}},
@@ -275,3 +283,10 @@ La lista superior muestra solo los Lives de la consulta. Rate, Min y Max se expr
 
 
 Ventana Live Sources: el tamano, la posicion, el estado abierto/cerrado y el Live expandido se guardan en query.json al usar Save Query y se restauran al reabrir la query. Compacta por defecto y redimensionable.
+
+BROKER MQTT Y EQUIPOS (DATABASE ▸ MQTT CONNECTION)
+MQTT Live recibe mensajes de los topics definidos mediante filtros y rutas JSON. La conexión empieza con Start y termina con Stop. QoS 1 NO garantiza recuperar todo: requiere sesión persistente y puede haber duplicados; QoS 0 no recupera mensajes perdidos. Edit MQTT… se usa con la Live detenida.
+Para probar equipos internos: Database > MQTT Connection > Equipment catalog…; elegir modelo y broker, introducir el ID real, Preview topics, Register equipment y Discover IoT. Los modelos no inventan valores y las acciones solo se muestran. ? explica el catálogo y JSON ? la personalización. Si el envío es en milisegundos, separar frecuencia de mensajes y refresco del gráfico.
+
+MQTT — LÍNEA BROKER
+Una Live MQTT muestra la línea Broker sobre Tempo / refresh: tiempo de respuesta, intervalo entre mensajes Push de ESTA Live (mediana, mín–máx) y fecha en formato Date Tables. Test vuelve a medir unos 10 segundos sin parar la Live; el tooltip muestra el resumen. Igual que Database > MQTT Connection > Test.

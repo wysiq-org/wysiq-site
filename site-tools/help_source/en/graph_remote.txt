@@ -43,7 +43,7 @@ here for about 4 seconds, then the usual context comes back.
 
  ROUND BUTTONS — ACTIVE GRAPH PALETTES
 
-A row of round buttons opens or closes each window of the active graph.
+A row of 10 round buttons opens or closes each window of the active graph.
 Green = open, grey = closed. Click a green button to close the window,
 a grey one to open it. The state refreshes each time you come back to the
 remote.
@@ -53,6 +53,7 @@ remote.
        a larger one — a second click shows it again. Green = header shown.
   Se   Series palette (series, styles, metrics, X/Y axes)
   PC   PCA workbench (principal component analysis)
+  AI   AI Command Center
   Ta   Table palette (columns, sort, WHERE filters, export)
   Ar   Area palette (rectangle, statistics, tests, PCA, Identify/Fit)
   Te   Statistical tests window
@@ -67,6 +68,7 @@ LINE / POLAR   Switches the active graph between cartesian and polar mode.
                The label shows the current mode.
 PLOT           Replots the active graph and resets the view (Series palette
                bounds, or automatic scale).
+📦             Prepares the graph for sharing (see PREP below).
                Right-click: quick contacts / channels toggle.
 ?              Opens this help.
 
@@ -198,6 +200,22 @@ such as an Area turned into a graph, stay in its Graph combo):
           that graph MAIN
 In the expanded list, a click (left or right) on a series opens its style
 window.
+
+
+ PREP — 📦 BUTTON
+
+The 📦 button prepares the active graph in share/outbox/graphs/.
+Nothing is sent until you use Main window → Share → Outbox.
+
+  Left-click    Opens the Prep window:
+                  • optional voice recorder (● Rec / ■ Stop / ▶ Play / Erase)
+                  • 📦 Prep → writes the HTML (+ optional WAV) to share/outbox/graphs/
+                  • opens the Share Center, Outbox tab
+                  • Cancel → closes without writing anything
+  Right-click   Quick contacts / channels toggle (On/Off).
+
+Sending: Share → Outbox (files, recipients, channel Email / Telegram / Both).
+Contacts and channels setup: Main window → Share → Setup.
 
 
  SCREEN 2

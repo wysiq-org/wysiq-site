@@ -1,0 +1,53 @@
+SCAN LOCAL LLMs  (Einstellungen › Reiter AI › Scan LLM…)
+
+Findet Ollama, LM Studio und andere OpenAI-kompatible Server auf diesem PC
+oder im LAN und erstellt mit einem Klick ein AI-Profil pro Modell.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WANN VERWENDEN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  • Ollama läuft auf einem anderen PC (z. B. 192.168.8.101).
+  • Mehrere lokale Modelle — Profile ohne URL-Eingabe.
+  • LM Studio oder lokaler OpenAI-Server auf anderem Port.
+
+Catalog… / Discover… / Scan LLM… — siehe params_ai-Hilfe.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SERVERTYPEN (Port pro Typ)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ollama 11434 · LM Studio 1234 · Other 8000.
+Nur benötigte Typen aktivieren.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HOSTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+127.0.0.1 / localhost = dieser PC · 192.168.x.x = LAN · PC-Name.
+Cloud-URLs werden abgelehnt. Add / Rename… / Remove.
+Rename…: LAN-Host wählen, neue IP eingeben — aktualisiert Hostliste,
+  migriert AI-Profile (Base URL + id-Suffix), entfernt Duplikate.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LAN-SUBNETZ-SCAN (langsam)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Optional 192.168.x.1–254. Deaktiviert lassen bei bekannter IP.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCAN & FORTSCHRITT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Fortschrittsbalken und Status während des Laufs.
+Typisch: wenige Sekunden für eine LAN-IP mit nur Ollama.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ERGEBNISSE & APPLY SELECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tabelle: Location, Server, Model, Status.
+Apply selection — ein Profil pro angehaktem Modell.
+LAN: [LAN ip] im Combo-Label, Suffix in der Profil-ID.
+
+?  Öffnet diese Hilfe.

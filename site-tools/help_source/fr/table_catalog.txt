@@ -5,6 +5,8 @@ RÔLE
 Le Catalogue des tables présente les tables du workspace et leurs colonnes.
 Dans WysiQ, Host permet de choisir les tables locales,
 les WysiQ Folders et les connexions à des bases de données distantes.
+Une base distante n'apparaît qu'après Connect. Un profil hors ligne
+n'est pas dans ce menu.
 Les tables téléchargées depuis WWW Connection figurent dans le workspace :
 les sites Internet ne sont pas des Hosts SQL.
 
@@ -27,6 +29,7 @@ Masquer une colonne ne supprime jamais ses données DuckDB.
 
 COMMANDES
 Drop : suppression avec confirmation ; Rename : changement de nom permis.
+Drop vaut pour toutes les tables, Live comprises (MQTT, capteur local, fichiers,
 DB) : arrêt de l'acquisition, retrait des onglets des queries ouvertes, puis
 suppression. Une table WWW en cours de chargement ou de Live est d'abord arrêtée.
 Refusé seulement pour la table principale d'une query ouverte.
@@ -41,23 +44,24 @@ SQL Assistant, et non dans le Catalogue des tables.
 
 GÉRER LES TABLES WWW ET LE LIVE
 Pour créer une table WWW, modifier ses dates, son polling ou passer de
-Static à Live, ouvrir « WWW Connection » puis « WWW tables ».
+Static (WS) à Live (WL), ouvrir « WWW Connection » puis « WWW tables ».
 L'arbre Sites > Connecteurs > Tables permet de sélectionner la table,
 modifier From / Live until et le mode d'acquisition, puis Save.
 Start live / Stop live utilise un seul bouton selon l'état.
 Les scénarios se distinguent par le déclenchement (automatique ou quand une
 Query utilise la table) et par une option « Session uniquement » pour
 la demande : non cochée, la règle est conservée au prochain démarrage.
-Pour les sources SQL distantes, utiliser DB Connection / Live Sources.
+Pour les sources SQL distantes (FULL), utiliser DB Connection / Live Sources.
 
-VISIBILITÉ DES COLONNES
-Les options Show / Hide et Show all / Hide all contrôlent uniquement
-l’affichage des colonnes. Elles ne suppriment pas les données.
+COMPATIBILITÉ ET AFFICHAGE
+LO / RS / RL / WS / WL restent les codes internes de stockage, distincts
+du Type d’origine montré dans ce catalogue. Pour les colonnes, clic droit
+Show / Hide et Show all / Hide all modifient seulement leur visibilité.
 
 Fichiers : definitions dans workspace/tables/*.json ; fournisseurs WWW dans
 workspace/WWW/connectors/*.json ; acquis Live dans workspace/live/live_tables.json.
 
-
+Static / Live: acquisition status, not a Host and not a Type click.
 
 CLIC DROIT ET SOURCES LIVE
 Survolez une ligne de table (Type, Source name ou See) pour voir les actions.

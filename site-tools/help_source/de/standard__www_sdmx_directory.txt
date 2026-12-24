@@ -1,0 +1,43 @@
+SDMX worldwide directory — Hilfe
+================================
+
+ZWECK
+Einen statistischen Datensatz finden, den eine amtliche Stelle in SDMX
+veröffentlicht (Eurostat, EZB, OECD, IWF, ILO, BIZ, nationale
+Statistikämter…), und ihn zu WWW Connection hinzufügen. Das Fenster liest
+das offizielle Register SDMX Global Discovery Service (GDS): es findet,
+es lädt nie Daten herunter.
+
+SCHRITTE
+1. Die Agenturen erscheinen beim Öffnen (Refresh agencies liest das
+   Register erneut).
+2. Eine Agentur wählen: ihre SDMX-Dienste (Endpunkte) erscheinen darunter.
+3. Einen Dienst wählen, dann Explore dataflows (oder Doppelklick auf den
+   Dienst): seine Dataflows (veröffentlichte Datensätze) werden gelistet.
+4. Filter flows behält die Dataflows, deren Name oder Code den Text enthält.
+5. Einen Dataflow wählen, dann Add selected dataset (oder Doppelklick).
+   Der Datensatz wird WWW Connection als BETA, ungetestet, hinzugefügt.
+6. In WWW Connection: Dimensionen / Serienschlüssel wählen, Test, dann
+   Load (WS-Tabelle) oder Live (WL-Tabelle).
+
+SELECTED ITEM
+Voller Name, Typ, Code, Agentur / Dienst und die vom Register
+veröffentlichte Beschreibung der gewählten Zeile.
+
+SCHALTFLÄCHEN
+Refresh agencies   Agenturen des Registers neu lesen.
+Explore dataflows  Dataflows des gewählten Dienstes auflisten.
+Fit names          Spalte Name auf die längste Bezeichnung verbreitern.
+?                  Diese Hilfe.
+Copy service URL   Adresse des gewählten SDMX-Dienstes kopieren.
+Add selected dataset
+                   Gewählten Dataflow zu WWW Connection hinzufügen.
+Close              Fenster schließen (nichts wird geladen).
+
+HINWEISE
+Ein Dataflow beschreibt Daten; er ist keine Menge von Beobachtungen.
+Vor Test und Load in WWW Connection wird nichts geladen.
+Kündigt das Register nur die STRUCTURE-API eines Dienstes an (nicht seine
+DATA-API), fragt WysiQ vor dem Anlegen: der Dataflow existiert, numerische
+Beobachtungen können aber fehlen.
+Es gelten die Nutzungsrechte des Datenanbieters.

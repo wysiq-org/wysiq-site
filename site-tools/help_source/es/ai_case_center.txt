@@ -1,0 +1,82 @@
+AI CASE CENTER  (AI Command Center > AI Case...)
+
+Un AI Case es el registro completo y reproducible de una investigación con IA
+construida sobre una WysiQuery: las preguntas hechas a la IA (AI Prompts), las
+ejecuciones contra uno o varios AI Profiles, las respuestas y errores, el
+contexto que viajó con cada pregunta (AI feeds — Area y data feeds) y los
+informes HTML producidos. Aquí no se lee nada de archivos en bruto; cada valor
+proviene de la propia timeline del Case a través del CaseStore, un registro de
+solo anexado con correlación de solicitud / respuesta.
+
+DISPOSICIÓN — DOS LISTAS A LA IZQUIERDA, DETALLE A LA DERECHA
+
+La ventana sigue la misma forma que el catálogo de Métricas.
+
+  AI Case (columna izquierda) — una fila por Case, por nombre. El Case activo
+  está marcado con un punto.
+
+  Query (columna derecha) — la o las WysiQuery en las que se basa el AI Case
+  seleccionado. Seleccione un Case a la izquierda para ver sobre qué WysiQuery
+  se apoya, igual que el catálogo de Métricas muestra "Series used" de una
+  métrica.
+
+El lado derecho es un inspector puro del Case seleccionado:
+
+  Cabecera AI Case — Name, Created, Updated, Query (el nombre de la WysiQuery),
+  Profiles y Counts (prompts, ejecuciones, eventos, informes).
+
+  Pestaña AI Prompt — las preguntas hechas a la IA. Un broadcast que hizo la
+  misma pregunta a varios Profiles se colapsa en una fila de prompt, con el
+  número de ejecuciones en la columna "x". Seleccionar un prompt lista sus
+  ejecuciones y respuestas (perfil, tokens, procedencia, errores).
+
+  Summary / Prompts & executions / Grouped / Chat / Reports — vistas del Case
+  completo para una inspección más detallada. Los identificadores internos no
+  se muestran en la timeline; permanecen en los archivos del Case.
+
+VOCABULARIO
+
+  Query = WysiQuery — la consulta WysiQ sobre la que se basa el Case.
+  AI Prompt = una pregunta hecha a la IA.
+  Ejecución = un AI Prompt ejecutado contra un AI Profile (un intento).
+  AI feed = el contexto enviado con una pregunta (Area o data feed),
+  direccionado por huella de contenido, nunca como datos en bruto.
+
+BARRA DE HERRAMIENTAS
+
+  Open folder — abrir en disco la carpeta del Case seleccionado.
+  Add to AI Feed Stack — añade los feeds de los AI Cases numerados (Sel), o del
+  Case resaltado si ninguno está numerado, al AI Feed Stack actual, en orden
+  Sel, tras los feeds ya presentes. Clic en la columna Sel de cada Case para
+  asignar / borrar su secuencia. Recorte o reordene después en la ventana AI
+  Feed Stack.
+  ? — esta ayuda (borde derecho de la ventana).
+  Close — cerrar la ventana.
+
+CLIC DERECHO SOBRE UN AI CASE
+
+  Rename... — cambiar el nombre del Case.
+  Duplicate... — clonar el Case entero (timeline, feeds, informes, logs) en una
+  carpeta nueva con identidad fresca. El original nunca se toca. Un duplicado
+  es el punto de partida para reejecutar el mismo Case sobre otra WysiQuery o
+  sobre datos actualizados — por ejemplo, otro año.
+  Delete... — eliminar permanentemente la carpeta del Case y todos sus
+  archivos. Esto no se puede deshacer.
+
+La lista se actualiza sola al abrir, duplicar, eliminar o renombrar un Case,
+por lo que no hace falta refrescar manualmente.
+
+DATOS ORIGINALES vs ACTUALES (en el AI Feed Stack)
+
+Un feed reproducido desde un AI Case puede enviarse con los datos enviados
+originalmente, o reconstruirse con los datos WysiQ actuales con la misma receta
+(mismos límites y shrink). Esto se elige en el AI Feed Stack, por entrada:
+
+  Clic derecho en la columna "Send #" de un feed de AI Case → Original data /
+  Current data. Un tooltip muestra el modo actual.
+  Clic derecho en la columna "Feed" → Delete, o Duplicate. Duplicate añade una
+  segunda entrada en el modo OPUESTO, para enviar la versión original y la
+  actual una al lado de la otra (por ejemplo, comparar dos años).
+
+Los feeds añadidos desde el botón AI de una window siempre usan datos actuales
+y no tienen esa opción.

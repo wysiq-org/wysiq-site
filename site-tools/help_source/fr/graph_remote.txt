@@ -44,7 +44,7 @@ aussi ici pendant environ 4 secondes, puis le contexte habituel revient.
 
  BOUTONS RONDS — PALETTES DU GRAPHE ACTIF
 
-Une rangée de boutons ronds ouvre ou ferme chaque fenêtre du graphe actif.
+Une rangée de 10 boutons ronds ouvre ou ferme chaque fenêtre du graphe actif.
 Vert = ouverte, gris = fermée. Un clic sur un bouton vert ferme la fenêtre,
 un clic sur un bouton gris l'ouvre. L'état est rafraîchi à chaque retour
 sur la télécommande.
@@ -55,6 +55,7 @@ sur la télécommande.
        Vert = en-tête visible.
   Se   Palette Séries (séries, styles, métriques, axes X/Y)
   PC   Atelier PCA (analyse en composantes principales)
+  AI   AI Command Center
   Ta   Palette Table (colonnes, tri, filtres WHERE, export)
   Ar   Palette Area (rectangle, statistiques, tests, PCA, Identify/Fit)
   Te   Fenêtre Tests statistiques
@@ -69,6 +70,7 @@ LINE / POLAR   Bascule le graphe actif entre le mode cartésien et le mode
                polaire. Le libellé indique le mode courant.
 PLOT           Retrace le graphe actif et remet la vue à zéro (bornes de la
                palette Séries, ou échelle automatique).
+📦             Prépare le graphe pour le partage (voir PREP plus bas).
                Clic droit : activation rapide des contacts / canaux.
 ?              Ouvre cette aide.
 
@@ -202,6 +204,23 @@ vues, comme une Area devenue graphe, restent dans son combo Graph) :
           pour désigner ce graphe comme MAIN
 Dans la liste déroulée, un clic (gauche ou droit) sur une série ouvre sa
 fenêtre de style.
+
+
+ PREP — BOUTON 📦
+
+Le bouton 📦 prépare le graphe actif dans share/outbox/graphs/.
+Rien n'est envoyé tant que vous n'utilisez pas
+Fenêtre principale → Share → Outbox.
+
+  Clic gauche   Ouvre la fenêtre Prep :
+                  • enregistreur vocal optionnel (● Rec / ■ Stop / ▶ Play / Erase)
+                  • 📦 Prep → écrit le HTML (+ WAV optionnel) dans share/outbox/graphs/
+                  • ouvre le Centre Share, onglet Outbox
+                  • Cancel → ferme sans rien écrire
+  Clic droit    Activation rapide des contacts / canaux (On/Off).
+
+Envoi : Share → Outbox (fichiers, destinataires, canal Email / Telegram / Both).
+Configuration des contacts et canaux : Fenêtre principale → Share → Setup.
 
 
  ÉCRAN 2

@@ -1,0 +1,55 @@
+AXES / ACP — AIDE WysiQ
+
+But
+---
+L'onglet Axes ne lance plus une fenêtre Axes séparée. Il définit les paramètres par défaut de l'ACP/PCA utilisée par Area.
+
+Dans WysiQ, l'ACP n'est pas un rapport isolé : elle devient une étape de la Query analytique.
+
+Flux normal
+-----------
+1. Dans la palette Series, cochez A sur les séries qui doivent entrer dans l'ACP.
+   A signifie Area : ce sont les séries utilisées par Area, et donc par PCA.
+2. Ouvrez Area.
+3. Cochez PCA.
+4. Area calcule les PC sur la plage X courante.
+   Si aucune zone n'est sélectionnée, WysiQ utilise automatiquement toute l'étendue X du graphe.
+5. Area affiche les lignes PC et les pourcentages de variance expliquée.
+6. Cliquez PCA→Series seulement si vous voulez publier les PC comme séries WysiQ temporaires.
+
+Séries vivantes temporaires
+---------------------------
+PCA→Series crée :
+- AXIS_PC1, AXIS_PC2, ...
+- AXIS_RECONSTRUCTION_ERROR
+- AXIS_DIST_PCA
+
+
+Elles sont vivantes pendant la session, mais elles ne sont pas sauvegardées directement dans query.json.
+
+Pour conserver les valeurs PC
+-----------------------------
+Si vous voulez garder les PC pour une utilisation future, créez une table de travail contenant :
+- les colonnes source,
+- les Metrics utilisés,
+- les colonnes PC,
+- AXIS_RECONSTRUCTION_ERROR,
+- AXIS_DIST_PCA.
+
+Vous pourrez ensuite ouvrir cette table comme une nouvelle Query.
+
+Paramètres
+----------
+Dimensions : nombre maximal de PC calculées et affichées.
+Standardize : normalise les séries avant l'ACP. Recommandé lorsque les séries ont des unités ou des échelles différentes.
+
+Ce que garde la Query
+---------------------
+Params > Query garde le dernier résumé ACP :
+- plage X utilisée,
+- séries source,
+- PC calculées,
+- variance expliquée,
+- coefficients et contributions principales.
+
+La Query devient ainsi une recette d'analyse ACP : elle décrit comment les données, les métriques et l'Area ont produit les axes PCA.

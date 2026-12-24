@@ -1,0 +1,58 @@
+DuckDB database — Help
+
+This window imports tables and views from a DuckDB database written by another program (a .duckdb file without a WysiQ JSON definition). Such a database can hold several schemas, tables and views. Each table or view you check becomes a normal WysiQ table (TABLE.duckdb + TABLE.json) in the Workspace.
+
+The database is opened read-only and is never modified.
+
+OPENING THIS WINDOW
+
+Data > Import > Data file…, then Bulk load or Fine load: select a .duckdb file.
+  Bulk load opens this window directly.
+  Fine load (Check file) previews one table at a time; its Tables… button opens this window.
+Data > Import > Objects from workspace…: a .duckdb file without its JSON is proposed as an external database.
+
+A native WysiQ table (TABLE.duckdb with its TABLE.json) keeps its usual import.
+
+LIST
+
+☑            Check or uncheck the table / view. Click the ☑ heading to check or uncheck all.
+Schema       DuckDB schema (main is the default schema).
+Table / view Name in the database. Names with spaces, accents or SQL characters are accepted.
+Kind         table or view.
+Columns      Number of columns.
+Rows         Number of rows of a table (views are not counted: they may be costly).
+Workspace table  Name of the WysiQ table to create. Double-click to rename. Letters, digits and _ only; data, live_data and wysiq_time are reserved. Outside main, the schema is put in front (schema_table).
+
+Selecting a row shows its columns with their DuckDB types and a preview of the first rows.
+
+BUTTONS
+
+Select all / Unselect all   Check or uncheck every table and view.
+Preview rows                Number of rows of the preview (read with LIMIT: the database is never loaded in memory for a preview).
+Preview                     Refresh the preview of the selected row.
+Import                      Import the checked tables and views.
+Close                       Close the window.
+?                           This help.
+
+IMPORT
+
+Each object is copied by DuckDB itself into a new table file of the Workspace: no CSV and no conversion. Types, NULL values, dates, timestamps, decimals and numbers are kept exactly; the copied types are checked against the source.
+The table definition JSON is written as for the other imports. It also records the database path, the schema and the table of origin, so the table can be reloaded later.
+If a Workspace table already has the same name, WysiQ asks: Yes = overwrite, No = rename, Cancel = skip this table.
+Cancel in the progress window stops the import: the table being copied is not created, the tables already imported stay complete. Nothing half-made remains.
+Results appear in the messages field at the bottom: ✓ imported, ✗ failed (with the reason).
+
+RELOAD
+
+The imported tables are listed in Import files (one row per table). Reload selected copies each table again from the same schema and table of the database, for example after the database was updated. Your column choices in the Catalog are kept.
+
+ERRORS
+
+Locked database: another program has the database open for writing. Close it and retry.
+Damaged file: the file is not a readable DuckDB database.
+Incompatible version: the database was written by a newer DuckDB version.
+
+NOTES
+
+Column types such as LIST, STRUCT or MAP are copied as they are; graphs use numeric, date and text columns.
+The connection to the database is closed after each reading: no lock remains on the file.

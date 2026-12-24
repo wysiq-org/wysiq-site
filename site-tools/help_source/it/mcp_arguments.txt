@@ -1,0 +1,28 @@
+ARGOMENTI MCP — INSERIMENTO GUIDATO
+==================================
+Ogni strumento MCP definisce il proprio schema JSON. Required * è obbligatorio,
+Use abilita i campi facoltativi. Tipi: testo, intero, numero, booleano,
+lista e oggetto JSON. Default è un suggerimento del server, non di WysiQ.
+Esempio: {"city":"atlanta","radius":3}; usare questi nomi solo se previsti
+dallo schema. Lista: ["a","b"], oggetto: {"key":"value"}.
+Il modulo controlla tipi semplici e aggiorna JSON arguments, ma NON chiama
+il server. Usare Test / Read data per effettuare la lettura.
+Il cambio strumento cancella gli argomenti precedenti. Non salvare segreti
+in profili condivisi. read-only non garantisce la sicurezza del server.
+From/To sono filtri locali, non parametri spediti automaticamente al server.
+
+SCELTA DI CITTA E CATEGORIE
+---------------------------
+Se il server elenca le citta nello schema JSON (enum, oneOf) o nella
+descrizione 'One of: ...', Cities... apre un elenco alfabetico ricercabile.
+Ricercare per nome o codice e scegliere con doppio clic. WysiQ invia il
+codice originale del server. Le categorie brevi usano un menu a tendina.
+La scelta attiva Use. Disattivare i campi opzionali per ometterli.
+Se il server non offre una lista, resta l'inserimento libero.
+
+SICUREZZA DEGLI STRUMENTI
+-------------------------
+[read] lettura dichiarata; [verify] ricerca non annotata che richiede
+conferma esplicita per ogni chiamata e vieta il Live automatico;
+[blocked] scrittura esplicita o operazione sconosciuta. L'indicazione
+read-only non e una garanzia: usare solo server affidabili.

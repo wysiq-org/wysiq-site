@@ -1,0 +1,88 @@
+MODÈLES DE MATÉRIELS — GUIDE JSON
+
+POURQUOI MODIFIER LE JSON ?
+Vous pouvez adapter le topic d'un firmware, le nom d'une mesure, son chemin dans le message JSON ou son unité, ou créer un modèle pour votre propre capteur. Il n'est pas nécessaire de modifier le JSON si le profil proposé correspond à l'équipement : renseignez simplement son ID dans Configure on broker…
+
+OÙ SONT LES FICHIERS ?
+Modèles fournis (lecture seule en pratique) : xiquery/assets/iot/device_models/*.json
+Surcharges personnalisées : <Workspace>/iot/device_models/<id>.json
+Inscriptions de matériels : <Workspace>/iot/devices.json
+Profils de brokers : <Workspace>/iot/brokers.json (peuvent contenir des secrets obfusqués ; ne pas les partager)
+Les modèles ne doivent contenir ni mot de passe, ni clé API, ni données privées.
+
+MÉTHODE CONSEILLÉE
+1. Dans Hardware models, choisissez un profil proche de votre matériel.
+2. Cliquez Duplicate JSON… et saisissez un nouvel id en minuscules, chiffres, _ ou -, commençant par une lettre (2 à 64 caractères).
+3. Modifiez uniquement les champs nécessaires dans l'éditeur ; JSON ? ouvre ce guide.
+4. Cliquez Save JSON : WysiQ vérifie la syntaxe et la structure et enregistre une surcharge dans le Workspace.
+5. Sélectionnez le modèle personnalisé et utilisez Configure on broker… puis Preview topics.
+6. Utilisez Discover IoT pour contrôler les vrais messages avant toute table Live.
+Edit model JSON… avec l'ID d'origine remplace ce modèle uniquement dans le Workspace, pas dans la distribution.
+
+CHAMPS DU MODÈLE
+schema : exactement "wysiq.iot.device_model/v1" ; version : numéro indicatif.
+id : identifiant technique stable, utilisé aussi comme nom du fichier JSON.
+vendor, model, category, description : texte affiché dans le catalogue.
+connection : native_mqtt, firmware_mqtt ou gateway_mqtt.
+mode : mapped (au moins une mesure numérique) ou discover (découverte nécessaire).
+generic_type : type IoT reconnu (ex. temperature_sensor, power_meter, generic_sensor).
+doc_url : adresse de documentation HTTPS ; setup : liste des étapes d'installation.
+inputs : paramètres demandés lors de l'inscription. Chaque entrée a key, label, required et éventuellement default ou example. Les noms key sont utilisés comme variables {key} dans les topics ; ils doivent être déclarés, sans caractères spéciaux ni jokers MQTT dans la valeur saisie.
+series : mesures proposées ; chaque entrée a un id unique, label, topic, path (champ du payload JSON), unit et role. Un chemin imbriqué s'écrit par exemple aenergy.total. En mode mapped, toutes les séries doivent utiliser UN même topic source pour être enregistrées par cet assistant. Pour plusieurs topics, utilisez Discover IoT et les outils MQTT existants.
+actions : descriptions id, label, topic, payload ; prévisualisation uniquement, sans publication, même si le message indique ON ou OFF.
+frequency, notes, tags : informations documentaires facultatives. frequency ne programme pas le rythme d'émission du capteur et n'est pas une valeur de polling.
+
+SYNTAXE JSON
+Utilisez des guillemets doubles autour des noms et des chaînes ; une virgule entre les champs, mais pas après le dernier ; pas de commentaires // ou #. Le nom du fichier et id doivent correspondre. Les variables de topic telles que {device_id} doivent être définies dans inputs.
+
+EXEMPLE COMPLET (LECTURE SEULE : UNE MESURE)
+{
+  "schema": "wysiq.iot.device_model/v1",
+  "version": 1,
+  "id": "my_shelly_power",
+  "vendor": "Shelly",
+  "model": "Plug M Gen3 (power only)",
+  "category": "Power & energy",
+  "connection": "native_mqtt",
+  "mode": "mapped",
+  "generic_type": "power_meter",
+  "doc_url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen3/ShellyPlugMG3/",
+  "description": "Customized local power reading; confirm actual MQTT payload.",
+  "setup": [
+    "Enable MQTT and status_ntf on the device.",
+    "Select the same broker in WysiQ."
+  ],
+  "inputs": [
+    {
+      "key": "device_id",
+      "label": "Device MQTT ID",
+      "required": true
+    }
+  ],
+  "series": [
+    {
+      "id": "power",
+      "label": "Active Power",
+      "topic": "{device_id}/status/switch:0",
+      "path": "apower",
+      "unit": "W",
+      "role": "measurement"
+    }
+  ],
+  "actions": [],
+  "frequency": "Set by device; not by WysiQ"
+}
+
+EXEMPLE DE MESSAGE REÇU
+Topic : office-plug-01/status/switch:0
+Payload : {"apower": 42.5}
+Dans la définition ci-dessus, path="apower" extrait 42.5 W. Sans message réel, aucune valeur n'est inventée.
+
+APRÈS LA MODIFICATION
+Le catalogue recharge le modèle. Les équipements déjà inscrits, leurs mesures observées et leurs tables Live ne sont pas migrés automatiquement. Si votre fichier personnalisé est invalide, WysiQ peut l'ignorer au rechargement : corrigez-le dans le Workspace. Une action décrite dans actions reste STRICTEMENT NON EXÉCUTABLE depuis ce catalogue.
+
+
+CHAMPS INDUSTRIELS OPTIONNELS
+integration (objet JSON) documente l'intégration sans fabriquer de mesures. source_protocol indique le protocole d'origine ; mqtt_path décrit la passerelle ; format, requirements (tableau de textes), telemetry (tableau de {label, unit, role}) décrivent les prérequis et signaux envisageables. mqtt_topic_input doit désigner un key déclaré dans inputs et ne fonctionne que si mode=discover. read_only=true interdit de déclarer des actions dans le profil. topic_note donne une aide à la saisie.
+Exemple de configuration : inputs contient {"key":"telemetry_topic","label":"Actual MQTT topic","required":false} et integration contient {"source_protocol":"OPC UA","mqtt_path":"OPC UA -> approved read-only gateway -> MQTT", "mqtt_topic_input":"telemetry_topic", "requirements":["Enable licensed OPC UA server"], "telemetry":[{"label":"Cycle count","unit":"count","role":"counter"}], "read_only":true}. series et actions restent [] : on attend les messages réels.
+NE PAS copier des adresses Modbus, des NodeId OPC UA, ni des topics d'exemple comme s'ils étaient universels. Ne jamais saisir de secrets dans le JSON. Le catalogue ne configure pas le contrôleur et ne met aucune commande en service.

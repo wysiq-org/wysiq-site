@@ -1,0 +1,158 @@
+WysiQ Free — Main Window
+========================
+
+WysiQ Free analyses data coming from files. Workspaces can be on this PC or
+on a server: a network share (\\server\share\...), a NAS or a mounted volume
+can be chosen as the workspace folder. Each table is one DuckDB file of the
+workspace; WysiQ keeps its usual locks, so one WysiQ writes a given table at
+a time.
+
+Text zoom (help): Ctrl + mouse wheel or A− / A+ buttons.
+
+
+TOOLBAR — MENUS
+===============
+
+Data ▸ File
+-----------
+  Import file             Open the Import files window to manage source files
+                          and launch imports (Bulk load or Fine load):
+                          CSV, XLSX and the other supported local formats.
+  Import from workspace…  Import WysiQ objects from another workspace (local
+                          or on a server). Multiple selection is supported.
+                          WysiQ identifies the object type from its folder:
+                          tables, Queries, Metrics, Scenarios, Masks, Recipes.
+                          To reuse a complete workspace, duplicate its folder.
+  Export…                 Export the selected TABLE or VIEW via Save As
+                          (CSV, XLSX).
+  Open workspace folder   Open the workspace root folder in the explorer.
+
+Data ▸ Database
+---------------
+  Table / View…           Open the SQL Assistant to create or modify DuckDB
+                          tables and views of the workspace.
+  Catalog…                Open the Table Catalog (tables of the workspace).
+
+Metric
+------
+  Catalog                 Open the Metrics window (catalogue, creation,
+                          search).
+  Variables…              Rules & Vars: variables used by metrics and
+                          scenarios.
+  Import… / Export…       Import metrics from a ZIP or JSON file, or export
+                          the workspace metrics to a ZIP.
+
+Query
+-----
+  Catalog                 Open the Query Catalog (all saved Queries).
+  History                 Version history of the selected Query.
+  Autosave / SOS          Recover a query saved automatically after a crash
+                          or an unsaved exit (workspace/autosave/).
+  Import query…           Load a .zip bundle or a query.json from disk.
+  Export query…           Save the selected Query as a .zip bundle (DuckDB
+                          data by default; Parquet and XLSX copies for other
+                          software).
+  Graphs                  Open workspace/graphs/ (PNG captures).
+  Records                 Open workspace/presentations/ (PPTX/PDF).
+
+Settings
+--------
+  Manual…                 Open the Help Folder (all help topics, 5 languages).
+  Parameters…             Open the global parameters window.
+  Clean workspace…        Remove orphan links (source files missing).
+
+Refresh (top right button)
+  Rescan the workspace and refresh the list. Right-click: Manual, 1 sec or
+  5 sec automatic refresh.
+
+? (top right button)
+  Open this help window.
+
+
+MAIN LIST
+=========
+
+  TYPE          Element sub-type (see below).
+  DB            0 = workspace DuckDB. Another number = shared WysiQ Folder.
+  ✓             ● table loaded and available for Queries;
+                ○ registered but not loaded yet (click the row to load it).
+  NAME          Table or Query name.
+  LAST MODIFIED Last modification of the source file or query.json.
+  OWNER         Owner tag defined at import or in the Query.
+
+Click a column header to sort; click again to reverse the order.
+
+
+COLUMN TYPE VALUES
+==================
+
+  LS       Local Static: table imported into the workspace (CSV, Excel,
+           Parquet…), stored in tables/<name>.duckdb.
+  WF       WysiQ Folder: table of a shared folder or of another workspace,
+           read in memory when used, never copied.
+  QUERY    Saved query (query.json in queries/).
+
+A workspace created with WysiQ Connected can contain other table types
+(acquisitions). WysiQ Free opens their local data when it exists, does not
+acquire new data and never deletes their definitions: the workspace can be
+reopened in WysiQ Connected unchanged.
+
+
+CLICK BEHAVIOUR
+===============
+
+Click on the TYPE column of a table   Load it into DuckDB in the background.
+Single click on NAME (table)          Open a graph window on the table.
+Single click on NAME (query)          Open the graph with all series and
+                                      parameters restored.
+
+
+RIGHT-CLICK MENU
+================
+
+On a TABLE row
+  Load in Workspace      Load the table into the DuckDB session.
+  Clear from Workspace   Unload the table from DuckDB (files kept).
+
+On a QUERY row
+  Open / Open in new process / Export query… / Copy… / Rename… / Delete
+
+
+WORKSPACE CHANGE
+================
+
+Settings ▸ Parameters… ▸ Globals:
+  Browse…   Select an existing workspace — local disk, network share or
+            mounted volume.
+  New…      Create a new workspace in a parent folder.
+Switch Workspace opens without transfer; Transfer / Update merges portable
+objects and then opens. The source workspace remains unchanged.
+
+
+DROP / RENAME A TABLE
+=====================
+
+Data ▸ Database ▸ Catalog…, select the table, then Drop or Rename….
+Drop is intentionally absent from the main list right-click menu.
+
+
+AUTOSAVE / SOS RECOVERY
+=======================
+
+Open queries are saved every 3 minutes into workspace/autosave/.
+After a crash: Query ▸ Autosave / SOS, then choose the query file.
+
+
+WORKSPACE IN A SYNCHRONISED FOLDER
+==================================
+
+A workspace in OneDrive, Google Drive, Dropbox… works, but the sync client
+briefly locks files while WysiQ saves and creates "conflict" copies when two
+PCs change the same workspace. Prefer a local disk or a real network share.
+
+
+BETA
+====
+
+WysiQ Free is a beta with an end date, shown in the window title and in the
+graph legend. After that date, download the next beta from the WysiQ site.

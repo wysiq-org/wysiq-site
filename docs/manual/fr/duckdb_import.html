@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base DuckDB — Aide — WysiQ</title>
+<meta name="description" content="Base DuckDB — Aide">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/duckdb_import.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/duckdb_import.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/duckdb_import.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/duckdb_import.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/duckdb_import.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/duckdb_import.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="Base DuckDB — Aide — WysiQ"><meta property="og:description" content="Base DuckDB — Aide"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/duckdb_import.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Base DuckDB — Aide — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/duckdb_import.html"}</script>
+</head>
+<body data-page="manual:duckdb_import">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../editions-fr.html" class="nav-world">Éditions</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../guides-fr.html" aria-current="page">Guides</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/duckdb_import.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/duckdb_import.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/duckdb_import.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/duckdb_import.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/duckdb_import.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../editions-fr.html" class="nav-world">Éditions</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../guides-fr.html" aria-current="page">Guides</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-fr.html">Guides</a> / Autres rubriques du manuel complet</p><p class="product">Aide intégrée de WysiQ</p><h1>Base DuckDB — Aide</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">Base DuckDB — Aide
+
+Cette fenêtre importe des tables et des vues d&#x27;une base DuckDB écrite par un autre logiciel (un fichier .duckdb sans définition JSON WysiQ). Une telle base peut contenir plusieurs schémas, tables et vues. Chaque table ou vue cochée devient une table WysiQ normale (TABLE.duckdb + TABLE.json) dans le Workspace.
+
+La base est ouverte en lecture seule et n&#x27;est jamais modifiée.
+
+OUVRIR CETTE FENÊTRE
+
+Data &gt; Import &gt; Data file…, puis Bulk load ou Fine load : choisir un fichier .duckdb.
+  Bulk load ouvre directement cette fenêtre.
+  Fine load (Check file) affiche une table à la fois ; son bouton Tables… ouvre cette fenêtre.
+Data &gt; Import &gt; Objects from workspace… : un fichier .duckdb sans son JSON est proposé comme base externe.
+
+Une table WysiQ native (TABLE.duckdb avec son TABLE.json) garde son import habituel.
+
+LISTE
+
+☑            Cocher ou décocher la table / vue. Clic sur l&#x27;en-tête ☑ : tout cocher ou tout décocher.
+Schema       Schéma DuckDB (main est le schéma par défaut).
+Table / view Nom dans la base. Les noms avec espaces, accents ou caractères SQL sont acceptés.
+Kind         table ou vue (view).
+Columns      Nombre de colonnes.
+Rows         Nombre de lignes d&#x27;une table (les vues ne sont pas comptées : cela peut être coûteux).
+Workspace table  Nom de la table WysiQ à créer. Double-clic pour renommer. Lettres, chiffres et _ seulement ; data, live_data et wysiq_time sont réservés. Hors de main, le schéma est placé devant (schema_table).
+
+La sélection d&#x27;une ligne affiche ses colonnes avec leurs types DuckDB et un aperçu des premières lignes.
+
+BOUTONS
+
+Select all / Unselect all   Cocher ou décocher toutes les tables et vues.
+Preview rows                Nombre de lignes de l&#x27;aperçu (lu avec LIMIT : la base n&#x27;est jamais chargée en mémoire pour un aperçu).
+Preview                     Rafraîchir l&#x27;aperçu de la ligne sélectionnée.
+Import                      Importer les tables et vues cochées.
+Close                       Fermer la fenêtre.
+?                           Cette aide.
+
+IMPORT
+
+Chaque objet est copié par DuckDB lui-même dans un nouveau fichier de table du Workspace : ni CSV ni conversion. Les types, les valeurs NULL, les dates, les timestamps, les décimaux et les nombres sont conservés exactement ; les types copiés sont vérifiés par rapport à la source.
+Le JSON de définition de la table est écrit comme pour les autres imports. Il enregistre aussi le chemin de la base, le schéma et la table d&#x27;origine, pour pouvoir recharger la table plus tard.
+Si une table du Workspace porte déjà le même nom, WysiQ demande : Yes = écraser, No = renommer, Cancel = ignorer cette table.
+Cancel dans la fenêtre de progression arrête l&#x27;import : la table en cours de copie n&#x27;est pas créée, les tables déjà importées restent complètes. Rien d&#x27;incomplet ne reste.
+Les résultats s&#x27;affichent dans le champ de messages en bas : ✓ importée, ✗ échec (avec la raison).
+
+RECHARGEMENT
+
+Les tables importées apparaissent dans Import files (une ligne par table). Reload selected recopie chaque table depuis le même schéma et la même table de la base, par exemple après une mise à jour de la base. Vos choix de colonnes dans le Catalog sont conservés.
+
+ERREURS
+
+Base verrouillée : un autre logiciel a ouvert la base en écriture. Le fermer puis réessayer.
+Fichier endommagé : le fichier n&#x27;est pas une base DuckDB lisible.
+Version incompatible : la base a été écrite par une version plus récente de DuckDB.
+
+REMARQUES
+
+Les colonnes de type LIST, STRUCT ou MAP sont copiées telles quelles ; les graphes utilisent les colonnes numériques, dates et texte.
+La connexion à la base est fermée après chaque lecture : aucun verrou ne reste sur le fichier.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-fr.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../editions-fr.html">Éditions</a></li><li><a href="../../../discover-fr.html">Discover</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">Expert AI</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../guides-fr.html">Guides</a></li><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

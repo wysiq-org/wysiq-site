@@ -1,0 +1,110 @@
+Local MQTT broker — Help
+
+PURPOSE
+WysiQ Full includes its own MQTT 3.1.1 server written in Python. It runs on a dedicated thread inside the WysiQ process, with no Mosquitto, no native WysiBroker C and no additional process. It accepts device publications and forwards them to subscribers. WysiQ's MQTT Connection screen can connect to this local server to create Live tables and graphs.
+
+SETTINGS
+Start automatically with WysiQ: start the server at the next application launch; use Start to run it now.
+Listen on: 127.0.0.1 (this computer only; recommended default), ::1 (IPv6 loopback), or 0.0.0.0 (all IPv4 interfaces, including the LAN).
+TCP port: default 1883. Publishers and subscribers must use the same port.
+Username / New password: optional on loopback, mandatory when listening on 0.0.0.0. Only a password hash is stored, not cleartext.
+
+CREDENTIALS
+Leave both username and new password empty for unauthenticated loopback access. To enable authentication, enter both. If a password is already stored, leaving New password empty keeps it even when changing the username. To disable authentication on 127.0.0.1 or ::1, clear the username. Entering a username alone, with no stored password, does not enable authentication.
+
+BUTTONS
+Save: validate and store settings. Stop the broker before changing its active configuration.
+Start: save changes if needed, then start the server thread.
+Stop: stop the server and disconnect its clients. Live acquisitions on this server may lose their connection.
+?: open this help with language selection.
+Close: close the control window without stopping the server.
+
+SERVER STATUS
+RUNNING: accepting connections.
+STARTING / STOPPING: transition in progress.
+STOPPED: no server thread listening from WysiQ.
+ERROR, port already in use (WinError 10048): another application or WysiQ instance already owns this IP/port pair. Stop that broker (for example an old Mosquitto service), or choose another port and update clients accordingly. Two servers cannot bind the same TCP port.
+Counters show connected clients, received publications and forwarded messages.
+
+NETWORK AND SECURITY
+Port 1883 is not encrypted with TLS, so credentials and data may be readable on the network. Never forward this port to the Internet. Use 0.0.0.0 only on a trusted LAN with authentication and suitable firewall rules. Prefer 127.0.0.1 for applications on the same computer. For devices on the LAN or the Internet, use the encrypted ports of the TLS / Web tab instead.
+
+COMPATIBILITY AND LIMITATIONS
+MQTT 3.1.1: CONNECT, PUBLISH, SUBSCRIBE, UNSUBSCRIBE, QoS 0 and 1, retained messages, Last Will and keepalive. MQTT 5 and QoS 2 are not supported. TLS is available on the secure ports (TLS / Web tab). MQTT sessions remain in memory while WysiQ is running, but do not survive a restart. Existing WysiQ MQTT client connectors remain separate from the embedded server. WysiBroker in C is a separate project.
+
+QUICK CHECK
+With WysiQ and its broker running, open a terminal in the WysiQ source directory and run: py TEST_BROKER_MQTT.py. The test performs an MQTT connect/subscribe/publish exchange without Mosquitto.
+
+WINDOW TABS
+Server: plain MQTT listener used by WysiQ itself (127.0.0.1:1883 recommended).
+TLS / Web: encrypted listeners for devices on the LAN or the Internet.
+Devices: one account per smartphone, PS3 or sensor.
+Save, Start, Stop, ? and Close are the same on every tab.
+
+TLS / WEB TAB — ENCRYPTED ACCESS
+MQTT over TLS (MQTTS), port 8883 by default: ESP32, Shelly / Tasmota with TLS, Paho clients and the PS3 publisher.
+Web sensors (smartphone), port 8884 by default: HTTPS page for phones plus MQTT over secure WebSocket on /mqtt. Browsers give access to motion and GPS sensors only on HTTPS pages, so this port is always encrypted.
+Listen on: 0.0.0.0 (LAN, and Internet through the router), 127.0.0.1 or ::1 (this PC only).
+Public DNS name / IP: optional name used from the Internet (for example a dynamic DNS name); it is added to the certificate.
+Authentication is always required on these ports (administrator account or device account); TLS 1.2 minimum.
+Generate certificate: creates a WysiQ certificate authority (ca.crt, valid 10 years) and a server certificate signed by it for this computer's names, its LAN addresses and the public name. Regenerating keeps the CA, so devices already configured stay valid. Save with TLS enabled generates it automatically when missing. A new certificate is used at the next Start.
+Use my certificate…: PEM certificate (full chain) and private key, for example Let's Encrypt for your DNS name; phones then trust the broker with nothing to install.
+Export CA certificate…: copies ca.crt for the devices. Phones can also download it from https://<address>:8884/ca.crt.
+The files are in the workspace folder mqtt_tls; server.key never leaves this PC.
+
+DEVICES TAB — ONE ACCOUNT PER DEVICE
+Enter a name, choose Phone, PS3 or Sensor, click Add. WysiQ creates a random password shown once only: copy it now, only its hash is stored. New password replaces it; Enable / Disable blocks or allows a device; Remove deletes it and disconnects it at once. Device changes apply immediately, even while the broker is running.
+A device may only publish under wysiq/<name>/ (for example wysiq/phone1/phone) and cannot subscribe: a stolen phone password gives access to no other data. The administrator account (Server tab) has full access.
+Address for devices: LAN address of this PC, or your public name for Internet access; used for the QR code and the instructions.
+
+SMARTPHONE (ANDROID / IPHONE), NO APP TO INSTALL
+1. TLS / Web tab: check Web sensors (smartphone), Save, Start.
+2. Devices tab: add a Phone device.
+3. Scan the QR code with the phone camera: the page opens with the name and password filled in (they are removed from the address bar at once).
+4. Choose the rate and Motion / Orientation / GPS, then press Start.
+JSON published on wysiq/<name>/phone: timestamp, Ax Ay Az A_total A_dynamique (g), Gx Gy Gz Gyro (deg/s), Alpha Beta Gamma (deg), Lat Lon Alt Speed GPS_acc, Battery. Missing sensors are simply left out.
+Certificate generated by WysiQ: the browser shows a warning. Android Chrome: Advanced > Proceed. iPhone: open https://<address>:8884/ca.crt, install the profile (Settings > Profile Downloaded), then Settings > General > About > Certificate Trust Settings: enable the WysiQ MQTT CA. With your own Let's Encrypt certificate no step is needed.
+Keep the page in the foreground: phones pause the sensors of background pages and locked screens (the page asks to keep the screen on).
+
+PS3 DUALSHOCK 3 THROUGH THE BROKER
+The PS3 Local Sensor reads a controller connected to this PC. For a controller connected to another Windows PC (USB or Bluetooth, DsHidMini), add a PS3 device, copy ca.crt to that PC and run in the WysiQ sources folder:
+py PS3_TO_MQTT.py --host <WysiQ address> --port 8883 --user <name> --cafile ca.crt
+The password is asked (or read from WYSIQ_MQTT_PASSWORD). Published on wysiq/<name>/ps3 with the same series as the local PS3: Ax, Ay, Az, A_total, A_dynamique, Gyro. Python standard library only. Wrong credentials stop the script, so it never retries into a ban.
+
+Linux: the PS3 Local Sensor uses the kernel hid-sony driver instead of DsHidMini (USB or Bluetooth). Ax, Ay, Az, A_total and A_dynamique are available; Linux does not publish the DS3 gyro, so Gyro stays empty. Your user must belong to the input group: sudo usermod -aG input $USER, then log out and in again.
+
+OTHER SENSORS (ESP32, PAHO, MOSQUITTO_PUB…)
+Add a Sensor device, then connect to port 8883 with TLS, CA file ca.crt, user name = device name, and publish under wysiq/<name>/.
+
+DISPLAYING THE DATA IN WYSIQ
+Data > MQTT sensors > MQTT Connection: open the WysiQ local server connection (127.0.0.1, plain port), discover wysiq/#, choose the device topic and its fields, create the Live table. The graph fills like any other MQTT Live table.
+
+INTERNET ACCESS
+On the router, forward only TCP 8883 and/or 8884 to this PC, never 1883. Enter your fixed or dynamic DNS name in Public DNS name / IP, regenerate the certificate (or use your Let's Encrypt certificate), and allow WysiQ on these ports in the Windows firewall.
+
+PROTECTIONS
+After 5 authentication failures within 10 minutes, the remote address is refused for 5 minutes (counter « banned »). At most 16 simultaneous connections per address. Messages outside a device's topics are dropped (counter « denied »). A device can never take over the MQTT session of another account. Connections from this PC itself are never banned. Limits are adjustable in mqtt_local_broker.json: auth_max_failures, auth_ban_seconds, max_clients_per_ip.
+
+QUICK CHECK WITH TLS
+py TEST_BROKER_MQTT.py --tls --port 8883 --user <administrator> --cafile <workspace>/mqtt_tls/ca.crt
+
+IOT CATALOG — LOCAL / LAN VS REMOTE BROKERS
+Open Data > MQTT sensors > Brokers. WysiQ's MQTT server is shown automatically
+under "Local / LAN brokers" as "WysiQ embedded MQTT broker", with its real
+TCP port (including custom ports such as 3400) and RUNNING / STOPPED state.
+Double-click it or choose "Configure / Start / Stop…" to open this control panel.
+"Add / open MQTT connection…" creates (or selects) a separate MQTT client
+profile for WysiQ's own server. The client uses MQTT JSON and the current
+listening port, not an unrelated default port or Sparkplug settings. A saved
+client profile is needed to discover topics and create Live tables.
+If server authentication is enabled, enter its password manually in the
+client profile: WysiQ stores only a hash for the server and cannot retrieve
+plaintext passwords. This does not start another server or process.
+Other LAN brokers can be found via "Search MQTT brokers on the LAN…" or
+entered manually; remote servers use "Add MQTT broker…". LAN/remote profiles
+are grouped by address. Search ports also include WysiQ's current local port.
+127.0.0.1 and ::1 accept connections only from this PC. To accept LAN clients,
+configure listening on 0.0.0.0, require authentication and use a trusted LAN.
+Changing the embedded server's port never silently rewrites existing client
+profiles: update their port in "Edit broker…" when necessary.
+All on-screen control labels remain in English; this help is translated.

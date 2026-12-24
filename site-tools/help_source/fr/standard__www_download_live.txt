@@ -1,0 +1,30 @@
+WWW — Download / Live
+
+Cet onglet regroupe l'import réel des données.
+
+Zone haute :
+- paramètres de la donnée (ex. pays, zone, variable),
+- période From / To,
+- Time = Local ou UTC,
+- Update to today pour compléter jusqu'à aujourd'hui.
+
+Zone basse :
+- Table : nom de la table créée / remplie,
+- Replace / Append,
+- Data mode : WS (instantané statique) ou WL (chargement WWW incrémental),
+- Live : active le suivi périodique,
+- Polling every : fréquence Live,
+- Between requests : délai compact entre requêtes HTTP,
+- Load / Clear / Drop / Cancel / Background.
+
+Le réglage Between requests est volontairement compact : il s'agit d'un délai,
+pas d'un curseur graphique fin.
+
+INSEE BDM — FILTRE DE SÉRIES
+Pour un dataflow INSEE découvert, cliquer sur « Dimensions… » à côté du
+filtre de séries. WysiQ lit le DSD, montre les dimensions et leurs codes et
+construit automatiquement la clé SDMX. Une sélection partielle est autorisée :
+les dimensions non choisies restent vides et jouent le rôle de jokers.
+« All series » choisit explicitement toutes les séries du dataflow : attention
+aux volumes importants. Test est obligatoire avant Load pour un nouveau
+dataflow découvert. Ne pas confondre l'IDBANK avec une clé dimensionnelle.

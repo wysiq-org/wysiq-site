@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expert Studio — WysiQ — WysiQ</title>
+<meta name="description" content="Expert Studio — WysiQ">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/expert_studio.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/expert_studio.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/expert_studio.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="Expert Studio — WysiQ — WysiQ"><meta property="og:description" content="Expert Studio — WysiQ"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/expert_studio.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Expert Studio — WysiQ — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/expert_studio.html"}</script>
+</head>
+<body data-page="manual:expert_studio">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/expert_studio.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/expert_studio.html" lang="en" hreflang="en" aria-current="true">English</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-en.html">Guides</a> / AI and expert tools (full source manual)</p><p class="product">WysiQ built-in help</p><h1>Expert Studio — WysiQ</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">Expert Studio — WysiQ
+
+The Expert Studio is the main working surface that orchestrates analytical
+exchanges with the AI. It no longer performs the transport itself: it feeds
+the independent Prompt window which drives the send to an AI profile, and
+responses come back to the HTML Viewer and Scenario window.
+
+Overall architecture (WysiQ after the split):
+  Expert Studio      Configuration, recipes, JSON/data options, scenarios.
+  AI Session         Session management (create, archive, reopen).
+  AI Profile         AI profile management (create, connect, protocol).
+  Prompt             Independent window — prompt editing, Send button.
+  HTML Viewer        Chapter-based answers.
+  Scenario           Receives scenarios corrected by the AI.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REDUCED / FULL MODE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The &quot;Reduced&quot; checkbox in the top-right toggles the display. The window
+height auto-adjusts to fit content (no empty space that would hide the
+graph below).
+
+  Reduced (default)
+    Only the action sections stay visible:
+      - Data &amp; session
+      - Scenario &amp; exchange
+      - Quality bar
+      - Footer (?, Settings, Close)
+    Useful once the role and recipe are picked — keeps the palette
+    compact above the graph.
+
+  Full (Reduced unchecked)
+    Adds the configuration sections:
+      - Expert configuration (Recipe, Role, Context, Audience, Style,
+        Language)
+      - AI analysis options (Graph context, Tests, Signals, Correlations,
+        PCA)
+      - Run behavior
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EXPERT CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Recipe      Preconfigured analysis recipe. Changing a recipe reloads the
+            other fields.
+Role        Expert role the AI plays.
+Context     Analysis context.
+Audience    Target audience. Adjusts vocabulary.
+Style       Answer format.
+Language    Answer language.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AI ANALYSIS OPTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Toggles that drive the analytical payload sent to the AI:
+  Graph context   Current graph context.
+  Tests           Statistics and tests computed in the Area palette.
+  Signals         Selected series.
+  Correlations    Correlation matrix.
+  PCA             Principal component analysis.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RUN BEHAVIOR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Attach cropped area only    Attach only the image cropped to Area.
+Hide AI console             Do not auto-open companion windows.
+Open HTML viewer            Open HTML Viewer when an answer arrives.
+Chapter HTML answers        Split answers into HTML chapters.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATA &amp; SESSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AI Session
+  Open the AI Session Center (session management: create, archive,
+  reopen).
+
+AI Profiles
+  Open the AI Profile window (formerly &quot;AI Analyst&quot;), which manages
+  AI profile connections.
+
+Build JSON
+  Rebuild the JSON payload (Analytics Feed) from the current graph
+  state and toggles.
+
+Select Data…
+  Open the data selection dialog.
+
+Prompt…
+  Open the independent Prompt window (the primary editing / sending
+  interface). Also opens automatically when Expert Studio opens
+  (unless Hide AI console is active).
+
+Generate Expert Report
+  Assemble the full prompt (role, context, audience, style, language)
+  and push it to the Prompt window for review + send.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCENARIO &amp; EXCHANGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open Scenario…
+  Open the Scenario palette of the current WysiQuery.
+
+Send to AI…
+  Send the active scenario to the Prompt window (structured JSON,
+  kind=wysiq_scenario_response). The user reviews then clicks Send
+  in the Prompt window to actually send.
+
+Receive from AI…
+  Retrieve a scenario returned by the AI and re-inject it into the
+  Scenario palette.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUALITY / ESTIMATED PROMPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The &quot;Quality&quot; bar and &quot;Estimated prompt&quot; text show the current prompt
+quality (0-100 %) and estimated character and token counts.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+?         Show this help.
+Settings  Open WysiQ global preferences (Params).
+Close     Close Expert Studio. Companion windows (Prompt, AI Profile,
+          HTML Viewer) stay open independently.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WINDOW BEHAVIOUR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Expert Studio is treated like the other WysiQ floating palettes:
+persistent -topmost attribute on Windows, re-raises on activation.
+Clicking on the graph does not make it disappear behind.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-en.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../editions-en.html">Editions</a></li><li><a href="../../../discover-en.html">Discover</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Expert AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../guides-en.html">Guides</a></li><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

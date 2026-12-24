@@ -1,0 +1,35 @@
+ARGUMENTS MCP — SAISIE GUIDÉE
+============================
+Chaque outil MCP définit son propre schéma JSON. Les paramètres ne sont pas
+universels. Required * : obligatoire. Use : cocher pour transmettre le champ
+facultatif. Les types possibles sont texte, entier, nombre, booléen, liste,
+objet JSON. Les valeurs Default sont proposées par le serveur, pas vérifiées
+par WysiQ.
+Exemple de syntaxe : {"city":"atlanta","radius":3}. N'utiliser ces noms que
+s'ils figurent dans le schéma choisi. Liste : ["a","b"] ; objet :
+{"key":"value"}. Le formulaire valide les types simples et les obligations,
+puis met à jour JSON arguments ; il N'EXÉCUTE PAS l'outil.
+Cliquer ensuite sur Test / Read data pour interroger le serveur en lecture.
+Le changement d'outil remet les arguments à zéro. Ne jamais stocker de clé
+secrète dans une connexion partagée. L'indication read-only ne garantit pas
+l'innocuité du serveur. Les dates From/To ne sont que des filtres locaux.
+
+CHOIX DES VILLES ET CATEGORIES
+-----------------------------
+Si le serveur enumere des villes dans son schema (enum, oneOf) ou dans
+une phrase « One of: ... », le bouton « Cities... » ouvre une liste
+classee par initiale. La recherche filtre par nom ou code ; double-clic
+pour choisir. WysiQ conserve le code exact exige par le serveur.
+Les listes courtes de categories apparaissent en menu deroulant.
+Le choix d'une ville coche automatiquement « Use ». Decochez un champ
+facultatif pour ne pas le transmettre au serveur. Le serveur peut aussi
+ne fournir aucune liste : la saisie libre reste alors possible.
+
+SECURITE DES OUTILS
+-------------------
+[read] : outil declare en lecture par le serveur.
+[verify] : outil de recherche non annote ; WysiQ demande une confirmation
+explicite a chaque appel et interdit le Live automatique.
+[blocked] : outil d'ecriture explicite ou operation inconnue non autorisee.
+Meme un outil [read] peut avoir des effets non documentes : n'utilisez que
+des serveurs de confiance.

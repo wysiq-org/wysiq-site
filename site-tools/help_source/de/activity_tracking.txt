@@ -1,0 +1,195 @@
+AI Observatory
+
+Diese Seite konfiguriert das WysiQ AI Observatory: was WysiQ zählt,
+was es niemals sendet und wie Sie entweder das öffentliche wysiq.org-
+Observatory oder Ihren eigenen unternehmensinternen Aktivitätsserver
+speisen.
+
+Umfang dieser Version
+----------------------
+
+Diese Version des WysiQ Observatory verfolgt KI-Nutzung (Anbieter,
+Modell, Token, Sprache, OS, Version, anonyme Instanz-ID) auf der
+AI-Observatory-Seite und ist strukturell bereit, soziale Freigaben und
+Exporte auf der separaten Share-Observatory-Seite zu verfolgen — aber
+noch kein WysiQ-Feature ruft diesen Zähler auf, sodass Share Observatory
+null anzeigt, bis diese Instrumentierung in einer späteren Version
+hinzugefügt wird.
+
+Zweck
+-----
+
+WysiQ kann die reale KI-Nutzung zählen, ohne die analysierten Daten
+zu übertragen. Es gibt zwei Anwendungsfälle:
+
+1) www.wysiq.org / öffentliches WysiQ-Observatory
+   - zeigen, welche KIs wirklich bei WysiQ-Analysen verwendet werden
+   - KI-Sitzungen, Modelle, Token und WysiQ-Versionen zählen
+   - nur anonyme Zähler verwenden
+
+2) Unternehmens-/Intranet-Server
+   - interne KI-Nutzung verfolgen
+   - Token nach Modell, Anbieter, Version oder Nutzer konsolidieren
+   - alle Daten auf einem vom Kunden gewählten Server halten,
+     ohne etwas an wysiq.org zu senden
+
+Öffentlicher WysiQ-Modus
+-------------------------
+
+Der öffentliche Modus muss minimal bleiben. Gesendete Felder:
+
+- WysiQ-Version
+- WysiQ-Sprache
+- Betriebssystem
+- anonyme Instanz-ID
+- KI-Anbieter
+- KI-Modell
+- Anzahl der Anfragen
+- Eingabe- / Ausgabe- / Gesamt-Token
+
+Niemals im öffentlichen Modus gesendet:
+
+- Rohdaten
+- Tabellennamen
+- SQL-Abfragen
+- vollständige Prompts
+- Analyseergebnisse
+- Windows-Benutzername
+- Computername
+- E-Mail oder persönliche Identität
+- IP-Geolokalisierung
+
+Enterprise opt-in Modus
+------------------------
+
+Der Enterprise-Modus erlaubt einem Unternehmen, zusätzliche Felder
+hinzuzufügen, aber NUR auf dem eigenen Server (niemals auf wysiq.org):
+
+- User / Login
+- Query-Name
+- Tabellenname
+- KI-Sitzungs-ID
+- Workspace-ID
+- Projekt / Geschäftsbereich
+
+Diese Felder sind explizite Optionen, die einzeln im Reiter „Gesendete
+Felder" des Konfigurationsfensters aktiviert werden.
+
+Lokale WysiQ-Konfigurationsdateien
+------------------------------------
+
+   <workspace>/activity/activity_config.json
+
+Dieses enthält:
+
+- enabled: Verfolgung aktivieren/deaktivieren
+- server_url: Ziel-URL des Aktivitätsservers
+- instance_id: einmalig erstellte anonyme ID pro Rechner
+- tracking_mode: anonymous oder enterprise
+- fields: in der Baumstruktur aktivierte Felder
+- send_errors_to_log: lokale Sendefehler aufbewahren
+
+Lokale Protokolldateien:
+
+   <workspace>/activity/activity_sent.jsonl
+   <workspace>/activity/activity_errors.jsonl
+
+Lokaler Testserver (auf diesem Rechner)
+-----------------------------------------
+
+Die Schaltfläche „Test local server" startet in einem sichtbaren
+CMD-Fenster den mit WysiQ mitgelieferten lokalen Testserver:
+
+   py -m xiquery.activity.local_activity_server
+
+Lokale Seiten:
+
+   http://127.0.0.1:8088/ai.html       AI Observatory (KI-Nutzungszähler)
+   http://127.0.0.1:8088/share.html    Share Observatory (Freigabe-/Exportzähler)
+   http://127.0.0.1:8088/ping          Verfügbarkeitstest
+
+Empfangs-Endpunkt:
+
+   http://127.0.0.1:8088/api/activity
+
+Speicherdatei des lokalen Servers:
+
+   <workspace>/activity/server_data/activity_events.jsonl
+
+Dieser lokale Server ist nur für Tests auf dem Entwicklungsrechner
+gedacht und soll nicht für echtes Produktions-Tracking verwendet werden.
+
+Unternehmens-/Intranet-Server aktivieren
+------------------------------------------
+
+WysiQ liefert einen schlüsselfertigen eigenständigen Server für
+Unternehmen, die ihre eigenen WysiQ-KI-Aktivitätszähler führen möchten,
+ohne etwas an wysiq.org zu senden. Es ist eine einzelne Python-Datei
+ohne WysiQ-Abhängigkeiten — nur Standard-Python 3 erforderlich.
+
+Dateien in jedem Workspace unter:
+
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.py
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.bat
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER_README_FR_EN.txt
+
+Schritte zur Aktivierung:
+
+1) Dateien aus dem Workspace holen:
+      <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.py
+      <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.bat
+
+2) Auf den Server-Rechner kopieren (Intranet-Server oder dauerhaft
+   eingeschalteter PC).
+
+3) Server starten. Unter Windows: WYSIQ_ACTIVITY_SERVER.bat doppelklicken.
+   Oder per Kommandozeile:
+      py WYSIQ_ACTIVITY_SERVER.py
+
+   Optionale Umgebungsvariablen:
+      WYSIQ_ACTIVITY_HOST   Standard 0.0.0.0
+      WYSIQ_ACTIVITY_PORT   Standard 8088
+      WYSIQ_ACTIVITY_DATA   Standard ./server_data
+
+4) Von einem Browser aus prüfen:
+      http://SERVERNAME:8088/ping
+      http://SERVERNAME:8088/ai.html
+      http://SERVERNAME:8088/share.html
+
+5) Auf JEDEM WysiQ-Rechner öffnen:
+      Settings > AI > Observatory > „Observatory Settings..."
+
+6) Preset wählen: Enterprise intranet
+
+7) Aktivitäts-URL eintragen:
+      http://SERVERNAME:8088/api/activity
+
+Ab diesem Moment sendet jede beendete KI-Sitzung ihre Zähler an diesen
+Unternehmensserver. Die Seiten /ai.html und /share.html aktualisieren
+sich automatisch alle 5 Sekunden.
+
+Datenschutzregel
+-----------------
+
+Der öffentliche WysiQ-Server weiß, dass eine KI-Analyse stattgefunden
+hat, aber niemals, worum es dabei ging.
+
+User, Query, Table, Project und Workspace sind für Unternehmensserver
+reserviert, müssen immer eine explizite Wahl des Kunden sein und dürfen
+niemals standardmäßig aktiviert oder an www.wysiq.org gesendet werden.
+
+Aktivitätsthema-Erkennung
+--------------------------
+
+WysiQ kann ein kompaktes Aktivitätsthema zu den KI-Nutzungszählern
+hinzufügen, z. B. energy, finance_accounting oder manufacturing. Das
+Thema wird lokal aus einer flachen Liste von Tabellen- und Spaltennamen
+berechnet:
+
+  WysiQ/activity/domain_keywords.json     optionales Unternehmenswörterbuch
+  xiquery/activity/domain_keywords.json   mitgeliefertes Standardwörterbuch
+
+Keine Datenzeilen, keine SQL-Abfragen, keine Prompts, keine DDL, keine
+Schlüssel, keine Beziehungen und keine rohen Spaltenlisten werden an das
+WysiQ-Observatory übertragen. Nur das berechnete Thema, sein Label und
+sein Vertrauensniveau werden mit den Token-Zählern gesendet.

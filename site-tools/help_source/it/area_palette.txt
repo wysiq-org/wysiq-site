@@ -10,11 +10,12 @@ Settings  Pulsante: apre un albero di scelte. La barra non riceve altri campi.
           Decimals (decimali mostrati 0–12), Tolerance, Adjust (Apply e Unit factor), Stats, Percentile
           (Show e List), PCA, Identify (Show, Distribution, Curve, interruttore Fit).
 <<  >>    Area salvata precedente o successiva.
-Graph     Aggiunge una vista Area 1, Area 2, … accanto al grafico corrente.
+→ Graph  Aggiunge una vista Area 1, Area 2, … accanto al grafico corrente.
           Il grafico di base resta nell'elenco Graph. La nuova vista mostra
           le serie incluse nell'Area (interruttore A), sui limiti correnti.
-Refresh   Clic sinistro: riapplica i limiti. Clic destro: Auto — Live quando
-          i dati cambiano, oppure ogni 1 s / 5 s. Manual è un solo refresh.
+Refresh   Clic sinistro: riapplica i limiti. Clic destro: Manual, Live — on change,
+          1 sec o 5 sec. Live — on change ricalcola quando i dati cambiano.
+          1 sec e 5 sec rileggono a quell'intervallo. Manual è un solo refresh.
 Post-it / Hide/Show  Istantanea, oppure mostra/nascondi tutti i post-it.
 ?         Questo aiuto.
 
@@ -50,6 +51,10 @@ MAD    Deviazione assoluta mediana (interruttore Stats).
 skew   Asimmetria (interruttore Stats).
 kurt   Curtosi in eccesso (interruttore Stats).
 Pxx    Percentile al livello xx (interruttore Pct; es. P10, P75).
+Corr P.S1  Correlazione di Pearson con la serie della riga 1.
+Corr P.S2  Correlazione di Pearson con la serie della riga 2.
+Corr P.S3  Correlazione di Pearson con la serie della riga 3.
+           I punti sono accoppiati con Tolerance, sugli stessi gruppi di X.
 
 ΔT e ΔT % sempre visibili. Copiare la tabella con Ctrl+C o Post-it.
 
@@ -93,7 +98,7 @@ Tastiera
 Ctrl+C     Copiare le righe selecionate (o tutte) della tabella come TSV.
 
 Suggerimenti
-• Disegnare un nuovo rettangolo sul grafico con il tasto destro del mouse:
+• Disegnare un nuovo rettangolo sul grafico con il tasto sinistro, in modalità mouse Area:
   crea una nuova Area (A1, A2…).
 • Per spostare o ridimensionare un rettangolo esistente, cliccare Edit e
   trascinarlo sul grafico.
@@ -144,7 +149,7 @@ Zoom IN / Zoom Out
 
 Edit
   Abilita lo spostamento/ridimensionamento visivo del rettangolo Area sul
-  grafico.  Deve esistere già un'Area (disegnata con tasto destro o richiamata
+  grafico.  Deve esistere già un'Area (disegnata con il tasto sinistro in modalità Area o richiamata
   da un combo dei limiti).  Trascinare l'interno per spostare; bordi o angoli
   per ridimensionare.  I campi limiti e la tabella si sincronizzano durante
   l'edizione.  Poi Save salva una nuova area nominata; Refresh aggiorna le
@@ -187,6 +192,12 @@ Best model   Nome del miglior candidato.
 Fit %        Punteggio qualità (R² in Curve, KS in Distribution).
 Param 1..3   Fino a tre parametri (label=valore).
 
+Suggerimenti
+──────────────────────────────────────
+• Piramide delle età, profili di coorte: Curve, non Distribution.
+• Minimo ~8 punti (Distribution) o ~5 (Curve) nell'Area.
+• Risultati nel JSON AI Feed se Identify ON e Fit attivo.
+• Add Fit / → Scenario nascosti in modalità Distribution.
 
 SELEZIONE FUORI DAL GRAFICO (più grafici)
 ──────────────────────────────────────

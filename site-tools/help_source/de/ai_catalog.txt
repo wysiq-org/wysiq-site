@@ -1,0 +1,67 @@
+AI MODEL CATALOG  (Einstellungen › KI-Tab › Catalog… / Discover…)
+
+Bekannte KI-Modelle durchsuchen und daraus Profile erstellen. Öffnet
+in zwei Modi: Catalog (Offline-Liste) und Discover (Live-Abfrage Ihrer
+Anbieter).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MODELLE — ALPHABETISCH SORTIERT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Modelle werden alphabetisch sortiert angezeigt — ohne Bevorzugung.
+Alle Anbieter (anthropic, cursor, deepseek, google, groq, mistral,
+ollama, openai, openrouter, qwen, xai…) erscheinen in derselben
+sortierten Liste. Innerhalb jeder Anbietergruppe sind Modelle ebenfalls
+alphabetisch sortiert.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SYMBOLLE IN DER MODELL-SPALTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💾  Lokal — Modell auf Ihrem PC oder LAN (Ollama, LM Studio…).
+🔗  Server-Memory — Cloud-Anbieter speichert Prompt-Cache oder Dateien
+    zwischen Aufrufen (OpenAI, Anthropic, Gemini, Kimi…).
+Ohne Symbol: Cloud ohne Cache/Dateien (OpenRouter, Mistral, Groq…).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CATALOG vs DISCOVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Catalog   Offline-Liste, in WysiQ integriert, immer verfügbar.
+Discover  Live-Abfrage der Anbieter mit Ihrem API-Schlüssel. Zeigt nur
+          aktuell erreichbare Modelle. Fällt auf Offline-Catalog zurück
+          wenn ein Anbieter nicht antwortet.
+Scan LLM…  (Einstellungen › AI) Live-Erkennung von Ollama, LM Studio
+          und OpenAI-kompatiblen Servern auf diesem PC oder im LAN.
+          Hilfe: ? in diesem Dialog.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+KATALOGEINTRAG vs PROFIL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Katalogeintrag  Modellbeschreibung — Anbieter, Name, Kontextgröße, Tags.
+                Schreibgeschützt, für alle WysiQ-Nutzer identisch.
+Profil          Ihre konfigurierte Instanz: Modell + API-Schlüssel +
+                Parameter (Temperatur, Max-Token, Timeout…).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SPALTEN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☑ / ☐     Überall auf eine Zeile klicken zum Umschalten. Leertaste geht auch.
+Anbieter  Der API-Anbieter (anthropic, openai, google…).
+Modell    Modellname. ★ = WysiQ empfohlen. 💾 = lokal. 🔗 = Server-Memory.
+Ctx       Kontextfenstergröße in K Token.
+Tags      Fähigkeiten: chat, reasoning, data, code, memory…
+Status    exists = Profil existiert bereits. live = Discover-Modus.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SYMBOLLEISTEN-SCHALTFLÄCHEN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Filter [___]    Eingabe zum Filtern nach Anbieter, Name oder Tag.
+All             Alle sichtbaren Modelle auswählen.
+None            Alle abwählen.
+★ Rec           Nur empfohlene Modelle auswählen.
+Auswahl anwenden  Erstellt ein Profil pro ausgewähltem Modell.
+Schließen       Schließen ohne Änderungen.

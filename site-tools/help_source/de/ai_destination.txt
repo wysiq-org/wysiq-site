@@ -1,0 +1,13 @@
+KI-ZUGRIFF — Tabelle an eine KI kopieren
+
+« Add AI access… » in Create table / Save zeigt die Profile aus AI Setup. Mehrere Profile sind auswählbar. Diese WysiQ Full Python-Version verwendet nur direkte Kopien und fordert keinen Zugriff über einen externen Datensammler an.
+
+Origin: LAI = lokale KI/Firmennetz; WAI = Web-/Cloud-KI. Platform zeigt Datei-API, Tools, Sandbox und MCP (ggf. durch Test AI capabilities erkannt).
+
+Copy exportiert die Tabelle und einen JSON-Deskriptor (Spalten, Einheiten, Zeitabstand, Herkunft, Quellen, Zeitraum) über die Datei-API der KI-Plattform. Format: Parquet oder CSV, soweit unterstützt. Häufigkeit: Once, At each Save oder Live für Live-Tabellen. Copy period (from/to) begrenzt den exportierten Zeitraum.
+
+Ohne Datei-API ist Copy deaktiviert. ANALYSIS ONLY und snapshot=none verbieten den Export. Nur Eigentümer oder Benutzer mit control-Recht können Kopien freigeben. Cloud-Kopien (WAI) erfordern eine ausdrückliche Bestätigung. Das Profil muss send_raw_data erlauben und max_raw_points bzw. copy_max_raw_points beachten.
+
+Bei Create table / Save gelten die Einstellungen nach EXEC. WysiQ bereitet Exporte vor und lädt sie im Hintergrund hoch. At each Save wiederholt die Kopie. Revoke löscht die Datei, wenn die Plattform dies erlaubt, sonst bleibt eine Warnung. Metadaten: ai_access; Protokoll: <workspace>/AI/destinations/journal.jsonl.
+
+Nach dem Upload gelten die Speicher- und Löschregeln der KI-Plattform. Historische externe Zugriffsanfragen in älteren Metadaten bleiben inaktiv.

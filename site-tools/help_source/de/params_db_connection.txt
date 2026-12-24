@@ -1,9 +1,16 @@
 Datenquellen und DB-Verbindungen (WysiQ)
 ================================================================================
-WYSIQ FOLDERS UND ZUGRIFFSRECHTE
-Workspace-Tabellen haben Owner- (O) oder All-/World-Rechte (W).
-Eine WysiQ-Folder-Verbindung liest DuckDB-Tabellen aus einem erreichbaren Ordner ohne Kopie.
-Eine entfernte Datenbank wird über DB Connection angebunden.
+
+WORKSPACES UND VERTEILTER ZUGRIFF
+Lokale und entfernte Workspaces nutzen dieselben Owner (O) / World (W)
+Objektberechtigungen; neue Objekte sind privat. WysiBroker kann MQTT,
+SQL, WWW und Social sammeln. DuckDB V2 (Quack) stellt committete Zeilen
+bereit, WysiQ Folder veroeffentlichte Parquet-Snapshots ueber Freigaben.
+DB Connection erstellt KEINE dauerhafte Kopie ohne ausdrueckliches Mirror.
+Ein vom Broker geschriebenes .duckdb nicht direkt oeffnen. O/W erfordert
+echte serverseitige Berechtigungen. Change Workspace schliesst den alten
+Workspace; Transfer / Update ist eine dauerhafte, kontrollierte Zusammenfuehrung.
+
 
 Diese Hilfe fasst alles zu Datenbankverbindungen zusammen:
 
@@ -20,7 +27,7 @@ erreicht: lokale Dateien, Server-Datenbanken, verwaltete Cloud-Datenbanken,
 Cloud-Warehouses, Objektspeicher, APIs und NoSQL-Speicher. Ein Profil wird
 später vom SQL-Assistenten, vom Tabellenkatalog und von Import/Export genutzt.
 
-Nicht vertrauliche Einstellungen werden in data_sources.json in Ihrem Workspace
+Nicht vertrauliche Einstellungen werden in connections/<Name>/profile.json in Ihrem Workspace
 gespeichert. Kennwörter und Token gelten standardmäßig nur für die Sitzung —
 siehe „Kennwörter speichern“ weiter unten.
 
@@ -103,7 +110,7 @@ Test      Öffnet kurz eine Verbindung und führt eine harmlose Prüfung aus (in
           Schritt: Treiberimport, Verbindung, Version, Tabellenanzahl,
           Schließen.
 
-Save      Schreibt das Profil in data_sources.json im Workspace. Kennwörter
+Save      Schreibt das Profil in connections/<Name>/profile.json im Workspace. Kennwörter
           folgen dem unten beschriebenen PWD-Schalter.
 
 Connect   Markiert das Profil für diese Sitzung als aktiv, damit andere Fenster
@@ -125,7 +132,7 @@ WysiQ geben Sie sie erneut ein.
 Das Kontrollkästchen PWD neben Save ändert das:
 
   nicht aktiviert   „Passwords are session-only — never saved to disk.“
-                    Nichts Vertrauliches gelangt in data_sources.json.
+                    Nichts Vertrauliches gelangt in connections/<Name>/profile.json.
 
   aktiviert         Das Kennwort wird als password_enc in verschleierter Form
                     in das Profil geschrieben (nie im Klartext).
@@ -177,8 +184,8 @@ deutlich, statt einen Erfolg vorzutäuschen.
 
 Workspace-Dateien
 --------------------------------------------------
-data_sources.json
-  Ein Objekt je Profil: Konnektor-Identität (family, provider,
+connections/<Name>/profile.json
+  Eine Datei je Profil: Konnektor-Identität (family, provider,
   connector_service, connector_label, engine_type) und die nicht vertraulichen
   Parameter.
 
@@ -225,8 +232,8 @@ korrigieren möchten, statt ein Formular auszufüllen.
 
 Was Sie hier bearbeiten können
 --------------------------------------------------
-data_sources.json
-  Ein Objekt je Verbindungsprofil. Jedes Profil trägt seine Konnektor-Identität
+connections/<Name>/profile.json
+  Eine Datei je Verbindungsprofil. Jedes Profil trägt seine Konnektor-Identität
   — family, provider, connector_service, connector_label, engine_type — sowie
   die nicht vertraulichen Parameter (host, port, database, schema, username,
   SSL-Modus, ...).
@@ -330,8 +337,8 @@ PostgreSQL-Dialekt unverändert.
 
 2) Dateireferenz
 --------------------------------------------------
-data_sources.json (Workspace)
-  Ein Objekt je Profilname. Jedes Profil behält die fünf Identitätsfelder
+connections/<Name>/profile.json (Workspace)
+  Eine Datei je Profilname. Jedes Profil behält die fünf Identitätsfelder
   (family, provider, connector_service, connector_label, engine_type) und die
   nicht vertraulichen Parameter. Optionale Schlüssel ohne Formularfeld lassen
   sich über die Schaltfläche JSON ergänzen:
@@ -454,12 +461,18 @@ TIC Data Connectivity-Lizenz und passende Berechtigungen sind erforderlich.
 Windows-SSO wird vom MySQL-Treiber in WysiQ nicht unterstuetzt. Bei SQL-Fehlern
 von Views auf Nicht-MySQL-Quellen empfiehlt Quest einen Snapshot. Es handelt
 sich nicht um eine direkte API fuer die Toad-Desktopanwendung.
-WWW AND LIVE ACQUISITIONS
+
+
+WWW, MQTT UND LAUFENDE ERFASSUNGEN
 ================================================================================
+WWW- und MQTT-Hosts öffnen sich als Baum (▸): unter einem WWW-Host seine
+Konnektoren (gespeicherte Konfigurationen), unter einem MQTT-Host seine
 Live-Tabellen.
 Klick auf eine Konfiguration: Übersicht (Tabelle, Parameter, Zeitraum, Abfrage)
+und Status. Edit… öffnet WWW Connection / MQTT mit dieser Konfiguration.
 Spalte Run: Anzahl laufender Erfassungen des Hosts (▶); ▶ / ❚❚ bei einer
 laufenden / pausierten Konfiguration.
+Running… listet alle Erfassungen (WWW Live, Hintergrund-Ladevorgänge, MQTT-,
 DB- und Ordner-Lives): Pause, Resume, Stop je Tabelle. ■ Stop all stoppt alles;
 Rechtsklick auf einen Host: Stop all of this host. Stop behält bereits
 geladene Zeilen. Ein WWW Live, dessen Szenario mit WysiQ neu startet, wird für
@@ -467,6 +480,7 @@ die laufende Sitzung gestoppt (wie Stop Live im WWW-Editor).
 Auto oder On demand waehlen, bei Bedarf Session only. Die alten drei JSON-Modi bleiben kompatibel; siehe LIVE-MODI unten.
 Drop (nur eine Tabelle) stoppt die Erfassung und loescht nach Bestaetigung die Live-Tabelle samt Daten dauerhaft; der WWW-Konnektor bleibt gespeichert. Offene Queries mit der Tabelle vorher schliessen. Stop loescht keine Daten.
 Gestoppte Live-Tabellen: Running… listet auch gestoppte Lives (○ stopped, Kästchen Show stopped), z. B. ein Sitzungs-Live nach einem Neustart von WysiQ oder eine WWW-Live-Tabelle (WL), deren Xmax nicht erreicht ist. Start startet sie erneut (oder setzt eine Pause fort). Start now laeuft beim Oeffnen von WysiQ bereits von selbst weiter.
+Tabellen: unter jeder WWW-/MQTT-Konfiguration bilden ihre Tabellen (▦) eine Baumebene. Die Auswahl einer Tabelle zeigt rechts ihre Details (Modus WS/WL, Zeilen, Spalten, Daten, Quelle, Xmax, Status) mit Catalog, Start, Pause, Stop.
 WWW-Reload: bei einer WWW-Tabelle lädt Reload (auch Rechtsklick) sie über das angezeigte Start → Ende erneut, Live oder beendet, mit der gespeicherten Auswahl der Verbindung (Site, Daten, Parameter, Spalten) — ohne neue Reihenwahl. Geänderte Daten werden zuerst gespeichert; die Zeilen werden ersetzt. Dieselbe Ansicht öffnet WWW Connection ▸ Live… (nur WWW-Verbindungen), auch in WysiQ.
 Konnektor: nur ein Kästchen Live (EIN / AUS), das die Erfassung seiner Tabellen startet oder stoppt. Den Trenner zwischen Liste und Details mit der Maus verschieben.
 Daten einer Live-Tabelle: die Tabellendetails zeigen die letzte Aktualisierung (oder Erstellung) und erlauben Start und End (= Xmax: Datum, NOW, TODAY oder leer) im Core-Format « Date format (tables) » zu ändern – ein Klick auf die Beschriftung « Start » oder « End » öffnet den Kalender (wie X0 / X360 der Graph-Fernbedienung) – ohne den WWW-Konnektor zu öffnen. Kein Apply: die Schaltfläche Run der Tabelle speichert geänderte Daten und startet dann den Live. Run ist grau, solange der Live läuft, und wird aktiv, sobald Start oder End geändert wird: ein laufender Live wird dann mit den neuen Daten neu gestartet. Ein zukünftiges End hält die Tabelle Live (UTC erforderlich); ein vergangenes macht sie statisch.
@@ -474,6 +488,7 @@ Daten einer Live-Tabelle: die Tabellendetails zeigen die letzte Aktualisierung (
 In Connections erscheint eine WWW-Site nur, wenn einer ihrer Konnektoren eine Tabelle hat (oder lädt); die anderen Sites bleiben in WWW Connection.
 
 LIVE-MODI (AKTUELLE OBERFLAECHE)
+WWW, DB Connections und MQTT trennen Start und Speicherfrist:
 - Automatic startet jetzt und bei jedem WysiQ-Start.
 - When a Query uses this table laeuft nur mit einer geoeffneten Query.
 - Only this session gilt dann nur fuer die laufende Sitzung; sonst wird

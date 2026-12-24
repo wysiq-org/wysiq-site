@@ -1,0 +1,20 @@
+CRÉER UN CONNECTEUR WWW — GUIDE UTILISATEUR
+
+OBJECTIF
+Créer un connecteur indépendant à partir du catalogue WysiQ ou d'une API HTTPS personnalisée. Le connecteur décrit la source et les sélections ; la table cible n'est créée qu'au chargement. Le bouton ? ouvre cette aide à chaque étape.
+
+1 — SOURCE
+WysiQ provider catalogue (recommandé) : Search filtre les fournisseurs et jeux de données ; Theme limite le catalogue. Choisir Provider et Dataset. Lire la description, les conditions d'accès et la licence. Créer un connecteur ne modifie pas les connecteurs déjà enregistrés.
+Custom HTTPS API : choisir cette option si le point d'accès aux données ne figure pas au catalogue. Next ouvre la configuration.
+
+2 — CONFIGURATION
+Pour un jeu du catalogue, renseigner Connector name et New table name (lettres, chiffres et underscores). Les paramètres dépendent du jeu : Dataflow identifie par exemple un jeu SDMX et Series key limite ses séries. Choose… permet de sélectionner les options proposées. La clé « all » n'est pas nécessairement valable pour toutes les API.
+Choose series… sélectionne les colonnes de sortie déclarées par le fournisseur, indépendamment des pays, tickers et autres paramètres. Si les séries dynamiques sont encore inconnues, le bouton est désactivé : les choisir après Test dans les paramètres. Aucune colonne sélectionnée ne signifie pas que toutes le sont.
+Pour Custom HTTPS API, saisir le fournisseur, le jeu de données, le thème et l'URL HTTPS réelle des données, pas celle de la documentation. Choisir le format de réponse et suivre l'exemple affiché. Records (objets ou lignes) : indiquer le champ date, éventuellement le champ numérique et le champ de regroupement (le regroupement exige un champ numérique : une série de cette valeur par groupe ; sans champ numérique, chaque champ numérique devient une série) ; Rows path est le chemin pointé vers les données, ou vide pour la réponse entière. Columns : tableau de dates et tableaux numériques. Keyed : dates utilisées comme clés. SDMX-CSV utilise les colonnes période et observation ; SDMX-XML utilise son propre mapping. Fichiers : CSV (séparateur détecté ; avec « ; » ou tabulation, la virgule décimale est reconnue), Excel XLSX/XLSM/XLSB/XLS, OpenDocument ODS, table d'un document ODT ou DOCX, XML à lignes répétées. Ils se lisent comme une liste d'objets : la première ligne donne les noms des champs. Pour un classeur ou un document, Rows path devient « nom de feuille » ou « table » (vide = la première, 2 = la deuxième) ; pour XML, « élément ligne » est obligatoire (ex. row ou .//record). Les macros ne sont jamais exécutées ; XLS ancien nécessite le paquet optionnel xlrd. Les champs désactivés ne sont pas utilisés.
+Query parameters : une ligne clé=valeur, seulement si l'API l'exige. {start} et {end} sont remplacés par la période de Test. Les autres paramètres entre accolades dans l'URL deviennent des paramètres du connecteur. Authentification : choisir No key, clé dans la requête URL ou dans un en-tête ; indiquer le nom du paramètre/en-tête, pas le secret. Saisir le secret plus tard dans Account. Ne jamais placer un secret dans l'URL ou le partager dans la définition.
+
+3 — VÉRIFICATION
+Contrôler Provider, Dataset, Connector, Target table, paramètres et colonnes de sortie ; pour une API personnalisée, vérifier URL, mapping et authentification. Back permet de corriger. Cancel ferme sans créer de connecteur. Create connector enregistre la définition et ouvre les paramètres ; aucun téléchargement ni création/remplacement de table n'a lieu à cette étape.
+
+APRÈS CRÉATION
+Dans WWW table settings, choisir la période et les séries de sortie, renseigner Account si nécessaire, puis lancer Test. Vérifier dates, valeurs numériques, unités, couverture et limites du fournisseur. Load crée ou remplit la table cible ; activer Live uniquement si un suivi périodique est souhaité et pris en charge. La création réussie ne valide pas les données. En cas d'échec de Test, consulter la trace, vérifier URL, paramètres, identifiants et limites avant de réessayer.

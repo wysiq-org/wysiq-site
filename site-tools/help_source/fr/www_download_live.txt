@@ -28,3 +28,13 @@ les dimensions non choisies restent vides et jouent le rôle de jokers.
 « All series » choisit explicitement toutes les séries du dataflow : attention
 aux volumes importants. Test est obligatoire avant Load pour un nouveau
 dataflow découvert. Ne pas confondre l'IDBANK avec une clé dimensionnelle.
+
+MODES LIVE (INTERFACE ACTUELLE)
+Les écrans WWW, DB Connection et MQTT distinguent le déclenchement et la durée :
+- Automatic : démarre maintenant et lors des prochains lancements de WysiQ.
+- When a Query uses this table : acquisition à la demande. La dernière Query
+  fermée arrête l'acquisition ; aucune Query ouverte = aucune acquisition.
+- Only this session : option réservée au mode à la demande. Cochée, la règle
+  n'est utilisée que pendant cette session ; décochée, elle est mémorisée.
+La commande Start live / Stop live est un bouton unique à texte dynamique.
+Les valeurs JSON now, query, keep_query restent compatibles.

@@ -42,6 +42,10 @@ Double-click or right-click a PC row in Explained variance to open its series de
 Views and exports
 Scree plot displays eigenvalues by component. Cumulative variance plots the accumulated explained percentage. Loadings heatmap displays series by component; darker cells have larger absolute loadings. These views stay above the PCA workbench. Only one window of each type is opened; clicking its button again raises the existing window.
 
+Copy places loadings and scores on the clipboard. Export CSV saves both sections in one file, Export plot saves the projection as PNG, and PCA HTML creates a standalone report. → AI adds the current PCA analysis to the AI resource basket.
 
 Quick guide
 Compare years: Overlay or Fusion. Track drift: Sequence. Check a new dataset against history: Reference. Build a global model: Fusion. Find an atypical population: Scores and PCA distance. Identify dominant series: Loadings and contribution.
+
+WysiQ rule
+The PCA engine is independent from the interface. It depends on no widget and returns only Python objects and numeric arrays. The same engine powers the AI, exports and reports, from the series visible in the graph.

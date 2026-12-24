@@ -1,0 +1,51 @@
+AI PROFILE WINDOW — Analytical exchange with the AI
+
+Purpose
+The AI Profile window builds a structured WysiQ analytical payload and exchanges it with one or more AI profiles. It never sends the raw table data: only the analytical results you explicitly choose are transmitted (No Fat AI Feed). Every exchange is archived automatically in the active session (see AI Session).
+
+One session, several profiles
+A single session groups all active AI profiles. There is no per-profile session: they all share the same session folder, history and displayed name.
+
+Main profile: the first profile connected in a session becomes the main profile. Its questions (JSON AI Feed, Data AI Feed, Send) are the session's reference events — the ones that can be replayed automatically on secondary profiles.
+
+Secondary profiles: any profile added to the same session after the main one is secondary. On connection it automatically receives, as replay, the questions already asked by the main profile, so it produces its own answer on the same analytical feed. Each profile keeps its own answer tab.
+
+Switching tabs: selecting an AI Interpretation tab switches to that profile, its own Replay/Next queue and its history within the shared session. The session itself does not change.
+
+AI Session
+The top field is an editable AI Session combo: type a name; it offers the query name as a starting point.
+Create creates the session (shared by all profiles) or reopens it if it already exists. An AI profile must be selected before creating.
+Close asks "Keep session data?": Yes keeps the session folder (events, JSON, answers from all profiles); No deletes it. Closing the window without clicking Close also deletes the session.
+
+Connect / Disconnect / Protocol
+Connect sends the selected protocol JSON files and the query/session context as a handshake, for the current profile. It does not send the analytical payload (see JSON AI Feed).
+Connecting a secondary profile automatically triggers the replay of the questions already asked by the main profile in this session.
+Protocol opens AI Knowledge Setup to choose which protocol schemas Connect sends. Reset restores the default selection if you unchecked everything by mistake.
+Disconnect disconnects the current profile but leaves the session open and the other profiles active.
+
+Payload and sending
+The Payload checkboxes (Graph context, Tests, Signals, Corr, PCA) decide what the analytical JSON contains.
+Build assembles the JSON without sending it. → AI Feed (JSON AI Feed) sends it to the current profile and archives the event in the shared session.
+Select Data… configures a sample recipe (columns, mode First/Last/Every/Max, number of rows). Data AI Feed sends that sample separately from the analytical JSON. Only the recipe is archived, never the row values: Replay regenerates a fresh sample from the data active at replay time.
+▶ Send sends the prompt question. It requires a JSON AI Feed or a Data AI Feed already sent and unchanged for the current profile.
+
+Data integrity: the protocol schemas require the AI to use only the data received in the WysiQ payloads. It must never invent, extrapolate or imagine values, names, amounts or identifiers absent from the payload. If a piece of data is missing, the AI must say so explicitly.
+
+Replay / Next
+Replay/Next replays the queued questions step by step for the current profile. The queue is built in AI Session.
+When a secondary profile is connected, the replay of the main profile's questions is triggered automatically: no need to build the queue manually for this basic case.
+Secondary profiles can also have their own manual replay queue, for profile-specific follow-up questions.
+Only the main profile's questions are automatically duplicated onto secondary profiles. Questions asked directly on a secondary profile stay specific to that profile.
+
+Token counters
+"Last req" (top bar) shows the tokens of the last exchange, across all profiles.
+"Session Tokens" is the cumulative total for the active session, across all profiles. Both reset on each Create and Close.
+The small counter above the AI Interpretation tabs shows the tokens of the last request for the profile whose tab is open.
+
+Answers and review
+One AI Interpretation tab per connected profile. Switching tabs restores that profile, its branch in the shared session and its queue.
+Every send is marked by a question line before the answer, so what was actually sent stays visible.
+Open JSON opens the editor for the active session's Query Core JSON.
+Open Nav opens the HTML answer viewer.
+Clear empties the visible answer tab without erasing the session.
+AI Params opens Params > AI to manage profiles (keys, models, options).

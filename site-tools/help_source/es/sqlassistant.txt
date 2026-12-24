@@ -78,7 +78,7 @@ Una conexión de base de datos (perfil de Data ▸ Database ▸ DB Connection)
   tablas. Oracle exige esa lista (OWNER.TABLE). Si el servidor no responde,
   se usa la última lista en caché.
   EXEC ejecuta el SQL EN EL SERVIDOR, en su dialecto (MySQL, SQL Server,
-  PostgreSQL, Oracle, SAP HANA…). El bloque «SQL before SELECT» del perfil
+  PostgreSQL, Oracle, SAP HANA, ODBC (generic)…). El bloque «SQL before SELECT» del perfil
   se ejecuta primero. En tablas remotas grandes, use Shrink o filtros WHERE
   antes de EXEC: la vista previa carga todo el resultado filtrado.
   CREATE guarda siempre el resultado como tabla DuckDB LOCAL del workspace

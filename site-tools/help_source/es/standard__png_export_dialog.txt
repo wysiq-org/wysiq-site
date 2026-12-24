@@ -1,0 +1,63 @@
+Exportar (PNG/PDF/HTML) — Ayuda
+══════════════════════════════════════
+
+Genera representaciones de alta resolución del gráfico actual en PNG, PDF y/o
+HTML interactivo, con control completo sobre resolución, estilo de cuadrícula,
+formato de fecha, número de ticks y colocación de etiquetas.
+
+BLOQUE DE SALIDA
+══════════════════════════════════════
+
+Formato
+  PNG      Raster sin pérdida — ligero, universal.
+  PDF      Documento vectorial, calidad infinita — ideal para impresión/informes.
+  BOTH     Exporta PNG y PDF simultáneamente.
+  HTML     Solo archivo HTML interactivo (zoom/pan).
+  HTML+PNG Archivo HTML interactivo + PNG de alta resolución.
+
+Tipo HTML
+  Print quality (res. exportación, zoom/pan)
+    PNG de alta resolución integrado en página HTML con zoom/pan táctil
+    (Panzoom). Renderizado pixel-perfecto idéntico a la pantalla WysiQ.
+    Recomendado para compartir en móvil y presentaciones.
+  Plotly hover/zoom (~3.5 MB, sin conexión)
+    Gráfico Plotly interactivo autónomo — hover, zoom, pan, alternancia de series.
+    Incluye la biblioteca Plotly completa (~3.5 MB). Funciona sin internet.
+  Plotly hover/zoom (~500 KB, requiere internet)
+    Gráfico Plotly interactivo ligero — biblioteca cargada desde CDN.
+    Requiere conexión a internet al abrir.
+
+Fondo transparente
+  Fondo del gráfico transparente (solo PNG y HTML+PNG).
+
+TICKS DE CUADRÍCULA
+──────────────────────────────────────
+
+TX  Número de ticks principales eje X
+  "auto" = matplotlib decide. Entero = valor forzado (ej. 12 = mensual).
+
+tX  Subdivisiones menores X
+  Vacío = desactivado. Entero = subdivisiones por intervalo principal.
+
+TY / tY  Mismas reglas para el eje Y.
+
+EJE X
+──────────────────────────────────────
+
+Eje X (formato fecha)
+  Formato fecha/hora para etiquetas del eje X en el archivo exportado.
+  DD/MM → 31/12     DD/MM HH:MM → 31/12 23:59     AAAA-MM-DD → 2025-12-31
+
+RESOLUCIÓN
+──────────────────────────────────────
+
+Línea (cartesiano)  W px / H px — dimensiones del gráfico cartesiano.
+Polar               W px / H px — dimensiones del gráfico polar.
+DPI                 Puntos por pulgada. 150 = uso estándar. 300 = impresión HQ.
+Tight layout        Elimina espacios en blanco alrededor del gráfico.
+
+BOTONES
+──────────────────────────────────────
+
+Cancelar  Cierra el diálogo — los valores se guardan para la próxima vez.
+Exportar  Inicia la exportación (diálogo de guardar archivo).

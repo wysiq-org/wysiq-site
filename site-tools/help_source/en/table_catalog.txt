@@ -4,6 +4,7 @@ WysiQ - Table Catalog
 PURPOSE
 Table Catalog shows workspace tables and their columns. In WysiQ,
 Host supports local tables, WysiQ Folders and remote database connections.
+A remote database is listed only after Connect. An offline profile stays out of this menu.
 WWW tables are workspace tables, not independent Internet SQL Hosts.
 
 LEFT LIST
@@ -22,6 +23,7 @@ permissions. Hiding a column never deletes its DuckDB data.
 
 ACTIONS
 Drop deletes after confirmation; Rename changes an allowed table name.
+Drop works for every table, Live ones included (MQTT, local sensor, files,
 DB): acquisition stopped, removed from the tabs of open queries, then deleted.
 A WWW table still loading or in Live is stopped first. Refused only for the
 main table of an open query.
@@ -34,22 +36,23 @@ belong to SQL Assistant, not to Table Catalog.
 
 WWW TABLES AND LIVE
 Use WWW Connection > WWW tables to create WWW tables, edit start/end,
-polling and acquisition mode, or switch between Static and Live.
+polling and acquisition mode, or switch between static WS and live WL.
 Select a table in Sites > Connectors > Tables, edit fields, then Save.
 One button changes between Start live and Stop live depending on state.
 Choose Automatic to start with WysiQ, or On demand while a Query uses the
 table. For On demand, Session only means do not retain the running rule
 for another session; unchecked means it is saved for future launches.
-Remote SQL acquisitions are managed in DB Connection / Live Sources.
+FULL remote SQL acquisitions are managed in DB Connection / Live Sources.
 
-COLUMN VISIBILITY
-Show / Hide and Show all / Hide all control the display of columns
-without deleting any data.
+COMPATIBILITY AND DISPLAY
+LO / RS / RL / WS / WL remain internal storage modes, separate from the
+origin Type shown here. Right-click columns for Show / Hide and Show all /
+Hide all; these commands only change column visibility.
 
 Files: table definitions in workspace/tables/*.json, WWW provider definitions
 in workspace/WWW/connectors/*.json, Live state in workspace/live/live_tables.json.
 
-
+Static / Live: acquisition status, not a Host and not a Type click.
 
 RIGHT-CLICK HELP AND REAL LIVE SOURCES
 Hover any table row (Type, Source name or See) for its available actions.

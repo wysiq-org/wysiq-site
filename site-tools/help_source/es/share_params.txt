@@ -1,0 +1,551 @@
+﻿CENTRO DE COMPARTIR Y PUBLICACIÓN
+══════════════════════════════════════
+
+TERMINOLOGÍA
+────────────
+WysiQuery   El conjunto en vivo: tabla origen + análisis (series,
+            métricas, filtros) + ventana gráfica.
+Query       Instantánea WysiQuery guardada (query.json en queries/).
+Queries     Plural — varios archivos Query.
+
+WysiQ prepara paquetes de compartición desde un WysiQuery abierto
+(instantánea HTML del gráfico) o desde una Query exportada (bundle ZIP) —
+HTML interactivo (PNG matplotlib con zoom/pan en el navegador;
+Plotly en vista previa WiFi local), resumen de voz opcional, texto de
+análisis corto — y publica automáticamente donde es posible y prepara
+borradores para redes sociales.
+
+Las exportaciones Query ZIP siguen el mismo pipeline
+(galería, feeds, borrador LinkedIn, canal Telegram).
+
+Botón 📱 en la paleta remota del gráfico:
+  Clic izquierdo  = popup de envío (grabador + enviar)
+  Clic derecho    = activar/desactivar contactos rápido
+
+
+══════════════════════════════════════
+ PESTAÑA PUBLISH (PUBLICAR)
+══════════════════════════════════════
+
+CANALES AUTOMÁTICOS
+
+  Telegram      difusión al canal + envío directo a contactos
+  Discord       post por webhook — archivo + enlace + leyenda si activo
+  Site gallery  copiar HTML/ZIP a la carpeta galería local/pública
+  RSS           actualizar wysiq_feed.xml
+  JSON feed     actualizar wysiq_feed.json para sitio / API
+
+  Active los canales deseados y haga clic en
+  "Save publish options".
+
+  TG channel ID   ID del canal de difusión o grupo
+  TG bot id       opcional — anula el bot de bots.json
+
+  Discord webhook   URL del webhook (ajustes del servidor Discord)
+                    envía adjunto HTML/ZIP + leyenda + enlace
+
+REDES SOCIALES SEMI-AUTOMÁTICAS
+
+  LinkedIn      copiar texto del post + abrir LinkedIn en el navegador
+  Reddit        preparar título / cuerpo; el usuario envía manualmente
+  X / Twitter   abrir intent-tweet con texto y enlace
+
+  Estos canales abren una pestaña del navegador con el
+  borrador prellenado. Usted completa y publica el post.
+
+IDENTIDAD DEL MENSAJE POR DEFECTO
+
+  Site base URL    dirección base enlazada en todos los posts
+                   ej. https://wysiq.org
+  Default tags     hashtags añadidos a los borradores sociales
+                   ej. #WysiQ #DataVisualization #Analytics
+  Signature        pie de página en los posts generados
+                   ej. Generado con WysiQ
+
+
+══════════════════════════════════════
+ PESTAÑA GALLERY / FEEDS
+══════════════════════════════════════
+
+GALERÍA DEL SITIO
+
+  Local folder     carpeta de destino para archivos HTML / ZIP exportados
+                   vacío → workspace/share/outbox/graphs
+                   Query → subcarpeta gallery/queries/
+  Public base URL  dirección pública donde los archivos son accesibles
+                   ej. https://wysiq.org/visualizations
+
+FEEDS RSS / JSON
+
+  RSS title        título del canal en el XML del feed
+  RSS description  descripción corta del canal
+  JSON filename    nombre del archivo JSON de salida
+                   por defecto: wysiq_feed.json
+
+ARCHIVOS GENERADOS
+
+  Área de texto con todos los archivos presentes en la
+  carpeta publish. Haga clic en "Refresh list" para actualizar.
+
+Botones:
+  Save gallery/feed options   guardar la configuración
+  Refresh list                releer la carpeta publish
+  Open publish folder         abrir la carpeta en el explorador
+
+
+══════════════════════════════════════
+ PESTAÑA SOCIAL DRAFTS (BORRADORES)
+══════════════════════════════════════
+
+Pruebe las plantillas de borradores antes de publicar.
+
+  Title     título del gráfico o del análisis
+  URL       enlace público al archivo HTML del gráfico
+  Insight   observación corta opcional sobre los datos
+
+VISTA PREVIA / ABRIR
+
+  Preview LinkedIn / Preview Reddit / Preview X
+               elegir una entrada — borrador en el área de vista previa
+  Open LinkedIn / Open Reddit / Open X
+               elegir una entrada — abre la red con el texto de vista previa
+
+  Copy text          copiar la vista previa al portapapeles
+  Create draft files guardar un archivo .txt por red social
+                     en workspace/share/drafts/
+
+
+══════════════════════════════════════
+ DISCORD — CONFIGURAR Y PROBAR
+══════════════════════════════════════
+
+Discord es totalmente automático (como la difusión por canal Telegram):
+cada 📱 o 📤 Send publica directamente en su canal Discord vía webhook.
+Sin pestaña de navegador que completar — el mensaje aparece al instante.
+
+A diferencia de LinkedIn, Discord recibe el archivo .html o .zip como
+adjunto. NO necesita sitio web público ni alojamiento — los miembros
+descargan el archivo desde Discord y lo abren en el navegador.
+
+QUÉ ENVÍA WysiQ A DISCORD
+
+  • Texto leyenda     mensaje corto desde la plantilla publish genérica
+                      (título, URL, tags por defecto)
+  • Archivo adjunto   gráfico .html o Query .zip
+  • Memo de voz       WysiQ_{title}_voice.wav si se grabó en 📱 Send
+  • Embed             tarjeta con título del gráfico + enlace clicable (si hay URL)
+
+Configuración guardada en:  workspace/share/publish.json
+
+PASO 1 — CREAR WEBHOOK EN DISCORD
+
+  1. Abrir Discord (app o navegador) → su servidor
+     (crear servidor gratuito si hace falta: "+" → Crear el mío).
+  2. Crear o elegir un canal de texto, ej.  #wysiq-graphs
+  3. Ajustes del canal (⚙ junto al nombre del canal)
+     → Integraciones → Webhooks → Nuevo webhook
+  4. Nombrar "WysiQ" (u otro), confirmar el canal destino.
+  5. Clic en "Copiar URL del webhook"
+     Formato: https://discord.com/api/webhooks/123456789/AbCdEf…
+
+  Mantenga esta URL en secreto — quien la tenga puede publicar en su canal.
+
+PASO 2 — CONFIGURAR WysiQ
+
+  1. Abrir Share Center… (menú Share).
+  2. Pestaña Publish → Canales automáticos → marcar Discord.
+  3. Pegar la URL en "Discord webhook".
+  4. Clic en "Save publish options".
+
+  Discord está desactivado por defecto (a diferencia de LinkedIn). Hay que marcarlo una vez.
+
+PASO 3 — PROBAR CON UN GRÁFICO (igual que Telegram)
+
+  1. Abrir un gráfico con datos.
+  2. Clic izquierdo en 📱 en la paleta remota del gráfico.
+  3. Opcionalmente grabar comentario de voz → Send.
+
+  Tras el envío Email/Telegram a contactos, el pipeline publish también
+  publica en Discord si está activo. Comprobar el canal Discord:
+  leyenda, archivo .html adjunto, WysiQ_{title}_voice.wav
+  (si se grabó) y embed deben aparecer.
+
+  Para Query: Query > Export query → 📤 Share… → Send.
+  Discord recibe el bundle .zip igualmente.
+
+CANAL TELEGRAM vs WEBHOOK DISCORD
+
+  Canal Telegram      bot BotFather + TG channel ID + token del bot
+  Webhook Discord     solo la URL webhook — sin bot por destinatario
+
+  Ambos adjuntan el archivo directamente. Ambos envían memo de voz en 📱 Send.
+  Ambos funcionan sin alojamiento wysiq.org.
+
+SIN ALOJAMIENTO ACTIVO (SOLO DOMINIO)
+
+  Discord funciona de inmediato: el .html interactivo se sube como archivo.
+  Los miembros clic en el adjunto → se abre en el navegador.
+
+  El enlace del embed puede apuntar a URL local o WiFi sin URL pública —
+  el adjunto sigue funcionando; solo el enlace embed es menos útil
+  hasta configurar Gallery o HTTP Server.
+
+SOLUCIÓN DE PROBLEMAS
+
+  Nada en Discord        → Discord desmarcado, URL webhook vacía o
+                           falta "Save publish options".
+  Webhook inválido       → recrear webhook en Discord y pegar nueva URL
+                           (debe empezar por https://).
+  Webhook eliminado      → Discord devuelve error; WysiQ omite en silencio —
+                           comprobar canal y actualizar publish.json.
+  Archivo demasiado grande → límite Discord ~25 MB; HTML graphe WysiQ ~150 KB.
+  Sin voz en Discord       → grabar antes de Send en popup 📱; igual que Telegram.
+
+
+══════════════════════════════════════
+ LINKEDIN — CÓMO PROBAR (CON O SIN SITIO ACTIVO)
+══════════════════════════════════════
+
+LinkedIn es semiautomático: WysiQ prepara el texto del post y abre
+LinkedIn en el navegador. Usted pega el texto y publica manualmente.
+
+REQUISITOS PREVIOS (2 minutos)
+
+  1. Abrir Share Center… (menú Share).
+  2. Pestaña Publish → marcar LinkedIn (Redes sociales semiautomáticas).
+  3. Clic en "Save publish options".
+  LinkedIn está activo por defecto. Telegram y LinkedIn pueden estar ambos marcados.
+
+PRUEBA 1 — SIN ENVIAR GRÁFICO (la más rápida)
+
+  Pestaña Social drafts del Share Center:
+
+    1. Editar Title y URL si hace falta (URL https://… real cuando la tenga).
+    2. Combo Preview LinkedIn → el borrador aparece en el área de vista previa.
+    3. Copy text → pegar (Ctrl+V) para verificar el portapapeles.
+    4. Combo Open LinkedIn → el navegador abre el diálogo de compartir de LinkedIn.
+
+  Valida plantilla + portapapeles + navegador — sin envío de gráfico.
+
+PRUEBA 2 — COMO TELEGRAM (vía 📱 en un gráfico)
+
+  1. Abrir un gráfico con datos.
+  2. Clic izquierdo en 📱 en la paleta remota del gráfico.
+  3. Opcionalmente grabar comentario de voz → Send.
+
+  Automáticamente:
+    • Texto del post LinkedIn copiado al portapapeles.
+    • LinkedIn abierto en el navegador (share-offsite con la URL).
+    • Archivo borrador .txt en workspace/share/drafts/  (…_linkedin_….txt).
+
+  En LinkedIn: pegar el texto (Ctrl+V), comprobar el enlace, publicar usted mismo.
+
+IMPORTANTE — LA URL EN EL POST
+
+  LinkedIn solo puede previsualizar enlaces accesibles desde Internet
+  público (los servidores de LinkedIn cargan la página).
+
+    Origen de la URL                       Vista previa en LinkedIn
+    ────────────────────────────────────  ─────────────────────────
+    http://192.168.x.x:47430 (WiFi)       ✗  solo local — sin vista previa
+    Ruta local (C:\… o workspace/…)       ✗  no es enlace web
+    Public base URL (pestaña Gallery)     ✓  si los archivos están en servidor web
+    Subida HTTP Server (pestaña Setup)    ✓  si la subida tiene éxito
+    Site base URL (pestaña Publish)       ✓  solo si esa dirección sirve archivos
+
+SIN ALOJAMIENTO ACTIVO (SOLO DOMINIO)
+
+  Puede poseer wysiq.org, wysiq.fr, wysiq.eu, etc. sin sitio web en línea
+  todavía. Es normal durante la configuración.
+
+  Funciona sin alojamiento:
+    • Telegram (.html directo a contactos o canal) — como su prueba
+    • Email con adjunto .html
+    • WhatsApp manual vía workspace/share/outbox/graphs/ o …/queries/
+    • Texto LinkedIn copiado + navegador abierto (Social drafts o 📱 Send)
+    • Borradores .txt en workspace/share/drafts/
+
+  No funciona hasta que los archivos se sirvan en la web:
+    • Enlace público clicable en un post LinkedIn (tarjeta de vista previa)
+    • Feeds RSS/JSON apuntando a páginas públicas reales
+    • Public base URL de galería (ej. https://wysiq.org/visualizations)
+
+  Cuando añada alojamiento más adelante:
+    • Gallery / Feeds → Local folder + Public base URL en su servidor
+    • o Setup → HTTP Server → Public URL + Upload path
+    • alojamiento cloud wysiq.org — próximamente
+
+  Mientras tanto: use Telegram o Email para el .html interactivo;
+  use LinkedIn para el texto preparado — péguelo manualmente o mencione
+  el archivo compartido por otro canal.
+
+SOLUCIÓN DE PROBLEMAS
+
+  Nada se abre           → LinkedIn desmarcado o falta "Save publish options".
+  Portapapeles vacío     → reintentar; Windows puede bloquear el clipboard.
+  LinkedIn abre pero     → configure URL pública (Gallery o HTTP Server) cuando
+  el enlace no sirve         haya alojamiento; la URL WiFi local no basta.
+
+
+══════════════════════════════════════
+ PESTAÑA SETUP — CONTACTOS
+══════════════════════════════════════
+
+Almacenado en:  workspace/share/contacts.json
+
+Añada contactos manualmente o importe desde hoja de cálculo.
+Cada contacto tiene:
+  Nombre    — nombre para mostrar
+  Email     — para envío Email / SMTP
+  Teléfono  — referencia para Telegram
+
+COLUMNAS DE LA LISTA
+
+  On    = contacto activo globalmente
+          Clic para activar/desactivar.
+
+  ✉ on  = canal email activo
+          Clic para activar/desactivar.
+
+  ✈ on  = canal Telegram activo
+          Clic para activar/desactivar.
+
+  📱 on  = referencia de teléfono (compartir WhatsApp manual)
+          WysiQ copia archivos en workspace/exchange/
+          — sin envío automático de WhatsApp (API de pago).
+
+  TG    = ✓ si el Chat ID de Telegram está registrado
+          (ver sección Telegram — Paso 3)
+
+IMPORTAR DESDE HOJA DE CÁLCULO
+
+  Haga clic en "Import xlsx/csv" y mapee las columnas:
+    Columna Nombre → nombre del contacto (requerido)
+    Columna Email  → para envío SMTP
+    Columna Tel    → referencia de teléfono
+
+  Los contactos existentes no se sobreescriben.
+  Los nuevos nombres se añaden a contacts.json.
+
+
+══════════════════════════════════════
+ PESTAÑA SETUP — EMAIL / SMTP
+══════════════════════════════════════
+
+Almacenado en:  workspace/share/sender.json
+
+WysiQ envía el gráfico como adjunto .html por SMTP.
+Si hay grabación de voz, se adjunta como WysiQ_{título gráfico}_voice.wav.
+
+CAMPOS
+
+  Nombre remitente  aparece en el campo De del email
+  Servidor SMTP     ej. smtp.gmail.com
+  Puerto            587 para STARTTLS  /  465 para SSL
+  Usuario           su dirección de email
+  Contraseña        ver nota Gmail abajo
+  STARTTLS          recomendado para el puerto 587
+
+GMAIL
+
+  Gmail requiere una Contraseña de aplicación —
+  no su contraseña habitual de Google.
+  Vaya a:  myaccount.google.com
+           → Seguridad
+           → Verificación en 2 pasos
+           → Contraseñas de aplicación
+           → Crear "WysiQ"
+  Use el código de 16 caracteres (sin espacios).
+
+MODO HTML
+
+  Autónomo  ~3,5 MB   funciona sin conexión
+                      Plotly.js integrado (WiFi / rutas heredadas)
+
+  Ligero    ~500 KB   requiere conexión a internet
+                      Plotly.js cargado desde CDN
+
+  Nota: el envío de gráficos por Email y Telegram usa
+  actualmente HTML matplotlib PNG autónomo (~150 KB) con
+  zoom/pan táctil — independiente del modo Plotly anterior.
+
+
+══════════════════════════════════════
+ PESTAÑA SETUP — TELEGRAM
+══════════════════════════════════════
+
+WysiQ envía el archivo .html directamente mediante
+un Bot de Telegram gratuito. Sin coste. Sin terceros.
+
+Si hay grabación de voz, se envía como mensaje de
+audio separado tras el gráfico.
+
+PASO 1 — CREAR EL BOT
+
+  Abrir Telegram → buscar @BotFather → enviar /newbot
+  Dar un nombre, ej.:  WysiQ Analytics
+  Dar un usuario terminado en 'bot',
+    ej.:  wysiq_miempresa_bot
+
+  👍 Ayude a WysiQ a crecer — incluya 'wysiq' en el nombre.
+
+  BotFather le da un token:  123456:ABCdef...
+
+PASO 2 — PEGAR TOKEN Y VERIFICAR
+
+  Pegar el token → clic en Verify & Save.
+  WysiQ llama a getMe para confirmar la validez.
+  Se guarda en workspace/share/sender.json.
+
+PASO 3 — REGISTRAR DESTINATARIOS
+
+  Cada destinatario debe abrir el bot en Telegram
+  y enviar /start (una sola vez).
+  Luego clic en "Scan new contacts" en WysiQ.
+  WysiQ lee los mensajes entrantes y registra cada
+  Chat ID automáticamente en contacts.json.
+
+PASO 4 — ENVIAR MENSAJE DE PRUEBA
+
+  Envía un mensaje de confirmación a todos los contactos
+  de Telegram registrados.
+
+AL HACER CLIC EN 📱
+
+  WysiQ llama a sendDocument para enviar el archivo .html
+  directamente al chat de Telegram del destinatario.
+  El destinatario pulsa el archivo → se abre en su
+  navegador móvil → zoom y desplazamiento disponibles.
+
+
+══════════════════════════════════════
+ PESTAÑA SETUP — SERVIDOR HTTP
+══════════════════════════════════════
+
+Para equipos con servidor web interno o NAS.
+
+WysiQ sube el HTML del gráfico a su servidor y
+envía un enlace corto a los destinatarios.
+
+CAMPOS
+
+  URL pública     URL visible para los destinatarios
+                  ej. https://wysiq.miempresa.es
+
+  Ruta de subida  carpeta de destino en el servidor
+                  ej. /var/www/wysiq/graphs
+                  o la ruta SFTP remota
+
+  Usuario         login del servidor (si se requiere)
+  Contraseña      contraseña del servidor (si se requiere)
+
+MÉTODOS
+
+  SFTP          transferencia SSH — más seguro
+  FTP           FTP clásico
+  HTTP PUT      endpoint REST de subida
+  Carpeta local unidad de red compartida
+
+Alojamiento en la nube wysiq.org — próximamente.
+
+Si Public URL y Upload path están configurados aquí, cada 📱 o 📤
+Send también sube el HTML del gráfico o el ZIP Query a su servidor
+(carpeta local, HTTP PUT, FTP o SFTP si paramiko está instalado).
+El enlace público se usa en feeds, Discord, canal Telegram y
+borradores sociales cuando la subida tiene éxito.
+
+
+══════════════════════════════════════
+ POPUP DE ENVÍO (clic izquierdo en 📱)
+══════════════════════════════════════
+
+El popup de envío aparece al hacer clic izquierdo en 📱
+en la paleta remota del gráfico.
+
+  Grabador de voz (opcional)
+    ● Rec    iniciar grabación
+    ■ Stop   detener grabación
+    ▶ Play   reproducir grabación
+    Erase    eliminar grabación
+
+  Para:   lista de contactos activos que recibirán
+          el gráfico (y el comentario de voz si se grabó)
+
+  📤 Send   envía a todos los contactos listados:
+    Contactos email    → gráfico .html + voz .wav
+                         enviados como adjuntos de email
+    Contactos Telegram → gráfico .html por bot,
+                         voz .wav como audio
+
+  Cancel    cerrar sin enviar
+
+COMPARTIR POR WHATSAPP (MANUAL)
+
+  Los gráficos (.html) se copian en  workspace/share/outbox/graphs/
+  Los Queries (.zip) se copian en  workspace/exchange/queries/
+  Comparta estos archivos manualmente desde WhatsApp —
+  sin envío automático de WhatsApp.
+
+En cada 📱 o 📤 Send, WysiQ ejecuta también el pipeline Publish
+si está activo: copia exchange, subida servidor HTTP (si configurada),
+galería, feeds JSON/RSS, difusión canal Telegram, webhook Discord,
+borrador LinkedIn (texto copiado + navegador abierto).
+
+
+══════════════════════════════════════
+ COMPARTIR QUERY (📤 tras Export query)
+══════════════════════════════════════
+
+Tras Query > Export query, el popup de resultado ofrece 📤 Share…
+
+  Channel     Email / Telegram / Both (predeterminado desde Setup)
+  Bot         selector de bot Telegram opcional (bots.json)
+  Recipients  lista con casillas — solo los contactos marcados
+              reciben el bundle ZIP Query
+
+Al enviar, los mismos efectos publish que para gráficos:
+  exchange/queries/   WhatsApp manual / compartir archivos
+  gallery/queries/    si Site gallery está activo
+  feeds JSON / RSS    si activados en la pestaña Publish
+  Webhook Discord     si Discord activo + URL webhook configurada
+  LinkedIn            texto del borrador copiado + diálogo de compartir
+  Canal Telegram      si TG channel ID está configurado
+
+Importación en el destinatario: Query > Import query.
+
+Nota: un ZIP Query contiene la definición WysiQuery guardada
+(tabla, análisis, ajustes del gráfico, PNG/PPTX opcionales, memo de voz) —
+no solo una instantánea HTML del gráfico.
+
+El ZIP se envía tal cual (Email, Telegram, webhook Discord, galería) para
+que perfiles técnicos lo importen vía Query > Import query, modifiquen
+WHERE, filtros y métricas, y reconstruyan o adapten el gráfico.
+
+Memo de voz opcional en el bundle:
+  WysiQ_{nombre query}_voice.wav
+  (bundles antiguos pueden contener aún voice_note.wav)
+
+
+══════════════════════════════════════
+ PESTAÑA SETUP — REGISTRO DE ENVÍOS (LOG)
+══════════════════════════════════════
+
+Almacenado en:  workspace/share/send_log.json
+
+Cada envío Email o Telegram (gráfico o Query) queda registrado.
+
+  Refresh     recargar el registro desde disco
+  Purge       eliminar todas las entradas (confirmación requerida)
+  Export CSV  guardar el registro como hoja de cálculo
+
+Columnas: fecha/hora, título gráfico o Query, canal, contacto,
+dirección, estado (OK / ERR), mensaje de error si aplica.
+
+
+══════════════════════════════════════
+ RESULTADO EN LA BARRA DE INFO (gráficos)
+══════════════════════════════════════
+
+  📱 2/2 enviados 14:35
+  📱 1 enviado — ERR UserWysiQ/TG: sin chat_id 14:35
+  📱 0/1 enviado — ERR UserWysiQ/email: error SMTP 14:35

@@ -1,0 +1,35 @@
+MQTT-Broker-Verbindung — Hinzufügen / Bearbeiten
+
+ZWECK
+In diesem Fenster wird ein MQTT-CLIENT-Profil im aktuellen WysiQ-Workspace angelegt oder geändert. Es wird kein zweiter MQTT-Server gestartet. Das Ziel kann der in WysiQ integrierte Server, ein Broker im lokalen Netzwerk oder ein entfernter Broker sein. Über die Verbindung können numerische Sensoren entdeckt und MQTT-Live-Tabellen für Abfragen und Diagramme angelegt werden.
+
+CONNECTION — VERBINDUNG
+Name: eindeutiger Anzeigename im Workspace; muss nicht dem Servernamen entsprechen.
+Protocol: Datenformat der Nachrichten. JSON verarbeitet JSON-Topics und numerische Werte; Sparkplug verarbeitet Sparkplug-B-Nachrichten (häufig spBv1.0/#). Diese Auswahl ist NICHT die MQTT-Protokollversion.
+Host: IP-Adresse oder DNS-Name des Brokers. 127.0.0.1 bezeichnet diesen PC, beispielsweise 192.168.1.20 einen anderen Rechner im LAN. 127.0.0.1 darf nicht für einen anderen Computer verwendet werden.
+Port: TCP- oder WebSocket-Port des Servers. 1883 ist für unverschlüsseltes MQTT üblich, 8883 für MQTT mit TLS. Der integrierte WysiQ-Broker kann einen eigenen Port wie 3234 oder 3400 verwenden; den aktuellen Wert im Serverfenster nachsehen.
+Username / Password: Zugangsdaten, falls der Server eine Anmeldung verlangt. Beim WysiQ-Broker dieselben Daten auch im CLIENT-Profil eingeben. Der Server speichert nur einen Passwort-Hash und kann das Passwort nicht automatisch übertragen.
+Topics: MQTT-Abonnementfilter. # umfasst alle Ebenen, fabrik/# einen Zweig, fabrik/+/temperatur genau eine beliebige Zwischenebene. + und # sind MQTT-Platzhalter. Auf stark belasteten öffentlichen Brokern # möglichst vermeiden.
+QoS: Zustellqualität des Abonnements. 0 = höchstens einmal ohne Bestätigung; 1 = mindestens einmal mit Bestätigung, doppelte Nachrichten sind möglich. Dieses Fenster bietet 0 und 1 an; beide unterstützt der integrierte WysiQ-Broker. QoS 2 steht hier nicht zur Auswahl.
+
+ADVANCED — ERWEITERTE EINSTELLUNGEN
+Keepalive (s): Intervall zum Aufrechterhalten einer inaktiven MQTT-Sitzung, normalerweise 60 Sekunden. Zulässig: 5–3600 Sekunden.
+Listen (s): Dauer des Verbindungstests und Standard-Lauschdauer für die Suche, 1–120 Sekunden. Keine empfangene Nachricht bedeutet nicht zwingend, dass das Gerät offline ist.
+Transport: tcp für normale MQTT-TCP-Verbindungen; websockets für MQTT über WebSocket, sofern der Server dies unterstützt.
+WS path: WebSocket-Endpunkt, oft /mqtt; nur bei websockets relevant.
+CA file: Datei einer Zertifizierungsstelle zur Prüfung eines besonderen TLS-Serverzertifikats. Bei allgemein vertrauenswürdigen Zertifikaten meist nicht nötig.
+TLS / verify server: verschlüsselt die Clientverbindung und überprüft das Serverzertifikat. Der integrierte Python-Server von WysiQ unterstützt derzeit kein TLS.
+Remember password (obfuscated): speichert das Clientpasswort lokal im Workspace in verschleierter Form, NICHT als starke Verschlüsselung oder im Windows-Anmeldetresor. Ohne Häkchen bleibt es nur für die aktuelle WysiQ-Sitzung verfügbar.
+
+SCHALTFLÄCHEN
+Test connection: verbindet sich mit den aktuell eingegebenen, auch noch nicht gespeicherten Einstellungen, abonniert Topics für Listen (s) und zeigt das Ergebnis. Kein Speichern, keine Live-Tabelle, keine Befehle an Geräte.
+Save: prüft und speichert das Clientprofil. Anschließend mit Discover IoT und Live table… die Messwerte auswählen.
+Cancel: schließt ohne Speichern der Änderungen.
+?: öffnet diese Hilfe mit Sprachauswahl (Französisch, Englisch, Deutsch, Spanisch, Italienisch).
+
+BEISPIEL WYSIQ-BROKER
+Wenn Local MQTT broker RUNNING auf 127.0.0.1:3234 mit Username toto anzeigt, Host=127.0.0.1, Port=3234, Username=toto und das passende Passwort eintragen; Protocol=json und Topics=#. So verbindet sich ein CLIENT mit dem vorhandenen Server; es wird kein zweiter gestartet.
+Bei Fehlern Serverstatus, Host, Port und Zugangsdaten prüfen. Ein bereits belegter Serverport wird im Fenster Local MQTT broker behandelt, nicht hier.
+
+SICHERHEIT
+Für entfernte oder nicht vertrauenswürdige Netze TLS auf einem geeigneten Broker verwenden. Der integrierte Python-Server bietet derzeit nur unverschlüsseltes MQTT 3.1.1. Daher nur auf dem eigenen PC oder in einem vertrauenswürdigen LAN betreiben und keine Portweiterleitung aus dem Internet einrichten.

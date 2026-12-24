@@ -898,6 +898,12 @@ S['pap_next'] = L(
     'Un nuovo white paper dedicato a WysiQ World 1000 e WysiQ Enterprise sarà pubblicato qui dopo la revisione.')
 S['pap_inprep'] = L('En préparation', 'In preparation', 'In Vorbereitung', 'En preparación', 'In preparazione')
 
+# Public edition and guides naming introduced on 7 December 2026. Preserve
+# historical strings above for reviewing the original content, but publish
+# the explicit five-language Discover / Enterprise / Expert AI copy.
+from edition_content import apply as apply_edition_content
+apply_edition_content(S, L, LANGS)
+
 
 def tr(key: str, lang: str):
     v = S[key]

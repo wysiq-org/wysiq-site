@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARAMETER — WysiQ — WysiQ</title>
+<meta name="description" content="PARAMETER — WysiQ">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__params.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__params.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/standard__params.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/standard__params.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="PARAMETER — WysiQ — WysiQ"><meta property="og:description" content="PARAMETER — WysiQ"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__params.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PARAMETER — WysiQ — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__params.html"}</script>
+</head>
+<body data-page="manual:standard__params">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/de/standard__params.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/standard__params.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/standard__params.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / Standard-Handbuch (Name im Quellcode)</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>PARAMETER — WysiQ</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">PARAMETER — WysiQ
+
+Das Parameter-Fenster ist in zwei Ebenen organisiert:
+  Haupttabs: General | Query | Query defaults | Help | Help Folder | Legal
+  General enthält vier Unter-Tabs: Core | Display | Output | Style | Polar
+
+GENERAL &gt; CORE
+
+Workspace
+  Root directory (WysiQuery)
+    Wurzelordner aller WysiQ-Daten. Der Ordner heißt immer WysiQ.
+    Browse…   Vorhandenen WysiQ-Workspace auswählen.
+    New…      Neuen Workspace in einem übergeordneten Ordner erstellen.
+
+Datum &amp; Zahlen
+  Datumsformat (X-Achse)    strftime-Muster für X-Achsen-Tick-Beschriftungen.
+  Datumsformat (Tabellen)   Für Datumsspalten in der Tabellen-Palette.
+  Woche Ersttag             Ankertag im Wochenmodus (Mo=0 … So=6).
+  Dezimalstellen            Standardanzahl Dezimalstellen.
+
+Tabelle
+  Tabellenanzeige-Zeilen    Max. in Tabellen-Palette angezeigte Zeilen.
+
+Hilfe
+  Hilfesprache              EN / FR / DE / ES / IT.
+  Hilfetextgröße            Schriftgröße (Punkte). Auch via Ctrl+Mausrad änderbar.
+
+GENERAL &gt; DISPLAY
+
+Plot-Standards
+  Graph-Typ      line | scatter | bar | area
+  Linienbreite   Standard-Strichbreite
+  Markergröße    Standard-Markerdurchmesser
+  Alpha          Standard-Deckkraft (0.0–1.0)
+
+Zoom-Datumsschwellenwerte
+  3 Zoomstufen × 3 Felder: Schwellenwert (Tage) | Format | Ziel-Ticks
+
+GENERAL &gt; OUTPUT
+
+Standard-Tick-Anzahlen (PNG/PDF-Export)
+  TX   Haupt-X-Graduierungen
+  tX   Neben-X-Unterteilungen
+  TY   Haupt-Y-Graduierungen
+  tY   Neben-Y-Unterteilungen
+
+Graph exportieren
+  Breite (px) / Höhe (px) / DPI / Textskalierung / Transparenter Hintergrund
+
+QUERY-TAB
+  Ändert Parameter des aktiven Graphen.
+
+QUERY DEFAULTS-TAB
+  Ändert globale Standards für jeden neuen Graphen.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

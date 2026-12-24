@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI PROFILE WINDOW — Analytical exchange with the AI — WysiQ</title>
+<meta name="description" content="AI PROFILE WINDOW — Analytical exchange with the AI">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_analyst.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/ai_analyst.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_analyst.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_analyst.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/ai_analyst.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_analyst.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="AI PROFILE WINDOW — Analytical exchange with the AI — WysiQ"><meta property="og:description" content="AI PROFILE WINDOW — Analytical exchange with the AI"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_analyst.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI PROFILE WINDOW — Analytical exchange with the AI — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_analyst.html"}</script>
+</head>
+<body data-page="manual:ai_analyst">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/ai_analyst.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/ai_analyst.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/ai_analyst.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/ai_analyst.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/ai_analyst.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-en.html">Guides</a> / AI and expert tools (full source manual)</p><p class="product">WysiQ built-in help</p><h1>AI PROFILE WINDOW — Analytical exchange with the AI</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AI PROFILE WINDOW — Analytical exchange with the AI
+
+Purpose
+The AI Profile window builds a structured WysiQ analytical payload and exchanges it with one or more AI profiles. It never sends the raw table data: only the analytical results you explicitly choose are transmitted (No Fat AI Feed). Every exchange is archived automatically in the active session (see AI Session).
+
+One session, several profiles
+A single session groups all active AI profiles. There is no per-profile session: they all share the same session folder, history and displayed name.
+
+Main profile: the first profile connected in a session becomes the main profile. Its questions (JSON AI Feed, Data AI Feed, Send) are the session&#x27;s reference events — the ones that can be replayed automatically on secondary profiles.
+
+Secondary profiles: any profile added to the same session after the main one is secondary. On connection it automatically receives, as replay, the questions already asked by the main profile, so it produces its own answer on the same analytical feed. Each profile keeps its own answer tab.
+
+Switching tabs: selecting an AI Interpretation tab switches to that profile, its own Replay/Next queue and its history within the shared session. The session itself does not change.
+
+AI Session
+The top field is an editable AI Session combo: type a name; it offers the query name as a starting point.
+Create creates the session (shared by all profiles) or reopens it if it already exists. An AI profile must be selected before creating.
+Close asks &quot;Keep session data?&quot;: Yes keeps the session folder (events, JSON, answers from all profiles); No deletes it. Closing the window without clicking Close also deletes the session.
+
+Connect / Disconnect / Protocol
+Connect sends the selected protocol JSON files and the query/session context as a handshake, for the current profile. It does not send the analytical payload (see JSON AI Feed).
+Connecting a secondary profile automatically triggers the replay of the questions already asked by the main profile in this session.
+Protocol opens AI Knowledge Setup to choose which protocol schemas Connect sends. Reset restores the default selection if you unchecked everything by mistake.
+Disconnect disconnects the current profile but leaves the session open and the other profiles active.
+
+Payload and sending
+The Payload checkboxes (Graph context, Tests, Signals, Corr, PCA) decide what the analytical JSON contains.
+Build assembles the JSON without sending it. → AI Feed (JSON AI Feed) sends it to the current profile and archives the event in the shared session.
+Select Data… configures a sample recipe (columns, mode First/Last/Every/Max, number of rows). Data AI Feed sends that sample separately from the analytical JSON. Only the recipe is archived, never the row values: Replay regenerates a fresh sample from the data active at replay time.
+▶ Send sends the prompt question. It requires a JSON AI Feed or a Data AI Feed already sent and unchanged for the current profile.
+
+Data integrity: the protocol schemas require the AI to use only the data received in the WysiQ payloads. It must never invent, extrapolate or imagine values, names, amounts or identifiers absent from the payload. If a piece of data is missing, the AI must say so explicitly.
+
+Replay / Next
+Replay/Next replays the queued questions step by step for the current profile. The queue is built in AI Session.
+When a secondary profile is connected, the replay of the main profile&#x27;s questions is triggered automatically: no need to build the queue manually for this basic case.
+Secondary profiles can also have their own manual replay queue, for profile-specific follow-up questions.
+Only the main profile&#x27;s questions are automatically duplicated onto secondary profiles. Questions asked directly on a secondary profile stay specific to that profile.
+
+Token counters
+&quot;Last req&quot; (top bar) shows the tokens of the last exchange, across all profiles.
+&quot;Session Tokens&quot; is the cumulative total for the active session, across all profiles. Both reset on each Create and Close.
+The small counter above the AI Interpretation tabs shows the tokens of the last request for the profile whose tab is open.
+
+Answers and review
+One AI Interpretation tab per connected profile. Switching tabs restores that profile, its branch in the shared session and its queue.
+Every send is marked by a question line before the answer, so what was actually sent stays visible.
+Open JSON opens the editor for the active session&#x27;s Query Core JSON.
+Open Nav opens the HTML answer viewer.
+Clear empties the visible answer tab without erasing the session.
+AI Params opens Params &gt; AI to manage profiles (keys, models, options).
+</pre></article><p style="margin-top:34px"><a href="../../../guides-en.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../editions-en.html">Editions</a></li><li><a href="../../../discover-en.html">Discover</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Expert AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../guides-en.html">Guides</a></li><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

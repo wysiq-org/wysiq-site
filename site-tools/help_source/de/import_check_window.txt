@@ -1,11 +1,11 @@
 CHECK FILE-FENSTER — Datei vor dem Import vorbereiten
 
-Dieses Fenster bereitet eine Datei (CSV, XLS, XLSX, TXT…) vor dem Import in WysiQ vor.
+Dieses Fenster bereitet eine Datei (CSV, XLSX, XLS, TXT…) vor dem Import in WysiQ vor.
 
 OBERE LEISTE
 File…        Quelldatei auswählen oder ändern.
 Separator    CSV-Trennzeichen: Auto, ; , Tab, Pipe.
-Sheet        (Nur XLS/XLSX) Zu verarbeitendes Tabellenblatt auswählen.
+Sheet        (XLSX und XLS) Zu verarbeitendes Tabellenblatt auswählen. Das Format wird automatisch erkannt: openpyxl für .xlsx, xlrd für .xls (Excel 97-2003). Zahlen, Datumsangaben, Uhrzeiten und leere Zellen bleiben beim Laden in DuckDB erhalten. Die Datei kann lokal oder in einem freigegebenen Ordner liegen.
 First N      Anzahl gelesener Zeilen begrenzen.
 Mask         Gespeicherte Spalten-/Typkonfiguration anwenden.
 Reload       Datei mit aktuellen Einstellungen neu lesen.
@@ -68,3 +68,5 @@ Excel-Import: XLS (97-2003) und XLSX; kein XLS-Export.
 Importformate: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT und Parquet. Der Standardfilter des WysiQ-Dateiexplorers zeigt alle unterstuetzten Formate. Bei ODT und DOCX eine Tabelle wie ein Tabellenblatt auswaehlen; nur Tabellen werden importiert. Verschachtelte Tabellen und verbundene Word-Zellen werden abgelehnt. Makros werden nie ausgefuehrt.
 
 Parquet-Dateien: Die Spaltennamen stammen aus dem Dateischema. Header ist deaktiviert, solange die Tabelle nicht transponiert ist. Die erste Zeile bleibt ein Datensatz; mit Top lassen sich Zeilen bewusst entfernen. Alte Masken mit Werten der ersten Datenzeile als Spaltennamen prüfen und erneut speichern.
+
+DuckDB-Datenbanken: Tabelle oder View unter Sheet / Table wählen. Die Spaltennamen stammen aus dem Datenbankschema (Header deaktiviert; die erste Zeile bleibt ein Datensatz), Separator wird nicht verwendet und die Vorschau liest nur die angeforderten Zeilen. Tables… öffnet das Fenster DuckDB-Datenbank, um mehrere Tabellen oder Views auf einmal mit ihren exakten DuckDB-Typen zu importieren.

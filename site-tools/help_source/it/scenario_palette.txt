@@ -1,5 +1,16 @@
 PALETTE SCENARIO — Curve obiettivo manuali
 
+Scopo
+Uno Scenario è una curva obiettivo modificata manualmente sopra il grafico corrente. Serve per test what-if rapidi: disegnare un obiettivo, alimentarlo da una serie, cambiare la curva di interpolazione, convertirlo in serie WysiQ con → Series o inviarlo all'IA con → AI. Tabella sorgente e query SQL non vengono modificate.
+
+Flusso
+1. Nome scenario e New.
+2. DRAW e clic/trascina sul grafico.
+3. MOVE sposta l'intera curva. DRAW aggiunge un punto o trascina un punto già presente.
+4. Scegliere Curve e parametro.
+5. Compute scenario senza nuovo Select points.
+6. → Series per commit come serie normale.
+7. → AI per depositare il JSON nello AI Feed Stack.
 
 Controlli in alto
 Nome, New/Rename/Duplicate/Delete, Style, Import, JSON, Save, Vars
@@ -16,11 +27,13 @@ Toggle
 DISPLAY, DRAW, MOVE, Snap X, Monotone.
 
 Tipi di Curve
-LINEAR (Smoothing), BEZIER (Tension), STEP (nessun parametro), EASE_INOUT (Tension), SCURVE (Steepness), EXPONENTIAL (Exponent), SNAP_TO_TREND (Trend, richiede Sample from).
+LINEAR (Smoothing), STEP (nessun parametro), PCHIP (cursore disattivato), SPLINE (cursore disattivato), BEZIER (Tension), EASE_INOUT (Tension), SCURVE (Steepness), EXPONENTIAL (Exponent), SNAP_TO_TREND (Trend, non Smoothing; richiede Sample from), LEGENDRE (Degree). PCHIP resta monotono e non oltrepassa un picco. SPLINE è una spline cubica naturale e può oltrepassare vicino a un cambio brusco. Nessuna delle due estrapola.
 
 LEGENDRE — parametro: Degree
 Modello polinomiale di Legendre ai minimi quadrati tra il primo e l'ultimo punto X. Degree 1..12: basso = trend morbido; alto = più dettaglio, possibili oscillazioni con pochi punti. Fuori range X: NaN. Utile per ipotesi polinomiali lisce.
 
+Azioni
+Undo, Redo, Clear, Compute scenario, → Series (commit serie), → AI (JSON nello AI Feed Stack, senza creare serie).
 
 Suggerimenti
 Select points per partire dal reale; LEGENDRE per trend polinomiali; BEZIER/EASE_INOUT per obiettivi continui; STEP per soglie; SCURVE adozione; EXPONENTIAL crescita/decadimento.
@@ -29,4 +42,4 @@ DRAW/MOVE
 Percorso rapido overlay/blit durante disegno/spostamento; plot completo dopo → Series.
 
 
-Select points apre la selezione dei punti di controllo, indipendente dai feed IA. Evenly spaced propone circa l’1 % dei punti validi, almeno 100 se disponibili e al massimo 10.000 per impostazione predefinita; il numero è modificabile. I punti coprono tutta la serie, estremi inclusi. First / Last selezionano i primi / ultimi punti validi, Every uno ogni N, All valid points tutti i punti validi. Limit selected points è facoltativo e vale solo per First / Last / Every. Il numero di punti di controllo è indipendente dalle posizioni X di uscita (output X). La curva viene valutata su queste posizioni; fuori dal dominio possono mancare valori. Compute scenario ricalcola dai punti attuali con la modalità di attesa scelta in Output. → AI resta dedicato ai feed IA.
+Select points apre la selezione dei punti di controllo, indipendente dai feed IA. Evenly spaced propone circa l’1 % dei punti validi, almeno 100 se disponibili e al massimo 10.000 per impostazione predefinita; il numero è modificabile. I punti coprono tutta la serie, estremi inclusi. First / Last selezionano i primi / ultimi punti validi, Every uno ogni N. Bezier si apre su Every 4. All valid points tutti i punti validi. Limit selected points è facoltativo e vale solo per First / Last / Every. Il numero di punti di controllo è indipendente dalle posizioni X di uscita (output X). La curva viene valutata su queste posizioni; fuori dal dominio possono mancare valori. Compute scenario ricalcola dai punti attuali con la modalità di attesa scelta in Output. → AI resta dedicato ai feed IA.

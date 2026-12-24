@@ -1,0 +1,75 @@
+AI Setup / Bench — Ayuda
+
+El asistente encuentra los modelos de IA disponibles — en este PC, en otros
+ordenadores de la red y en la nube —, los prueba con una pregunta real y
+crea los perfiles. Elija un modelo, o varios para compararlos lado a lado
+(bench).
+
+Se abre con el AI Command Center (desmarque «Open this assistant when the AI
+Command Center opens» para evitarlo), desde la barra lateral (🧭 AI Setup /
+Bench), desde Settings › AI (🧭 Assistant…) y desde ⚡ Analyze graph cuando
+todavía no hay ningún perfil utilizable.
+
+1 · ¿DÓNDE ESTÁN SUS IA?
+  This PC        Ollama (puerto 11434) y LM Studio (puerto 1234) en este
+                 ordenador.
+  Ollama start script
+                 Su .bat (o .cmd) que inicia Ollama. El asistente busca un
+                 *ollama*.bat en el workspace, la carpeta de WysiQ, su
+                 carpeta personal, el Escritorio y Documentos; Browse…
+                 para elegir otro. Se recuerda.
+  Start Ollama if it is not running
+                 Si nada responde en el puerto 11434, se ejecuta el script
+                 (consola minimizada) — o «ollama serve» si no hay script —
+                 y el asistente espera hasta 30 s.
+  Local network  Otros ordenadores, p. ej. un Mac con Ollama. Escriba sus
+                 IP o nombres (MacBook-Pro.local) separados por comas. Se
+                 recuerdan.
+  Scan the whole subnet
+                 Prueba todas las direcciones de la subred (≈ 10 s).
+  Cloud APIs     Proveedores cuya clave ya está guardada (o en una
+                 variable de entorno). Añadir una clave: péguela — el
+                 proveedor se reconoce por su prefijo cuando es posible
+                 (sk-ant- → Anthropic, sk-or- → OpenRouter, AIza → Gemini,
+                 xai- → Grok) — y luego Add.
+  ↻ Last selection — test →
+                 Omite la búsqueda y vuelve a probar los modelos del
+                 último bench.
+
+2 · ELEGIR LOS MODELOS
+  Los modelos se agrupan por lugar (This PC, LAN <host>, Cloud —
+  proveedor). Un clic en una fila (o Espacio) la marca. Varios modelos
+  marcados = un bench. Columna Profile: el perfil existente reutilizado, o
+  «new profile». La última selección se vuelve a marcar automáticamente.
+
+3 · PROBAR Y CONECTAR
+  Cada modelo recibe una pequeña pregunta real, en paralelo. ✔ = ha
+  respondido (con el tiempo), ✖ = ha fallado, con una pista. Doble clic en
+  una fila para ver el error completo.
+  Corregido automáticamente (🔧): /v1 que falta (Anthropic, OpenAI,
+  Ollama…), /api/v1 de OpenRouter, /v1beta/openai de Gemini, una URL que
+  termina en /chat/completions, «Bearer » o comillas pegadas con la clave.
+  Connect       Guarda y activa los perfiles que respondieron, los conecta
+                (una pestaña cada uno) y hace del primero el perfil por
+                defecto.
+  ⚡ Connect & analyze graph
+                Igual, y después envía la pregunta Analyze graph a cada
+                modelo conectado: cada respuesta llega a su pestaña. Los
+                Send siguientes van solo a la pestaña activa.
+  Retry failed  Vuelve a probar los modelos fallidos (un modelo local que
+                se carga por primera vez puede ser lento).
+
+FALLOS FRECUENTES
+  Nada responde en este PC     Ollama / LM Studio no está iniciado.
+  Ordenador de la LAN inaccesible
+                               En ese ordenador Ollama debe escuchar en la
+                               red: OLLAMA_HOST=0.0.0.0 (Mac: launchctl
+                               setenv OLLAMA_HOST 0.0.0.0 y reiniciar
+                               Ollama), y el cortafuegos debe aceptar las
+                               conexiones entrantes.
+  Clave API rechazada (401/403)
+                               Copie de nuevo la clave completa; compruebe
+                               el proveedor.
+  Cuota / crédito (429)        Revise la facturación del proveedor.
+  Modelo no encontrado (404)   Ese nombre de modelo ya no existe para su
+                               cuenta — elija otro.

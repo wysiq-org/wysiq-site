@@ -1,0 +1,221 @@
+Paleta Graph — Mando a distancia
+
+El mando Graph es una paleta única, compartida por todas las ventanas de
+gráfico abiertas. Actúa siempre sobre el gráfico activo (el último gráfico
+en el que se hizo clic). Reúne la apertura de las paletas, el modo
+LINE / POLAR, la navegación, las capturas, la imagen de fondo, los estilos
+de ejes, el vínculo entre gráficos y la lista de gráficos abiertos.
+
+Un clic en la barra de título del mando vuelve a poner el gráfico activo en
+primer plano (útil cuando otra ventana lo tapa).
+El botón Graph de la cabecera de un gráfico vuelve a abrir el mando.
+Para mover el mando, arrastre cualquier zona no pulsable (títulos de
+sección, fondo): útil si la barra de título ha salido de la pantalla.
+Vale para todas las paletas.
+
+
+ BARRA DE INFO (parte superior de la paleta)
+
+A la izquierda, una franja de texto; a la derecha, el logotipo de WysiQ.
+Su color indica el nivel del mensaje:
+  • Blanco   → información normal
+  • Naranja  → advertencia
+  • Rojo     → error o condición bloqueante
+
+En modo LINE:
+  Muestra el Xmin y el Xmax visibles de la vista actual.
+  Si el eje X es una fecha, se usa el formato completo de la tabla
+  (Params > Core > «Date format (tables)»): incluso con mucho zoom sobre las
+  horas, el día, el mes y el año siguen visibles.
+  La franja se actualiza con cada zoom, pan o desplazamiento.
+
+En modo POLAR:
+  Scope   duración de la ventana polar (p. ej. 365.0 days)
+  Step    paso de rotación activo (Window = una ventana entera)
+  X000    inicio de la ventana (X0)
+  X360    fin de la ventana (X360)
+  Si X0 y X360 cubren todo el rango de datos, la rotación << X / X >> es
+  imposible → fondo rojo «⚠ Adjust X0 & X360 for rotation».
+  Reduzca la ventana polar para volver a activar la rotación.
+
+Las confirmaciones breves (Snap, REC, overlay, NewRec, exportación…) también
+aparecen aquí unos 4 segundos, y luego vuelve el contexto habitual.
+
+
+ BOTONES REDONDOS — PALETAS DEL GRÁFICO ACTIVO
+
+Una fila de botones redondos abre o cierra cada ventana del gráfico
+activo. Verde = abierta, gris = cerrada. Un clic en un botón verde cierra la
+ventana y un clic en uno gris la abre. El estado se actualiza cada vez que
+se vuelve al mando.
+
+  Gr   Cabecera del gráfico actual (barra Table / Graph / botones): un clic
+       la oculta — solo queda el trazado, p. ej. un polar transparente sobre
+       un gráfico line — un segundo clic la vuelve a mostrar.
+       Verde = cabecera visible.
+  Se   Paleta Series (series, estilos, métricas, ejes X/Y)
+  PC   Taller PCA (análisis de componentes principales)
+  Ta   Paleta Tabla (columnas, orden, filtros WHERE, exportación)
+  Ar   Paleta Area (rectángulo, estadísticas, pruebas, PCA, Identify/Fit)
+  Te   Ventana de pruebas estadísticas
+  Si   Paleta Signal (rugosidad, dinámica de variabilidad)
+  Sc   Paleta Escenario (curvas objetivo dibujadas a mano)
+  Le   Editor de leyenda
+
+
+ FILA DE COMANDOS
+
+LINE / POLAR   Cambia el gráfico activo entre el modo cartesiano y el modo
+               polar. La etiqueta indica el modo actual.
+PLOT           Vuelve a dibujar el gráfico activo y reinicia la vista (límites
+               de la paleta Series o escala automática).
+               Clic derecho: activación rápida de contactos / canales.
+?              Abre esta ayuda.
+
+
+ MODO DE INTERACCIÓN (modo LINE)
+
+Area   Clic y arrastrar sobre el gráfico: dibuja un rectángulo de zoom /
+       selección (por defecto). El rectángulo también alimenta la paleta Area.
+Pan    Clic y arrastrar: desplaza la vista.
+Zoom   Rueda del ratón: zoom centrado en el cursor.
+El botón pulsado indica el modo activo.
+
+
+ MODO POLAR: << X / X >> / Zoom
+
+En modo polar los tres botones pasan a ser:
+<< X    Desplaza la ventana polar un paso hacia atrás.
+X >>    Desplaza la ventana polar un paso hacia delante.
+        Mayús+clic o clic derecho en << X / X >>: elegir el paso (Window,
+        1 año, 6 meses, 3 meses, 1 mes, 10 días, 7 días, 1 día, horas,
+        minutos, segundos para un eje de fecha; pasos numéricos si no).
+        Window = desplazamiento de una ventana entera.
+Zoom    Zoom radial con la rueda o arrastrando en vertical (el radio mínimo
+        queda fijo).
+El zoom radial se memoriza y se vuelve a aplicar en los siguientes redibujos.
+
+
+ HISTORY — NAVEGACIÓN
+
+⌂      Vista inicial: vista completa con escala automática
+       (en polar: rotación a 0 y zoom radial borrado; la ventana X0/X360
+       se conserva).
+Prev   Retrocede en el historial de vistas.
+Next   Avanza en el historial de vistas.
+
+
+ CAPTURE — CAPTURA
+
+Print    Abre el diálogo de exportación PNG/PDF (resolución, márgenes,
+         maquetación).
+Snap     Clic izquierdo: captura del gráfico (+ vista Area si hay un
+         rectángulo Area definido). Clic derecho: captura solo del Area.
+         Archivos en la carpeta snapshots/ del workspace. Si REC está activo,
+         las capturas también se añaden a la presentación PowerPoint.
+NewRec   Crea una nueva presentación PowerPoint y activa REC.
+● REC    Clic en el punto: grabación ON / OFF.
+         Rojo = ON: cada PLOT y cada Snap añade una diapositiva, también al
+         cambiar de gráfico en el combo Graph (el nombre del gráfico aparece
+         en la cabecera de la diapositiva).
+         Verde = OFF.
+
+
+ BACKGROUND — IMAGEN DE FONDO
+
+Overlay ...   Muestra / oculta el bloque de ajustes de la imagen de fondo:
+              W, H (tamaño de exportación), PNG (archivo), Zoom, X, Y
+              (posición) y α (transparencia).
+Save          Guarda solo las curvas del gráfico MAIN en PNG en overlays/
+              (reutilizable como fondo en otra query).
+Load          Carga un PNG y lo aplica como fondo del gráfico MAIN.
+Clear         Quita la imagen de fondo del gráfico MAIN.
+
+
+ EJES — ESTILOS
+
+X: Top     Muestra también el eje X en la parte superior del gráfico.
+X: Y=0     Dibuja una línea horizontal en Y = 0.
+Y: right   Muestra también las etiquetas Y a la derecha.
+
+
+ POLAR — AJUSTES (visibles en modo polar)
+
+Tx / Ty   Cuadrículas secundarias angular (Tx) y radial (Ty).
+X0        Inicio de la ventana polar (deslizador + campo de entrada).
+X360      Fin de la ventana polar.
+          Clic derecho en la etiqueta X360: fija la duración de la ventana
+          (1 año, 6 meses, 1 mes, 7 días, 1 día, horas…).
+Disco     Posición horizontal del disco: editor Legend ▸ Disk
+          (0 = izquierda, 0,5 = centrado, 1 = derecha).
+Ymin      Radio mínimo (centro del gráfico).
+Ymax      Radio máximo (borde del gráfico).
+Sincronizado con la paleta Series: X0/X360 = X Min/Max e
+Ymin/Ymax = Y Min/Max. Cualquier cambio en el mando (cursor, campo,
+X >>, zoom con rueda) aparece al instante en la paleta Series; Intro /
+PLOT en la paleta Series aplica sus valores a la ventana polar.
+Un clic en la etiqueta X0 o X360 abre un calendario si el eje X es una
+fecha. Ymin / Ymax (radio) son numéricos: su etiqueta solo abre un calendario
+si el campo contiene una fecha. El calendario se abre junto al mando, a la
+altura del campo pulsado. Al pasar sobre una etiqueta se indica su función
+(📅 = calendario). Intro o salir del campo valida el valor.
+
+
+ GRAPH LINK — SINCRONIZACIÓN DE VISTAS
+
+ON   Activa la sincronización entre los gráficos marcados en la lista.
+X    Sincroniza el eje X.
+Y    Sincroniza el eje Y.
+El gráfico MAIN (punto verde) manda: los gráficos marcados siguen sus zooms,
+desplazamientos, Home y redibujos.
+El retardo de propagación se configura en Settings > Globals > Display > Linked & transparent graphs > Link delay (ms). Predeterminado: 50 ms; 0 = sincronización inmediata.
+En modo polar, mantenga pulsado « << X » o « X >> » para desplazarse continuamente; la repetición usa el mismo retardo.
+
+LINK solo funciona entre gráficos del mismo tipo:
+  line con line      X e Y sincronizan los ejes (zoom, desplazamiento).
+  polar con polar    X sincroniza la ventana X0/X360, la rotación y el pan
+                     angular; Y sincroniza el zoom radial (Ymin/Ymax).
+Un gráfico line y un gráfico polar nunca se vinculan entre sí (el eje X
+polar es un ángulo y el eje Y un radio). En modo polar, la sección GRAPH
+LINK aparece debajo de la sección POLAR.
+
+Consejo: clic derecho en el combo Graph de la cabecera de un gráfico
+▸ Duplicate = misma query en una 2.ª ventana con otro gráfico; con LINK X, las
+dos vistas se mueven juntas. ▸ Detach to new process = una copia del gráfico
+mostrado se calcula en paralelo en otro proceso (P2 · …); esta ventana
+conserva su gráfico.
+
+
+ LISTA DE GRÁFICOS ABIERTOS
+
+Una fila por ventana de gráfico, solo con el gráfico mostrado (las demás
+vistas, como una Area convertida en gráfico, quedan en su combo Graph):
+  ☐       casilla LINK: este gráfico sigue al gráfico MAIN cuando LINK está ON
+  nombre  nombre de la query y gráfico mostrado, p. ej. «PPE · Graph 2»
+          (clic: activa este gráfico y despliega la lista de sus series
+          dibujadas; doble clic: lo activa). Nombre largo: el final queda
+          visible, la rueda desplaza el nombre y al pasar el ratón se ve
+          el nombre completo.
+  nS      número de series dibujadas
+  ●       punto verde = gráfico MAIN (manda en el LINK); clic en un punto
+          gris para designar ese gráfico como MAIN
+En la lista desplegada, un clic (izquierdo o derecho) en una serie abre su
+ventana de estilo.
+
+
+ PANTALLA 2
+
+El botón Screen2 está en la cabecera de cada gráfico (ya no en el mando).
+Clic izquierdo: envía el gráfico a la pantalla secundaria o lo trae de
+vuelta. Clic derecho: recentra todas las ventanas.
+Configuración: Params → Globals → Screen.
+
+
+ CONSEJOS
+
+• El mando sigue visible aunque la ventana principal esté minimizada.
+• LINK X compara dos gráficos en el mismo periodo manteniendo escalas Y
+  independientes.
+• Snap es más rápido que Print para una captura sin diálogo.
+• Con zoom sobre las horas, la barra de info siempre muestra la fecha
+  completa.

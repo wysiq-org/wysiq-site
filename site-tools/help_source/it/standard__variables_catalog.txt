@@ -1,0 +1,112 @@
+WORKSPACE / LIVE
+OWNER / WORLD: Condividere una Query o Metric puo condividere anche le
+Rules e Variables dipendenti. Le Tables non cambiano mai automaticamente
+visibilita. Sel qui indica attivazione, non permessi.
+
+Catalogo variabili — Guida
+WysiQ
+
+Il catalogo variabili elenca i pack di costanti del workspace per tema
+(energia, finanza, custom…). Nei campi numerici: &theme_id.var_id (es. &1.4).
+
+Stessa disposizione del catalogo Tables: temi a sinistra, variabili a destra.
+
+Aprire: Metric → Variables…
+
+
+Barra strumenti
+===============
+
+Create / Duplicate / Delete
+  Sotto elenchi temi e variabili (click destro: Rename, Edit…).
+
+Import / Export
+  JSON portatile (nomi senza ID workspace). Nuovi ID all'import;
+  nomi stabili nelle metriche (&energie.seuil_kwh).
+
+Refresh — Ricarica, assegna ID, svuota cache.
+JSON — JSON grezzo del tema (con ID).
+Search theme / Search variable — Filtri.
+Close / ? — Chiudi o questa guida.
+
+
+Pannello sinistro: temi
+=======================
+
+Sel — Include il tema nella risoluzione &…
+ID — Id numerico del tema (&1.4).
+Theme — Nome tecnico (stem, es. energie).
+Description — Testo libero.
+
+
+Pannello destro: definizione + variabili
+========================================
+
+Definition — Nome, ID, prefisso Ref (&1.), descrizione, modifica.
+Griglia — Sel, Display, Style, ID, Variable, Value, Unit, Description, Ref.
+Doppio clic per modificare.
+
+
+Selettore compatto (durante modifica metrica / WHERE)
+=====================================================
+
+Questo catalogo NON mostra « usate nella query » — compito del selettore
+compatto Variables (click destro su k, +/-, Min, Max, Δ, Fill, Lag, WHERE…).
+
+Mostra: ● (sola lettura) · Legend · Display · Vars series con slider · simulazione (* fino a Save).
+Dettagli: guida (?) del selettore.
+
+
+ID numerici (UI) vs nomi (persistenza)
+======================================
+
+UI: &1.4 · &1.&4 · &4 (unico nel workspace).
+JSON: nomi stabili &energie.seuil_kwh. Import/export solo nomi.
+
+
+Uso nell'editor metrica
+=======================
+
+Campi k, +/-, Min, Max, Δ, Fill (e Lag/Size/Step/X0):
+  • &1.4 diretto o click destro → selettore compatto
+  • « Stay open » · valori simulati (*) subito · Save scrive JSON tema
+
+Apply/Save salva &energie.seuil_kwh. Ref mancante → default del campo.
+
+
+Uso nelle clausole WHERE
+========================
+
+Campo Value: ref singola o espressione (&a.x + &b.y …).
+Click destro → selettore compatto.
+Operatori = != < <= > >= ~ ^ $ in · AND/OR tra righe.
+Modificare un valore qui aggiorna metriche e WHERE dopo refresh.
+
+
+DISPLAY NEL GRAFICO / STILE
+===========================
+
+Legend = testo delle variabili usate nella query, nel pannello Legend.
+Display = solo riferimento grafico, senza nome, valore o unità nel
+grafico. Non crea nuove Series o Metrics. Può mostrare una costante
+anche se nessuna metrica la utilizza.
+
+Per una costante numerica, un unico elemento copre TUTTA la larghezza:
+  Line  : linea orizzontale a Y = valore.
+  Fill  : fascia orizzontale sottile intorno alla soglia e linea di livello.
+  Bar   : fascia orizzontale riempita per tutta la larghezza, da Y = 0
+          al valore. Size regola lo spessore del bordo e Alpha l'opacità.
+  Point : un marcatore; Both : linea intera con un marcatore.
+Un'espressione dipendente da X può disegnare una curva; Bar riempie
+l'area continua tra curva e zero, non singole barre per ciascun X.
+Polare: Line = cerchio; Bar = disco trasparente completo a 360 gradi,
+non spicchi di un grafico a torta.
+
+Una soglia fuori scala Y resta al suo valore reale e riappare con lo zoom;
+non vengono mostrati testo o linee artificiali sul bordo.
+Le scale e le serie rimangono invariate, anche negli export PNG/PDF.
+
+Style come Series tranne Position: Color, Depth (z), Type, Marker, Size,
+Alpha, Blink. Valori iniziali: Z = 0, Type = Inherit,
+Marker = Inherit. Normal / Below / Above regolabili separatamente.
+Legend, Display e stili si salvano nel JSON del tema.

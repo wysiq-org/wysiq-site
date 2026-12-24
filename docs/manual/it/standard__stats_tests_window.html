@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEST STATISTICI — Guida — WysiQ</title>
+<meta name="description" content="TEST STATISTICI — Guida">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="TEST STATISTICI — Guida — WysiQ"><meta property="og:description" content="TEST STATISTICI — Guida"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/standard__stats_tests_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "TEST STATISTICI — Guida — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/standard__stats_tests_window.html"}</script>
+</head>
+<body data-page="manual:standard__stats_tests_window">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/standard__stats_tests_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/standard__stats_tests_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/standard__stats_tests_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/standard__stats_tests_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/standard__stats_tests_window.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-it.html">Guide</a> / Manuale Standard (nome nelle fonti)</p><p class="product">Guida integrata di WysiQ</p><h1>TEST STATISTICI — Guida</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">TEST STATISTICI — Guida
+
+La finestra Test statistici esegue test statistici sulle serie selezionate
+nella tavolozza Area.
+
+SCHEDE
+
+Pairwise    Test a coppie (Pearson, Spearman, t-test, Wilcoxon, MAE, RMSE, Cohen d).
+Group       Test di gruppo (ANOVA, Kruskal, Tukey, Dunn) per ≥ 3 serie.
+Notebooks   Notebook di analisi interattivi.
+Best Corr   Trovare la migliore correlazione.
+
+CONTROLLI
+
+Scope       Area (solo selezione rettangolare) o All (serie completa).
+pAdj        Correzione: BH (predefinito) | Holm | Bonferroni.
+Mode        Pairwise | Group | Both.
+ReCalc      Avviare il calcolo (non automatico).
+
+SUGGERIMENTI
+• Selezionare righe specifiche prima di ReCalc.
+• Leggere sempre p_adj, non solo p.
+
+ALLINEAMENTO DELLE SERIE
+• I test a coppie abbinano A e B sulla stessa riga del grafico (stesso
+  valore X per altre fonti). Un buco o un punto fuori dall&#x27;Area toglie
+  solo quella riga, senza spostare l&#x27;altra serie.
+• t-test indipendente, Welch, Mann-Whitney e Cohen d confrontano due
+  popolazioni: ogni serie conserva tutti i suoi valori.
+• Partial corr: la serie di controllo è la prima serie G che non è né
+  A né B; senza serie di controllo compare una riga Info.
+• Friedman confronta le serie sulle righe comuni.
+
+TEST AGGIUNTIVI (2026-12)
+• A/B: Pearson (corretto per autocorrelazione, n effettivo), Bland-Altman
+  (accordo, limiti ±1,96 sd), equivalenza TOST (margine in Params),
+  regressione di Theil-Sen (robusta), Breusch-Pagan (eteroschedasticità),
+  cointegrazione Engle-Granger (lento), IC bootstrap (lento).
+• G: ANOVA di Welch, Tukey HSD e Dunn (quale coppia differisce), Ljung-Box
+  (autocorrelazione, Lags in Params), Pettitt (punto di rottura), pendenza
+  di Sen (trend per unità di X), Mann-Kendall stagionale (periodo in
+  Params: 12 mensile, 24 orario), ARCH LM (cluster di volatilità, da usare
+  su rendimenti o variazioni).
+</pre></article><p style="margin-top:34px"><a href="../../../guides-it.html#all-guides">Guide</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../editions-it.html">Edizioni</a></li><li><a href="../../../discover-it.html">Discover</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">Expert AI</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../guides-it.html">Guide</a></li><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

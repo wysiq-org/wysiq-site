@@ -32,7 +32,7 @@ Settings  Bouton : ouvre un arbre de choix. Aucun champ supplémentaire n'est
                        le mode. Fit est un interrupteur : laissé actif, il
                        suit l'Area suivante.
 <<  >>    Area sauvegardée précédente ou suivante (A1, A2, …).
-Graph     Ajoute une vue nommée Area 1, Area 2, … à côté du graphe courant.
+→ Graph  Ajoute une vue nommée Area 1, Area 2, … à côté du graphe courant.
           Le graphe de base reste dans la liste Graph. La nouvelle vue
           affiche les séries incluses dans l'Area (bascule A), cadrées sur
           les bornes courantes.
@@ -47,7 +47,7 @@ Variations   Affiche ou masque Δ+, Δ−, Duration et Rate.
 Time unit    Choisir s, min, h, day ou year dans Settings.
 EN-TÊTE DES BORNES (deuxième ligne)
 ──────────────────────────────────────
-Area          Liste des Areas (A1, A2…). Chaque rectangle tracé à la souris
+Area          Liste des Areas (A1, A2…). Chaque rectangle tracé avec le bouton gauche, en mode souris Area,
               sur le graphe crée aussitôt une nouvelle Area. Choisir une Area
               dans la liste en fait l'Area courante. Vide tant qu'aucune Area
               n'a été tracée.
@@ -83,7 +83,8 @@ Save       Enregistre dans l'Area courante (celle de la liste Area) ses
 BARRE D'ACTIONS (à droite)
 ──────────────────────────────────────
 Refresh    Clic gauche : réapplique les bornes et rafraîchit les statistiques.
-           Clic droit : Auto. Live recalcule dès qu'une variable de calcul
+           Clic droit : Manual, Live — on change, 1 sec ou 5 sec.
+           Live — on change recalcule dès qu'une variable de calcul
            change ou que la table Live gagne des lignes. 1 sec et 5 sec
            relisent à cet intervalle. Manual revient au Refresh simple.
 PCA→Series Crée les séries lambda temporaires correspondant aux PC (voir
@@ -116,6 +117,10 @@ MAD    Déviation absolue médiane (bascule Stats).
 skew   Asymétrie (bascule Stats).
 kurt   Kurtosis excédentaire (bascule Stats).
 Pxx    Percentile au niveau xx (bascule Pct ; ex. P10, P75).
+Corr P.S1  Corrélation de Pearson avec la série de la ligne 1.
+Corr P.S2  Corrélation de Pearson avec la série de la ligne 2.
+Corr P.S3  Corrélation de Pearson avec la série de la ligne 3.
+           Les points sont appariés avec Tolerance, sur les mêmes X.
 
 ΔT et ΔT % sont toujours affichés. Copier le tableau par Ctrl+C ou Post-it.
 
@@ -143,6 +148,13 @@ apparaissent :
   S1<S2 : Δ   Deltas négatifs (S1 − S2 < 0).
   Δ (S1-S2)   Tous les deltas S1 − S2.
 
+POST-ITS
+──────────────────────────────────────
+Un post-it est un instantané flottant sans bordure du tableau courant. Il
+ne se met pas à jour quand le rectangle bouge. Faites-le glisser par son
+en-tête ; redimensionnez depuis les bords droit/bas ; fermez avec ✕.
+« Copy » dans l'en-tête copie toutes les données au format TSV.
+« → AI » envoie l'instantané à l'IA.
 
 PCA DANS AREA
 ──────────────────────────────────────
@@ -205,6 +217,21 @@ RACCOURCIS CLAVIER
 Ctrl+C     Copie les lignes sélectionnées (ou toutes) du tableau Stats en
            TSV.
 
+CONSEILS
+──────────────────────────────────────
+• Passez la souris du graphe en mode Area, puis tracez un rectangle avec le bouton gauche :
+  il crée une nouvelle Area (A1, A2…).
+• Pour déplacer ou redimensionner un rectangle existant, cliquez Edit puis
+  manipulez le rectangle directement sur le graphe.
+• Utilisez des Xmin/Xmax cohérents entre post-its pour comparer des
+  périodes.
+• Dans Settings, réglez Tolerance au pas de l'axe X pour aligner des séries partageant les
+  mêmes dates.
+• Pyramides, profils de cohorte, formes saisonnières : utilisez Curve, pas
+  Distribution.
+• Comptez ~8 points dans l'Area pour Distribution, ~5 pour Curve.
+• Les résultats Identify sont inclus dans le JSON AI Feed quand Identify
+  est ON et que Fit est actif.
 
 SELECTION HORS CADRE (plusieurs graphes)
 ──────────────────────────────────────

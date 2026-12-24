@@ -1,0 +1,155 @@
+LOGS — Diagnostic et journaux
+
+Cochez les informations à enregistrer, indépendamment les unes des autres. Apply live applique les choix sans redémarrage. All sélectionne tout ; None désactive les traces. Les erreurs et avertissements restent enregistrés.
+
+Startup — Démarrage
+Metrics — Enregistrement et édition des métriques
+Multi-tables — Matérialisation et composition multi-tables
+Polar graphs — Navigation polaire
+SQL / DuckDB — Tests de connexion et lecture SQL
+Graphs — Changement de type et export des graphes
+Workspace — Préparation du workspace
+Queries — Lecture et écriture des queries
+WWW connectors — Requêtes HTTP
+AI / LLM — Envoi des requêtes IA
+MQTT — Connexion et publication MQTT
+Remote / Graph Hub — Routage des graphes et envoi direct
+MCP — Découverte et lecture MCP
+Workers — Lancement des workers
+
+BOUTONS — Trace settings
+All : coche les 14 catégories de traces, sans appliquer immédiatement les changements.
+None : décoche toutes les catégories. Les erreurs et avertissements restent enregistrés.
+Apply live : applique les catégories, le niveau, les sorties, la durée de conservation et le seuil sélectionnés sans redémarrer. Enregistre la configuration dans debug.json.
+Restore defaults : désactive toutes les catégories, remet le niveau DEBUG, la sortie fichier active, la console inactive, la conservation à 30 jours et le seuil à 0 ms. Applique et enregistre immédiatement ces valeurs.
+? : ouvre cette aide.
+
+BOUTONS — Log files
+Browse logs : ouvre le sélecteur de fichiers WysiQ dans le dossier logs du workspace. Sélectionnez un journal (.log ou archive .log.*) pour le consulter dans le lecteur intégré. Permet aussi de choisir les journaux Graph Hub et les fichiers de traces.
+Current log : ouvre le journal de diagnostic du processus WysiQ courant.
+Previous log : ouvre le journal de diagnostic le plus récemment modifié d'un autre PID, qui peut appartenir à une autre instance encore active. Si aucun journal correspondant n'existe, aucune fenêtre ne s'ouvre.
+Clean old logs : supprime les anciens journaux de diagnostic WYSIQ selon la durée de conservation affichée, en préservant ceux des processus actifs. 0 = aucune suppression. Ne nettoie pas tous les types de traces ni les journaux Graph Hub.
+Copy SET : copie dans le presse-papiers un texte unique contenant quatre blocs : Windows CMD/BAT, Windows PowerShell, macOS et Linux. Conserver uniquement le bloc du terminal utilisé. Les commandes correspondent aux catégories et aux sorties fichier/console sélectionnées. Ne lance pas WysiQ et ne copie ni les clés API, ni le niveau, ni la durée de conservation, ni le seuil.
+
+LECTEUR DE JOURNAUX
+Le lecteur affiche le fichier complet avec retour automatique à la ligne. Search recherche un texte ; << et >> parcourent les occurrences. ↺ recharge le fichier ; A− et A+ modifient la taille du texte. Close ferme le lecteur. Le rafraîchissement est manuel.
+
+Les logs d'erreurs sont nommés WYSIQ_date_PID.log, rotation 8 Mio et 3 sauvegardes. Les traces utilisent un fichier par PID. Conservation des erreurs : 30 jours par défaut, 0 illimité. Le nettoyage conserve les processus actifs. Le seuil de durée concerne les fins de traitement utilisant le traceur central, pas toutes les traces. Les traces ne sont pas encore soumises à la rotation.
+Priorité : valeurs par défaut, JSON, SET, puis Apply live. Les SET s'appliquent au lancement suivant. Les chemins de configuration et de trace sont limités au dossier logs.
+VARIABLES DE LANCEMENT — voir la référence ci-dessous. Les clés API sont des secrets : ne jamais les mettre dans un BAT partagé ni dans les logs. Les valeurs connues de l'environnement sont masquées, mais vérifier tout fichier avant de le transmettre. Les profils IA peuvent définir d'autres noms de variables.
+
+Nom | Valeur | Fonction (identifiants techniques)
+Variables internes des workers : ne pas définir manuellement.
+WYSIQ_DEBUG | 0/1 | Master traces / traces globales
+WYSIQ_TRACE | 0/1 | Global trace gate
+WYSIQ_DEBUG_CONSOLE | 0/1 | Console
+WYSIQ_DEBUG_FILE | 0/1 | File
+WYSIQ_DEBUG_LOG | filename | Trace basename + PID
+WYSIQ_DEBUG_JSON / XIQUERY_DEBUG_JSON | filename | JSON in logs
+WYSIQ_DEBUG_STARTUP | 0/1 | Démarrage
+WYSIQ_DEBUG_METRIC | 0/1 | Enregistrement et édition des métriques
+WYSIQ_DEBUG_MULTI_TABLE | 0/1 | Matérialisation et composition multi-tables
+WYSIQ_DEBUG_POLAR | 0/1 | Navigation polaire
+WYSIQ_DEBUG_SQL | 0/1 | Tests de connexion et lecture SQL
+WYSIQ_DEBUG_GRAPH | 0/1 | Changement de type et export des graphes
+WYSIQ_DEBUG_WORKSPACE | 0/1 | Préparation du workspace
+WYSIQ_DEBUG_OPEN_QUERY | 0/1 | Lecture et écriture des queries
+WYSIQ_DEBUG_WWW | 0/1 | Requêtes HTTP
+WYSIQ_DEBUG_AI | 0/1 | Envoi des requêtes IA
+WYSIQ_DEBUG_MQTT | 0/1 | Connexion et publication MQTT
+WYSIQ_DEBUG_REMOTE | 0/1 | Routage des graphes et envoi direct
+WYSIQ_DEBUG_MCP | 0/1 | Découverte et lecture MCP
+WYSIQ_DEBUG_WORKER | 0/1 | Lancement des workers
+WYSIQ_OPEN_QUERY_LOG | 0/1 | Open query trace filter
+XIQUERY_TRACE_METRIC / WYSIQ_POLAR_NAV_DEBUG | 0/1 | Legacy opt-in; DEBUG
+WYSIQ_DIAGNOSTICS | 1 | Legacy startup switch; errors always active after workspace
+WYSIQ_EDITION | FREE/STANDARD/EXPERT/ENTERPRISE | Source edition
+WYSIQ_GRAPH_HUB | 0/1 | Graph hub (1)
+WYSIQ_GRAPH_HUB_PORT | TCP port | Automatic default
+WYSIQ_ROOT / WYSIQ_HELP_ROOT | path | Help resources
+WYSIQ_LANG | language | Activity language
+WYSIQ_HDBCLI_PATH | path | SAP HANA driver
+WYSIQ_SUPPORT_LICENSE | secret | AI support
+WYSIQ_BETA_GUARD | internal | Reserved
+OLLAMA_MODELS | path | Ollama models
+TWELVE_DATA_API_KEY | secret | Finance connector
+WYSIQ_ACTIVITY_HOST | host | 0.0.0.0
+WYSIQ_ACTIVITY_PORT | port | 8088
+WYSIQ_ACTIVITY_DATA | path | server_data
+
+WYSIQ_WORKER
+WYSIQ_WORKER_QUERY
+WYSIQ_WORKER_QUERY_TEMP
+WYSIQ_WORKER_ROOT
+WYSIQ_WORKER_PARAMS
+WYSIQ_WORKER_PARENT_PID
+WYSIQ_WORKER_TOKEN
+WYSIQ_WORKER_LAUNCHER
+
+API / AI
+OPENAI_API_KEY — OpenAI
+ANTHROPIC_API_KEY — Anthropic
+GEMINI_API_KEY — Google Gemini
+XAI_API_KEY — xAI
+DEEPSEEK_API_KEY — DeepSeek
+DASHSCOPE_API_KEY — Qwen
+OPENROUTER_API_KEY — OpenRouter
+CURSOR_API_KEY — Cursor
+MOONSHOT_API_KEY — Moonshot
+ZAI_API_KEY — Z.AI
+MINIMAX_API_KEY — MiniMax
+OPEN_WEBUI_API_KEY — Open WebUI
+WYSIQ_AI_API_KEY — OpenAI-compatible
+
+
+SYNTAXE DES VARIABLES D’ENVIRONNEMENT — WINDOWS, macOS, LINUX
+
+Définir les variables dans le terminal avant de lancer WysiQ. Elles sont héritées par les processus enfants. Les exemples de clés sont fictifs : remplacer par votre clé sans la partager.
+Sans debug.json, WYSIQ_DEBUG=1 active toutes les catégories par défaut ; une variable de catégorie à 0 permet de la désactiver. Les réglages Apply live ont priorité.
+
+Lancez WysiQ depuis le même terminal (ou le même fichier BAT) que celui où vous avez défini les variables. Un lancement depuis un raccourci Windows, le Finder macOS ou le menu des applications Linux ne récupère pas nécessairement ces variables.
+
+Windows : placez-vous dans le dossier contenant WysiQ.exe avant d’exécuter les commandes.
+
+Windows — CMD / .bat
+SET "WYSIQ_DEBUG=1"
+SET "WYSIQ_DEBUG_METRIC=1"
+SET "WYSIQ_DEBUG_FILE=1"
+SET "WYSIQ_DEBUG_CONSOLE=0"
+SET "WYSIQ_HELP_ROOT=C:\WysiQ Help"
+SET "OPENAI_API_KEY=YOUR_API_KEY"
+WysiQ.exe
+
+Supprimer une variable (ne pas confondre avec la valeur 0).
+SET "WYSIQ_DEBUG_METRIC="
+
+Windows — PowerShell
+$env:WYSIQ_DEBUG = '1'
+$env:WYSIQ_DEBUG_METRIC = '1'
+$env:WYSIQ_DEBUG_FILE = '1'
+$env:WYSIQ_DEBUG_CONSOLE = '0'
+$env:WYSIQ_HELP_ROOT = 'C:\WysiQ Help'
+$env:OPENAI_API_KEY = 'YOUR_API_KEY'
+.\WysiQ.exe
+
+Supprimer une variable (ne pas confondre avec la valeur 0).
+Remove-Item Env:WYSIQ_DEBUG_METRIC -ErrorAction SilentlyContinue
+
+macOS (zsh / bash) — Linux (bash / sh)
+export WYSIQ_DEBUG=1
+export WYSIQ_DEBUG_METRIC=1
+export WYSIQ_DEBUG_FILE=1
+export WYSIQ_DEBUG_CONSOLE=0
+export WYSIQ_HELP_ROOT="$HOME/WysiQ Help"
+export OPENAI_API_KEY='YOUR_API_KEY'
+
+macOS : si WysiQ est installé dans Applications (Intel ou Apple Silicon) :
+/Applications/WysiQ.app/Contents/MacOS/WysiQ
+
+Si WysiQ.app est ailleurs, adaptez le chemin.
+
+Linux : placez-vous dans le dossier extrait contenant WysiQ :
+./WysiQ
+
+Supprimer une variable (ne pas confondre avec la valeur 0).
+unset WYSIQ_DEBUG_METRIC

@@ -66,3 +66,5 @@ The saved mask (Mask column) allows re-importing the same file with exactly the 
 Excel import: XLS (97-2003) and XLSX; XLS export is not provided.
 
 Import formats: XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT and Parquet. The initial WysiQ explorer filter shows all supported formats. For ODT and DOCX, select a table like a sheet; only tables are imported, not the entire document. Nested tables and merged Word cells are rejected. Macros are never executed.
+
+DuckDB databases (.duckdb without WysiQ JSON): Bulk load opens the DuckDB database window to choose its tables and views; each one becomes a Workspace table with its own row here. Reload selected copies it again from the same table of the database. See the ? of that window.

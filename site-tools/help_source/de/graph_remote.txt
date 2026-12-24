@@ -46,7 +46,7 @@ ebenfalls etwa 4 Sekunden lang, danach kehrt der übliche Kontext zurück.
 
  RUNDE SCHALTFLÄCHEN — PALETTEN DES AKTIVEN GRAPHEN
 
-Eine Reihe runder Schaltflächen öffnet oder schließt jedes Fenster
+Eine Reihe von 10 runden Schaltflächen öffnet oder schließt jedes Fenster
 des aktiven Graphen. Grün = offen, grau = geschlossen. Ein Klick auf eine
 grüne Schaltfläche schließt das Fenster, ein Klick auf eine graue öffnet es.
 Der Zustand wird bei jeder Rückkehr zur Fernbedienung aktualisiert.
@@ -57,6 +57,7 @@ Der Zustand wird bei jeder Rückkehr zur Fernbedienung aktualisiert.
        sie wieder an. Grün = Kopfzeile sichtbar.
   Se   Serien-Palette (Serien, Stile, Metriken, X/Y-Achsen)
   PC   PCA-Werkstatt (Hauptkomponentenanalyse)
+  AI   AI Command Center
   Ta   Tabellen-Palette (Spalten, Sortierung, WHERE-Filter, Export)
   Ar   Area-Palette (Rechteck, Statistik, Tests, PCA, Identify/Fit)
   Te   Fenster Statistische Tests
@@ -71,6 +72,7 @@ LINE / POLAR   Schaltet den aktiven Graphen zwischen kartesischem und polarem
                Modus um. Die Beschriftung zeigt den aktuellen Modus.
 PLOT           Zeichnet den aktiven Graphen neu und setzt die Ansicht zurück
                (Grenzen der Serien-Palette oder automatische Skalierung).
+📦             Bereitet den Graphen zum Teilen vor (siehe PREP unten).
                Rechtsklick: Kontakte / Kanäle schnell ein- und ausschalten.
 ?              Öffnet diese Hilfe.
 
@@ -207,6 +209,22 @@ Ansichten, z. B. eine zum Graphen gewordene Area, bleiben im Graph-Combo):
           grauen Punkt, um diesen Graphen zum MAIN zu machen
 In der aufgeklappten Liste öffnet ein Klick (links oder rechts) auf eine
 Serie deren Stilfenster.
+
+
+ PREP — SCHALTFLÄCHE 📦
+
+Die Schaltfläche 📦 bereitet den aktiven Graphen in share/outbox/graphs/ vor.
+Es wird nichts gesendet, bevor Sie Hauptfenster → Share → Outbox verwenden.
+
+  Linksklick    Öffnet das Fenster Prep:
+                  • optionaler Sprachrekorder (● Rec / ■ Stop / ▶ Play / Erase)
+                  • 📦 Prep → schreibt das HTML (+ optional WAV) nach share/outbox/graphs/
+                  • öffnet das Share Center, Reiter Outbox
+                  • Cancel → schließt, ohne etwas zu schreiben
+  Rechtsklick   Kontakte / Kanäle schnell ein- und ausschalten.
+
+Senden: Share → Outbox (Dateien, Empfänger, Kanal Email / Telegram / Both).
+Einrichtung der Kontakte und Kanäle: Hauptfenster → Share → Setup.
 
 
  BILDSCHIRM 2

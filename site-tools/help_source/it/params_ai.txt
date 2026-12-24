@@ -1,0 +1,141 @@
+IMPOSTAZIONI — AI Analyst  (Impostazioni › scheda AI)
+
+Questa finestra configura i profili AI usati dal pulsante AI Analyst nella
+finestra grafica. Più profili possono coesistere; solo uno è attivo alla volta.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TIPO, PROFILO, NAME, MODEL — PERCHÉ TANTI CAMPI?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Quattro livelli, dal generale al preciso:
+
+  Tipo     COME parlare con un provider (protocollo, URL predefinita, chiave API).
+           Modello riutilizzabile — un Tipo serve a molti Profili.
+           Esempi: ollama_openai, openai_cloud. File in WysiQ/AI/types/.
+
+  Profilo  UNA connessione configurata in WysiQ (la vostra istanza).
+           Tipo + Base URL + Model + timeout + chiave + opzioni.
+           File in WysiQ/AI/profiles/ (un JSON per profilo).
+
+  Name     Etichetta leggibile — mostrata nel combo (con badge).
+           Può differire dal Model: Name « Ollama balanced », Model llama3.1:8b.
+           Dopo Scan LLM… spesso Name = Model — si può rinominare.
+
+  Model    Identificatore esatto inviato all'API — deve corrispondere al provider.
+           Ollama: tag da « ollama list ». OpenAI: gpt-5.5, ecc.
+
+Perché separare Tipo e Profilo?
+  Stesso Tipo, più Profili — es. Ollama su localhost, qwen su LAN,
+  o stesso modello con timeout diverso. Cloud: un tipo openai_cloud,
+  profili GPT-5.5 / GPT-5.4 mini con chiavi diverse.
+
+Il combo [LAN 192.168.8.101] qwen3-coder:30b NON è un quinto campo:
+  badge + Name. L'IP viene dalla Base URL.
+
+Per Ollama LAN semplice: Base URL, Model, Timeout bastano.
+  « Usa memoria server se disponibile » non ha effetto su Ollama/LM Studio.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OLLAMA LOCALE — CONFIGURAZIONE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IA locale gratuita via Ollama (endpoint compatibile OpenAI). Nessuna chiave
+API, nessuna internet. Sulla propria macchina — GPU consigliata per modelli >= 8B.
+
+Install / setup:
+
+1. Installare Ollama — https://ollama.com
+
+2. Scaricare un modello (in base a dimensione / RAM):
+     ollama pull llama3.2:3b       ~2 GB  veloce, compiti semplici
+     ollama pull llama3.1:8b       ~5 GB  equilibrio ✓
+     ollama pull mistral:7b        ~4 GB  buona analisi
+     ollama pull gemma2:9b         ~6 GB  molto capace
+     ollama pull phi3:mini         ~2 GB  ultra-veloce, leggero
+     ollama pull qwen2.5:7b        ~5 GB  eccellente multilingue
+     ollama pull deepseek-r1:8b    ~5 GB  ragionamento
+     ollama pull qwen3-coder:30b   ~18 GB coding (GPU/RAM, LAN OK)
+
+3. Endpoint avviato automaticamente: http://localhost:11434/v1
+
+4. In WysiQ Settings › AI:
+     Tipo = Ollama locale · Modello = llama3.1:8b · Timeout = 180 s
+
+Nota: la prima chiamata carica il modello (~20 s). Le successive sono veloci.
+
+Più semplice: Scan LLM… rileva modelli su questo PC o LAN
+(es. 192.168.8.101) — vedi sezione sotto.
+
+Selezione del profilo
+Combo Profile   Elenca tutti i profili con etichetta compatta:
+                  [Cloud] Gemini 3.5 Flash
+                  [Local Ollama] Ollama balanced
+                  [LAN 192.168.8.101] qwen3-coder:30b
+                Il badge indica dove gira il modello — cloud, questo PC
+                o un altro host sulla LAN.
+
+New blank…      Crea un profilo dal modulo corrente (Tipo, URL, modello…).
+
+Duplicate…      Copia il JSON del profilo selezionato in un nuovo id.
+
+Delete          Elimina definitivamente il profilo.
+                I profili predefiniti (es. My Favorite Profile 1/2/3)
+                non vengono ricreati dopo l'eliminazione.
+
+Campi del profilo
+Enabled, Name, Type, Base URL, Model, Max tokens, Temperature, Timeout (s).
+
+Chiave API
+Provider / Key / Get ↗   per fornitori cloud.
+Nessuna chiave per Ollama o LM Studio sulla propria macchina.
+
+Barra pulsanti
+Save / Save key 🔓 / 🧭 Assistant… / Discover… / Scan LLM… / Catalog… /
+AI folder / Test / ?
+🧭 Assistant… = configurazione passo passo (trova i modelli su questo PC, in
+rete e nel cloud, li prova e crea i profili).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MY FAVORITE PROFILE 1 / 2 / 3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tre slot vuoti forniti con WysiQ per configurare un server locale
+compatibile OpenAI (Base http://localhost:8000/v1, Model your-model-name).
+Disabilitati di default.
+
+Uso tipico: duplicare un profilo Ollama o impostare Tipo «OpenAI-compatible»,
+Base URL e Model; spuntare Enabled quando pronto.
+
+Eliminabili con Delete — non vengono ricreati.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCAN LOCAL LLMs… — RIEPILOGO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  • Tipi di server — Ollama (11434), LM Studio (1234), Other (8000).
+  • Host — 127.0.0.1, localhost, IP LAN, nome macchina.
+    Gli URL cloud vengono rifiutati automaticamente.
+  • Scansione subnet LAN — opzionale, lenta.
+  • Barra di avanzamento durante la scansione.
+  • Apply selection — un profilo per modello selezionato.
+    Profili LAN: [LAN ip] nel combo.
+
+? in quella finestra apre l'aiuto completa (scan_local_llms).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AGGIUNGERE ACCESSO AI (JSON)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Livello 1 — Nuovo profilo su tipo esistente (New blank… / Duplicate…).
+Livello 2 — Nuovo fornitore compatibile OpenAI via JSON in WysiQ/AI/.
+Riavviare WysiQ.
+
+
+TEST AI CAPABILITIES
+Esegue piccoli compiti reali con risposta nota sul profilo scelto: chiamata di
+strumento corretta (compute, nome e parametri), calcolo esatto su una piccola
+tabella nota, rifiuto corretto quando il dato non esiste, ed esecuzione pandas
+su un file caricato solo se la piattaforma dichiara un sandbox. Viene rilevata
+anche l'API file. Il risultato è salvato con il profilo e « Add AI access… » lo
+usa per avvisare. Il modello decide la qualità, la piattaforma
+(AI/types/*.json, blocco capabilities) decide le capacità.

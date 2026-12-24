@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHARE &amp; PUBLISH CENTER — WysiQ</title>
+<meta name="description" content="SHARE &amp; PUBLISH CENTER">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/share_params.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/share_params.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/share_params.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/share_params.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/share_params.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/share_params.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="SHARE &amp; PUBLISH CENTER — WysiQ"><meta property="og:description" content="SHARE &amp; PUBLISH CENTER"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/share_params.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SHARE & PUBLISH CENTER — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/share_params.html"}</script>
+</head>
+<body data-page="manual:share_params">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/share_params.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/share_params.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/share_params.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/share_params.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/share_params.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-en.html">Guides</a> / Data refresh and sharing</p><p class="product">WysiQ built-in help</p><h1>SHARE &amp; PUBLISH CENTER</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">SHARE &amp; PUBLISH CENTER
+══════════════════════════════════════
+
+TERMINOLOGY
+───────────
+WysiQuery   The live ensemble: source table + analysis (series,
+            metrics, filters) + graph window.
+Query       A saved WysiQuery snapshot (query.json in queries/).
+Queries     Plural — several saved Query files.
+
+WysiQ prepares share packages from an open WysiQuery (graph HTML
+snapshot) or from an exported Query (ZIP bundle) — interactive HTML
+(matplotlib PNG with zoom/pan in the browser; Plotly on WiFi local
+preview), optional voice brief, short insight text — then publishes
+automatically where safe, and prepares drafts for social networks.
+
+Query ZIP exports follow the same publish pipeline
+(gallery, feeds, LinkedIn draft, Telegram channel).
+
+Prep button 📦 in the graph remote palette:
+  Left-click   = open prep popup (recorder + stage to outbox)
+  Right-click  = quick toggle contacts On/Off
+
+Main window → Share → Outbox:
+  list staged files, select recipients, Send.
+  Automatic channels (Publish tab) run on Send, not on Prep.
+
+
+══════════════════════════════════════
+ OUTBOX TAB
+══════════════════════════════════════
+
+Staged files live in:
+  workspace/share/outbox/graphs/    HTML, PNG, PDF, voice WAV
+  workspace/share/outbox/queries/   Query ZIP bundles
+
+Sources: Remote 📦 Prep, Print export (optional), Query → Share…
+Manual WhatsApp: attach files from share/outbox/graphs/ or …/queries/
+
+
+══════════════════════════════════════
+ PUBLISH TAB
+══════════════════════════════════════
+
+AUTOMATIC CHANNELS
+
+  Telegram      broadcast to channel + direct contact send
+  Discord       webhook post — file + link + caption when enabled
+  Site gallery  copy HTML/ZIP to local / public gallery folder
+  RSS           update wysiq_feed.xml
+  JSON feed     update wysiq_feed.json for site / API reuse
+
+  Check the channels you want active, then click
+  &quot;Save publish options&quot;.
+
+  TG channel ID   broadcast channel or group chat ID
+  TG bot id       optional — overrides the bot in bots.json
+
+  Discord webhook   channel webhook URL from Discord server settings
+                    posts HTML/ZIP attachment + caption + link
+
+SEMI-AUTOMATIC SOCIAL NETWORKS
+
+  LinkedIn      copy post text + open LinkedIn in browser
+  Reddit        prepare title / body; user submits manually
+  X / Twitter   open intent-tweet with text and link
+
+  These channels open a browser tab with the draft
+  pre-filled. You complete and submit the post yourself.
+
+DEFAULT MESSAGE IDENTITY
+
+  Site base URL    base address linked in all posts
+                   e.g. https://wysiq.org
+  Default tags     hashtags added to social drafts
+                   e.g. #WysiQ #DataVisualization #Analytics
+  Signature        footer text in generated posts
+                   e.g. Generated with WysiQ
+
+
+══════════════════════════════════════
+ GALLERY / FEEDS TAB
+══════════════════════════════════════
+
+SITE GALLERY
+
+  Local folder     destination for exported HTML / ZIP files
+                   leave empty → workspace/share/outbox/graphs
+                   Query → subfolder gallery/queries/
+  Public base URL  address where gallery files are reachable
+                   e.g. https://wysiq.org/visualizations
+
+RSS / JSON FEEDS
+
+  RSS title        channel title in the feed XML
+  RSS description  short channel description
+  JSON filename    output filename for the JSON feed
+                   default: wysiq_feed.json
+
+GENERATED FILES
+
+  Text area showing all files currently present
+  in the publish folder. Click &quot;Refresh list&quot; to update.
+
+Buttons:
+  Save gallery/feed options   persist current settings
+  Refresh list                rescan the publish folder
+  Open publish folder         open the folder in Explorer
+
+
+══════════════════════════════════════
+ SOCIAL DRAFTS TAB
+══════════════════════════════════════
+
+Test the draft templates before publishing.
+
+  Title     title of the graph or analysis
+  URL       public link to the graph HTML file
+  Insight   optional one-line observation about the data
+
+PREVIEW / OPEN
+
+  Preview LinkedIn / Preview Reddit / Preview X
+               pick one — draft appears in the preview area
+  Open LinkedIn / Open Reddit / Open X
+               pick one — opens the network with the preview text
+
+  Copy text          copy the preview to clipboard
+  Create draft files save one .txt file per network
+                     in workspace/share/drafts/
+
+
+══════════════════════════════════════
+ DISCORD — HOW TO SET UP AND TEST
+══════════════════════════════════════
+
+Discord is fully automatic (like Telegram channel broadcast):
+each 📱 or 📤 Send posts directly to your Discord channel via a
+webhook. No browser tab to complete — the message appears at once.
+
+Unlike LinkedIn, Discord receives the .html or .zip file as an
+attachment. You do NOT need a public website or hosting for
+recipients to open the graph — they download it from Discord.
+
+WHAT WysiQ SENDS TO DISCORD
+
+  • Caption text     short message from the generic publish template
+                     (title, URL, default tags)
+  • File attachment  graph .html or Query .zip
+  • Voice memo       WysiQ_{title}_voice.wav when recorded on 📱 Send
+  • Embed            card with graph title + clickable link (when URL is set)
+
+Configuration is stored in:  workspace/share/publish.json
+
+STEP 1 — CREATE A WEBHOOK IN DISCORD
+
+  1. Open Discord (app or browser) → your server
+     (create a free server if needed: &quot;+&quot; → Create My Own).
+  2. Create or pick a text channel, e.g.  #wysiq-graphs
+  3. Channel settings (⚙ next to the channel name)
+     → Integrations → Webhooks → New Webhook
+  4. Name it &quot;WysiQ&quot; (or any label), confirm the target channel.
+  5. Click &quot;Copy Webhook URL&quot;
+     Format: https://discord.com/api/webhooks/123456789/AbCdEf…
+
+  Keep this URL secret — anyone with it can post to your channel.
+
+STEP 2 — CONFIGURE WysiQ
+
+  1. Open Share Center… (Share menu).
+  2. Publish tab → Automatic channels → check Discord.
+  3. Paste the URL in &quot;Discord webhook&quot;.
+  4. Click &quot;Save publish options&quot;.
+
+  Discord is off by default (unlike LinkedIn). You must check it once.
+
+STEP 3 — TEST WITH A GRAPH (same path as Telegram)
+
+  1. Open a graph with data.
+  2. Left-click 📱 in the graph remote palette.
+  3. Optionally record a voice comment → Send.
+
+  After direct Email/Telegram delivery, the publish pipeline also
+  posts to Discord when enabled. Check your Discord channel:
+  you should see the caption, the attached .html file, WysiQ_{title}_voice.wav
+  (if recorded), and an embed.
+
+  For a Query: Query &gt; Export query → 📤 Share… → Send.
+  Discord receives the .zip bundle the same way.
+
+TELEGRAM CHANNEL vs DISCORD WEBHOOK
+
+  Telegram channel     needs BotFather bot + TG channel ID + bot token
+  Discord webhook      only the webhook URL — no bot per recipient
+
+  Both attach the file directly. Both send voice memos on 📱 Send.
+  Both work without wysiq.org hosting.
+
+WITHOUT ACTIVE HOSTING (DOMAIN ONLY)
+
+  Discord works immediately: the interactive .html is uploaded to
+  Discord as a file. Members click the attachment → opens in browser.
+
+  The embed link may point to a local or WiFi URL if no public URL
+  is configured — the attachment still works; only the embed link
+  may be less useful until Gallery or HTTP Server is configured.
+
+TROUBLESHOOTING
+
+  Nothing in Discord     → Discord unchecked, empty webhook URL, or
+                           &quot;Save publish options&quot; not clicked.
+  Invalid webhook        → recreate the webhook in Discord and paste
+                           the new URL (must start with https://).
+  Webhook deleted        → Discord returns an error; WysiQ skips silently —
+                           check the channel and update publish.json.
+  File too large         → Discord limit ~25 MB; WysiQ graph HTML is ~150 KB.
+  No voice on Discord    → record before Send in the 📱 popup; same as Telegram.
+
+
+══════════════════════════════════════
+ LINKEDIN — HOW TO TEST (WITH OR WITHOUT A LIVE SITE)
+══════════════════════════════════════
+
+LinkedIn is semi-automatic: WysiQ prepares the post text and opens
+LinkedIn in your browser. You paste the text and publish yourself.
+
+PREREQUISITES (2 minutes)
+
+  1. Open Share Center… (Share menu).
+  2. Publish tab → check LinkedIn (Semi-automatic social networks).
+  3. Click &quot;Save publish options&quot;.
+  LinkedIn is enabled by default. Telegram and LinkedIn can both stay on.
+
+TEST 1 — WITHOUT SENDING A GRAPH (fastest)
+
+  Social drafts tab in Share Center:
+
+    1. Edit Title and URL if needed (use a real https://… URL when you have one).
+    2. Combo Preview LinkedIn → draft text appears in the preview area.
+    3. Copy text → paste elsewhere (Ctrl+V) to verify the clipboard.
+    4. Combo Open LinkedIn → browser opens LinkedIn share dialog with the URL.
+
+  This validates template + clipboard + browser open — no graph send required.
+
+TEST 2 — SAME AS TELEGRAM (via 📱 on a graph)
+
+  1. Open a graph with data.
+  2. Left-click 📱 in the graph remote palette.
+  3. Optionally record a voice comment → Send.
+
+  What happens automatically:
+    • LinkedIn post text is copied to the clipboard.
+    • LinkedIn opens in the browser (share-offsite with the URL).
+    • A draft .txt file is also saved in
+      workspace/share/drafts/  (…_linkedin_….txt).
+
+  In LinkedIn: paste the text (Ctrl+V), check the link, then publish yourself.
+
+IMPORTANT — THE URL IN THE POST
+
+  LinkedIn can only preview links that are reachable from the public
+  Internet (LinkedIn&#x27;s servers fetch the page).
+
+    URL source                         LinkedIn link preview
+    ─────────────────────────────────  ───────────────────────
+    http://192.168.x.x:47430 (WiFi)    ✗  local only — no preview
+    Local path (C:\… or workspace/…)   ✗  not a web link
+    Public base URL (Gallery tab)      ✓  when files are on a web server
+    HTTP Server upload (Setup tab)     ✓  when upload succeeds
+    Site base URL (Publish tab)        ✓  only if that address really serves files
+
+NO ACTIVE HOSTING (DOMAIN ONLY)
+
+  You may own wysiq.org, wysiq.fr, wysiq.eu, etc. without running a
+  website yet. That is normal during setup.
+
+  What still works without hosting:
+    • Telegram (direct .html file to contacts or channel) — like your test
+    • Email with .html attachment
+    • Manual WhatsApp via workspace/share/outbox/graphs/ or …/queries/
+    • LinkedIn text copied + browser opened (Social drafts or 📱 Send)
+    • Draft .txt files in workspace/share/drafts/
+
+  What does not work until files are served on the web:
+    • Clickable public link inside a LinkedIn post (preview card)
+    • RSS/JSON feeds pointing to real public pages
+    • Site gallery Public base URL (e.g. https://wysiq.org/visualizations)
+
+  When you add hosting later:
+    • Gallery / Feeds → Local folder + Public base URL on your server
+    • or Setup → HTTP Server → Public URL + Upload path
+    • wysiq.org cloud hosting — coming soon
+
+  Until then: use Telegram or Email for the interactive .html file;
+  use LinkedIn for the prepared text — paste manually, or attach /
+  mention the file you shared by another channel.
+
+TROUBLESHOOTING
+
+  Nothing opens        → LinkedIn unchecked or &quot;Save publish options&quot; not clicked.
+  Empty clipboard      → retry; Windows may block clipboard from a background thread.
+  LinkedIn opens but   → configure a public URL (Gallery or HTTP Server) when
+  link is useless          hosting is available; local WiFi URL is not enough.
+
+
+══════════════════════════════════════
+ SETUP TAB — CONTACTS
+══════════════════════════════════════
+
+Stored in:  workspace/share/contacts.json
+
+Add contacts manually or import from a spreadsheet.
+Each contact has:
+  Name   — display name
+  Email  — for Email / SMTP delivery
+  Phone  — stored as reference for Telegram
+
+COLUMNS IN THE CONTACT LIST
+
+  On    = contact enabled globally
+          Click to toggle on/off.
+
+  ✉ on  = email channel active
+          Click to toggle on/off.
+
+  ✈ on  = Telegram channel active
+          Click to toggle on/off.
+
+  📱 on  = phone reference (manual WhatsApp sharing)
+          WysiQ copies files to workspace/exchange/
+          — no automatic WhatsApp send (paid API).
+
+  TG    = ✓ if Telegram Chat ID is registered
+          (see Telegram section — Step 3)
+
+IMPORT FROM SPREADSHEET
+
+  Click &quot;Import xlsx/csv&quot; to load an Excel or CSV file.
+  A popup lets you map your columns:
+    Name column  → contact display name (required)
+    Email column → used for SMTP delivery
+    Phone column → stored as phone reference
+
+  Existing contacts are not overwritten.
+  New names are appended to contacts.json.
+
+
+══════════════════════════════════════
+ SETUP TAB — EMAIL / SMTP
+══════════════════════════════════════
+
+Stored in:  workspace/share/sender.json
+
+WysiQ sends the graph as a .html attachment via SMTP.
+If a voice comment was recorded, it is attached as
+WysiQ_{graph title}_voice.wav in the same email.
+
+FIELDS
+
+  Sender name   shown in the From field of the email
+  SMTP server   e.g. smtp.gmail.com
+  Port          587 for STARTTLS  /  465 for SSL
+  Username      your email address
+  Password      see Gmail note below
+  STARTTLS      recommended for port 587
+
+GMAIL
+
+  Gmail requires an App Password — not your regular
+  Google account password.
+  Go to:  myaccount.google.com
+          → Security
+          → 2-Step Verification
+          → App passwords
+          → Create &quot;WysiQ&quot;
+  Use the 16-character code (no spaces).
+
+HTML MODE
+
+  Standalone    ~3.5 MB   works fully offline
+                          Plotly.js embedded (WiFi / legacy paths)
+
+  Lightweight   ~500 KB   requires internet connection
+                          Plotly.js loaded from CDN
+
+  Note: Email and Telegram graph delivery currently uses
+  a standalone matplotlib PNG HTML (~150 KB) with touch
+  zoom/pan — independent of the Plotly mode above.
+
+
+══════════════════════════════════════
+ SETUP TAB — TELEGRAM
+══════════════════════════════════════
+
+WysiQ sends the graph .html file directly via a free
+Telegram Bot. Zero cost. No third-party service.
+
+If a voice comment was recorded, it is sent as a
+separate audio message after the graph.
+
+STEP 1 — CREATE YOUR BOT
+
+  Open Telegram → search @BotFather → send /newbot
+  Give it a name, e.g.:  WysiQ Analytics
+  Give it a username ending in &#x27;bot&#x27;,
+    e.g.:  wysiq_mycompany_bot
+
+  👍 Help WysiQ grow — include &#x27;wysiq&#x27; in the name.
+
+  BotFather gives you a token like:  123456:ABCdef...
+
+STEP 2 — PASTE TOKEN AND VERIFY
+
+  Paste the token → click Verify &amp; Save.
+  WysiQ calls getMe to confirm the token is valid.
+  The token is saved in workspace/share/sender.json.
+
+STEP 3 — REGISTER RECIPIENTS
+
+  Each recipient must open your bot in Telegram and
+  send /start (once only).
+  Then click &quot;Scan new contacts&quot; in WysiQ.
+  WysiQ reads incoming messages and registers each
+  Chat ID automatically in contacts.json.
+
+STEP 4 — SEND TEST MESSAGE
+
+  Sends a confirmation text to all registered
+  Telegram contacts to verify everything works.
+
+ON SEND (📱 BUTTON)
+
+  WysiQ calls sendDocument to deliver the graph .html
+  file directly into the recipient&#x27;s Telegram chat.
+  The recipient taps the file → opens in their mobile
+  browser → zoom and pan available.
+
+
+══════════════════════════════════════
+ SETUP TAB — HTTP SERVER
+══════════════════════════════════════
+
+For teams with an internal web server or NAS.
+
+WysiQ uploads the graph HTML to your server and
+generates a short clickable link sent to recipients.
+
+FIELDS
+
+  Public URL    base URL visible to recipients
+                e.g. https://wysiq.mycompany.com
+
+  Upload path   server-side destination folder
+                e.g. /var/www/wysiq/graphs
+                or the SFTP remote path
+
+  Username      server login (if required)
+  Password      server password (if required)
+
+METHODS
+
+  SFTP          SSH file transfer — most secure
+  FTP           classic FTP
+  HTTP PUT      REST upload endpoint
+  Local folder  shared network drive or folder
+
+wysiq.org cloud hosting — coming soon.
+
+When Public URL and Upload path are configured here, each 📱 or 📤
+Send also uploads the graph HTML or Query ZIP to your server
+(local folder, HTTP PUT, FTP, or SFTP if paramiko is installed).
+The public link is used in feeds, Discord, Telegram channel, and
+social drafts when upload succeeds.
+
+
+══════════════════════════════════════
+ SEND POPUP (📱 left-click)
+══════════════════════════════════════
+
+The send popup appears when you left-click 📱
+in the graph remote palette.
+
+  Voice recorder (optional)
+    ● Rec    start recording
+    ■ Stop   stop recording
+    ▶ Play   play back the recording
+    Erase    discard the recording
+
+  To:   list of enabled contacts that will receive
+        the graph (and voice comment if recorded)
+
+  📤 Send   delivers to all listed contacts:
+    Email contacts    → graph .html + voice .wav
+                        sent as email attachments
+    Telegram contacts → graph .html sent via bot,
+                        voice .wav sent as audio
+
+  Cancel    closes without sending
+
+WHATSAPP SHARING (MANUAL)
+
+  Graphs (.html) are copied to  workspace/share/outbox/graphs/
+  Queries (.zip) are copied to  workspace/exchange/queries/
+  Share these files manually from WhatsApp on your phone
+  or desktop — no automatic WhatsApp send.
+
+On each 📱 or 📤 Send, WysiQ also runs the Publish pipeline
+when enabled: exchange copy, HTTP server upload (if configured),
+gallery, JSON/RSS feeds, Telegram channel broadcast, Discord
+webhook, LinkedIn draft (text copied + browser opened).
+
+
+══════════════════════════════════════
+ QUERY SHARE (📤 after Export query)
+══════════════════════════════════════
+
+After Query &gt; Export query, the result popup offers 📤 Share…
+
+  Channel     Email / Telegram / Both (default from Setup)
+  Bot         optional Telegram bot selector (bots.json)
+  Recipients  checkbox list — only selected contacts receive
+              the Query ZIP bundle
+
+On Send, the same publish side effects run as for graphs:
+  exchange/queries/   manual WhatsApp / file sharing
+  gallery/queries/    if Site gallery is enabled
+  JSON / RSS feeds    if enabled in Publish tab
+  Discord webhook     if Discord is enabled + webhook URL set
+  LinkedIn            draft text copied + share dialog opened
+  Telegram channel    if TG channel ID is configured
+
+Import on the recipient side: Query &gt; Import query.
+
+Note: a Query ZIP contains the saved WysiQuery definition
+(table, analysis, graph settings, optional PNG/PPTX, voice memo) —
+not just a graph HTML snapshot.
+
+The ZIP is sent as-is (Email, Telegram, Discord webhook, gallery) so
+technically skilled recipients can import it via Query &gt; Import query,
+adjust WHERE clauses, filters and metrics, and rebuild or modify the graph.
+
+Optional voice memo inside the bundle:
+  WysiQ_{query name}_voice.wav
+  (older bundles may still contain voice_note.wav)
+
+
+══════════════════════════════════════
+ SETUP TAB — SEND LOG
+══════════════════════════════════════
+
+Stored in:  workspace/share/send_log.json
+
+Every Email and Telegram send (graph or Query) is logged here.
+
+  Refresh     reload the log from disk
+  Purge       delete all log entries (confirmation required)
+  Export CSV  save the log as a spreadsheet file
+
+Columns: date/time, graph or Query title, channel, contact,
+address, status (OK / ERR), error message if any.
+
+
+══════════════════════════════════════
+ INFO BAR RESULT (graphs)
+══════════════════════════════════════
+
+  📱 2/2 sent 14:35
+  📱 1 sent — ERR UserWysiQ/TG: no chat_id 14:35
+  📱 0/1 sent — ERR UserWysiQ/email: SMTP error 14:35
+</pre></article><p style="margin-top:34px"><a href="../../../guides-en.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../editions-en.html">Editions</a></li><li><a href="../../../discover-en.html">Discover</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Expert AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../guides-en.html">Guides</a></li><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

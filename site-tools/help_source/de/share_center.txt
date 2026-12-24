@@ -1,0 +1,113 @@
+SHARE & PUBLISH CENTER
+══════════════════════════════════════════════
+
+NEUE AUTOMATISIERTE OBERFLAECHE
+──────────────────────────────────────────────
+Das Center ist jetzt in 4 Register gegliedert: Send, Channels, Advanced und Help.
+
+Channels erkennt vorhandene Einstellungen automatisch und verwendet sie weiter.
+  • Auto configure: waehlt wenn moeglich automatisch einen gueltigen Telegram-Bot,
+    prueft ihn und versucht einen aktuellen Kanal/eine Gruppe zu erkennen.
+  • Check channels: prueft Telegram, den Discord-Webhook und den Gallery-Ordner.
+  • LinkedIn, Reddit und X sind Assisted: WysiQ bereitet den Text vor
+    und oeffnet den Browser; das endgueltige Senden bleibt manuell.
+
+Die bisherigen Seiten Publish, Gallery/Feeds, Social drafts und Setup bleiben
+unter Advanced erhalten und sind nur fuer Detail-Einstellungen noetig.
+
+VOLLSTÄNDIGER WORKFLOW — VON DATEN ZUM TEILEN
+──────────────────────────────────────────────
+
+SCHRITT 1 — GRAPH ERSTELLEN
+  1. Hauptfenster: Tabelle im Workspace-Baum auswählen.
+  2. "Open graph" klicken (oder Tabelle doppelklicken).
+     Ein Graph-Fenster öffnet sich mit den Daten.
+  3. Graph-Toolbar → Series: Serien hinzufügen, X-Achse wählen, Stile setzen.
+  4. Graph-Toolbar → PLOT: Analyse ausführen und Graph zeichnen.
+  5. Zoom, Pan, Polarmodus, Legende nach Bedarf anpassen.
+     Navigationssteuerung in der Graph-Remote-Palette
+     (Toolbar → Graph-Schaltfläche, oder schwebendes WysiQ-Remote).
+
+SCHRITT 2 — FÜR TEILEN VORBEREITEN
+  In der Graph-Remote-Palette auf 📦 klicken (Linksklick):
+    • Ein Popup öffnet sich mit dem Graph-Titel.
+    • Optional: ● Rec zum Aufnehmen eines Sprachkommentars,
+                ■ Stop zum Beenden,  ▶ Play zum Anhören,  Erase zum Verwerfen.
+    • 📦 Prep klicken, um den Graph zu deponieren.
+  Was Prep macht:
+    → Rendert den Graph als interaktives HTML (Plotly für kartesisch,
+      PNG + Panzoom für polar).
+    → Speichert HTML in workspace/share/outbox/graphs/
+    → Falls Sprachkommentar aufgenommen: WAV-Datei daneben gespeichert.
+    → Öffnet automatisch Share Center → Reiter Outbox.
+
+  Rechtsklick 📦 → schnelles Umschalten von Kontakten/Kanälen An/Aus.
+
+SCHRITT 3 — AUS DER OUTBOX SENDEN
+  Im Reiter Outbox:
+    1. Die deponierte Datei erscheint in der Liste (☐ = nicht ausgewählt).
+       Zeile anklicken zum Auswählen (☑).
+    2. Kanal wählen: E-Mail | Telegram | Beides.
+    3. Empfänger: alle aktiven Kontakte vorausgewählt.
+       Namen anklicken zum Einschränken auf diesen Kontakt.
+    4. Send klicken.
+  Beim Senden:
+    → E-Mail-Kontakte erhalten HTML als Anhang (+ WAV falls aufgenommen).
+    → Telegram-Kontakte erhalten die HTML-Datei via Bot (+ WAV als Audio).
+    → Automatische Kanäle (Reiter Publish) laufen ebenfalls.
+
+SCHRITT 4 — EMPFÄNGER ÖFFNET DEN GRAPH
+  Der Empfänger erhält eine .html-Datei.
+  Im Browser geöffnet:
+    • Kartesisch: Plotly — Hover, Zoom, Pan, Legende, PNG-Export.
+    • Polar: hochauflösendes PNG mit Touch-Zoom und Pan (Panzoom).
+  Keine Installation erforderlich. Funktioniert auf Mobilgerät und Desktop.
+
+──────────────────────────────────────────────
+REITER OUTBOX
+──────────────────────────────────────────────
+  Zeigt alle deponierten Dateien:
+    share/outbox/graphs/   → HTML-Graphen + Sprach-WAV
+    share/outbox/queries/  → Query-ZIP-Pakete
+  Zeile anklicken: auswählen / abwählen (☑ / ☐).
+  Kanal      E-Mail | Telegram | Beides
+  Empfänger  alle aktiven Kontakte; Namen zum Einschränken anklicken.
+  Send / Refresh / 📂 Outbox.
+
+──────────────────────────────────────────────
+REITER PUBLISH — AUTOMATISCHE KANÄLE
+──────────────────────────────────────────────
+  Laufen automatisch bei jedem Send. Aktivieren und Save klicken.
+  Telegram Broadcast  TG-Kanal-ID + optionale Bot-ID.
+  Discord Webhook     https://discord.com/api/webhooks/…
+  Gallery             HTML/ZIP in lokalen/öffentlichen Ordner kopieren.
+  RSS / JSON-Feeds    automatisch bei jedem Send aktualisiert.
+  Soziale Netzwerke (halbautomatisch):
+    LinkedIn → Text in Zwischenablage + LinkedIn öffnen.
+    Reddit   → Titel/Text vorbereiten; manuell einreichen.
+    X        → Intent-Tweet öffnen.
+  Nachrichtenidentität: URL, Signatur, Standard-Tags.
+
+──────────────────────────────────────────────
+REITER GALLERY / FEEDS
+──────────────────────────────────────────────
+  Lokaler Ordner / Öffentliche URL / RSS-Metadaten / JSON-Dateiname.
+  Generierte Dateien: Refresh klicken zum Aktualisieren.
+
+──────────────────────────────────────────────
+REITER SOCIAL DRAFTS
+──────────────────────────────────────────────
+  Titel / URL / Insight → Preview-Kanal wählen → Text erscheint.
+  Copy / Save drafts / Open-Combo.
+
+──────────────────────────────────────────────
+QUERIES TEILEN (ZIP-Pakete)
+──────────────────────────────────────────────
+  Hauptfenster → Query → Export query…
+  Im Export-Popup: 📤 Share… zum Senden, oder ZIP landet in
+  share/outbox/queries/ für späteres Senden.
+  Importieren beim Empfänger: Query → Import query.
+
+FÜR KONTAKTE, E-MAIL, TELEGRAM, HTTP-SERVER UND PROTOKOLL:
+  Reiter Setup → Unterreiter Help.
+──────────────────────────────────────────────

@@ -1,0 +1,63 @@
+AI FEED STACK — préparer les blocs analytiques du prochain prompt
+
+L'AI Feed Stack est la fenêtre dédiée où vous assemblez les blocs analytiques
+qui accompagnent votre prochain prompt IA. Ouvrez-la depuis le AI Command
+Center (panneau AI Feed Stack) ou depuis la fenêtre Prompt. Chaque feed est une
+description JSON compacte d'une partie du graphe actif — jamais un dump de
+données brutes.
+
+BARRE D'OUTILS
+
++ Add feed
+    Ajoute un feed depuis les modules actifs : Table, Area, PCA, Signals,
+    Stats, Correlations, Scenario. Le handshake (Feed 0) est recréé
+    automatiquement afin que le modèle reçoive toujours le protocole nécessaire.
+
+Clear
+    Décoche tous les feeds (y compris le handshake si besoin).
+
+Refresh
+    Recharge la liste depuis le panier courant.
+
+JSON
+    Affiche ou masque l'aperçu JSON du feed sélectionné (comme dans Knowledge
+    Setup). Masqué par défaut pour garder la fenêtre compacte. Sert à vérifier
+    exactement ce qui sera envoyé avant de dépenser des jetons.
+
+Play
+    Arme le plan de lecture : numérotez les feeds avec la colonne Send #, puis
+    utilisez >>AI Next dans le Command Center pour les parcourir un par un.
+
+?
+    Cette aide.
+
+COLONNE SEND #
+
+    Clic gauche sur une cellule : attribue le prochain numéro ; reclic enlève
+    le numéro.
+    Clic droit sur Send # : joindre un numéro déjà attribué (même groupe =
+    envoi groupé — utile pour les profils sans mémoire devant comparer
+    plusieurs Areas dans un seul message).
+    Clic sur l'en-tête Send # : tout cocher / tout décocher.
+    Clic droit ailleurs sur la ligne : supprimer le feed du stack.
+
+PROTOCOLE vs STACK
+
+    Seuls les trois schémas CORE (000-002) partent à Connect (Knowledge Setup).
+    Les autres fichiers protocol (PCA, signals, stats...) sont envoyés
+    automatiquement avec le JSON AI Feed lorsque le type correspondant est
+    présent ici — par exemple, un feed Signals envoie aussi les schémas signal.
+    Vous ne gérez jamais les fichiers protocol à la main ; le Stack le fait
+    pour vous.
+
+DONNÉES ORIGINALES vs ACTUELLES
+
+    Un feed rejoué depuis un AI Case peut être envoyé sur les données envoyées
+    à l'origine, ou reconstruit sur les données actuelles avec la même recette
+    (mêmes bornes et shrink). Clic droit sur la colonne Send # d'un feed issu
+    d'un AI Case pour basculer Original data / Current data ; un tooltip indique
+    le mode courant. Clic droit sur la colonne Feed pour Delete ou Duplicate.
+    Duplicate ajoute une 2e entrée dans le mode OPPOSÉ, pour envoyer côte à
+    côte la version originale et la version actuelle (par exemple comparer deux
+    années). Les feeds ajoutés via le bouton AI d'une window sont toujours sur
+    les données actuelles et n'ont pas ce choix.

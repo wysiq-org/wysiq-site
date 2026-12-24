@@ -1,0 +1,261 @@
+WysiQ — Ventana principal
+
+WysiQ — En resumen
+==================
+WysiQ es una estación portátil de análisis de datos sin programación
+para Windows, macOS y Linux. Su idea central: el gráfico es el espacio
+de trabajo. Se abre una tabla, se ven sus series y se consultan,
+transforman y miden directamente en el gráfico. What You See is What
+you Query: se dibuja cada punto real sin muestreo ni agregación impuesta.
+
+WysiQ incluye:
+  • Archivos: CSV, Excel (una tabla por hoja), Parquet y DuckDB, con
+    detección de tipos de columnas y fechas.
+  • Almacenamiento local: las tablas guardadas en el workspace son
+    archivos DuckDB con metadatos JSON. El workspace es una carpeta
+    local o de red que se puede copiar y respaldar. Los datos de una
+    base remota permanecen en su servidor salvo que se descarguen o
+    guarden localmente.
+  • DB Connections: acceso a WysiQ Folders y bases de datos remotas
+    como PostgreSQL, MySQL, SQL Server, Oracle y MongoDB mediante
+    perfiles de conexión, catálogo de tablas y SQL Assistant.
+  • Queries gráficas: superponer o enlazar tablas, alinear ejes y usar
+    una serie como eje X. Las Queries se guardan en JSON y pueden
+    exportarse con sus datos en archivos ZIP.
+  • Herramientas del gráfico: Metrics, Scenarios, Areas, indicadores
+    de señal, pruebas estadísticas, distribuciones, modelos de curvas,
+    análisis de componentes principales y vistas polares.
+  • Conexiones WWW: datos de fuentes en línea como ENTSO-E, Open-Meteo,
+    BCE (Banco Central Europeo), Banco Mundial y Yahoo Finance.
+    Según el conector, adquisición puntual (Static) o periódica (Live).
+
+Los datos locales permanecen bajo su control. Las conexiones DB y WWW
+configuradas intercambian con los servidores las solicitudes y datos
+necesarios; no publican su workspace.
+
+La ventana principal es el punto de entrada de WysiQ. Lista todas las fuentes
+de datos (tablas, Queries) en el workspace actual.
+Los menús y botones de la barra de herramientas se describen primero.
+
+
+BARRA DE HERRAMIENTAS — MENÚS
+
+
+Data ▸ Import
+  Data file…                Importar archivos CSV, Excel, Parquet o DuckDB.
+                            Bulk load carga varios archivos directamente;
+                            Fine load abre Check file para validar y limpiar
+                            filas y columnas y guardar la máscara.
+  Objects from workspace…   Importar tablas, Queries, Metrics, Scenarios,
+                            Masks, Recipes y perfiles DB de otro workspace.
+                            Para recuperar el workspace entero, copiar su carpeta.
+
+Data ▸ Export selected…
+  Exporta la fila seleccionada en la lista:
+  - una tabla: Save As (CSV, XLSX…);
+  - una Query: como Query ▸ Export query… (paquete ZIP o JSON).
+
+Data ▸ Open workspace folder
+  Abrir carpeta raíz del workspace en el explorador.
+
+Data ▸ Database
+  Table / View…          Abrir SQL Assistant para tablas y vistas DuckDB.
+  Catalog…               Consultar tablas locales y remotas.
+  WWW Connection…        Administrar proveedores WWW, descargas Static,
+                         tablas y sus actualizaciones Live.
+  DB Connection…         Configurar WysiQ Folders y fuentes remotas
+                         SQL, REST, OData y MongoDB.
+
+Metric
+  Catalog                Abrir ventana de Métricas.
+  Import…                Importar métricas desde ZIP o JSON.
+  Export…                Exportar todas las métricas del workspace en ZIP.
+
+Query
+  Catalog                Abrir el Catálogo de Queries (todas las Queries guardadas).
+  History                Mostrar historial de versiones de la Query seleccionada.
+  Autosave / SOS         Abrir selector de archivos en workspace/autosave/.
+  Import query…          Importar Query desde archivo o catálogo remoto.
+  Export query…          Exportar Query seleccionada como bundle ZIP. Datos:
+                         Data (DuckDB), marcado por defecto (tablas nativas
+                         del Workspace); Parquet copy y Excel copy (XLSX)
+                         para otros programas. Al importar: DuckDB, si no
+                         Parquet; un XLSX se carga con Data → Import → Data file….
+  Graphs                 Abrir carpeta workspace/graphs/ en el explorador.
+  Records                Abrir carpeta workspace/presentations/ en el explorador.
+
+Settings
+  Manual…                Abrir pestaña Help Folder.
+  Parameters…            Abrir ventana de Parámetros.
+  Clean workspace…       Eliminar entradas huérfanas y archivos autosave.
+
+Actualización automática
+  La lista se actualiza sola cada segundo; la fila seleccionada sigue
+  seleccionada. Clic derecho en la zona vacía > Refresh vuelve a leer
+  el workspace de inmediato.
+
+?  (botón arriba a la derecha)
+  Abre esta ventana de ayuda.
+
+
+LISTA PRINCIPAL
+
+TYPE   Código de origen de tres letras (ver TIPOS DE TABLA abajo).
+DB     Número de conexión (0 = local, 1, 2, 3… = perfil de Data Sources).
+✓      Estado de carga en memoria DuckDB (● cargada, ○ no cargada).
+NAME   Nombre de la tabla o de la Query.
+
+
+COMPORTAMIENTO DE LOS CLICS
+
+Clic simple en el nombre de una TABLE o QUERY
+  Solo selecciona la fila, para que el menú Data (Export…) y los demás
+  menús actúen sobre ella. La selección se conserva durante la
+  actualización automática. Nunca abre un gráfico.
+
+Doble clic en TABLE
+  Abre una nueva ventana de gráfico, una sola vez. Se trazan las dos
+  primeras columnas de datos (Graph, Table y Area); elija otras series
+  en la paleta Series.
+
+Doble clic en QUERY
+  Carga la tabla si es necesario y abre el gráfico con las series y
+  parámetros guardados.
+
+Intro en una fila seleccionada
+  Igual que un doble clic.
+
+Clic en la columna TYPE de una tabla (LWT, LFI, WWP, LWF… ○)
+  Carga la tabla en DuckDB en segundo plano; ✓ pasa de ○ a ●.
+
+
+MENÚ CLIC DERECHO
+
+En una fila TABLE
+  Load in Workspace      Carga la tabla en la sesión DuckDB.
+  Clear from Workspace   Descarga la tabla de DuckDB (conserva archivos y
+                         registro).
+
+En una fila QUERY
+  Open                   Abre el gráfico con los ajustes guardados.
+  Export query…          Guarda el JSON de la Query en la ubicación elegida.
+  Copy…                  Duplica la Query con un nuevo nombre.
+  Rename…                Renombra la Query guardada.
+  Delete                 Elimina el archivo de la Query tras confirmación.
+
+En la zona vacía (ninguna fila seleccionada)
+  Refresh                Vuelve a leer el workspace y actualiza la lista.
+  Clean workspace…       Elimina todas las entradas huérfanas.
+
+
+TIPOS DE TABLA (COLUMNA TYPE)
+===============================
+
+TYPE muestra el origen de los datos. El modo Static/Live y el estado de
+adquisición son propiedades independientes.
+
+  LWT  Tabla DuckDB creada en el workspace.
+  LFI  Archivo local importado (CSV, Excel, Parquet…).
+  RFI  Archivo importado de una carpeta o servidor remoto.
+  DWT  Tabla derivada de una Query, análisis o escenario.
+  LWF  Tabla de WysiQ Folder local, consultada sin copiar.
+  RWF  Tabla de WysiQ Folder remoto, consultada sin copiar.
+  RDB  Base de datos SQL o NoSQL remota.
+  CDB  Base de datos en la nube.
+  WWP  Proveedor WWW accesible por HTTPS.
+  WOT  Mediciones de estaciones WWW, como openSenseMap.
+  QUERY  Query guardada en el workspace.
+
+ADQUISICIÓN DE TABLAS: STATIC Y LIVE
+====================================
+
+TYPE indica la procedencia de los datos (archivo, proveedor WWW, base de
+datos, etc.). Static y Live describen CÓMO se reciben los datos; no son
+tipos de tabla.
+
+  Static (adquisición puntual)
+    WysiQ importa o descarga los datos una vez y los guarda. Siguen
+    disponibles. Para obtener datos más recientes, repita la importación
+    o la adquisición desde el conector correspondiente.
+
+  Live (adquisición continua)
+    Una fuente configurada alimenta la tabla con el tiempo: consultas
+    recepción de mediciones, según la edición. La frecuencia y las
+    reglas de actualización dependen del conector. Running indica que
+    la adquisición está activa; Pause o Stop la interrumpen sin borrar
+    los datos ya guardados.
+
+Ejemplo: una tabla meteorológica descargada una sola vez es Static; si
+se consulta automáticamente la misma fuente cada 10 minutos es Live.
+Su TYPE no cambia, porque sigue indicando el origen WWW.
+
+UTILIZAR UNA TABLA STATIC O LIVE
+-------------------------------
+
+Haga doble clic en una tabla de Main para abrir su gráfico, con
+independencia del modo de adquisición. Sus columnas también figuran en
+la lista Table de la paleta Series. Los datos guardados pueden seguir
+utilizándose en gráficos, Queries y análisis aunque la adquisición esté
+detenida. Si su edición no ofrece la conexión, puede abrir los datos
+locales o los de una carpeta accesible; abrir la tabla por sí solo no
+reinicia una adquisición no admitida.
+
+Para configurar las actualizaciones WWW, abra Data > Database >
+WWW Connection > WWW tables: frecuencia, fechas, Start y Stop.
+WysiQ permite tanto las descargas WWW puntuales COMO las actualizaciones periódicas WWW Live. Las demás adquisiciones dependen
+de los conectores de su edición.
+
+
+RECUPERACIÓN AUTOSAVE / SOS
+WysiQ guarda automáticamente las Queries abiertas cada 3 minutos en workspace/autosave/.
+Tras un fallo o salida sin guardar:
+  → Menú Query → Autosave / SOS
+  → Seleccionar el archivo .json de la Query a recuperar
+  → La Query se abre normalmente
+
+WYSIQ FOLDERS Y PERMISOS DE ACCESO
+==================================
+Las tablas tienen permisos Owner (O) o All / World (W).
+Una conexión WysiQ Folder lee tablas DuckDB de una carpeta accesible sin copiarlas.
+Las bases de datos remotas se configuran en DB Connection.
+
+WYSIQ EN LA NUBE
+================
+
+Dos casos, ambos admitidos:
+
+1. wysiq.exe en una carpeta sincronizada (OneDrive, Google Drive, Dropbox,
+   iCloud, Box…), iniciado en su PC.
+   WysiQ se ejecuta en el PC, igual que en local. El primer inicio puede ser
+   más lento si el cliente debe descargar antes el exe; Windows puede
+   mostrar un aviso SmartScreen la primera vez.
+   El workspace por defecto se crea JUNTO al exe: un exe en OneDrive pone
+   también las tablas y las queries en OneDrive. No se recomienda: el
+   cliente de sincronización bloquea brevemente los archivos que WysiQ
+   guarda y crea copias «en conflicto» si dos PC abren el mismo workspace.
+   WysiQ espera a que terminen esos bloqueos cortos antes de guardar una
+   query o una tabla, pero no puede fusionar dos workspaces modificados en
+   paralelo.
+   → Mantenga el workspace en un disco local (primer inicio: Workspace ▸
+     Browse…; después Settings ▸ Parameters… ▸ Globals ▸ Core).
+   → Para compartir tablas entre equipos: DB Connection de tipo WysiQ
+     Folder en una carpeta compartida (lectura sin copia).
+   Un mensaje naranja lo indica en First launch y en Params ▸ Core, y la
+   barra de estado lo recuerda al inicio.
+
+2. WysiQ ejecutado en una máquina Windows en la nube (VM Azure / AWS,
+   Windows 365, Azure Virtual Desktop, Citrix), mediante escritorio remoto.
+   Todo funciona como una aplicación Windows local, pero «local» significa
+   la máquina remota:
+   • archivos y workspace: los de la VM (o de un recurso compartido visible);
+   • Screen2 y PrtScr siguen las pantallas de la sesión remota;
+   • memoria y procesadores (DuckDB, Detach graph): los de la VM.
+   Params ▸ Core muestra el tipo de sesión (Remote Desktop / Citrix) y el
+   nombre de la máquina.
+
+BARRA DE ESTADO — TABLAS WWW ACTIVAS
+===================================
+En WysiQ, WWW N running indica cuántas adquisiciones WWW están activas
+(descargas puntuales o actualizaciones Live). Un clic abre WWW tables.
+Las demás ediciones también muestran indicadores para sus fuentes de
+adquisición adicionales.

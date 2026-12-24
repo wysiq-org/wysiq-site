@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARGOMENTI MCP — INSERIMENTO GUIDATO — WysiQ</title>
+<meta name="description" content="ARGOMENTI MCP — INSERIMENTO GUIDATO">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/mcp_arguments.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/mcp_arguments.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/mcp_arguments.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/mcp_arguments.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/mcp_arguments.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/mcp_arguments.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="ARGOMENTI MCP — INSERIMENTO GUIDATO — WysiQ"><meta property="og:description" content="ARGOMENTI MCP — INSERIMENTO GUIDATO"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/mcp_arguments.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ARGOMENTI MCP — INSERIMENTO GUIDATO — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/mcp_arguments.html"}</script>
+</head>
+<body data-page="manual:mcp_arguments">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/mcp_arguments.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/mcp_arguments.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/mcp_arguments.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/mcp_arguments.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/mcp_arguments.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-it.html">Guide</a> / IA e strumenti esperti (manuale sorgente completo)</p><p class="product">Guida integrata di WysiQ</p><h1>ARGOMENTI MCP — INSERIMENTO GUIDATO</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">ARGOMENTI MCP — INSERIMENTO GUIDATO
+==================================
+Ogni strumento MCP definisce il proprio schema JSON. Required * è obbligatorio,
+Use abilita i campi facoltativi. Tipi: testo, intero, numero, booleano,
+lista e oggetto JSON. Default è un suggerimento del server, non di WysiQ.
+Esempio: {&quot;city&quot;:&quot;atlanta&quot;,&quot;radius&quot;:3}; usare questi nomi solo se previsti
+dallo schema. Lista: [&quot;a&quot;,&quot;b&quot;], oggetto: {&quot;key&quot;:&quot;value&quot;}.
+Il modulo controlla tipi semplici e aggiorna JSON arguments, ma NON chiama
+il server. Usare Test / Read data per effettuare la lettura.
+Il cambio strumento cancella gli argomenti precedenti. Non salvare segreti
+in profili condivisi. read-only non garantisce la sicurezza del server.
+From/To sono filtri locali, non parametri spediti automaticamente al server.
+
+SCELTA DI CITTA E CATEGORIE
+---------------------------
+Se il server elenca le citta nello schema JSON (enum, oneOf) o nella
+descrizione &#x27;One of: ...&#x27;, Cities... apre un elenco alfabetico ricercabile.
+Ricercare per nome o codice e scegliere con doppio clic. WysiQ invia il
+codice originale del server. Le categorie brevi usano un menu a tendina.
+La scelta attiva Use. Disattivare i campi opzionali per ometterli.
+Se il server non offre una lista, resta l&#x27;inserimento libero.
+
+SICUREZZA DEGLI STRUMENTI
+-------------------------
+[read] lettura dichiarata; [verify] ricerca non annotata che richiede
+conferma esplicita per ogni chiamata e vieta il Live automatico;
+[blocked] scrittura esplicita o operazione sconosciuta. L&#x27;indicazione
+read-only non e una garanzia: usare solo server affidabili.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-it.html#all-guides">Guide</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../editions-it.html">Edizioni</a></li><li><a href="../../../discover-it.html">Discover</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">Expert AI</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../guides-it.html">Guide</a></li><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

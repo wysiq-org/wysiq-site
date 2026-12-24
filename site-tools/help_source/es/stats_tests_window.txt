@@ -20,3 +20,24 @@ ReCalc      Activar cálculo (no automático).
 CONSEJOS
 • Seleccionar filas específicas antes de ReCalc.
 • Siempre leer p_adj, no solo p.
+
+ALINEACIÓN DE LAS SERIES
+• Las pruebas por pares emparejan A y B en la misma fila del gráfico
+  (mismo valor X para otras fuentes). Un hueco o un punto fuera del
+  Área solo quita esa fila, sin desplazar la otra serie.
+• t-test independiente, Welch, Mann-Whitney y Cohen d comparan dos
+  poblaciones: cada serie conserva todos sus valores.
+• Partial corr: la serie de control es la primera serie G que no es
+  ni A ni B; sin serie de control aparece una fila Info.
+• Friedman compara las series en las filas comunes.
+
+PRUEBAS ADICIONALES (2026-12)
+• A/B: Pearson (ajustado por autocorrelación, n efectivo), Bland-Altman
+  (concordancia, límites ±1,96 sd), equivalencia TOST (margen en Params),
+  regresión de Theil-Sen (robusta), Breusch-Pagan (heterocedasticidad),
+  cointegración Engle-Granger (lenta), IC bootstrap (lenta).
+• G: ANOVA de Welch, Tukey HSD y Dunn (qué par difiere), Ljung-Box
+  (autocorrelación, Lags en Params), Pettitt (punto de ruptura), pendiente
+  de Sen (tendencia por unidad de X), Mann-Kendall estacional (periodo en
+  Params: 12 mensual, 24 horario), ARCH LM (agrupación de volatilidad,
+  usar sobre rendimientos o variaciones).

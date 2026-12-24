@@ -4,6 +4,13 @@ replaying old values is not external acquisition. Existing legacy replay
 registrations remain readable, manageable and removable, without deletion.
 DB Live requires a connected external SQL database, or a Local DuckDB table
 with a verified active WWW connector and live automatic updates.
+Watched file folders, MQTT and real WWW WL acquisition remain available.
+
+WORKSPACE / LIVE
+WYSIBROKER / DUCKDB V2: MQTT is committed after at most 500 readings or
+200 ms, whichever occurs first. DB Live over DuckDB V2 (Quack) reads committed
+rows without waiting for the periodic WysiQ Folder Parquet snapshot (usually
+30 s). Default DB Live polling is 500 ms (100-60000 ms configurable).
 
 WysiQ Live Sources — Help
 
@@ -153,11 +160,12 @@ OPTIONAL SCHEMA: stream.json
   "buffer_points": 100000
 }
 "separator" (auto or an explicit separator) and "decimal" ("." or ",")
-apply to CSV. "xlsx_sheet" selects an Excel worksheet; the first is used by
-default. Non-ISO dates may specify "format": "%d/%m/%Y %H:%M" inside "x".
+apply to CSV. "xlsx_sheet" selects an Excel worksheet in .xlsx and .xls files;
+the first is used by default. .xlsx is read with openpyxl and .xls
+(Excel 97-2003) with xlrd. Non-ISO dates may specify "format": "%d/%m/%Y %H:%M" inside "x".
 Prefer ISO 8601 timestamps such as 2026-10-10T20:00:00.
 
-DATA FILES: JSON, JSONL, CSV, XLSX
+DATA FILES: JSON, JSONL, CSV, XLSX, XLS
 Example of a JSON batch (a standalone JSON object or an array also works):
 {
   "records": [
@@ -345,3 +353,10 @@ Clear (one Live): stops that reader if necessary, then resets only its retained 
 
 
 Live Sources window: its size, position, open/closed state and expanded Live are saved in each query.json when using Save Query, then restored when reopening the query. Compact by default, always resizable.
+
+MQTT BROKER AND EQUIPMENT (DATABASE ▸ MQTT CONNECTION)
+MQTT Live subscribes to topics, with a topic filter and JSON path per series. Start opens the broker connection, Stop closes it. QoS 1 is NOT a no-loss guarantee: reconnect recovery requires a properly configured persistent broker session and can redeliver duplicates; QoS 0 does not recover missed messages. Use Edit MQTT… while stopped.
+For quick internal hardware setup, open Database > MQTT Connection > Equipment catalog…: select a model and an existing broker, enter the real device ID, Preview topics, Register equipment, then Discover IoT. Models never invent readings and command actions remain previews. Equipment Catalog's ? opens workflow help; the JSON editor's JSON ? explains custom model files. MQTT Push periods can be milliseconds; keep source rate, acquisition and graph redraw independent.
+
+MQTT — BROKER LINE
+An MQTT Live shows a Broker line above Tempo / refresh: broker response time, interval between two Push messages of THIS Live's topics (median, min–max), and test date in the Query Date Tables format. Test measures for about 10 seconds without interrupting Live. The Live tooltip repeats the summary. Same as Database > MQTT Connection > Test.

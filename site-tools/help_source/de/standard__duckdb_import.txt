@@ -1,0 +1,58 @@
+DuckDB-Datenbank — Hilfe
+
+Dieses Fenster importiert Tabellen und Views aus einer DuckDB-Datenbank, die von einem anderen Programm geschrieben wurde (eine .duckdb-Datei ohne WysiQ-JSON-Definition). Eine solche Datenbank kann mehrere Schemas, Tabellen und Views enthalten. Jede angehakte Tabelle oder View wird zu einer normalen WysiQ-Tabelle (TABLE.duckdb + TABLE.json) im Workspace.
+
+Die Datenbank wird schreibgeschützt geöffnet und nie verändert.
+
+FENSTER ÖFFNEN
+
+Data > Import > Data file…, dann Bulk load oder Fine load: eine .duckdb-Datei wählen.
+  Bulk load öffnet direkt dieses Fenster.
+  Fine load (Check file) zeigt jeweils eine Tabelle; die Schaltfläche Tables… öffnet dieses Fenster.
+Data > Import > Objects from workspace…: eine .duckdb-Datei ohne ihr JSON wird als externe Datenbank angeboten.
+
+Eine native WysiQ-Tabelle (TABLE.duckdb mit TABLE.json) behält ihren üblichen Import.
+
+LISTE
+
+☑            Tabelle / View an- oder abhaken. Klick auf die Überschrift ☑: alle an- oder abhaken.
+Schema       DuckDB-Schema (main ist das Standardschema).
+Table / view Name in der Datenbank. Namen mit Leerzeichen, Akzenten oder SQL-Zeichen sind erlaubt.
+Kind         table oder view.
+Columns      Anzahl der Spalten.
+Rows         Zeilenzahl einer Tabelle (Views werden nicht gezählt: das kann teuer sein).
+Workspace table  Name der zu erstellenden WysiQ-Tabelle. Doppelklick zum Umbenennen. Nur Buchstaben, Ziffern und _; data, live_data und wysiq_time sind reserviert. Außerhalb von main wird das Schema vorangestellt (schema_table).
+
+Die Auswahl einer Zeile zeigt ihre Spalten mit den DuckDB-Typen und eine Vorschau der ersten Zeilen.
+
+SCHALTFLÄCHEN
+
+Select all / Unselect all   Alle Tabellen und Views an- oder abhaken.
+Preview rows                Zeilenzahl der Vorschau (mit LIMIT gelesen: die Datenbank wird für eine Vorschau nie in den Speicher geladen).
+Preview                     Vorschau der ausgewählten Zeile aktualisieren.
+Import                      Die angehakten Tabellen und Views importieren.
+Close                       Fenster schließen.
+?                           Diese Hilfe.
+
+IMPORT
+
+Jedes Objekt wird von DuckDB selbst in eine neue Tabellendatei des Workspace kopiert: kein CSV, keine Umwandlung. Typen, NULL-Werte, Datumswerte, Zeitstempel, Dezimalzahlen und Zahlen bleiben exakt erhalten; die kopierten Typen werden mit der Quelle verglichen.
+Das Definitions-JSON der Tabelle wird wie bei den anderen Importen geschrieben. Es speichert auch Datenbankpfad, Schema und Ursprungstabelle, damit die Tabelle später neu geladen werden kann.
+Gibt es im Workspace bereits eine Tabelle mit demselben Namen, fragt WysiQ: Yes = überschreiben, No = umbenennen, Cancel = diese Tabelle überspringen.
+Cancel im Fortschrittsfenster stoppt den Import: die gerade kopierte Tabelle wird nicht angelegt, bereits importierte Tabellen bleiben vollständig. Nichts Halbfertiges bleibt zurück.
+Die Ergebnisse erscheinen im Meldungsfeld unten: ✓ importiert, ✗ fehlgeschlagen (mit Grund).
+
+NEU LADEN
+
+Die importierten Tabellen stehen in Import files (eine Zeile pro Tabelle). Reload selected kopiert jede Tabelle erneut aus demselben Schema und derselben Tabelle der Datenbank, z. B. nach einer Aktualisierung der Datenbank. Ihre Spaltenauswahl im Catalog bleibt erhalten.
+
+FEHLER
+
+Gesperrte Datenbank: ein anderes Programm hat die Datenbank zum Schreiben geöffnet. Dieses schließen und erneut versuchen.
+Beschädigte Datei: die Datei ist keine lesbare DuckDB-Datenbank.
+Inkompatible Version: die Datenbank wurde mit einer neueren DuckDB-Version geschrieben.
+
+HINWEISE
+
+Spalten vom Typ LIST, STRUCT oder MAP werden unverändert kopiert; Grafiken verwenden numerische, Datums- und Textspalten.
+Die Verbindung zur Datenbank wird nach jedem Lesen geschlossen: keine Sperre bleibt auf der Datei.

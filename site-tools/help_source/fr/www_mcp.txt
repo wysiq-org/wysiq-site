@@ -1,0 +1,139 @@
+WWW MCP — Connexions de données et téléchargement
+================================================
+
+NAVIGATION — UNE SEULE FENÊTRE WWW
+----------------------------------
+Dans WysiQ, ouvrez Data > WWW Connection. La même fenêtre comprend
+quatre onglets : WWW providers, WWW tables, MCP providers, MCP tables.
+Les deux premiers restent réservés aux connecteurs WWW traditionnels ;
+les deux derniers concernent les services MCP. Aucune deuxième fenêtre
+MCP n'est créée. Sans le module MCP optionnel, seuls WWW providers et WWW tables sont affichés ;
+les onglets et les acquisitions MCP nécessitent ce module.
+Dans MCP providers, choisissez un serveur, Discover, un outil [read],
+puis Arguments... et Test / Read data. Choisissez la date X et cochez
+explicitement les séries Y par double-clic ; clic droit sur les séries
+pour Select all ou Unselect all. Le champ date ne devient jamais une série.
+Dans MCP tables, l'arbre Serveur > Tool > Table reprend WWW tables. À
+droite : source, outil, période, polling court et Run ; Save settings
+sauvegarde les réglages Live. En bas : Messages / trace, Clear, Copy.
+Le bouton Start relance une table statique et démarre/arrête le Live.
+
+OBJECTIF
+WWW MCP complète les connecteurs WWW : WysiQ Expert/Enterprise interroge
+un serveur MCP distant et transforme une réponse tabulaire datée en table
+WysiQ. Ce n'est ni une conversation IA ni une fonction MQTT / IoT.
+Un serveur MCP peut simplement fournir des données, ou utiliser une IA pour
+les produire. La présence du protocole MCP ne prouve pas une origine IA.
+
+1 — CHOISIR ET DÉCOUVRIR UN SERVEUR
+Ouvrez un workspace, puis Data > WWW Connection > MCP providers. Le champ Server propose
+les fiches JSON du catalogue (par exemple CitySignal). Elles sont des pistes
+référencées sur mcp.so, et non des connexions préalablement certifiées.
+Info : description, URL, transport, authentification et page du fournisseur.
+Endpoint URL : URL HTTPS du serveur (HTTP uniquement sur hôte local autorisé).
+Discover : demande au serveur sa liste d'outils ; aucun outil n'est exécuté.
+Remember : mémorise une URL personnalisée dans le workspace, sans mot de passe.
+Les serveurs locaux stdio ne sont jamais lancés par WysiQ. Les serveurs OAuth
+ou API Key peuvent être listés mais leur authentification n'est pas encore
+gérée par cet écran. Consultez Info avant de tenter la connexion.
+
+2 — CHOISIR UN OUTIL ET SES ARGUMENTS
+Dans Data tools, sélectionnez un outil portant [read]. Un outil [blocked]
+n'est pas exécutable. L'indication « lecture seule » vient du serveur : elle
+ne garantit pas à elle seule l'absence d'effets ou la fiabilité du contenu.
+Tool details / input schema indique le but de l'outil et la définition de ses
+paramètres. Cliquez sur Arguments... pour les saisir un par un :
+  * « Required * » : valeur obligatoire ;
+  * « Use » : paramètre facultatif, envoyé uniquement si coché ;
+  * type et description : fournis par le serveur ;
+  * Default : valeur proposée par le serveur, à vérifier.
+Le champ JSON arguments montre exactement ce qui sera transmis. Exemple de
+syntaxe JSON : {"city":"atlanta","radius":3}. N'utilisez ces noms que si
+le schéma de l'outil les demande. Pour un outil exigeant latitude/longitude,
+renseignez ces coordonnées au lieu d'inventer un nom de paramètre.
+En changeant d'outil, WysiQ efface les arguments précédents pour éviter de les
+réutiliser sur une fonction différente.
+Test / Read data exécute l'outil en lecture et affiche la réponse en aperçu.
+Les dates From/To de WysiQ ne sont PAS injectées automatiquement dans les
+arguments MCP : si l'outil exige une période, renseignez-la aussi dans Arguments.
+
+3 — TRANSFORMER LA RÉPONSE EN TABLE
+Le résultat doit contenir des enregistrements exploitables, une vraie colonne
+de date/heure et au moins une série numérique. Les réponses purement textuelles,
+listes de lieux sans dates ou messages conversationnels ne peuvent pas devenir
+une table de séries temporelles sans transformation explicite.
+Après Test / Read data, sélectionnez Date / X field, puis cochez les séries
+souhaitées dans Output series. Aucune série n'est présélectionnée.
+Double-clic sur une série pour la cocher/décocher ; clic droit : Select all ou
+Unselect all. WysiQ ne fabrique jamais de date à partir du rang des lignes.
+
+4 — DOWNLOAD / LIVE : MÊME PRÉSENTATION QUE WWW
+From : première date à conserver ; optionnelle.
+To / Live until : dernière date à conserver, ou date de fin du Live.
+Cliquez sur le texte « From » ou « To / Live until » pour le calendrier.
+Les champs courts suivent Params > Globals > Date format (tables). Une date
+ISO complète comme 2026-11-15 est également acceptée. Les valeurs sont
+normalisées en ISO dans la table ; les timestamps lus sont alignés sur UTC.
+To vide : aucune limite supérieure, et Live continu.
+To = +3d ou +2w : date d'arrêt fixe calculée au moment du téléchargement,
+3 jours ou 2 semaines plus tard, comme dans WWW. Une date passée interdit de
+démarrer une nouvelle acquisition Live.
+Ces bornes filtrent les lignes déjà reçues ; elles ne remplacent pas les
+paramètres de période demandés par le serveur MCP.
+Table : nom de la table du workspace.
+Update = Replace : remplace le contenu ; Append : fusionne les lignes pour
+les dates reçues, sur une table de même origine et de même structure.
+Polling : petite case numérique en MINUTES, de 0 à 1440. 0 = arrêté / WS.
+Pour « Download + start WL Live », choisissez 1 à 1440 minutes. Ce n'est pas
+la pause entre les appels d'un même téléchargement. Les mises à jour Live
+fonctionnent pendant l'exécution de WysiQ, pas quand le programme est fermé.
+« Download to WS table » : prise de vue ponctuelle (statique).
+« Download + start WL Live » : acquisition périodique avec date de fin éventuelle.
+
+5 — ORIGINE, STOCKAGE ET SUIVI
+Origin = Data pour un serveur de données classique. Choisissez AI uniquement
+si les valeurs ont réellement été créées par une IA ; indiquez alors Model
+Web ou Local. Les codes WAI/LAI sont réservés aux données produites par IA ;
+WMP/LMP identifient les sources MCP Web / locales sans génération IA.
+Stockage permanent : tables/NOM.duckdb + tables/NOM.json dans le workspace.
+Ni Parquet ni CSV intermédiaire ne sont nécessaires.
+L'onglet MCP tables sert à revoir, recharger, démarrer, arrêter ou modifier
+l'horizon des tables enregistrées. La fenêtre Running gère aussi le Live.
+Modifier serveur, outil, arguments, champ date ou séries impose une nouvelle
+table ; changer la période de lecture ne change pas l'identité des données.
+
+6 — SÉCURITÉ, LICENCES ET DÉPANNAGE
+N'interrogez que des serveurs de confiance. Les données, paramètres et adresses
+utilisés par l'outil partent chez le fournisseur. Vérifiez la confidentialité,
+le coût, le quota, la licence et le droit de réutilisation des données auprès
+de chaque source. Une fiche mcp.so n'est pas une validation WysiQ.
+« SDK missing » : le build Expert/Enterprise doit embarquer mcp v2 ; installez
+le correctif de build dans le même Python que PyInstaller.
+« No tools » : vérifiez URL, authentification et disponibilité du serveur.
+« No dated numeric data » : choisissez un outil fournissant des lignes datées,
+une colonne de date valide et au moins une série numérique explicite.
+« No output series » : cochez les séries, même après Select all / Unselect all.
+Une table absente du workspace ne peut pas être remplacée implicitement.
+Voir xiquery/legal/MCP_PACKAGE_NOTICE.txt et les licences des composants
+réellement embarqués dans la distribution.
+
+
+CHOIX DES VILLES ET CATEGORIES
+-----------------------------
+Si le serveur enumere des villes dans son schema (enum, oneOf) ou dans
+une phrase « One of: ... », le bouton « Cities... » ouvre une liste
+classee par initiale. La recherche filtre par nom ou code ; double-clic
+pour choisir. WysiQ conserve le code exact exige par le serveur.
+Les listes courtes de categories apparaissent en menu deroulant.
+Le choix d'une ville coche automatiquement « Use ». Decochez un champ
+facultatif pour ne pas le transmettre au serveur. Le serveur peut aussi
+ne fournir aucune liste : la saisie libre reste alors possible.
+
+SECURITE DES OUTILS
+-------------------
+[read] : outil declare en lecture par le serveur.
+[verify] : outil de recherche non annote ; WysiQ demande une confirmation
+explicite a chaque appel et interdit le Live automatique.
+[blocked] : outil d'ecriture explicite ou operation inconnue non autorisee.
+Meme un outil [read] peut avoir des effets non documentes : n'utilisez que
+des serveurs de confiance.

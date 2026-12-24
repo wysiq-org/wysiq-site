@@ -1,0 +1,191 @@
+PARAMETER — WysiQ
+=================
+
+
+Globale Einstellungen verwaltet WysiQ automatisch. Achsen, Zeitfenster,
+Offsets und Sampling der aktuellen Query mit SaveQuery speichern.
+
+Textzoom (Hilfe): Strg + Mausrad oder Schaltflächen A− / A+
+
+
+TAB GLOBALS
+===========
+
+Workspace-weite Einstellungen (Core, Display, Output, Style, Screens,
+List values) sind unter Globals → Help dokumentiert (gleiche Sprachen
+wie dieser Tab). Dieser Tab behandelt den Rest des Parameter-Fensters:
+Query-Parameter und gemeinsame Referenzen (Datumsformate, adaptive
+Locator-Logik).
+
+  Display > Linked & transparent graphs: Link delay (ms) steuert die Synchronisationsverzögerung der LINKED-Graphen (0 = sofort, Standard 50 ms);
+  Hide when transparent (Grid / Legend / Scale) legt fest, was ein Graph mit transparentem Hintergrund (▧) ausblendet — Standardwerte, pro Graph änderbar (Rechtsklick auf ▧, in der Query gespeichert).
+
+
+TAB QUERY
+=========
+
+Eine Seite vereint Graphachsen und Tabellenanordnung der aktuellen Query.
+Axes / Y axis: Einheit, Scale, Dezimalstellen, Periodenfaktor, sichtbare
+X/Y-Grenzen sowie Haupt- und Unterteilungen.
+X axis - bounds by table: editierbares X min/X max je Tabelleninstanz,
+Quellzeilen vor dem Resampling, Start/End auf der gemeinsamen X-Achse.
+Align series across tables: X place (rows), Y shift, Y scale, Align mode
+(Shrink/Expand oder Match dates), Point count, Step, Exec und Reset.
+
+WICHTIG: Die X-Grenzen im Achsenbereich betreffen die GRAPHANSICHT;
+"bounds by table" grenzt EINE Instanz ein. Ein Zeilen-Offset ist keine
+Zeitdauer. ? im Multi-table-Bereich öffnet table_layout.txt mit
+Kalender-Presets, AVG/SUM/MIN/MAX und Step (last).
+Query-Änderungen mit SaveQuery sichern.
+
+
+TAB STATISTICS
+==============
+
+Statistics execution parameters
+  p-adjust    Korrektur für multiples Testen (BH, Holm, Bonf, none)
+  Max lag     maximaler Lag für Autokorrelations-/Kreuzkorrelationstests
+  Bins        Anzahl Klassen (Histogramm) für Verteilungstests
+  Min size    minimale Stichprobengröße für einen Test
+  Alpha       Signifikanzschwelle
+
+Test Notebooks (Liste links + Editor rechts)
+  Jedes Notebook definiert einen eigenen statistischen Test (Quelltext +
+  testspezifische Parameter). Notebook auswählen, um Parameter und
+  Quelltext anzuzeigen/zu bearbeiten.
+  Schaltfläche ? öffnet die Test-Notebooks-Hilfe.
+
+
+TAB SIGNAL
+==========
+
+Steuert, welche Signal-Metriken in der Signal-Palette angezeigt werden.
+
+  Klick auf Zeile            schaltet diese Metrik ein/aus
+  Klick auf Signal-Kopfzeile schaltet alle Metriken ein/aus
+  HF moving average window   Fenstergröße für die Metrik HF_ENERGY
+                             (ungerade Werte zentriert, gerade Werte
+                             abgerundet)
+
+Änderungen werden sofort gespeichert — keine separaten Save/Cancel-
+Schaltflächen.
+
+
+PCA wird über Area und die PCA-Werkzeuge des Graphen verwendet, nicht über einen eigenen Settings-Tab.
+
+
+TAB HELP
+========
+
+Zeigt diesen Hilfetext direkt im Fenster an.
+Mit der Sprachauswahl zwischen DE, EN, ES, FR und IT umschalten.
+↺ klicken, um nach Sprachwechsel neu zu laden.
+Zoom: Strg + Mausrad oder Schaltflächen A− / A+.
+
+
+TAB HELP FOLDER
+===============
+
+Durchsuchen Sie alle mit WysiQ ausgelieferten Hilfe-.txt-Dateien (alle
+Themen, nicht nur dieses Fenster) in einer der 5 Sprachen.
+
+  Sprachauswahl    DE / EN / ES / FR / IT
+  Search + << / >> Volltextsuche in den Hilfedateien der gewählten
+                   Sprache, zwischen Treffern springen
+  Liste (links)     alle Hilfethemen der gewählten Sprache
+  Text (rechts)     vollständiger Inhalt des gewählten Themas
+  A− / A+          Textzoom
+
+
+TAB LEGAL
+=========
+
+Legal zeigt Übersicht, Softwarehinweise, vollständige Lizenzen,
+Datenkataloge (Dateno), WWW-Datenanbieter, MCP-Dienste, CC BY
+4.0-Originaltext und Dateno-Herkunft. FR/EN/DE/ES/IT wählen; Originaltexte
+und Anbieterangaben bleiben unverändert. Im Abschnitt suchen. Ordner öffnen
+zeigt den Ordner legal, Dokument öffnen das Quelldokument (WWW-Liste wird im
+Fenster erzeugt). Aktualisieren lädt den Abschnitt neu.
+
+
+DATUMSFORMAT-REFERENZ  (strftime-Codes)
+========================================
+
+Alle Formatstrings verwenden die strftime-Syntax von Python.
+Codes frei kombinieren, z. B. %d/%m/%Y %H:%M:%S
+
+Jahr
+  %Y    4-stelliges Jahr                2025
+  %y    2-stelliges Jahr                25
+
+Monat
+  %m    Monat mit führender Null        01 … 12
+  %b    Monatsname abgekürzt            Jan … Dez  (locale)
+  %B    voller Monatsname               Januar … Dezember  (locale)
+
+Tag
+  %d    Tag mit führender Null          01 … 31
+  %j    Tag des Jahres                  001 … 366
+
+Wochentag
+  %a    Wochentag abgekürzt             Mo … So  (locale)
+  %A    voller Wochentagsname           Montag … Sonntag  (locale)
+  %u    Wochentagsnummer (Mo=1)         1 … 7
+  %w    Wochentagsnummer (So=0)         0 … 6
+
+Woche
+  %W    Wochennummer (Mo)               00 … 53
+  %V    ISO-Wochennummer                01 … 53
+
+Stunde
+  %H    24h-Stunde mit Null             00 … 23
+  %I    12h-Stunde mit Null             01 … 12
+  %p    AM / PM  (locale)
+
+Minute
+  %M    Minute mit führender Null       00 … 59
+
+Sekunde
+  %S    Sekunde mit führender Null      00 … 59
+
+Literal
+  %%    Literales % Zeichen
+
+Zeitzone
+  %Z    Zeitzonenkürzel                 UTC, CET …
+  %z    UTC-Offset                      +0100
+
+
+PRAKTISCHE BEISPIELE
+=====================
+
+  Nur Jahre (Langzeitansicht)          %Y
+  Monat + Jahr                         %m/%Y
+  Tag + Monat                          %d/%m
+  Vollständiges Datum                  %d/%m/%Y
+  Datum + Zeit (Minuten)               %d/%m %H:%M
+  Datum + Zeit (Sekunden)              %d/%m/%Y %H:%M:%S
+  Nur Zeit (Stunden:Minuten)           %H:%M
+  Nur Zeit (h:m:s)                     %H:%M:%S
+  ISO 8601                             %Y-%m-%dT%H:%M:%S
+  Wochennummer                         W%W %Y
+  Monat abgekürzt + Tag                %b %d
+
+
+ADAPTIVE LOCATOR-LOGIK
+=======================
+
+WysiQ wählt die Tick-Einheit automatisch anhand der sichtbaren Spanne:
+
+  Spanne > 180 T    MonthLocator   — Haupttick alle N Monate
+  Spanne 60–180 T   WeekdayLocator — Haupttick alle N Wochen
+  Spanne 14–60 T    MonthLocator   — Ticks auf festen Tagen im Monat
+  Spanne 2,5–14 T   DayLocator     — Haupttick alle N Tage
+  Spanne 0,25–2,5 T HourLocator    — Haupttick alle N Stunden
+  Spanne 5min–6h    MinuteLocator  — Haupttick alle N Minuten
+  Spanne < 5 min    SecondLocator  — Haupttick alle N Sekunden
+
+  Nebenticks sind eine Einheit feiner als der Hauptlocator.
+  Das Spinbox „Zielticks" (Zoom 1–6, siehe Globals → Display → Zoom
+  date thresholds) steuert Dichte und Beschriftungsformat innerhalb
+  jeder Einheit.

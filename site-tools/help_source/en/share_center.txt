@@ -1,0 +1,154 @@
+SHARE & PUBLISH CENTER
+══════════════════════════════════════════════
+
+NEW AUTOMATED INTERFACE
+──────────────────────────────────────────────
+The center is now organized into 4 tabs: Send, Channels, Advanced and Help.
+
+Channels detects and reuses existing settings automatically.
+  • Auto configure: automatically selects a valid Telegram bot when possible,
+    verifies it and tries to detect a recent channel/group.
+  • Check channels: checks Telegram, the Discord webhook and the Gallery folder.
+  • LinkedIn, Reddit and X are marked Assisted: WysiQ prepares the text
+    and opens the browser; final submission remains manual.
+
+The former Publish, Gallery/Feeds, Social drafts and Setup pages remain available
+under Advanced and are only needed for detailed settings.
+
+FULL WORKFLOW — FROM DATA TO SHARE
+──────────────────────────────────────────────
+
+STEP 1 — BUILD YOUR GRAPH
+  1. Main window: select a table in the workspace tree.
+  2. Click "Open graph" (or double-click the table).
+     A Graph Window opens with the data.
+  3. Graph toolbar → Series: add series, choose X axis, set styles.
+  4. Graph toolbar → PLOT: execute the analysis and draw the graph.
+  5. Adjust zoom, pan, polar mode, legend as needed.
+     Navigation controls are in the Graph remote palette
+     (Graph toolbar → Graph button, or the floating WysiQ remote).
+
+STEP 2 — PREP FOR SHARE
+  In the Graph remote palette, click the 📦 button (left-click):
+    • A popup opens showing the graph title.
+    • Optional: click ● Rec to record a voice comment,
+                ■ Stop to finish,  ▶ Play to review,  Erase to discard.
+    • Click 📦 Prep to stage the graph.
+  What Prep does:
+    → Renders the graph as interactive HTML (Plotly for cartesian,
+      PNG + Panzoom for polar).
+    → Saves HTML to workspace/share/outbox/graphs/
+    → If a voice comment was recorded, saves the WAV file alongside.
+    → Opens Share Center → Outbox tab automatically.
+
+  Right-click 📦 → quick toggle contacts and channels On/Off
+  without opening the prep popup.
+
+STEP 3 — SEND FROM OUTBOX
+  In the Outbox tab:
+    1. The staged file appears in the list (☐ = not selected).
+       Click the row to select it (☑).
+    2. Choose Channel: Email | Telegram | Both.
+    3. Recipients: all enabled contacts are pre-selected.
+       Click a name in the list to restrict to that contact only.
+    4. Click Send.
+  On Send:
+    → Email contacts receive the HTML as an attachment
+      (+ voice WAV in the same email if recorded).
+    → Telegram contacts receive the HTML file via bot
+      (+ voice WAV as a separate audio message).
+    → Automatic channels (Publish tab) also run at this point.
+
+STEP 4 — RECIPIENT OPENS THE GRAPH
+  The recipient receives a .html file.
+  Opening it in any browser shows:
+    • Cartesian graph: Plotly — hover, zoom, pan, legend, download PNG.
+    • Polar graph: high-res PNG with touch zoom and pan (Panzoom).
+  No installation required. Works on mobile and desktop.
+
+──────────────────────────────────────────────
+OUTBOX TAB
+──────────────────────────────────────────────
+  Lists all staged files:
+    share/outbox/graphs/   → HTML graphs + voice WAV
+    share/outbox/queries/  → Query ZIP bundles
+
+  Click a row to select / deselect (☑ / ☐).
+  Channel      Email | Telegram | Both
+  Recipients   all enabled contacts by default;
+               click a name to restrict.
+  Send         delivers selected files to selected recipients.
+  Refresh      rescans the outbox folders.
+  📂 Outbox    opens the folder in Explorer.
+
+──────────────────────────────────────────────
+PUBLISH TAB — AUTOMATIC CHANNELS
+──────────────────────────────────────────────
+  These channels run automatically on every Send (not on Prep).
+  Enable each channel and click Save.
+
+  Telegram broadcast
+    TG channel ID  = @channel_name or numeric chat ID
+    TG bot id      = optional, overrides the default bot
+    → HTML/ZIP posted to the channel (separate from contact send).
+
+  Discord webhook
+    Webhook URL = https://discord.com/api/webhooks/…
+    → HTML/ZIP posted as a file attachment in the Discord channel.
+
+  Gallery
+    Local folder    = destination for HTML/ZIP copies
+    Public base URL = e.g. https://wysiq.org/visualizations
+    → file copied there on each Send.
+
+  RSS / JSON feeds
+    Updated automatically on each Send.
+    Used for site integration, dashboards or API consumers.
+
+  Social networks (semi-automatic — browser-assisted):
+    LinkedIn   → post text copied to clipboard + LinkedIn opens in browser.
+    Reddit     → title/body prepared; you submit manually.
+    X/Twitter  → intent tweet opened with text and link.
+
+  Message identity (used in all posts and drafts):
+    Site base URL  = base address linked in posts
+    Signature      = footer text (e.g. "Generated with WysiQ")
+    Default tags   = hashtags (e.g. #WysiQ #DataVisualization)
+
+──────────────────────────────────────────────
+GALLERY / FEEDS TAB
+──────────────────────────────────────────────
+  Local folder     destination for HTML/ZIP exports
+                   empty = workspace/share/outbox/graphs
+  Public base URL  e.g. https://wysiq.org/visualizations
+  RSS title / description   channel metadata
+  JSON filename    default: wysiq_feed.json
+  Generated files  lists outbox, feeds, drafts. Click Refresh.
+
+──────────────────────────────────────────────
+SOCIAL DRAFTS TAB
+──────────────────────────────────────────────
+  Test draft templates before publishing.
+  Title / URL / Insight → select channel in Preview combo
+  → draft text appears; adjust if needed before posting.
+
+  Copy          copies draft to clipboard.
+  Save drafts   writes .txt files to workspace/share/drafts/.
+  Open combo    opens the selected network with the draft text.
+
+──────────────────────────────────────────────
+ALSO SHARING QUERIES (ZIP bundles)
+──────────────────────────────────────────────
+  Main window → Query → Export query…
+    → a ZIP bundle is created (table + analysis + graph settings
+      + optional PNG/PPTX + voice memo).
+  In the export popup, click 📤 Share… to send via Email/Telegram.
+  Or: the ZIP is copied to share/outbox/queries/ and appears
+  in the Outbox tab for later sending.
+
+  Recipients import via: Query → Import query.
+
+──────────────────────────────────────────────
+FOR CONTACTS, EMAIL, TELEGRAM, HTTP SERVER
+AND SEND LOG — see Setup tab → Help sub-tab.
+──────────────────────────────────────────────

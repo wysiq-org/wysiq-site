@@ -1,0 +1,43 @@
+TEST STATISTICI — Guida
+
+La finestra Test statistici esegue test statistici sulle serie selezionate
+nella tavolozza Area.
+
+SCHEDE
+
+Pairwise    Test a coppie (Pearson, Spearman, t-test, Wilcoxon, MAE, RMSE, Cohen d).
+Group       Test di gruppo (ANOVA, Kruskal, Tukey, Dunn) per ≥ 3 serie.
+Notebooks   Notebook di analisi interattivi.
+Best Corr   Trovare la migliore correlazione.
+
+CONTROLLI
+
+Scope       Area (solo selezione rettangolare) o All (serie completa).
+pAdj        Correzione: BH (predefinito) | Holm | Bonferroni.
+Mode        Pairwise | Group | Both.
+ReCalc      Avviare il calcolo (non automatico).
+
+SUGGERIMENTI
+• Selezionare righe specifiche prima di ReCalc.
+• Leggere sempre p_adj, non solo p.
+
+ALLINEAMENTO DELLE SERIE
+• I test a coppie abbinano A e B sulla stessa riga del grafico (stesso
+  valore X per altre fonti). Un buco o un punto fuori dall'Area toglie
+  solo quella riga, senza spostare l'altra serie.
+• t-test indipendente, Welch, Mann-Whitney e Cohen d confrontano due
+  popolazioni: ogni serie conserva tutti i suoi valori.
+• Partial corr: la serie di controllo è la prima serie G che non è né
+  A né B; senza serie di controllo compare una riga Info.
+• Friedman confronta le serie sulle righe comuni.
+
+TEST AGGIUNTIVI (2026-12)
+• A/B: Pearson (corretto per autocorrelazione, n effettivo), Bland-Altman
+  (accordo, limiti ±1,96 sd), equivalenza TOST (margine in Params),
+  regressione di Theil-Sen (robusta), Breusch-Pagan (eteroschedasticità),
+  cointegrazione Engle-Granger (lento), IC bootstrap (lento).
+• G: ANOVA di Welch, Tukey HSD e Dunn (quale coppia differisce), Ljung-Box
+  (autocorrelazione, Lags in Params), Pettitt (punto di rottura), pendenza
+  di Sen (trend per unità di X), Mann-Kendall stagionale (periodo in
+  Params: 12 mensile, 24 orario), ARCH LM (cluster di volatilità, da usare
+  su rendimenti o variazioni).

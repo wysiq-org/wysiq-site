@@ -1,0 +1,41 @@
+COMPILACIÓN Y DESPLIEGUE — WysiQ
+
+MODOS DE BUILD
+
+onedir (recomendado para desarrollo y pruebas)
+  PyInstaller agrupa todas las dependencias en un directorio.
+  Inicio más rápido. Depuración más sencilla.
+
+onefile (para distribución)
+  Todo agrupado en un único archivo ejecutable.
+  Se extrae en un directorio temporal al inicio.
+
+CAMBIAR MODO
+
+wysiq_set_mode.py cambia entre onedir y onefile.
+  python wysiq_set_mode.py onedir
+  python wysiq_set_mode.py onefile
+
+EJECUTAR BUILD
+
+  python -m PyInstaller wysiq.spec
+
+PORTABILIDAD
+
+WysiQ no escribe en el registro de Windows.
+No requiere conexión a internet.
+No requiere permisos de administrador.
+Desinstalación = eliminar carpeta.
+
+ESTRUCTURA DEL WORKSPACE
+
+WysiQ/
+  queries/         Queries guardadas (.json)
+  tables/          Definiciones de tablas (.json) y datos (.parquet)
+  metrics/         Definiciones de métricas (.json)
+  graphs/          Gráficos exportados (PNG)
+  presentations/   Grabaciones (PPTX, PDF)
+  autosave/        Queries guardadas automáticamente
+  exchange/        Directorio de importación/exportación
+  connexions/      Perfiles de conexión
+  params.json      Parámetros globales

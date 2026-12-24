@@ -10,11 +10,12 @@ Settings  Botón: abre un árbol de opciones. La barra no gana más campos.
           Decimals (decimales mostrados 0–12), Tolerance, Adjust (Apply y Unit factor), Stats, Percentile
           (Show y List), PCA, Identify (Show, Distribution, Curve, interruptor Fit).
 <<  >>    Area guardada anterior o siguiente.
-Graph     Añade una vista Area 1, Area 2, … junto al gráfico actual.
+→ Graph  Añade una vista Area 1, Area 2, … junto al gráfico actual.
           El gráfico de base sigue en la lista Graph. La vista nueva muestra
           las series incluidas en el Area (interruptor A), con sus límites.
-Refresh   Clic izquierdo: volver a aplicar los límites. Clic derecho: Auto —
-          Live al cambiar los datos, o cada 1 s / 5 s. Manual es un solo refresh.
+Refresh   Clic izquierdo: volver a aplicar los límites. Clic derecho: Manual,
+          Live — on change, 1 sec o 5 sec. Live — on change recalcula al cambiar
+          los datos. 1 sec y 5 sec releen a ese intervalo. Manual es un solo refresh.
 Post-it / Hide/Show  Instantánea, o mostrar/ocultar todos los post-its.
 ?         Esta ayuda.
 
@@ -50,6 +51,10 @@ MAD    Desviación absoluta mediana (interruptor Stats).
 skew   Asimetría (interruptor Stats).
 kurt   Curtosis en exceso (interruptor Stats).
 Pxx    Percentil en nivel xx (interruptor Pct; p.ej. P10, P75).
+Corr P.S1  Correlación de Pearson con la serie de la fila 1.
+Corr P.S2  Correlación de Pearson con la serie de la fila 2.
+Corr P.S3  Correlación de Pearson con la serie de la fila 3.
+           Los puntos se emparejan con Tolerance, en los mismos grupos de X.
 
 ΔT y ΔT % siempre visibles. Copiar la tabla con Ctrl+C o Post-it.
 
@@ -93,7 +98,7 @@ Teclado
 Ctrl+C     Copiar filas seleccionadas (o todas las filas) de la tabla como TSV.
 
 Consejos
-• Dibujar un rectángulo nuevo en el gráfico con el botón derecho del ratón:
+• Dibujar un rectángulo nuevo en el gráfico con el botón izquierdo, en modo de ratón Area:
   crea una nueva Area (A1, A2…).
 • Para mover o redimensionar un rectángulo existente, pulsar Edit y arrastrarlo
   en el gráfico.
@@ -144,7 +149,7 @@ Zoom IN / Zoom Out
 
 Edit
   Activa el desplazamiento/redimensionado visual del rectángulo Area en el
-  gráfico.  Debe existir un Area (dibujado con botón derecho o recordado
+  gráfico.  Debe existir un Area (dibujado con el botón izquierdo en modo Area o recordado
   desde un combo de límite).  Arrastrar el interior para mover; bordes o
   esquinas para redimensionar.  Los campos de límites y la tabla se
   sincronizan durante la edición.  Después, Save guarda un área nombrada
@@ -187,6 +192,12 @@ Best model   Nombre del mejor candidato.
 Fit %        Puntuación de calidad (R² en Curve, KS en Distribution).
 Param 1..3   Hasta tres parámetros (label=valor).
 
+Consejos
+──────────────────────────────────────
+• Pirámide de edades, perfiles de cohortes: Curve, no Distribution.
+• Mínimo ~8 puntos (Distribution) o ~5 (Curve) en el Area.
+• Resultados en el JSON AI Feed si Identify ON y Fit activado.
+• Add Fit / → Scenario ocultos en modo Distribution.
 
 SELECCIÓN FUERA DEL GRÁFICO (varios gráficos)
 ──────────────────────────────────────

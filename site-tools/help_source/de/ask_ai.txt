@@ -1,0 +1,67 @@
+ASK AI — eine KI zu Ihren WysiQ-Daten befragen
+
+Ask AI ist das einfache KI-Fenster von WysiQ (Light und Full). Sie sammeln
+Daten in einem AI Pack, wählen eine Aufgabe und senden sie entweder an Ihren
+eigenen Web-Chatbot (ohne API-Key) oder an ein KI-Profil (API). Jede Antwort
+wird in Answers gespeichert.
+
+Öffnen: Hauptmenü AI › Ask AI… oder → AI in einem beliebigen Modul.
+
+1. AI PACK (die Daten)
+
+Klicken Sie → AI in Table, Area, PCA, Signals, Statistische Tests, Best
+correlation, Scenario oder in den Katalogen Query / Table / Metric: das
+Ergebnis kommt in den Pack und Ask AI öffnet sich.
+  Spalte On       Klick: Zeile ein- / ausschließen.
+  Rechtsklick     Remove, On / Off. Entf entfernt die Auswahl.
+  Clear           Pack leeren.
+Der Pack ist ein Wegwerfobjekt: er wird nie gespeichert. Schließen von
+Ask AI verwirft ihn.
+
+Rechtsklick auf → AI = Ask now: das Ergebnis geht an Ask AI, auch wenn ein
+AI Case offen ist. Ohne offenen AI Case geht → AI immer an Ask AI. Mit
+offenem AI Case (Expert) fügt ein Linksklick weiter in den Feed Stack des
+Case ein: das Case-Replay funktioniert weiterhin.
+
+2. AUFGABE UND FRAGE
+
+Task       Fertige Fragen (Quick summary, Interpret PCA axes, Find
+           anomalies…). WysiQ schlägt die zu den Daten passende Aufgabe
+           vor. Free question = leerer Text.
+Answer in  Sprache der Antwort und der Aufgabentexte.
+Question   Frei bearbeitbar. Ihr Text bleibt, wenn Sie Daten hinzufügen.
+Include graph context   Fügt Abfrage, Tabelle, Reihen und Achsen hinzu.
+Die angezeigte Größe (KB, Tokens) wird gesendet.
+
+Die Aufgaben sind die AI-Feed-Fragen aus Settings › AI › Questions: dort
+ändern oder ergänzen.
+
+3. SEND TO
+
+My chatbot (web) — ohne API-Key
+  ChatGPT, Claude, Gemini, Copilot, Mistral, DeepSeek, Grok, Perplexity,
+  Qwen, Kimi… wählen oder mit Add… einen eigenen hinzufügen (Name + URL).
+  Rechtsklick auf die Liste entfernt einen hinzugefügten Chatbot.
+  Copy & open chatbot   Kopiert den Pack und öffnet den Chatbot im
+                        Browser. Mit Strg+V einfügen und senden.
+  Bilder (Area graph)   Der Bilderordner öffnet sich: Bilder in den
+                        Chatbot ziehen.
+  Save as file…         Schreibt den Pack als .md-Datei (+ Bilder) zum
+                        Anhängen. Für große Packs.
+  Danach die Antwort des Chatbots kopieren, Paste klicken (oder Strg+V in
+  Answer) und Save answer (Strg+Enter).
+
+API
+  Verwendet ein KI-Profil aus Settings › AI. Set up… öffnet AI Setup: es
+  findet lokale KI (Ollama, LM Studio) und Cloud-KI über Ihren Schlüssel,
+  liest die aktuelle Modellliste jedes Anbieters und testet sie.
+  Send   Die Antwort erscheint und wird automatisch gespeichert.
+
+4. ANSWERS
+
+Gespeicherte Antworten öffnen sich im HTML-Viewer. Answers… (hier oder im
+Menü AI) listet alle; Ask-AI-Antworten zeigen « Ask AI » in der Spalte
+Session.
+
+Expert-Werkzeuge — AI Command Center, AI Cases (Replay mit anderen Daten,
+Benchmark mehrerer KI) — im Menü AI › Expert.

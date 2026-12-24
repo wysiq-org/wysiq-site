@@ -1,0 +1,39 @@
+INTEGRAZIONE INDUSTRIALE — ROBOT E REFRIGERAZIONE
+
+Il catalogo documenta le possibili configurazioni, non fornisce un driver industriale automatico. Verificare firmware, licenze, schede e autorizzazioni di rete OT.
+
+ROBOT AUTOMOBILISTICI
+KUKA KR C4 / KR C5: KUKA.DeviceConnector opzionale con MQTT / OPC UA.
+FANUC R-30iB Plus / R-50iA: MQTT opzionale che richiede KAREL.
+ABB IRC5: IoT Gateway/OPC UA; serve esportazione MQTT o gateway.
+Yaskawa YRC1000: server MotoPlus OPC UA con licenza e gateway MQTT.
+Stati, cicli e allarmi sono misure possibili. Nessun comando di movimento, avvio, arresto o sicurezza.
+
+REFRIGERAZIONE INDUSTRIALE
+Danfoss AK-SM 800A / AK-CC: i bus Modbus non garantiscono automaticamente l'accesso esterno in lettura.
+CAREL pCO5+: schede Modbus/BACnet opzionali, indirizzi specifici.
+Dixell XWEB PRO: gateway Modbus TCP/API secondo la versione.
+Eliwell TelevisGo: Modbus/TCP o esportazione XML.
+Confermare temperatura, setpoint, compressore, sbrinamento e allarmi prima di usarli.
+
+PROCEDURA
+1. Hardware models -> Industrial robots o Industrial refrigeration.
+2. Consultare Interfaces / Gateway e la documentazione del produttore.
+3. Configurare con l'integratore un export MQTT JSON di sola lettura.
+4. Configure on broker... -> broker privato esistente, topic verificato o campo vuoto.
+5. Preview topics e Register equipment memorizzano solo la dichiarazione.
+6. Discover IoT verifica i messaggi reali per le Live table.
+
+SICUREZZA
+Rete OT segmentata, accesso autorizzato e TLS. Nessun comando; WysiQ non sostituisce le protezioni dei robot o della catena del freddo. JSON ? spiega la personalizzazione.
+
+PLC E IO-LINK (ALTA FREQUENZA)
+Siemens S7-1500 / S7-1200: libreria LMQTT in TIA Portal; topic e JSON definiti nel programma.
+Beckhoff TwinCAT 3: licenza TF6701 IoT Communication; cicli al millisecondo possibili, raggruppare i valori per messaggio.
+Opto 22 groov EPIC / RIO: Sparkplug B nativo (report by exception); scegliere Sparkplug B nel profilo broker.
+WAGO PFC200 / CC100: Cloud Connectivity (JSON) o runtime Sparkplug con licenza.
+Phoenix Contact PLCnext e Schneider Modicon M262: client MQTT integrato, topic definiti dall'applicazione.
+Master IO-Link ifm AL13xx, Pepperl+Fuchs ICE, Turck TBEN-IOT, Balluff BNI: dati di processo per porta in JSON; scalare secondo l'IODD. Per Balluff verificare che la variante supporti MQTT.
+Banner DXM + QM30VT: vibrazione RMS, accelerazione e temperatura calcolate nel sensore (non la forma d'onda kHz).
+HMS Ewon Flexy e Advantech ADAM / WISE: gateway o I/O remoti che pubblicano i tag scelti.
+La frequenza reale dipende da programma, carico CPU, broker e rete. Misurarla con Discover IoT prima di impostare il periodo atteso della tabella Live.

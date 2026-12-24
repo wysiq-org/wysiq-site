@@ -4,6 +4,8 @@ WysiQ - Catalogo tabelle
 SCOPO
 Mostra tabelle e colonne del workspace. In WysiQ, Host include
 tabelle locali, WysiQ Folders e collegamenti a database remoti.
+Un database remoto compare solo dopo Connect. Un profilo non connesso
+non entra in questo menu.
 Le tabelle WWW sono nel workspace e non sono Host SQL Internet.
 
 ELENCO A SINISTRA
@@ -21,6 +23,7 @@ avere permessi O/W. Nasconderle non cancella i dati DuckDB.
 
 COMANDI
 Drop elimina con conferma; Rename cambia il nome quando consentito.
+Drop vale per tutte le tabelle, anche Live (MQTT, sensore locale, file, DB):
 acquisizione fermata, rimossa dalle schede delle query aperte, poi eliminata.
 Una tabella WWW ancora in caricamento o in Live viene prima fermata.
 Rifiutato solo per la tabella principale di una query aperta.
@@ -32,21 +35,22 @@ un pulsante Reload DuckDB. Le ricette SQL restano in SQL Assistant.
 
 TABELLE WWW E LIVE
 In WWW Connection > WWW tables si impostano date, polling e il passaggio
-da Static a Live. Selezionare la tabella nell'albero e salvare.
+da WS (statica) a WL (Live). Selezionare la tabella nell'albero e salvare.
 Un solo pulsante cambia fra Start live e Stop live.
 Automatic avvia con WysiQ; On demand avvia solo mentre una Query usa la
 tabella. Session only limita la regola alla sessione corrente; altrimenti
 la regola e salvata per gli avvii successivi.
-Per le sorgenti SQL remote usare DB Connection / Live Sources per le SQL remote.
+In FULL usare DB Connection / Live Sources per le SQL remote.
 
-VISIBILITÀ DELLE COLONNE
-Show / Hide e Show all / Hide all cambiano solo la visualizzazione
-delle colonne senza eliminare dati.
+COMPATIBILITA E VISUALIZZAZIONE
+LO / RS / RL / WS / WL restano codici interni, separati dal Type di origine.
+Clic destro sulle colonne: Show / Hide e Show all / Hide all cambiano solo
+la visibilita delle colonne.
 
 File: workspace/tables/*.json; fornitori WWW in
 workspace/WWW/connectors/*.json; Live in workspace/live/live_tables.json.
 
-
+Static / Live: acquisition status, not a Host and not a Type click.
 
 AIUTO CLIC DESTRO E LIVE REALE
 Passare il mouse su una riga (Type, Source name o See) per le azioni.

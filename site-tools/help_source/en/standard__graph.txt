@@ -1,0 +1,60 @@
+Graph window – Type & Options
+
+Type controls how visible G-series are rendered:
+
+• Line
+  Standard line plot.
+
+• Step
+  Step plot (discrete changes). Uses mid-steps.
+
+• Area
+  Filled area from baseline (0) to Y for each series.
+
+• Bar
+  Vertical bars. Best with moderate number of X points.
+
+• Scatter
+  Points only (no connecting line).
+
+• Polar
+  Polar projection. X is interpreted as an angle (theta).
+  - If X is datetime, theta is derived from its numeric representation
+    (ordering preserved).
+  - If X is numeric, it is used directly as theta.
+  Note: Polar ignores cartesian stacking/aggregation modes.
+
+Options modify the rendering and/or pre-processing:
+
+• Default
+  No extra transform.
+
+• Log
+  Symmetric log scale on Y (symlog). Supports negative values.
+  - Uses a linear region around 0 (linthresh) to avoid infinite values.
+  - If all Y are strictly positive and you want pure log, use a positive
+    offset or filter.
+
+• Day / Month / Year
+  Time-bucket aggregation when X is datetime:
+  - Groups rows by period and plots the mean value per bucket.
+  - Intended to reduce high-frequency noise and speed up rendering.
+
+• Stack
+  Stacked representation:
+  - Line/Area: stackplot of all visible G-series.
+  - Bar: stacked bars using 'bottom' accumulation.
+
+• Cum
+  Cumulative sum per series along X ordering (running total).
+
+• Norm
+  Normalization per series (0–1):
+  (Y - min) / (max - min), with safe handling for flat series.
+
+Notes / behavior
+- Only series with G enabled are plotted.
+- Filters (min/max, dx, where, etc.) are applied before rendering.
+- Zoom/Pan: preserved across re-plots unless you explicitly use “reset
+  view”.
+- Large datasets: prefer Line + Default, or aggregate (Day/Month/Year).

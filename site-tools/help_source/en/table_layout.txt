@@ -103,6 +103,14 @@ Align on chooses the shared X, and sets the series-palette X0 to the same choice
   Same weekday     same weekday and time, on the reference week.
   Same time of day same clock time, on the reference day.
 A typed X place still uses row position and overrides that choice for one table.
+With Drop year / Drop month / Same weekday / Same time of day:
+  - X Min / X Max typed INSIDE the folded period zoom the graph (dates of
+    the reference period); bounds outside it are ignored.
+  - A table with its own step (Shrink AVG/SUM/MIN/MAX, Expand, a time Step
+    or Match dates) is resampled on the folded calendar, e.g. 15mn RTE2025
+    averaged on the 30mn clock of RTE2022.
+  - 29 February is folded onto 28 February when the reference year is not
+    a leap year.
 
 Placement ↔↔↔ (series follow each other; X place not typed by hand):
   A secondary table with a date X is placed by its REAL DATES on the main

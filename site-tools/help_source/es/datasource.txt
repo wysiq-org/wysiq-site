@@ -17,7 +17,7 @@ nube, almacenes de datos en la nube, almacenamiento de objetos, API y almacenes
 NoSQL. El perfil se reutiliza después en el Asistente SQL, el Catálogo de
 tablas y los flujos de importación y exportación.
 
-Los parámetros no sensibles se guardan en data_sources.json, en su workspace.
+Los parámetros no sensibles se guardan en connections/<nombre>/profile.json, en su workspace.
 Las contraseñas y los tokens permanecen solo en la sesión de forma
 predeterminada — véase «Guardar contraseñas» más abajo.
 
@@ -98,7 +98,7 @@ Test      Abre una conexión breve y ejecuta una sonda inofensiva (normalmente
           su base de datos. Un panel de traza muestra cada paso: importación
           del controlador, conexión, versión, recuento de tablas y cierre.
 
-Save      Escribe el perfil en data_sources.json, en el workspace. Las
+Save      Escribe el perfil en connections/<nombre>/profile.json, en el workspace. Las
           contraseñas siguen la casilla PWD descrita más abajo.
 
 Connect   Marca el perfil como activo en esta sesión para que otras ventanas
@@ -120,7 +120,7 @@ introducirlos.
 La casilla PWD junto a Save cambia ese comportamiento:
 
   desmarcada   «Passwords are session-only — never saved to disk.»
-               Nada sensible llega a data_sources.json.
+               Nada sensible llega a connections/<nombre>/profile.json.
 
   marcada      La contraseña se escribe en el perfil como password_enc, en
                forma ofuscada (nunca en texto claro).
@@ -172,8 +172,8 @@ fingir un éxito.
 
 Archivos del workspace
 --------------------------------------------------
-data_sources.json
-  Un objeto por perfil: identidad del conector (family, provider,
+connections/<nombre>/profile.json
+  Un archivo por perfil: identidad del conector (family, provider,
   connector_service, connector_label, engine_type) y los parámetros no
   sensibles.
 
@@ -221,8 +221,8 @@ rellenar un formulario.
 
 Qué puede editar aquí
 --------------------------------------------------
-data_sources.json
-  Un objeto por perfil de conexión. Cada perfil lleva la identidad de su
+connections/<nombre>/profile.json
+  Un archivo por perfil de conexión. Cada perfil lleva la identidad de su
   conector — family, provider, connector_service, connector_label, engine_type
   — y los parámetros no sensibles (host, port, database, schema, username, modo
   SSL, ...).
@@ -325,8 +325,8 @@ el dialecto PostgreSQL.
 
 2) Referencia de archivos
 --------------------------------------------------
-data_sources.json (workspace)
-  Un objeto por nombre de perfil. Cada perfil conserva los cinco campos de
+connections/<nombre>/profile.json (workspace)
+  Un archivo por nombre de perfil. Cada perfil conserva los cinco campos de
   identidad (family, provider, connector_service, connector_label, engine_type)
   y los parámetros no sensibles del conector. Pueden añadirse claves opcionales
   que no aparecen en el formulario mediante el botón JSON:

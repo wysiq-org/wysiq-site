@@ -171,6 +171,26 @@ RAMP_CONC = sqrt(TVAR2) / TVAR  (adimensionnel, borné dans (0, 1])
   → 1         : un seul mouvement concentre toute l'énergie.
   Mesure la concentration géométrique du mouvement — complémentaire de SPIKE_RATIO.
 
+Barre d’outils et création de courbes
+──────────────────────────────────────
+ReCalc : recalcule les métriques scalaires. Transpose : inverse lignes et colonnes. Signals... : ouvre Settings > Signal (28 métriques et fenêtre HF). Export stats : exporte les résultats scalaires visibles. Post-it : fige un instantané. → AI (si disponible) : prépare les résultats pour l’IA, ne crée pas de courbes. ? ouvre l’aide.
+
+Create Series : en vue normale, cliquer sur un point S pour armer sa transformation par défaut (◉) ; clic droit pour les alternatives. Cliquer sur les en-têtes des séries sources pour les cocher/décocher (✓), puis sur Create Series pour générer les courbes. Clear efface la sélection sans supprimer les courbes. La ligne d’état indique la transformation, le nombre sélectionné et le résultat ; aucune boîte de sélection des sources ni de résultat. Pour Rolling correlation choisir une autre série dans le combo intégré. Les courbes utilisent le vecteur source complet et apparaissent dans Series avec ∿ et G/T/A activés. Elles restent temporaires, non sauvegardées dans query.json. Clic droit sur une cellule pour une conversion directe.
+
+Transformations supplémentaires
+Rolling slope : pente locale de régression.
+Rolling growth : variation relative en %, non annualisée.
+Drawdown : écart signé sous le maximum courant.
+Run-up : écart au-dessus du minimum courant.
+
+Signal → Series (convertir un signal en série)
+──────────────────────────────────────
+Un clic droit sur une cellule du tableau transforme ce signal en une série de
+longueur complète, tracée sur le graphe comme n'importe quelle autre série.
+Contrairement aux métriques scalaires du tableau (un seul nombre par série),
+celles-ci sont vectorielles : elles renvoient une valeur par point X, donc le
+résultat est une courbe que l'on peut tracer, sur laquelle construire des
+Metrics, faire une PCA, sélectionner des Areas ou envoyer à l'IA.
 
 Seuls les signaux convertibles apparaissent dans le menu. Les métriques
 purement scalaires (ex. fréquence dominante FFT, entropie globale) en sont
@@ -209,18 +229,6 @@ Paramètres Signal
 - eps : seuil local pour ignorer les micro-variations dans SIGN_CHG, PEAKS et VALLEYS.
 - Utiliser rectangle X : limite l'analyse à la zone X du rectangle Area ; sans zone
   valide, tout X est analysé.
-
-Barre d’outils et création de courbes
-──────────────────────────────────────
-ReCalc : recalcule les métriques scalaires. Transpose : inverse lignes et colonnes. Signals... : ouvre Settings > Signal (28 métriques et fenêtre HF). Export stats : exporte les résultats scalaires visibles. Post-it : fige un instantané. → AI (si disponible) : prépare les résultats pour l’IA, ne crée pas de courbes. ? ouvre l’aide.
-
-Create Series : en vue normale, cliquer sur un point S pour armer sa transformation par défaut (◉) ; clic droit pour les alternatives. Cliquer sur les en-têtes des séries sources pour les cocher/décocher (✓), puis sur Create Series pour générer les courbes. Clear efface la sélection sans supprimer les courbes. La ligne d’état indique la transformation, le nombre sélectionné et le résultat ; aucune boîte de sélection des sources ni de résultat. Pour Rolling correlation choisir une autre série dans le combo intégré. Les courbes utilisent le vecteur source complet et apparaissent dans Series avec ∿ et G/T/A activés. Elles restent temporaires, non sauvegardées dans query.json. Clic droit sur une cellule pour une conversion directe.
-
-Transformations supplémentaires
-Rolling slope : pente locale de régression.
-Rolling growth : variation relative en %, non annualisée.
-Drawdown : écart signé sous le maximum courant.
-Run-up : écart au-dessus du minimum courant.
 
 Signal → Series : Rolling slope (régression glissante), Rolling growth (variation relative en %, non annualisée), Drawdown (écart au sommet courant), Run-up (écart au creux courant). Les fenêtres glissantes sont centrées, tronquées aux bords ; les valeurs absentes restent absentes dans les nouvelles courbes. Drawdown et Run-up sont en unités Y, pas en %. Les signaux centrés utilisent des observations futures : ne pas les interpréter comme des alertes causales en temps réel.
 

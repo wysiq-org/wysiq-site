@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHARE &amp; PUBLISH CENTER — WysiQ</title>
+<meta name="description" content="SHARE &amp; PUBLISH CENTER">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/share_center_de.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/share_center_de.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="SHARE &amp; PUBLISH CENTER — WysiQ"><meta property="og:description" content="SHARE &amp; PUBLISH CENTER"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/share_center_de.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SHARE & PUBLISH CENTER — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/share_center_de.html"}</script>
+</head>
+<body data-page="manual:share_center_de">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/de/share_center_de.html" lang="de" hreflang="de" aria-current="true">Deutsch</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / Datenaktualisierung und Freigabe</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>SHARE &amp; PUBLISH CENTER</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">SHARE &amp; PUBLISH CENTER
+══════════════════════════════════════════════
+
+NEUE AUTOMATISIERTE OBERFLAECHE
+──────────────────────────────────────────────
+Das Center ist jetzt in 4 Register gegliedert: Send, Channels, Advanced und Help.
+
+Channels erkennt vorhandene Einstellungen automatisch und verwendet sie weiter.
+  • Auto configure: waehlt wenn moeglich automatisch einen gueltigen Telegram-Bot,
+    prueft ihn und versucht einen aktuellen Kanal/eine Gruppe zu erkennen.
+  • Check channels: prueft Telegram, den Discord-Webhook und den Gallery-Ordner.
+  • LinkedIn, Reddit und X sind Assisted: WysiQ bereitet den Text vor
+    und oeffnet den Browser; das endgueltige Senden bleibt manuell.
+
+Die bisherigen Seiten Publish, Gallery/Feeds, Social drafts und Setup bleiben
+unter Advanced erhalten und sind nur fuer Detail-Einstellungen noetig.
+
+WORKFLOW
+  1. Vorbereiten  — 📦 in der Graph-Remote-Palette klicken.
+     Optional einen Sprachkommentar aufnehmen, dann Prep klicken.
+     Das Graph-HTML (+ Sprach-WAV) wird abgelegt in:
+       workspace/share/outbox/graphs/
+
+  2. Senden  — Share Center → Outbox-Reiter öffnen.
+     Dateien auswählen, Empfänger wählen, Send klicken.
+     Automatische Kanäle (Publish-Reiter) laufen ebenfalls beim Senden.
+
+──────────────────────────────────────────────
+REITER OUTBOX
+──────────────────────────────────────────────
+  Zeigt alle Dateien in:
+    share/outbox/graphs/   → HTML-Graphen + Sprach-WAV
+    share/outbox/queries/  → Query-ZIP-Pakete
+
+  Zeile anklicken zum Auswählen / Abwählen (☑ / ☐).
+
+  Kanal        E-Mail | Telegram | Beides
+  Empfänger    standardmäßig alle aktiven Kontakte;
+               Namen anklicken zum Einschränken.
+  Send         liefert ausgewählte Dateien an Empfänger.
+  Refresh      liest die Outbox-Ordner neu ein.
+  📂 Outbox    öffnet den Ordner im Explorer.
+
+──────────────────────────────────────────────
+REITER PUBLISH
+──────────────────────────────────────────────
+Automatische Kanäle (bei jedem Send ausgeführt):
+
+  Telegram   Broadcast an Kanal + direkte Kontaktzustellung
+  Discord    Webhook-Post — HTML/ZIP + Sprache + Beschriftung
+  Gallery    HTML/ZIP in lokalen / öffentlichen Galerie-Ordner kopieren
+  RSS-Feed   wysiq_feed.xml aktualisieren
+  JSON-Feed  wysiq_feed.json aktualisieren
+
+  TG-Kanal-ID     Broadcast-Kanal oder Gruppen-Chat-ID
+  TG-Bot-ID       optional — aus workspace/share/bots.json
+  Discord-Webhook https://discord.com/api/webhooks/…
+
+Soziale Netzwerke (halbautomatisch):
+
+  LinkedIn   Text kopieren + LinkedIn im Browser öffnen
+  Reddit     Titel / Text vorbereiten; manuell einreichen
+  X/Twitter  Intent-Tweet mit Text und Link öffnen
+
+Nachrichtenidentität:
+
+  Website-URL  Basisadresse in allen Posts
+  Signatur     Fußzeile in generierten Posts
+  Standard-Tags  Hashtags in Social-Drafts
+
+Nach Änderungen Save klicken.
+
+──────────────────────────────────────────────
+REITER GALLERY / FEEDS
+──────────────────────────────────────────────
+Website-Galerie:
+  Lokaler Ordner   Ziel für exportierte HTML / ZIP
+                   leer = workspace/share/outbox/graphs
+  Öffentliche URL  z.B. https://wysiq.org/visualizations
+
+RSS / JSON-Feeds:
+  RSS-Titel / Beschreibung  Kanal-Metadaten für den XML-Feed
+  JSON-Dateiname            Standard: wysiq_feed.json
+
+Generierte Dateien: listet Dateien in Outbox, Feeds, Drafts.
+Refresh klicken zum Aktualisieren.
+
+──────────────────────────────────────────────
+REITER SOCIAL DRAFTS
+──────────────────────────────────────────────
+Draft-Vorlagen vor der Veröffentlichung testen.
+
+  Titel / URL / Insight → Kanal in Preview-Combo wählen
+    → Draft-Text erscheint.
+
+  Copy           kopiert den Draft in die Zwischenablage.
+  Save drafts    schreibt .txt-Dateien in workspace/share/drafts/.
+  Open-Combo     öffnet das gewählte Netzwerk mit dem Text.
+
+──────────────────────────────────────────────
+REITER SETUP
+──────────────────────────────────────────────
+  Contacts     Empfänger hinzufügen / bearbeiten.
+  Email        SMTP-Zugangsdaten für HTML-Zustellung.
+  Telegram     Bot-Token, Kontakte scannen, Testnachricht.
+  HTTP Server  HTML/ZIP auf Webserver hochladen.
+  Send log     Verlauf aller Sendungen.
+
+HTML-FORMAT (E-Mail / Telegram / Outbox)
+  Kartesische Graphen → Plotly interaktiv (Hover, Zoom, Pan)
+  Polare Graphen      → PNG + Panzoom Touch-Zoom / Pan
+
+PRINT-EXPORT (PNG_Export-Dialog — getrennt vom Share)
+  Druckqualität   → hochauflösendes PNG in HTML eingebettet
+  Plotly offline  → Plotly (~3,5 MB, vollständig offline)
+  Plotly CDN      → Plotly (~500 KB, Internet erforderlich)
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

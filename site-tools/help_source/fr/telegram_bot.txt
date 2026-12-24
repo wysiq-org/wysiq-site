@@ -1,0 +1,97 @@
+BOT TELEGRAM — Guide de configuration
+══════════════════════════════════════
+
+WysiQ utilise des Bots Telegram pour envoyer
+des instantanés graphe d'un WysiQuery ouvert et des
+fichiers Query directement à vos contacts.
+
+Vous pouvez configurer plusieurs bots —
+un par équipe, projet ou usage.
+
+──────────────────────────────────────
+ÉTAPE 1 — CRÉER UN BOT SUR TELEGRAM
+──────────────────────────────────────
+
+1. Ouvrez Telegram et cherchez @BotFather
+2. Envoyez :  /newbot
+3. Donnez un nom, ex. :  WysiQ RTE Graphes
+4. Donnez un identifiant se terminant par 'bot',
+   ex. :  wysiq_rte_graphs_bot
+5. BotFather vous donne un token :
+   123456789:AABBccDDeeFFggHH...
+6. Copiez le token — vous en aurez besoin à l'étape 2.
+
+👍 Aidez WysiQ à grandir — incluez 'wysiq'
+   dans le nom d'utilisateur de votre bot.
+
+──────────────────────────────────────
+ÉTAPE 2 — AJOUTER LE BOT DANS WYSIQ
+──────────────────────────────────────
+
+Dans le formulaire sous la liste des bots :
+  ID      — clé unique, ex. bot_rte_graphs
+            (sans espaces, lettres et _ uniquement)
+  Nom     — nom affiché dans WysiQ
+  @User   — le @username donné par BotFather
+  Token   — collez le token de BotFather
+
+Cliquez "✓ Verify & Save" — WysiQ contacte
+Telegram pour vérifier que le token est valide.
+
+──────────────────────────────────────
+ÉTAPE 3 — ENREGISTRER LES ABONNÉS
+──────────────────────────────────────
+
+Chaque destinataire doit :
+1. Ouvrir Telegram
+2. Chercher le nom d'utilisateur de votre bot
+3. Appuyer sur Démarrer ou envoyer /start
+
+Ensuite dans WysiQ, sélectionnez le bot
+et cliquez "🔄 Scan new contacts".
+
+WysiQ lit tous les messages /start reçus
+et enregistre automatiquement chaque Chat ID.
+L'abonné apparaît dans la liste du bas.
+
+──────────────────────────────────────
+ENVOI
+──────────────────────────────────────
+
+Graphes (bouton 📱 dans la palette distante) :
+  Instantané HTML du WysiQuery courant — envoyé aux contacts
+  dont le canal Telegram est actif (✈ on) dans l'onglet Contacts.
+  Utilise le bot enregistré pour ce contact.
+
+Query (📤 Share dans Export query) :
+  Bundle ZIP Query (WysiQuery sauvegardé : table + analyse +
+  réglages graphe) — même mécanisme, envoyé directement dans
+  le chat Telegram du contact.
+
+──────────────────────────────────────
+BOTS MULTIPLES
+──────────────────────────────────────
+
+Vous pouvez ajouter autant de bots que nécessaire :
+  — un bot par projet
+  — un bot pour les graphes, un pour les données
+  — un par équipe ou département
+
+Chaque bot a sa propre liste d'abonnés.
+Un contact peut être abonné à plusieurs bots —
+scannez avec chaque bot séparément.
+
+
+============================================
+TELEGRAM — RECEPTION LIVE VIA WYSIBROKER
+============================================
+Dans Database > Social Networks > Social Connections, choisir Telegram.
+Poste local : choisir le Bot ID deja cree dans Share > Telegram ; le dossier Share est repris automatiquement. Serveur Linux : laisser Bot ID et dossier Share vides, renseigner token_env, puis definir la variable d'environnement sur le serveur.
+
+Obligatoire : allowed_chats contient les identifiants -100... ou les noms @canal des seuls canaux/groupes autorises. Le bot doit appartenir au canal/groupe et disposer des droits necessaires. Test utilise getMe et ne consomme aucune publication. Enregistrer la connexion, puis creer les moniteurs dans Social Monitor et redemarrer WysiBroker apres modification des sources.
+
+Les moniteurs reutilisent AND/OR/NOT, hashtags, Xmin/Xmax, scenarios, tables DuckDB et Graphs WysiQ. Pour Telegram, Accounts contient si besoin un sous-ensemble de allowed_chats, jamais des DIDs Bluesky. Le texte des posts n'est pas conserve sauf si Store text est coche. Posts comptabilise les publications observees, Authors peut correspondre au canal lorsque l'auteur est anonyme, et LikesEvents/RepostsEvents restent INCONNUS (non des zeros). Les corrections par edition sont prises en compte ; la Bot API ne notifie pas la suppression generale des posts.
+
+Un seul processus WysiBroker lit getUpdates. Dans Share > Telegram, Scan new contacts relit la liste /start du broker ; /stop desactive les destinataires au prochain Scan. Share conserve ses envois HTML et rapports. Les messages prives hors /start ou /stop ne sont pas enregistres. Les sources distantes n'ont pas encore de synchronisation securisee des contacts Share.
+
+Limitations : la Bot API ne permet ni recherche globale des canaux ni historique arbitraire. Les updates ne sont conserves au maximum que 24h chez Telegram. L'absence de donnees n'est pas un volume exhaustif ; aucune geolocalisation non partagee n'est deduite. Les API Telegram restreignent la reutilisation pour l'IA : ne pas lancer d'analyse IA/sentiment avant validation juridique. Le connecteur DuckDB V2 distant reste soumis a la validation des autorisations SQL.

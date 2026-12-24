@@ -15,3 +15,12 @@ Bei einem entdeckten INSEE-Dataflow auf Dimensions… klicken. WysiQ liest die
 DSD und erstellt den SDMX-Schlüssel aus den ausgewählten Codes. Leere
 Dimensionen bleiben Platzhalter. All series fordert ausdrücklich den ganzen
 Dataflow an (ggf. sehr groß). Vor Load zuerst Test ausführen.
+
+LIVE-MODI (AKTUELLE OBERFLAECHE)
+WWW, DB Connections und MQTT trennen Start und Speicherfrist:
+- Automatic startet jetzt und bei jedem WysiQ-Start.
+- When a Query uses this table laeuft nur mit einer geoeffneten Query.
+- Only this session gilt dann nur fuer die laufende Sitzung; sonst wird
+  die Regel fuer weitere Sitzungen gespeichert.
+Ein Button wechselt zwischen Start live und Stop live.
+Die JSON-IDs now, query, keep_query bleiben kompatibel.

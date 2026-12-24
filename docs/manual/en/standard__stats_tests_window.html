@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WysiQ — STATISTICAL TESTS HELP — WysiQ</title>
+<meta name="description" content="WysiQ — STATISTICAL TESTS HELP">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/standard__stats_tests_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="WysiQ — STATISTICAL TESTS HELP — WysiQ"><meta property="og:description" content="WysiQ — STATISTICAL TESTS HELP"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/standard__stats_tests_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "WysiQ — STATISTICAL TESTS HELP — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/standard__stats_tests_window.html"}</script>
+</head>
+<body data-page="manual:standard__stats_tests_window">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/standard__stats_tests_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/standard__stats_tests_window.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/standard__stats_tests_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/standard__stats_tests_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/standard__stats_tests_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-en.html">Guides</a> / Standard manual (source edition name)</p><p class="product">WysiQ built-in help</p><h1>WysiQ — STATISTICAL TESTS HELP</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">XIQUERY — STATISTICAL TESTS HELP
+Screen: xiquery\stats\ui\tests_window.py
+Topic: stats_tests_window
+Level: audit / implementation-aligned
+
+1. PURPOSE
+
+This screen is a statistical workbench for numeric series selected from
+  the current graph.
+It supports pairwise tests (A/B), multi-series tests (G selection), and
+  time-series diagnostics.
+
+This file documents the behavior actually implemented in:
+- xiquery\stats\ui\tests_window.py
+- xiquery\stats\tests_engine.py
+- xiquery\stats\interpretations.py
+
+2. DATA SELECTION
+
+2.1 Scope = Area
+- uses only points remaining inside the stored area / rectangle filter.
+- if the area is empty, no usable series is returned.
+
+2.2 Scope = All
+- uses the full available data range;
+- series eligibility still depends on the series list exposed by the
+  graph context.
+
+2.3 Cleaning and alignment
+- values are converted to float;
+- NaN / +inf / -inf are removed;
+- pair tests match A and B on the same graph row (same X value for
+  other sources): a gap or an out-of-Area point in one series only
+  removes that row from the pair, without shifting the other series;
+- lags (Best lag, Best corr) are applied before gaps are removed;
+- t-test independent, Welch, Mann-Whitney and Cohen d compare two
+  populations: each series keeps all its values, with no pairing;
+- the displayed n is the effective usable sample size after filtering
+  and alignment.
+
+3. UI DEFAULTS
+
+Default values on open:
+- Scope: Area
+- p-adjust: BH
+- Decimals: 3
+- max lag sent to the engine: 30
+
+Quick tests:
+- intended for rapid exploration;
+- slow tests are intentionally excluded from the quick preset.
+
+4. P-VALUE ADJUSTMENT
+
+Applied to all numeric p-values returned by the run.
+Available methods:
+- BH   = Benjamini-Hochberg FDR control
+- Holm = step-down family-wise adjustment
+- Bonf = Bonferroni correction
+
+If a test does not produce a p-value, p_adj stays blank.
+
+5. ANNOTATIONS USED IN THE NOTE FIELD
+
+5.1 p_note(p, n)
+- p &lt;= 0.05 -&gt; Significant
+- p &gt; 0.05  -&gt; Not significant
+- if n &gt;= 1000, suffix: &quot;large sample&quot;
+
+5.2 effect_strength(d)
+- |d| &gt;= 0.8 -&gt; Large
+- |d| &gt;= 0.5 -&gt; Medium
+- |d| &gt;= 0.2 -&gt; Small
+- otherwise   -&gt; Negligible
+
+5.3 eta_strength(eta²)
+- &gt;= 0.14 -&gt; Large
+- &gt;= 0.06 -&gt; Medium
+- &gt;= 0.01 -&gt; Small
+- otherwise -&gt; Negligible
+
+5.4 dw_note(dw)
+- dw &lt; 1.0  -&gt; Strong positive autocorr
+- dw &lt; 1.5  -&gt; Positive autocorr
+- 1.5..2.5  -&gt; No autocorr (OK)
+- 2.5..3.0  -&gt; Negative autocorr
+- &gt; 3.0     -&gt; Strong negative autocorr
+
+6. PAIR TESTS (A/B)
+
+6.1 Pearson
+- linear correlation coefficient r in [-1, 1]
+- SciPy pearsonr when available, otherwise NumPy corrcoef fallback
+
+6.2 Spearman
+- rank-based monotonic correlation
+- robust to monotonic non-linearity and outliers
+
+6.3 Kendall
+- concordance measure on ranks
+- often useful on short samples or many ties
+
+6.4 Linear regression
+- model: y ~= intercept + slope * x
+- displayed stat = r
+- effect = r²
+- note also contains slope, intercept, stderr when available, and
+  adjusted R²
+
+6.5 t-test paired
+- paired mean comparison on aligned A/B values
+
+6.6 t-test independent
+- classical independent-sample t-test
+
+6.7 Welch t-test
+- independent-sample t-test without equal-variance assumption
+
+6.8 Wilcoxon
+- non-parametric paired comparison
+
+6.9 Mann-Whitney
+- non-parametric independent comparison
+
+6.10 Cohen d
+- pooled effect size for independent groups
+- formula:
+  d = (mean(A) - mean(B)) / pooled_sd
+
+6.11 Cohen d paired
+- paired effect size on differences
+- formula:
+  d = mean(A - B) / sd(A - B)
+
+6.12 Best lag
+- scans integer lags in [-max_lag, +max_lag]
+- returns the lag with the strongest absolute Pearson relation
+- note includes best lag and number of scanned lags
+
+6.13 Variation corr
+- correlation on first differences: diff(A), diff(B)
+- useful when raw levels drift but local co-movements matter
+- XiQuery computes both:
+  - Variation Pearson
+  - Variation Spearman
+
+6.14 Partial corr
+- correlation between A and B while controlling a 3rd series
+- control series: the first series checked G that is neither A nor B
+- without a control series, an Info row says so
+- p-value: t test with n - 3 degrees of freedom; the note gives the
+  control series and the raw A-B correlation
+- formula:
+  r_xy.z = (r_xy - r_xz*r_yz) / sqrt((1-r_xz²)(1-r_yz²))
+
+6.15 Chi2 contingency
+- A and B are automatically binned into a contingency table
+- chi-square independence test is then applied
+- note contains number of bins and degrees of freedom
+
+6.16 Distance corr (dCor)
+- detects linear and non-linear dependence
+- exact implementation is O(n²)
+- stat = distance correlation
+- note reminds the qualitative meaning
+
+6.17 Mutual information
+- histogram-based dependency measure
+- captures non-linear relations even when Pearson is near zero
+- stat = MI in nats
+- effect = normalized MI (when entropies are positive)
+- note contains bin count and normalized MI
+
+6.18 Rolling corr
+- rolling-window Pearson correlation between A and B
+- stat   = mean rolling correlation across windows
+- effect = strongest absolute rolling correlation observed
+- n      = number of windows used
+- note contains window size, number of windows, best absolute rolling
+  corr, last rolling corr
+
+6.19 Granger causality
+- lagged predictability screening, reported in both directions:
+  - A -&gt; B
+  - B -&gt; A
+- stat   = best F statistic found across scanned lags
+- p      = corresponding F-test p-value when SciPy is available
+- effect = relative SSE improvement of unrestricted vs restricted model
+- note   = best lag
+- interpretation: this is predictive lead/lag evidence, not proof of
+  real-world causality
+
+6.20 Durbin-Watson
+- applied on residuals of the A/B linear regression
+- formula:
+  DW = sum((e_t - e_{t-1})²) / sum(e_t²)
+- target value around 2
+
+6.21 Pearson (autocorr-adjusted)
+- same r as Pearson; the p-value uses the effective sample size
+  n_eff = n (1 - r1A*r1B) / (1 + r1A*r1B), r1 = lag-1 autocorrelation
+- consecutive points of a time series are not independent: the classic
+  p-value is far too small; this one is honest
+- the note gives n_eff and the two lag-1 autocorrelations
+
+6.22 Bland-Altman
+- agreement of two measurements of the same quantity (same unit)
+- stat = bias = mean(A - B); effect = bias / sd(A - B)
+- note: 95 % limits of agreement bias ± 1.96 sd, share of points
+  inside, slope of A - B on (A + B)/2
+- p = p-value of that slope: p &lt; 0.05 means a proportional bias (the
+  gap grows with the level)
+
+6.23 TOST equivalence
+- two one-sided paired t-tests: is |mean(A - B)| smaller than a margin?
+- margin (Params): % of mean |B| (default 5 %) or an absolute value
+- stat = mean(A - B), p = larger of the two one-sided p-values,
+  effect = mean / sd of the differences
+- p &lt; 0.05: equivalent within the margin. A high p of a classic t-test
+  never proves equality; TOST does.
+
+6.24 Theil-Sen regression
+- robust slope of B on A: median of all pairwise slopes, 95 % CI
+- insensitive to outliers; the note also gives the OLS slope
+- above Max points (default 3000) an evenly spaced sample is used
+
+6.25 Breusch-Pagan
+- Koenker LM = n R² of the squared residuals of B ~ A regressed on A
+- p &lt; 0.05: heteroscedastic residuals (the error spread changes with A)
+
+6.26 Cointegration (Engle-Granger)
+- two non-stationary series tied by a stable long-run combination
+- statsmodels coint(A, B); note: 5 % critical value and verdict
+- check first with ADF / KPSS that both series are non-stationary
+- slow test; needs statsmodels (an Info row says so if missing)
+
+6.27 Bootstrap CI
+- moving-block bootstrap (block = n^(1/3), fixed seed 42, reproducible)
+- stat = Pearson r, effect = mean(A - B)
+- note: 95 % percentile intervals of both; Resamples in Params
+- slow test
+
+7. GROUP / MULTI-SERIES TESTS (G)
+
+7.1 Shapiro
+- normality test per selected series
+- if a series has more than 5000 points, XiQuery samples 5000 values
+  with fixed RNG seed 42
+- note states the sampling when this happens
+
+7.2 Anderson-Darling
+- normality test with critical values
+- note contains the reference significance level and critical value used
+
+7.3 Jarque-Bera
+- normality from skewness and kurtosis
+- formula:
+  JB = n/6 * (S² + (K-3)²/4)
+- note contains skewness and excess kurtosis
+
+7.4 Levene
+- variance homogeneity test, relatively robust to non-normality
+
+7.5 Bartlett
+- variance homogeneity test under stronger normality assumptions
+
+7.6 ANOVA
+- one-way parametric multi-group test
+- effect = eta² computed from between-group vs total sum of squares
+
+7.7 Kruskal-Wallis
+- non-parametric alternative to ANOVA
+
+7.8 Friedman
+- repeated-measures non-parametric comparison
+- series are compared on the rows where all of them have a value
+  (same graph row or same X)
+- the note gives the number of common rows
+
+7.9 KS 2-sample
+- distribution equality test between A and B style samples
+- for group runs, this is still driven by the selected series values
+  used by the engine
+- note: H0 = same distribution
+
+7.10 Welch ANOVA
+- one-way ANOVA without equal-variance assumption (weights n/s²)
+- note: degrees of freedom
+
+7.11 Tukey HSD
+- post-hoc after ANOVA: one row per pair of series (first 6 series)
+- stat = mean gap, p = family-wise adjusted p-value,
+  effect = Cohen d of the pair, note = 95 % CI of the gap
+
+7.12 Dunn
+- post-hoc after Kruskal-Wallis: z on mean ranks, ties corrected
+- one row per pair (first 6 series); raw p-values, read p_adj
+
+8. TIME-SERIES TESTS ON INDIVIDUAL SERIES
+
+8.1 ACF
+- autocorrelation function for lags 1..min(20, max_lag)
+- stat = strongest absolute autocorrelation found
+- p    = approximate normal p-value when available
+- effect = best lag
+- n    = number of lags evaluated
+- note contains IC95 and significant lags
+
+8.2 Mann-Kendall
+- monotonic trend test
+- stat = z-score
+- note contains S and the trend direction
+
+8.3 ADF stationarity
+- minimal Augmented Dickey-Fuller style regression
+- H0: unit root / non-stationary
+- stat = t statistic of the lagged level term
+- p    = two-sided t approximation when SciPy is available
+- note contains the lag used
+
+8.4 KPSS stationarity
+- KPSS level-stationarity test
+- H0: stationary
+- stat = KPSS statistic
+- p    = approximate p-value from common KPSS critical values
+- note contains the Newey-West lag used
+- practical use: complementary to ADF
+
+8.5 Change point
+- scans one split point across the series
+- stat   = strongest standardized mean shift
+- p      = Welch-like split p-value when available
+- effect = split index
+- note   = left and right segment means
+- this is a screening indicator for a single dominant break, not a full
+  segmentation framework
+
+8.6 Ljung-Box
+- portmanteau test on lags 1..h together, h = min(Lags, n // 5)
+- Q = n (n + 2) Σ r_k² / (n - k), chi²(h)
+- p &lt; 0.05: autocorrelated. Unlike ACF (best of many lags), the
+  p-value is honest. Lags in Params (default 10).
+
+8.7 Pettitt
+- non-parametric single change-point test computed from ranks
+- stat = K = max |U_t|, p ≈ 2 exp(-6K² / (n³ + n²))
+- effect = (mean after - mean before) / sd; note: idx and means
+- complements Change point, whose p-value is optimistic
+
+8.8 Sen slope
+- robust trend size: median of pairwise slopes against the graph X
+- stat = slope per X unit (per day when X is a date), 95 % CI
+- effect = change over the whole range / sd; note: change over range
+- pairs with Mann-Kendall (which gives the p-value)
+
+8.9 Seasonal Mann-Kendall
+- Mann-Kendall run season by season, S and Var(S) summed (Hirsch)
+- season = position modulo Period (Params, default 12): 12 for
+  monthly data, 24 for hourly data with a daily cycle, 7 for daily
+  data with a weekly cycle
+- assumes regular sampling
+
+8.10 ARCH LM
+- Engle test of volatility clusters on the demeaned series
+- LM = n R² of e²_t regressed on e²_(t-1..t-q), chi²(q); Lags in Params
+- use it on returns or changes, not on trending levels
+
+9. SLOW TESTS
+
+XiQuery flags these tests as slow and excludes them from Quick tests:
+- Best lag
+- Partial corr
+- Chi2 contingency
+- Distance corr
+- Rolling corr
+- Mutual information
+- Granger causality
+- ADF
+- KPSS
+- Change point
+- Cointegration (Engle-Granger)
+- Bootstrap CI
+
+Main reason:
+- repeated lag scans;
+- O(n²) distance-style computations;
+- repeated regressions;
+- many split candidates.
+
+10. LIMITS AND AUDIT NOTES
+
+- correlation is not causation;
+- Granger is predictive, not structural causality;
+- ADF and KPSS are simplified in-software implementations, not a full
+  econometric package replacement;
+- mutual information depends on automatic binning;
+- change-point screening assumes one dominant split;
+- group tests can compare series of different meanings if the user
+  selects heterogeneous signals;
+- all results depend on the currently filtered and cleaned data only.
+
+11. REPRODUCIBILITY
+
+Results are deterministic for the same:
+- input data,
+- scope,
+- selected series,
+- selected tests,
+- p-adjust setting,
+- max lag.
+
+The only explicit sampling rule is Shapiro &gt; 5000, which still stays
+  reproducible because XiQuery uses a fixed RNG seed.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-en.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../editions-en.html">Editions</a></li><li><a href="../../../discover-en.html">Discover</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Expert AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../guides-en.html">Guides</a></li><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

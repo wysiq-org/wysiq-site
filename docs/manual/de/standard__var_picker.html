@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variablen-Auswahl — Hilfe — WysiQ</title>
+<meta name="description" content="Variablen-Auswahl — Hilfe">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__var_picker.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/standard__var_picker.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/standard__var_picker.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__var_picker.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/standard__var_picker.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/standard__var_picker.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="Variablen-Auswahl — Hilfe — WysiQ"><meta property="og:description" content="Variablen-Auswahl — Hilfe"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__var_picker.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Variablen-Auswahl — Hilfe — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__var_picker.html"}</script>
+</head>
+<body data-page="manual:standard__var_picker">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/standard__var_picker.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/standard__var_picker.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/standard__var_picker.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/standard__var_picker.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/standard__var_picker.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / Standard-Handbuch (Name im Quellcode)</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>Variablen-Auswahl — Hilfe</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">Variablen-Auswahl — Hilfe
+WysiQ
+
+Kompakte Liste aus numerischen Metrikfeldern (Rechtsklick auf k, +/-, Min,
+Max, Δ, Fill, Lag, WHERE-Wert…).
+
+
+ÖFFNEN / EINFÜGEN
+=================
+
+Rechtsklick auf gebundenes Feld → öffnet diese Auswahl.
+Zeile anklicken → &amp;ref ins aktive Feld einfügen.
+« Stay open » lässt das Fenster beim Bearbeiten des Metrikfelds offen.
+
+Filter Theme / Variable schränken die Liste ein (Session-Speicher).
+
+
+VARIABLE ANLEGEN
+================
+
+New… legt eine Variable ohne Variables Catalog an: Theme, Name, Wert,
+Einheit, Beschreibung. Ein unbekannter Theme-Name legt das Theme an.
+Ist ein Feld ausgewählt (Metrik, WHERE-Wert…), wird die Referenz der neuen
+Variable eingefügt. Geöffnet über Rules &amp; params ▸ Rules &amp; Vars… (ohne Zielfeld)
+wird die Variable nur angelegt und ausgewählt.
+Rechtsklick auf eine Zeile: Create / Duplicate / Rename / Delete.
+
+
+SCHWELLWERTE UND QUERY
+Thresholds neben Catalog öffnet die Schwellwerte. Vom Diagramm aus werden
+zuerst die Regeln der aktuellen Query gezeigt; All workspace zeigt alle Regeln.
+Der Anzeigefilter verändert keine gespeicherten Regeln.
+
+IN QUERY / SHOW / VARS SERIES
+==============================
+
+IN
+  ✓ = Variable wird von mindestens einer Metrik der offenen Abfrage genutzt
+      (Combo k/+/−/Min/Max/Δ/Fill, WHERE, Tabellen-WHERE…).
+
+Show  (nur IN-Variablen)
+  Schaltet die Vorschau für diese Variable ein/aus.
+  Klick auf Show-Kopfzeile → alle AN / alle AUS.
+  G/T/A in der Series-Palette bleiben; Vorschau filtert nur Metriken.
+
+Vars series
+  • Liste nur IN-Variablen.
+  • Beschreibungsspalte durch Schieberegler ersetzt (Bereich zwischen
+    JSON-Wert und simuliertem Wert).
+  • Andere Metriken in der Grafikvorschau ausgeblendet, bis Vars series aus.
+  • Hover/Rechtsklick auf Variablenname zeigt weiterhin die Metrikliste.
+  • Das Fenster verkleinert sich auf die Schieberegler und erhält seine
+    Größe zurück, wenn Vars series abgewählt wird.
+
+PLOT
+  Aktualisiert die Grafik (wie Series-Palette PLOT) nach Wertänderungen.
+
+
+METRIKEN MIT DIESER VARIABLE
+=============================
+
+Hover Spalte Variable (Normalmodus) oder Variablenname (Vars series):
+  Tooltip « Uses: … » (direkte Refs) und « Depends: … » (Combo/Alias-Kette).
+
+Rechtsklick auf Variablenname:
+  Metrikliste (nur Lesen), dann Insert ref / Duplicate / Rename / Delete.
+
+
+WERT — SIMULIEREN vs SPEICHERN
+===============================
+
+Klick auf Value-Zelle (oder Wertlabel im Vars-series-Modus) → direkte Bearbeitung.
+
+Simulierter Wert
+  Sofort auf Metriken und Vorschau angewendet (Min/Max folgen Simulation).
+  Mit nachgestelltem * angezeigt (nicht gespeichert).
+
+Save
+  Schreibt simulierte Werte in Theme-JSON auf der Festplatte.
+  Nur aktiv bei mindestens einem *-Wert.
+  Bestätigungsdialog vor dem Schreiben.
+
+Close ohne Save
+  Verwirft simulierte (*) Werte, stellt JSON-Werte wieder her.
+  Löscht Variablenvorschau in der Grafik.
+
+
+FENSTER
+=======
+
+Standardbreite größer — PLOT und ? bleiben sichtbar.
+Position und Größe werden pro Abfrage gespeichert (wie Series-/Table-Paletten).
+
+Größe/Position ändern — Geometrie wird beim nächsten Öffnen dieser Query wiederhergestellt.
+
+
+METRIK-FELDER (&amp;x.y)
+====================
+
+Im Composition-Editor wird eine Variable kompakt als &amp;x.y angezeigt
+(x = Theme-Nr., y = Variablen-Nr.), z. B. &amp;1.4.
+Maus über dem Feld → Tooltip mit Theme, Name, Wert, Einheit und Beschreibung,
+z. B. « &amp;1.4 = energie.min_nucl = 35000 MW ».
+Rechtsklick auf das Feld → öffnet diese Auswahl.
+&amp;x.y-Nummern gelten nur im Workspace: die Query speichert die Namensform
+(&amp;theme.variable), übertragbar zwischen Workspaces.
+
+
+SORTIERUNG
+==========
+
+Klick auf eine Spalte (IN, Ref, Theme, Variable, Value, Description):
+aufsteigend; erneuter Klick: absteigend. Keine Markierung im Spaltenkopf.
+
+
+?
+  Diese Hilfe (Sprache aus Anwendungs-Params).
+
+
+ANZEIGE IM DIAGRAMM / STIL
+==========================
+
+Show behaelt seine bisherige Funktion fuer die Query-Vorschau.
+Display ist unabhaengig: Variable direkt im Diagramm anzeigen.
+Eine Zahl erzeugt eine horizontale Referenzlinie mit Name und Wert;
+ein Ausdruck mit Serien erzeugt eine Kurve, wenn die Quellen vorliegen.
+Display ist standardmaessig AUS; Serien, Metrics und WHERE bleiben unveraendert.
+Style oeffnet den Dialog OHNE Position: Farbe, Tiefe, Typ, Marker,
+Groesse, Transparenz und Blink. Normal / Below / Above sind vorhanden;
+Below und Above erben zuerst die Werte von Normal. Die Einstellungen
+werden in der Theme-JSON gespeichert. Blink gilt auch fuer Normal-Serien.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

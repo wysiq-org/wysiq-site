@@ -28,3 +28,24 @@ TIPPS
 • p_adj immer lesen, nicht nur p.
 • Ergebnisse werden zwischengespeichert bis sich Daten, Scope, Mode oder
   Rechteck ändern.
+
+AUSRICHTUNG DER SERIEN
+• Paartests verbinden A und B über dieselbe Graphzeile (bei anderen
+  Quellen über denselben X-Wert). Eine Lücke oder ein Punkt außerhalb
+  der Area entfernt nur diese Zeile, ohne die andere Serie zu verschieben.
+• t-Test unabhängig, Welch, Mann-Whitney und Cohen d vergleichen zwei
+  Populationen: jede Serie behält alle ihre Werte.
+• Partial corr: Kontrollserie ist die erste G-Serie, die weder A noch B
+  ist; ohne Kontrollserie erscheint eine Info-Zeile.
+• Friedman vergleicht die Serien auf den gemeinsamen Zeilen.
+
+WEITERE TESTS (2026-12)
+• A/B: Pearson (autokorrelationsbereinigt, effektives n), Bland-Altman
+  (Übereinstimmung, Grenzen ±1,96 sd), TOST-Äquivalenz (Marge in Params),
+  Theil-Sen-Regression (robust), Breusch-Pagan (Heteroskedastizität),
+  Kointegration Engle-Granger (langsam), Bootstrap-KI (langsam).
+• G: Welch-ANOVA, Tukey HSD und Dunn (welches Paar unterscheidet sich),
+  Ljung-Box (Autokorrelation, Lags in Params), Pettitt (Bruchpunkt),
+  Sen-Steigung (Trend pro X-Einheit), saisonaler Mann-Kendall (Periode
+  in Params: 12 monatlich, 24 stündlich), ARCH LM (Volatilitätscluster,
+  auf Renditen oder Änderungen anwenden).

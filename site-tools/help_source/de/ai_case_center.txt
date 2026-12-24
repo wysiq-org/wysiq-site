@@ -1,0 +1,87 @@
+AI CASE CENTER  (AI Command Center > AI Case...)
+
+Ein AI Case ist die vollständige, wiederabspielbare Aufzeichnung einer
+KI-Untersuchung auf Basis einer WysiQuery: die an die KI gestellten Fragen
+(AI Prompts), die Ausführungen gegen ein oder mehrere AI Profiles, die
+Antworten und Fehler, der mit jeder Frage mitgereiste Kontext (AI feeds — Area-
+und Data-Feeds) sowie die erzeugten HTML-Berichte. Hier wird nichts aus
+Rohdateien gelesen; jeder Wert stammt aus der eigenen Timeline des Case über
+den CaseStore, ein reines Anhänge-Protokoll mit Zuordnung von Anfrage und
+Antwort.
+
+LAYOUT — ZWEI LISTEN LINKS, DETAIL RECHTS
+
+Das Fenster folgt derselben Form wie der Metrik-Katalog.
+
+  AI Case (linke Spalte) — eine Zeile je Case, nach Name. Der aktive Case ist
+  mit einem Punkt markiert.
+
+  Query (rechte Spalte) — die WysiQuery(s), auf denen der gewählte AI Case
+  beruht. Wählen Sie links einen Case, um zu sehen, auf welcher WysiQuery er
+  ruht — so wie der Metrik-Katalog "Series used" einer Metrik zeigt.
+
+Die rechte Seite ist ein reiner Inspektor für den gewählten Case:
+
+  AI-Case-Kopf — Name, Created, Updated, Query (Name der WysiQuery), Profiles
+  und Counts (Prompts, Ausführungen, Ereignisse, Berichte).
+
+  AI-Prompt-Tab — die an die KI gestellten Fragen. Ein Broadcast, der mehreren
+  Profiles dieselbe Frage stellte, wird zu einer Prompt-Zeile zusammengefasst;
+  die Anzahl der Ausführungen steht in der Spalte "x". Die Auswahl eines
+  Prompts listet dessen Ausführungen und Antworten (Profil, Tokens, Herkunft,
+  Fehler).
+
+  Summary / Prompts & executions / Grouped / Chat / Reports — Ansichten des
+  gesamten Case für eine tiefere Prüfung. Interne Bezeichner erscheinen nicht
+  in der Timeline; sie bleiben in den zugrunde liegenden Case-Dateien
+  verfügbar.
+
+BEGRIFFE
+
+  Query = WysiQuery — die WysiQ-Abfrage, auf der der Case beruht.
+  AI Prompt = eine an die KI gestellte Frage.
+  Execution = ein AI Prompt, gegen ein AI Profile ausgeführt (ein Versuch).
+  AI feed = der mit einer Frage gesendete Kontext (Area- oder Data-Feed),
+  adressiert per Inhalts-Fingerabdruck, nie als Rohdaten.
+
+WERKZEUGLEISTE
+
+  Open folder — den Ordner des gewählten Case auf der Festplatte öffnen.
+  Add to AI Feed Stack — Feeds der mit Sel nummerierten AI Cases (oder des
+  hervorgehobenen Case, falls keiner nummeriert ist) in den aktiven AI Feed
+  Stack einfügen, in Sel-Reihenfolge, nach den bereits vorhandenen Feeds. Klick
+  auf die Spalte Sel je Case, um seine Reihenfolge zu vergeben / zu löschen.
+  Zuschneiden oder Umordnen danach im Fenster AI Feed Stack.
+  ? — diese Hilfe (rechter Fensterrand).
+  Close — das Fenster schließen.
+
+RECHTSKLICK AUF EINEN AI CASE
+
+  Rename... — den Case-Namen ändern.
+  Duplicate... — den gesamten Case (Timeline, Feeds, Berichte, Logs) in einen
+  neuen Ordner mit frischer Identität klonen. Das Original wird nie berührt.
+  Ein Duplikat ist der Ausgangspunkt, um denselben Case auf einer anderen
+  WysiQuery oder auf aktualisierten Daten erneut auszuführen — etwa ein anderes
+  Jahr.
+  Delete... — den Case-Ordner und alle seine Dateien dauerhaft entfernen. Dies
+  kann nicht rückgängig gemacht werden.
+
+Die Liste aktualisiert sich selbst beim Öffnen, Duplizieren, Löschen oder
+Umbenennen eines Case; eine manuelle Aktualisierung ist nicht nötig.
+
+ORIGINAL- vs AKTUELLE DATEN (im AI Feed Stack)
+
+Ein aus einem AI Case wiederabgespielter Feed kann entweder auf den
+ursprünglich gesendeten Daten laufen oder mit demselben Rezept (gleiche Grenzen
+und Shrink) auf den aktuellen WysiQ-Daten neu aufgebaut werden. Dies wird im
+AI Feed Stack je Eintrag gewählt:
+
+  Rechtsklick auf die Spalte "Send #" eines AI-Case-Feeds → Original data /
+  Current data. Ein Tooltip zeigt den aktuellen Modus.
+  Rechtsklick auf die Spalte "Feed" → Delete oder Duplicate. Duplicate fügt
+  einen zweiten Eintrag im ENTGEGENGESETZTEN Datenmodus hinzu, sodass Sie
+  Original- und aktuelle Version nebeneinander senden können (etwa zwei Jahre
+  vergleichen).
+
+Feeds, die über die AI-Schaltfläche eines Fensters hinzugefügt wurden, laufen
+stets auf aktuellen Daten und bieten diese Wahl nicht.

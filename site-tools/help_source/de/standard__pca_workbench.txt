@@ -1,0 +1,27 @@
+PCA-WORKBENCH — Hauptkomponentenanalyse
+
+Zweck
+Die PCA reduziert mehrere korrelierte Reihen auf wenige synthetische Achsen (PC1, PC2, PC3 ...), geordnet nach abnehmender Varianz. WysiQ arbeitet direkt mit den im Diagramm sichtbaren Reihen, nachdem Koeffizienten, Masken, Filter, Shrink, Offsets und NaN angewendet wurden. Die Tabellen werden nicht erneut eingelesen.
+
+Reihen auswählen
+Markieren Sie in der Series-Palette die Spalte A für mindestens zwei Reihen und öffnen Sie die PCA-Workbench über die Diagrammleiste. Änderungen an der Konfiguration berechnen die PCA automatisch neu; Refresh PCA liest den aktuellen Diagrammzustand vollständig neu ein.
+
+Projektionsmodi
+Sequence (concatenated): aufeinanderfolgende Zeiträume werden gestapelt; X offset übernimmt den realen Diagramm-Offset. Geeignet für Drift und Brüche.
+Overlay (superposition): Tabellen teilen denselben Raum, alle X offsets sind 0. Geeignet zum Vergleich von Jahren oder Populationen.
+Reference: Die erste Tabelle bestimmt die Achsen, die übrigen werden ohne Neuberechnung darauf projiziert.
+Fusion (common space): Alle Tabellen bestimmen gemeinsam einen robusten gemeinsamen Raum; X offset übernimmt den realen Offset.
+Rows used zeigt in jedem Modus die tatsächliche Zeilenzahl jeder Tabelle.
+
+Skalierung und fehlende Werte
+Z-score bringt alle Reihen auf dieselbe Skala und ist bei unterschiedlichen Einheiten empfohlen. Center only entfernt nur den Mittelwert. None verwendet Rohdaten. Interpolate linear interpoliert Lücken, Mean imputation setzt den Spaltenmittelwert ein, Drop complete rows entfernt unvollständige Zeilen.
+
+Ergebnisse lesen
+Explained variance zeigt Einzel- und kumulierte Varianz. PCA loadings zeigt das vorzeichenbehaftete Gewicht jeder Reihe: gleiche Vorzeichen bedeuten gemeinsame Bewegung, entgegengesetzte eine Opposition. PCA scores positioniert Tabellen im PC1/PC2-Raum; nahe Punkte verhalten sich ähnlich, ein isolierter Punkt kann atypisch sein. Quality indicators enthält Kaiser, Broken Stick, Kondition, mittleres Residuum und Rekonstruktionsqualität.
+
+Interaktive Tabellen und PC-Details
+Tabellen sind horizontal und vertikal scrollbar. Spalten lassen sich verbreitern; ein Klick auf den Kopf sortiert, ein zweiter kehrt die Reihenfolge um. Doppelklick oder Rechtsklick auf eine PC-Zeile in Explained variance öffnet Loading und prozentualen Beitrag jeder Reihe.
+
+
+Schnellwahl
+Jahre vergleichen: Overlay oder Fusion. Drift verfolgen: Sequence. Neue Daten gegen Historie prüfen: Reference. Globales Modell: Fusion. Ausreißer finden: Scores und PCA-Distanz. Dominante Reihen: Loadings und Beitrag.

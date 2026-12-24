@@ -16,6 +16,7 @@ eine editierbare Residual-Metric erzeugen.
   Create Serie  Erstellt eine benannte Metric in der Series-Palette und
                 öffnet Metric Editor zum Prüfen oder Bearbeiten.
   Clear/Export  Löscht die Tabelle/kopiert sie in die Zwischenablage.
+  → AI          Sendet markierte Zeilen, sonst die gesamte Tabelle, an AI Feed.
 
 Tabellenspalten: lag, Pearson corr, counter_corr am Gegen-Lag, Pearson-p,
 Spearman, Kendall, slope, intercept, n und relation. Die gewählte Zeile
@@ -46,6 +47,9 @@ also eine virtuelle kombinierte Reihe.
 3) NUTZUNG UND GRENZEN
 ══════════════════════════════════════
 
+Die Residual-Metric zeigt den vom Modell nicht erklärten Teil des Ziels:
+Anomalien, Resttrend, Brüche oder Saisonalität. Sie kann in Graph, Area,
+Signals, Statistiktests und PCA untersucht oder an AI gesendet werden.
 
 • Korrelation beweist keine Kausalität.
 • Lag wird in Punkten gemessen, nicht automatisch in Zeit.

@@ -1,0 +1,191 @@
+PARAMETERS — WysiQ
+==================
+
+The Settings window is organised in two levels:
+  • Main tabs: Globals | Query | Statistics | Signal | Help | Help Folder | Legal
+  • Globals sub-tabs: Core | Display | Output | Style | List values | Screens | Help
+
+WysiQ stores global Settings parameters. Use SaveQuery to retain the
+current query's axes, per-table date bounds, offsets and resampling modes.
+
+Text zoom (help): Ctrl + mouse wheel or A− / A+ buttons.
+
+
+GLOBALS TAB
+===========
+
+Workspace-wide options (Core, Display, Output, Style, Screens, List values)
+are documented in Globals → Help (same languages as this tab).
+This tab covers the rest of the Settings window: Query parameters and
+shared references (date formats, adaptive locator logic).
+
+  Display > Linked & transparent graphs: Link delay (ms) controls LINKED graph synchronization latency (0 = immediate, default 50 ms);
+  Hide when transparent (Grid / Legend / Scale) chooses what a graph with a transparent background (▧) hides — defaults, overridable per graph (right-click on ▧, saved in the query).
+
+QUERY TAB
+=========
+
+One page combines the active graph axes and the query's table layout.
+Axes / Y axis: unit text, Scale factor, decimals, period factor, visible
+X/Y limits, major ticks and minor subdivisions.
+X axis - bounds by table: editable X min/X max per table instance, source
+Rows before resampling, resulting composite Start/End positions.
+Align series across tables: X place (rows), Y shift, Y scale, Align mode
+(Shrink/Expand or Match dates), Point count, Step, Exec and Reset.
+
+IMPORTANT: X bounds in Axes concern the GRAPH VIEW; X bounds under
+"bounds by table" select data for ONE table instance. X place is a row
+position, not a time interval. Click ? in the alignment block for the
+detailed table_layout help covering calendar place, AVG/SUM/MIN/MAX and
+Step (last).
+Save query-specific changes using SaveQuery.
+
+
+STATISTICS TAB
+==============
+
+Statistics execution parameters
+  p-adjust    multiple-testing correction (BH, Holm, Bonf, none)
+  Max lag     maximum lag for autocorrelation / cross-correlation tests
+  Bins        histogram bin count for distribution tests
+  Min size    minimum sample size required to run a test
+  Alpha       significance threshold
+
+Test Notebooks (left list + right editor)
+  Each notebook is a custom statistical test definition (source + per-test
+  parameters). Select a notebook to view/edit its parameters and source.
+  ? button opens the Test Notebooks help.
+
+
+SIGNAL TAB
+==========
+
+Controls which Signal metrics appear in the Signal palette.
+
+  Click a row              toggle that metric on/off
+  Click the Signal header  toggle all metrics on/off at once
+  HF moving average window  window size used by the HF_ENERGY metric
+                            (odd values centered, even values rounded down)
+
+Changes save immediately — there are no separate Save/Cancel buttons.
+
+
+PCA is available through Area and the graph PCA tools, not as a separate Settings tab.
+
+
+HELP TAB
+========
+
+Displays this help text directly in the window.
+Use the language selector to switch between DE, EN, ES, FR and IT.
+Click ↺ to reload after changing the language.
+Zoom: Ctrl + mouse wheel or A− / A+ buttons.
+
+
+HELP FOLDER TAB
+===============
+
+Browse and search every help .txt file shipped with WysiQ (all topics, not
+just this window), in any of the 5 languages.
+
+  Language selector   DE / EN / ES / FR / IT
+  Search + << / >>    full-text search across the selected language's
+                       help files, jump between matches
+  List (left)          all help topics for the selected language
+  Text (right)          full content of the selected topic
+  A− / A+              zoom the text
+
+
+LEGAL TAB
+=========
+
+Legal displays the current build notices: Summary, Software notices, Full
+software licenses, Data catalogues (Dateno), WWW data providers, MCP
+services, CC BY 4.0 original text and Dateno provenance. Choose
+FR/EN/DE/ES/IT in Language; original software licenses and provider
+declarations retain their original wording. Search within the selected
+section. Open folder opens the legal directory; Open document opens the
+selected original document (the WWW provider list is generated in the
+screen). Refresh reloads the current section.
+
+
+DATE FORMAT REFERENCE  (strftime codes)
+=======================================
+
+All format strings use Python's strftime syntax.
+Combine codes freely, e.g. %d/%m/%Y %H:%M:%S
+
+Year
+  %Y    4-digit year                 2025
+  %y    2-digit year                 25
+
+Month
+  %m    zero-padded month            01 … 12
+  %b    abbreviated month name       Jan … Dec  (locale)
+  %B    full month name              January … December  (locale)
+
+Day
+  %d    zero-padded day              01 … 31
+  %j    day of year                  001 … 366
+
+Weekday
+  %a    abbreviated day name         Mon … Sun  (locale)
+  %A    full day name                Monday … Sunday  (locale)
+  %u    day number (Mon=1)           1 … 7
+  %w    day number (Sun=0)           0 … 6
+
+Week
+  %W    week number (Mon)            00 … 53
+  %V    ISO week number              01 … 53
+
+Hour
+  %H    24h hour with zero           00 … 23
+  %I    12h hour with zero           01 … 12
+  %p    AM / PM  (locale)
+
+Minute
+  %M    zero-padded minute           00 … 59
+
+Second
+  %S    zero-padded second           00 … 59
+
+Literal
+  %%    literal % sign
+
+Time zone
+  %Z    zone abbreviation            UTC, CET …
+  %z    UTC offset                   +0100
+
+
+PRACTICAL EXAMPLES
+==================
+
+  Years only (long view)               %Y
+  Month + year                         %m/%Y
+  Day + month                          %d/%m
+  Full date                            %d/%m/%Y
+  Date + time (minutes)                %d/%m %H:%M
+  Date + time (seconds)                %d/%m/%Y %H:%M:%S
+  Time only (hours:minutes)            %H:%M
+  Time only (h:m:s)                    %H:%M:%S
+  ISO 8601                             %Y-%m-%dT%H:%M:%S
+  Week number                          W%W %Y
+  Abbreviated month + day              %b %d
+
+
+ADAPTIVE LOCATOR LOGIC
+=======================
+
+WysiQ automatically selects the tick unit from the visible span:
+
+  Span > 180 d    MonthLocator   — major tick every N months
+  Span 60–180 d   WeekdayLocator — major tick every N weeks
+  Span 14–60 d    MonthLocator   — ticks on fixed days of month
+  Span 2.5–14 d   DayLocator     — major tick every N days
+  Span 0.25–2.5 d HourLocator    — major tick every N hours
+  Span 5min–6h    MinuteLocator  — major tick every N minutes
+  Span < 5 min    SecondLocator  — major tick every N seconds
+
+  Minor ticks are one unit finer than the major locator.
+  The "target ticks" spinbox (Zoom 1–6, see Globals → Display → Zoom date
+  thresholds) controls density and label format within each unit.

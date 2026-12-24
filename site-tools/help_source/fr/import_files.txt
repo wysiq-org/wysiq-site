@@ -47,6 +47,8 @@ Double-cliquer sur une ligne est un raccourci pour Reload selected sur cette lig
 
 FONCTIONNEMENT DES DEUX MODES D'IMPORT
 
+Bulk load — import direct
+  Sélection de plusieurs fichiers d'un coup. Chaque fichier est lu en entier et chargé dans DuckDB immédiatement. Le nom de la table reprend le nom du fichier (sans extension). Aucune intervention manuelle sur les colonnes ou les types. Pratique pour importer rapidement un lot de fichiers homogènes et déjà propres.
 
 Fine load — import via Check file
   Un seul fichier à la fois, avec accès à toutes les options de la fenêtre Check file :
@@ -64,3 +66,5 @@ Le masque sauvegardé (colonne Mask) permet de réimporter le même fichier avec
 Import Excel : XLS (97-2003) et XLSX ; export XLS inchangé (non proposé).
 
 Formats d'import : XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT et Parquet. Le filtre initial de l'explorateur WysiQ affiche tous les formats pris en charge. Pour ODT et DOCX, choisir le tableau comme une feuille ; seules les tables sont importees, pas le document entier. Les tableaux imbriques et les cellules fusionnees Word sont refuses. Les macros ne sont jamais executees.
+
+Bases DuckDB (.duckdb sans JSON WysiQ) : Bulk load ouvre la fenêtre Base DuckDB pour choisir ses tables et vues ; chacune devient une table du Workspace avec sa propre ligne ici. Reload selected la recopie depuis la même table de la base. Voir le ? de cette fenêtre.

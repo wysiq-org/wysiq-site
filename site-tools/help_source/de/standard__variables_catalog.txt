@@ -1,0 +1,123 @@
+WORKSPACE / LIVE
+OWNER / WORLD: Eine als World geteilte Query oder Metric kann ihre
+abhaengigen Rules und Variables freigeben. Tabellen werden nie automatisch
+freigegeben. Sel hier bedeutet Aktivierung, nicht Zugriffsrecht.
+
+Variablen-Katalog — Hilfe
+WysiQ
+
+Der Variablen-Katalog listet Konstanten-Packs des Workspace nach Themen
+(Energie, Finanzen, custom…). In Metrikfeldern: &theme_id.var_id (z. B. &1.4).
+
+Layout wie Tabellen-Katalog: Themen links, Variablen rechts.
+
+Öffnen: Metric → Variables…
+
+
+Symbolleiste
+============
+
+Create / Duplicate / Delete
+  Unter Themen- und Variablenlisten (Rechtsklick: Rename, Edit…).
+
+Import / Export
+  Portables Theme-JSON (Namen ohne Workspace-IDs). Neue IDs beim Import;
+  Metrik-Namen bleiben stabil (&energie.seuil_kwh).
+
+Refresh
+  Neu laden, fehlende IDs vergeben, Cache leeren.
+
+JSON
+  Rohes Theme-JSON (mit IDs).
+
+Search theme / Search variable
+  Filter für Themenliste und Variablenraster.
+
+Close / ?
+  Schließen oder diese Hilfe.
+
+
+Linkes Panel: Themen
+====================
+
+Sel — Thema für &…-Auflösung aktivieren.
+ID  — Numerische Theme-ID (&1.4).
+Theme — Technischer Name (Dateistamm, z. B. energie).
+Description — Freitext.
+
+
+Rechtes Panel: Definition + Variablen
+=====================================
+
+Definition — Name, ID, Ref-Präfix (&1.), Beschreibung, Änderungsdatum.
+Variablenraster — Sel, Display, Style, ID, Variable, Value, Unit, Description, Ref.
+Doppelklick zum Bearbeiten.
+
+
+Kompakte Auswahl (beim Metrik-/WHERE-Bearbeiten)
+=================================================
+
+Dieser Katalog zeigt NICHT « in der Abfrage verwendet » — das macht die
+kompakte Variablen-Auswahl per Rechtsklick auf gebundene Felder
+(k, +/-, Min, Max, Δ, Fill, Lag, WHERE-Wert…).
+
+Die Auswahl zeigt: ● (nur lesbar) · Legend · Display · Vars series mit Slidern · Simulation (* bis Save).
+Details: Hilfe (?) der Auswahl.
+
+
+Numerische IDs (UI) vs Namen (Persistenz)
+=========================================
+
+UI: &1.4 · &1.&4 · &4 (eindeutig workspace-weit).
+JSON: stabile Namen &energie.seuil_kwh. Beide werden zur Laufzeit aufgelöst.
+Import/Export transportiert nur Namen (keine IDs).
+
+
+Verwendung im Metrik-Editor
+===========================
+
+Felder k, +/-, Min, Max, Δ, Fill (und Lag/Size/Step/X0):
+  • &1.4 direkt oder Rechtsklick → kompakte Auswahl
+  • « Stay open » · simulierte Werte (*) sofort · Save schreibt Theme-JSON
+
+Apply/Save speichert &energie.seuil_kwh. Fehlende Ref → Feld-Default
+(k=1, offset/fill=0…).
+
+
+Verwendung in WHERE-Klauseln
+============================
+
+Value-Feld: einzelne &ref oder Ausdruck (&a.x + &b.y …).
+Rechtsklick → kompakte Auswahl.
+Operatoren = != < <= > >= ~ ^ $ in · mehrere Zeilen AND/OR.
+Wertänderung im Katalog wirkt nach Refresh auf alle Referenzen.
+
+
+ANZEIGE IM DIAGRAMM / STIL
+==========================
+
+Legend = Text im Legendenfeld für die in der Query benutzten Variablen.
+Display = nur grafische Markierung; kein Name, Wert oder Einheit im
+Diagramm. Keine neue Serie oder Metrik. Auch unbenutzte Konstanten
+können unabhängig angezeigt werden.
+
+Für eine numerische Konstante: genau ein Element über die GESAMTE Breite:
+  Line  : horizontale Linie bei Y = Wert.
+  Fill  : schmales Farbband um den Grenzwert mit Niveaulinie.
+  Bar   : horizontales Farbband über die gesamte Breite von Y = 0 bis
+          zum Wert; Size steuert die Stärke der Grenzlinie, Alpha die
+          Transparenz der Fläche.
+  Point : ein einzelner Marker; Both : ganze Linie und ein Marker.
+Bei einer X-abhängigen Formel füllt Bar die durchgehende Fläche zwischen
+Kurve und null, statt einzelne vertikale Balken zu zeichnen.
+Polar: Line = voller Kreis; Bar = transparente Scheibe über 360 Grad,
+keine Tortendiagramm-Sektoren.
+
+Außerhalb des Y-Bereichs bleibt der Grenzwert unverändert und wird beim
+passenden Zoom sichtbar; kein künstlicher Randstrich oder Beschriftung.
+Y-Skala und Datenserien bleiben unverändert, auch beim PNG/PDF-Export.
+
+Style wie bei Series, nur ohne Position: Farbe, Tiefe (z), Typ, Marker,
+Größe, Alpha und Blink. Vorgaben: Z = 0, Type = Inherit,
+Marker = Inherit. Normal / Below / Above getrennt bearbeitbar.
+Alles wird im Theme-JSON gespeichert.

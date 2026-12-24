@@ -1,0 +1,85 @@
+AI COMMAND CENTER — hub IA unificato
+
+Scopo
+L'AI Command Center è il luogo principale per condurre un'indagine con IA sulla
+WysiQuery attiva. Riunisce in un'unica finestra il prompt, il thread della
+chat, le schede di connessione, l'AI Feed Stack, la configurazione Expert e
+l'accesso diretto al pannello AI Profile, all'AI Case Center, a Usage e al
+visualizzatore HTML. Il grafico analizzato resta il protagonista: il Command
+Center vi si posa sopra e ogni feed inviato descrive quel grafico, mai uno
+scarico di dati grezzi.
+
+Flusso di lavoro
+  1. AI Profile (barra laterale) — creare o aprire un AI Case / sessione,
+     scegliere un profilo, poi Connect. La finestra di trasporto si apre come
+     pannello; chiuderla la nasconde soltanto. La sessione resta attiva sia
+     che il Command Center sia aperto o chiuso.
+  2. AI Feed Stack — attivare i blocchi analitici da inviare (table, area,
+     tests, signals, PCA, correlations, scenario). L'ordine dei clic nella
+     colonna Send # è l'ordine di invio.
+  3. Expert Config — impostare ruolo, stile e livello IA per il feed handshake.
+  4. Prompt — scrivere la domanda e Send, oppure usare Play / Play Next per
+     percorrere lo Stack feed per feed.
+
+⚡ Analyze graph — l'analisi con un clic
+Il pulsante ⚡ Analyze graph (accanto a Send) esegue per voi tutto il
+flusso descritto sopra:
+  • crea l'AI Case della query se non esiste (nessun passo Create);
+  • usa il profilo già utilizzato per questa query (profilo principale del
+    suo Case), altrimenti l'ultimo profilo usato;
+  • attiva il Feed 0 (contesto del grafico) e, se nient'altro è attivo
+    nello Stack, aggiunge la sintesi compatta della Tabella (mai la tabella
+    grezza);
+  • connette il profilo e attende che sia pronto (un modello locale può
+    impiegare alcuni secondi a caricarsi la prima volta);
+  • invia una domanda di analisi standard nella lingua della guida — oppure
+    la domanda scritta nel prompt.
+Se nessun profilo è ancora utilizzabile, apre l'assistente AI Setup
+(sotto); l'analisi parte appena i modelli scelti sono connessi. Il flusso
+completo (Stack, Expert Config, >>AI Next) resta disponibile per le analisi
+dettagliate.
+
+🧭 AI Setup / Bench — trovare, provare e confrontare modelli
+Si apre con il Command Center finché nessun modello è connesso
+(disattivabile nell'assistente), o dalla barra laterale. In tre schermate:
+dove sono le vostre IA (questo PC — può eseguire il vostro .bat di avvio di
+Ollama —, altri computer della rete come un Mac, chiavi cloud) → i modelli
+trovati, spuntatene uno o più → una prova reale di ciascuno, in parallelo,
+con correzioni automatiche. ⚡ Connect & analyze graph connette tutti i
+modelli che hanno risposto (una scheda ciascuno) e invia loro la stessa
+analisi: un bench in un clic. Dettagli: ? nell'assistente.
+
+Schede di connessione
+Ogni profilo connesso ha la propria scheda sopra la chat. La scheda attiva
+riceve il prossimo Send. I contatori di token sotto una scheda mostrano
+l'ultimo scambio di quel profilo, per confrontare costo e verbosità tra modelli.
+
+Broadcast
+Broadcast (intestazione) aggiunge altri profili già connessi come destinazioni
+aggiuntive per il prossimo JSON AI Feed, Data AI Feed e Send. Il profilo
+principale (scheda attiva) è sempre incluso. La riga di destinazione mostra
+(+N) quando sono armati profili extra. Broadcast permette di porre la stessa
+domanda a più modelli e confrontarne le risposte in un unico Case.
+
+Play Next
+Play Next percorre lo Stack feed per feed per la scheda di profilo attiva.
+Cambiare scheda risincronizza il cursore e propone il prossimo prompt canonico
+che quel profilo non ha ancora ricevuto (+N = recupero benchmark). Un modello
+appena connesso viene così portato allo stesso punto degli altri senza
+rinviare tutto a mano.
+
+No Fat AI Feed
+Tutto ciò che esce da questa finestra è JSON strutturato e compatto:
+risultati, metadati e impronte di contenuto, mai la serie grezza completa. I
+campioni grezzi sono opzionali e configurati esplicitamente. Questo mantiene
+basso il costo in token e fa ragionare l'IA su fatti calcolati.
+
+Scorciatoie
+  Ctrl+Invio — inviare
+  Ctrl+Su / Ctrl+Giù — cronologia dei prompt
+  Ctrl+N — aprire AI Profile (nuova sessione)
+  Ctrl+L — cancellare il prompt
+  F1 — questa guida
+
+Colori
+Settings > Globals > UI controlla la palette del Command Center.

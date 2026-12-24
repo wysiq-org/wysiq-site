@@ -1,0 +1,106 @@
+PARAMÈTRES AI — Questions · Knowledge · Sessions  (Settings › onglet AI)
+
+
+ONGLET QUESTIONS
+Bibliothèque de questions réutilisables à insérer dans le prompt de l'AI Analyst.
+Les fichiers sont stockés dans : WysiQ/AI/Feed/<langue>/<nom_question>/question.txt
+
+Insérer une question dans l'AI Analyst
+    Double-clic sur une question dans la liste → insère le texte complet
+    dans le champ prompt de l'AI Analyst ouvert en arrière-plan.
+    Ctrl+D fait la même chose depuis la liste.
+    Ctrl+C sur le texte à droite → insère le texte sélectionné (ou tout le
+    corps si rien n'est sélectionné).
+
+Create question…
+    Ouvre un éditeur pour créer un nouveau fichier question.txt dans
+    WysiQ/AI/Feed/<langue>/<id_question>/.
+    L'identifiant du dossier sert de label dans la liste (espaces = underscores).
+
+Language
+    Sélectionne la langue du répertoire de questions à afficher.
+    Les questions d'un second répertoire (anglais) s'ajoutent en complément
+    si la langue choisie ne couvre pas tous les dossiers.
+
+Recherche dans Questions
+    Le champ Search filtre la liste des questions à gauche ET surligne les
+    occurrences dans le texte à droite.
+    Les boutons << et >> naviguent entre les occurrences dans le texte.
+    L'occurrence courante est surlignée en orange, les autres en jaune.
+
+Clic droit sur une question
+    Edit — ouvre l'éditeur complet (renommage d'id + édition du texte).
+    Duplicate — copie la question dans un nouveau dossier.
+    Rename — renomme le dossier sans ouvrir l'éditeur de texte.
+    Delete — supprime définitivement le dossier de la question.
+
+
+ONGLET KNOWLEDGE
+Les Knowledge sont des fichiers JSON envoyés à l'IA lors de chaque connexion
+(bouton Connect de l'AI Analyst). Ils apportent à l'IA le contexte permanent
+de votre domaine : définitions métier, règles d'interprétation, nomenclatures,
+conventions, ontologies sectorielles.
+
+Un seul répertoire : WysiQ/AI/protocol/
+    Les schémas techniques WysiQ (Protocol v0.2) et vos fichiers Knowledge
+    coexistent dans le même répertoire. Tous les fichiers JSON du répertoire
+    sont listés dans l'écran Knowledge avec leur état Send individuel.
+    Les fichiers WysiQ par défaut (000_protocol_handshake…, 001_ai_response…
+    etc.) sont présents dès l'installation. Vous pouvez y ajouter librement
+    vos propres JSON de contexte métier.
+
+Colonne Send  ☑ / ☐
+    Cliquer sur la case bascule l'état du fichier : ☑ = envoyé à la connexion,
+    ☐ = ignoré. L'état de chaque fichier est mémorisé entre les sessions dans
+    WysiQ/AI/protocol_send_selection.json.
+    Seuls les fichiers cochés sont inclus dans le handshake Protocol WysiQ v0.2
+    transmis au début de chaque session AI.
+
+Ce que l'IA fait avec les Knowledge
+    Au Connect, WysiQ envoie l'ensemble des fichiers ☑ comme contexte système.
+    L'IA reconnaît ainsi vos codes produits, unités, seuils métier, noms de
+    séries ou toute règle d'interprétation propre à votre domaine, sans que
+    vous ayez à le rappeler à chaque question.
+
+Langue des Knowledge
+    Les Knowledge n'ont pas de langue prédéfinie : rédigez-les dans la langue
+    de travail de votre domaine. Les schémas WysiQ par défaut sont en anglais.
+
+Create Knowledge…
+    Crée un nouveau fichier JSON dans WysiQ/AI/protocol/.
+    Le contenu peut être une structure libre : objet, tableau, dictionnaire.
+    Vérification JSON effectuée à la sauvegarde — un JSON invalide est rejeté.
+
+Recherche dans Knowledge
+    Le champ Search filtre la liste à gauche ET surligne dans l'aperçu JSON
+    à droite. Les boutons << et >> naviguent entre les occurrences.
+
+Clic droit sur un fichier
+    Edit — ouvre l'éditeur JSON intégré avec vérification à la sauvegarde.
+    Duplicate — copie le fichier sous un nouveau nom.
+    Rename — renomme le fichier (l'état Send suit le renommage).
+    Delete — supprime définitivement le fichier.
+
+
+ONGLET SESSIONS
+Les Sessions archivisent tous les échanges AI par requête WysiQ.
+Chaque session regroupe les questions posées, les réponses reçues, les
+tokens consommés et les fichiers HTML exportés pour cette requête.
+
+L'écran Sessions permet de :
+    Parcourir l'historique des échanges AI par requête.
+    Relire une réponse passée dans le visualiseur HTML intégré.
+    Comparer deux sessions sur la même requête.
+    Reprendre une session existante depuis la fenêtre AI Analyst.
+
+Les sessions sont stockées dans : WysiQ/AI/sessions/<nom_requête>/
+
+
+ONGLET PROFILE
+Un Profile est une instance configurée d'un fournisseur AI : modèle, URL,
+clé API, température et timeout. Plusieurs profils peuvent coexister ;
+le profil marqué Default est connecté automatiquement à l'ouverture de
+l'AI Analyst si Auto-connect est activé.
+
+Pour l'aide détaillée des champs du profil, ouvrir l'onglet Profile
+puis cliquer le bouton ? de cet onglet.

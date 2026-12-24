@@ -1,0 +1,42 @@
+INTÉGRATION INDUSTRIELLE — ROBOTS ET FROID
+
+Le catalogue WysiQ présente les configurations matérielles documentées. Les équipements industriels sont distincts des capteurs domestiques : le modèle, le firmware, les cartes optionnelles, les licences et les règles du réseau OT conditionnent la connexion.
+
+ROBOTS AUTOMOBILES
+KUKA KR C4 / KR C5 : KUKA.DeviceConnector est une option offrant OPC UA ou MQTT. L'exploitant définit les points remontés et le topic.
+FANUC R-30iB Plus / R-50iA : MQTT est une option ; KAREL est requis. Pas de topic universel.
+ABB IRC5 : IoT Gateway / OPC UA ; une passerelle MQTT ou un module spécifique est nécessaire, selon le site. Vérifier RobotWare et les options de communication.
+Yaskawa YRC1000 : application OPC UA MotoPlus avec licence, suivie d'une passerelle OPC UA -> MQTT pour WysiQ.
+Mesures possibles après vérification : états, cycles, alarmes, temps de fonctionnement. AUCUNE commande de mouvement, démarrage, arrêt, acquittement ou modification de variable ne sera exécutée par ce catalogue.
+
+RÉFRIGÉRATION INDUSTRIELLE
+Danfoss AK-SM 800A / AK-CC : réseaux de contrôleurs Modbus/fieldbus ; l'accès externe en lecture n'est PAS garanti par ces ports : demander l'export compatible.
+CAREL pCO5+ : ports et cartes Modbus/BACnet selon version, mapping dépendant du programme.
+Dixell XWEB PRO : fonctions de passerelle Modbus TCP et API selon installation.
+Eliwell TelevisGo : supervision via interfaces Modbus/TCP ou transfert XML ; normaliser par une passerelle.
+Mesures à vérifier sur chaque installation : température, consigne, fonctionnement compresseur, dégivrage, alarme. Ces noms sont des pistes, pas des chemins MQTT valides par défaut.
+
+MODE D'EMPLOI
+1. Sélectionnez Hardware models puis Category = Industrial robots ou Industrial refrigeration.
+2. Lisez Overview puis Interfaces / Gateway et Setup. Consultez la documentation du fabricant, identifiez les licences et l'accès lecture seule.
+3. Faites configurer un export MQTT JSON par votre spécialiste robotique/frigoriste et votre service IT/OT.
+4. Dans Configure on broker..., sélectionnez le broker PRIVE déjà présent ; entrez le vrai topic MQTT si celui-ci est connu, sinon laissez vide.
+5. Preview topics puis Register equipment sauvegardent uniquement la déclaration.
+6. Ouvrez Discover IoT dans MQTT Connection pour constater les vrais messages, puis sélectionnez des champs numériques pour la table Live. Ne supposez jamais de fréquence en millisecondes pour un superviseur de froid.
+
+CONSEILS DE SÉCURITÉ
+Lecture seule pour les machines. Réseau OT segmenté, accès autorisé, TLS et certificats si disponibles, pas de secrets dans JSON, aucune commande MQTT publiée. Respecter les procédures de sécurité des robots et la chaîne de froid. La simulation WysiQ n'est pas un système de commande industrielle ni un dispositif de sécurité.
+
+JSON
+Pour les personnalisations, utilisez Edit model JSON... et JSON ?. Les modèles usine ne sont pas modifiés : la surcharge est enregistrée dans le Workspace. Une télémétrie suggérée ne devient pas une série tant qu'un message réel n'a pas été validé.
+
+AUTOMATES ET IO-LINK (CADENCE ÉLEVÉE)
+Siemens S7-1500 / S7-1200 : bibliothèque LMQTT dans TIA Portal ; topic et JSON écrits dans le programme.
+Beckhoff TwinCAT 3 : licence TF6701 IoT Communication ; cycles en millisecondes possibles, regrouper les valeurs par message.
+Opto 22 groov EPIC / RIO : Sparkplug B natif en report by exception ; choisir Sparkplug B sur le profil broker.
+WAGO PFC200 / CC100 : Cloud Connectivity (JSON) ou runtime Sparkplug sous licence.
+Phoenix Contact PLCnext et Schneider Modicon M262 : client MQTT embarqué, topics définis par l'application.
+Maîtres IO-Link ifm AL13xx, Pepperl+Fuchs ICE, Turck TBEN-IOT, Balluff BNI : données process de chaque port publiées en JSON ; mise à l'échelle selon l'IODD du capteur. Pour Balluff, vérifier que la variante supporte MQTT.
+Banner DXM + QM30VT : vibration RMS, accélération et température calculées dans le capteur (pas la forme d'onde brute en kHz).
+HMS Ewon Flexy et Advantech ADAM / WISE : passerelles ou E/S déportées publiant les tags choisis.
+Le débit réel dépend du programme, de la charge CPU, du broker et du réseau. Mesurer avec Discover IoT avant de régler la période attendue de la table Live.

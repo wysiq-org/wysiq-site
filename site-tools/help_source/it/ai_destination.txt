@@ -1,0 +1,13 @@
+ACCESSO IA — Copiare una tabella verso una IA
+
+« Add AI access… » in Create table / Save mostra i profili di AI Setup. È possibile selezionarne più di uno. Questa edizione WysiQ Full Python supporta solo copie dirette, senza richieste di accesso tramite un raccoglitore esterno.
+
+Origin: LAI = IA locale o aziendale; WAI = IA web/cloud. Platform descrive le capacità del server (API file, strumenti, sandbox, MCP), anche rilevate con Test AI capabilities.
+
+Copy esporta la tabella e un descrittore JSON (colonne, unità, passo temporale, origine, sorgenti e periodo) tramite l'API file della piattaforma IA. Formato: Parquet o CSV se disponibili. Frequenza: Once, At each Save oppure Live per tabelle Live. Copy period (from/to) limita il periodo esportato.
+
+Senza API file, Copy è disabilitato. Le tabelle ANALYSIS ONLY e le sorgenti snapshot=none non possono essere copiate. Occorre essere proprietario o avere il diritto control. Il cloud (WAI) richiede conferma esplicita. Il profilo deve consentire send_raw_data e rispettare max_raw_points o copy_max_raw_points.
+
+Da Create table / Save le modifiche si applicano dopo EXEC. WysiQ prepara gli export e li carica in background. At each Save ripete l'operazione. Revoke elimina i file remoti, se possibile, o segnala le copie residue. I metadati conservano ai_access; registro: <workspace>/AI/destinations/journal.jsonl.
+
+Dopo l'upload, conservazione ed eliminazione dipendono dalla piattaforma IA. Le vecchie richieste di accesso esterno presenti nei metadati restano inattive.

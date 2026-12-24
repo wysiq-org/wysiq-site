@@ -1,0 +1,60 @@
+PALETA DE TABLA — Ayuda
+
+La paleta de Tabla muestra los datos en forma tabular con agregados por serie
+(Sum, Avg, Min, Max, Delta) y una tabla de detalle desplazable.
+
+BARRA DE HERRAMIENTAS SUPERIOR
+
+rows / total   Filas mostradas / total. Editar y presionar Enter.
+Dec            Decimales en las celdas de la tabla de detalle.
+UF             Factor de unidad: multiplica todos los valores antes de mostrar.
+Adj            Aplicar UF también a la fila de agregados.
+Sort           Abrir popup de configuración de ordenación.
+SQL            Vista previa de la consulta SQL actual.
+Save           Exportar tabla a archivo (CSV, Excel…).
+PLOT           Redibujar gráfico desde los datos de la tabla actual.
+?              Esta ayuda.
+
+CAJA DE RESUMEN SUPERIOR
+
+Una fila por serie visible con agregados sobre los datos visibles.
+Columnas: Nombre de serie | Sum | Avg | Min | Max | Δ
+
+First: primer valor válido en orden X ascendente.
+Last: último valor válido en orden X ascendente.
+ΔT: cambio con signo, Last − First.
+ΔT %: cambio relativo, 100 × ΔT / |First| (indefinido si First = 0).
+
+Clic en nombre de serie → abrir editor de filtro WHERE para esa serie.
+Clic en encabezado de columna → ordenar por esa columna (en cualquier punto de la casilla, no solo sobre el título; arrastrar un separador redimensiona).
+
+INTERRUPTOR WHERE GLOBAL
+Todas las condiciones WHERE activas por serie se combinan (AND) y se aplican
+como filtro de filas a la tabla de detalle.
+
+TABLA DE DETALLE (abajo)
+
+Clic en encabezado → ordenar ascendente; clic de nuevo → descendente.
+Ctrl+C → copiar filas seleccionadas al portapapeles (separado por tabuladores).
+Rueda del ratón → desplazamiento vertical; Shift+rueda → horizontal.
+
+
+══════════════════════════════════════
+ MODO ALERTAS ⚠•
+
+Cuando el botón de alerta de la paleta Series está en ⚠•, la Tabla solo
+conserva los instantes en alerta: las filas donde una serie de la misma
+tabla está en alerta (todas las columnas de esa tabla se mantienen, incluso
+las series sin alerta). Las estadísticas de cabecera (nb, sum, avg, min,
+max, Δ) y Export usan esas filas. Volver a △ o ⚠ restaura todas las filas.
+
+
+Filtrar valores ausentes
+  En WHERE, = NaN selecciona NaN / NULL / NaT; != NaN selecciona valores
+  presentes, incluido 0. NaN es diferente de cero.
+  Las filas temporalmente ausentes no se generan automaticamente.
+  Los filtros SQL DuckDB consideran NULL y NaN numerico.
+
+Evolución temporal — First y Last son los primeros y últimos valores válidos tras filtrar, en orden ascendente de X. ΔT = Last − First (con signo); ΔT % = 100 × ΔT / |First|, indefinido si First = 0. El Δ existente sigue siendo Max − Min. Los datos ausentes no se sustituyen por cero. Se necesitan dos observaciones; el orden visual no altera el cálculo.
+
+Export stats guarda la tabla estadística visible (todas las filas y columnas activas, precisión mostrada) en CSV o XLSX. En XLSX los valores son números reales (utilizables en fórmulas) con la precisión mostrada; nombres, fechas y textos WHERE siguen siendo texto. La exportación de datos brutos es independiente.

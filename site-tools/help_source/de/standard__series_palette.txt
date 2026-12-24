@@ -1,0 +1,235 @@
+SERIEN-PALETTE — Hilfe
+══════════════════════════════════════
+
+Die Serien-Palette steuert den Graphen: Tabellen und X-Achse,
+Achsenbereiche, Sichtbarkeit jeder Serie (Graph, Tabelle, Area),
+Punktstile, Metriken (berechnete Serien) und Schwellwert-Alarme.
+
+Suchbegriffe: sort, sortieren → Sort X · yr, rechte Achse → Yr · Alarm,
+Schwelle, threshold, blink → ALARME · Stil, Marker, below, above →
+SERIENSTIL · Multi-Tabelle, Tab, propagate → TABELLEN-TABS.
+
+
+══════════════════════════════════════
+ OBERE LEISTE
+
+  Serienliste mit Mausrad oder Zwei-Finger-Geste über den Serienzeilen
+  und Checkboxen scrollen.
+
+SaveQuery  Query speichern (Serien, Stile Normal / Below / Above, Metriken,
+           Tabs, Paletten-Einstellungen).
+Params     Globale Einstellungen öffnen (Globals ▸ Core).
+≡ / ─      Volle Liste (≡) oder Mini (─): die kompakte Liste blendet Serien
+           aus, bei denen In, G, T und A alle aus sind (Metriken bleiben
+           sichtbar).
+Auto / Man Auto: der Graph wird neu gezeichnet, sobald sich eine Zeile
+           ändert (In, G, T, A, *X, Yr). Man: diese Änderungen warten auf
+           PLOT (die Tabelle wird trotzdem aktualisiert). X / Y Min-Max,
+           Ticks, X-Achse, Stile und Metriken zeichnen immer neu. Mit der
+           Query gespeichert.
+△ ⚠ ⚠•     Schwellwert-Alarme DIESES Graphen (alle Tabellen), Klick =
+           nächster Modus: △ aus · ⚠ Alarmpunkte angezeigt · ⚠• nur
+           Alarmpunkte, die übrigen abgeblendet, und Area rechnet mit den
+           Alarmen. Reine Anzeige (kein Replot, Achsen bleiben stehen).
+           Siehe ALARME.
+PLOT       Graph neu berechnen und zeichnen.
+
+
+══════════════════════════════════════
+ TABELLE UND X-ACHSE
+
+Table      Combo der Workspace-Tabellen. Eine Tabelle wählen fügt sie als Tab
+           hinzu (Multi-Tabellen-Query); eine bereits vorhandene erneut
+           wählen erzeugt eine 2. Instanz (RTE2023_2, umbenennbar), eine
+           Ansicht derselben Tabelle ohne Datenkopie, mit eigenen Serien,
+           Koeffizienten und Offsets. Tabelle entfernen: Rechtsklick auf den
+           Tab ▸ Remove table. Rechtsklick (oder Umschalt+Klick) auf
+           « Table » oder die Combo: Tabellenmenü (✓ = in der Query; ein
+           Klick fügt hinzu oder entfernt).
+rows: N    Zeilenzahl der aktiven Tabelle.
+X Axis     Horizontale Achse: Datums- / Zahlenspalte oder Metrik (virtuelle
+           Serie). Rechtsklick auf die Combo: Katalog der X-Metriken. Ein Tab
+           kann eine eigene Datums-Metrik haben (z. B. JourHeure + 1096 Tage
+           → Daten 2026): seine Zeilen werden auf diese Daten gelegt.
+           Sekundär-Tab: zeigt standardmäßig das X der Haupttabelle
+           (z. B. RTE_2012_2025.Date); jede Tabelle richtet sich nach
+           ihren eigenen Daten aus. Die Liste bietet alle Serien aller
+           Tabellen (Tabelle.Serie): eine Serie einer anderen Tabelle
+           wird das Graph-X für alle Tabs; erneute Wahl des Haupt-X
+           kehrt zum Standard zurück.
+Sort X     Mehrstufige Sortierung der Punkte entlang X (Eingaben der
+           X-Metrik + zusammengesetzter X-Wert). Modi: Settings ▸ Globals ▸
+           List values ▸ Sort X; Wochenbeginn: Globals ▸ Core.
+?          Diese Hilfe öffnen.
+
+
+══════════════════════════════════════
+ ANSICHT
+
+Leere Felder = automatische Skala. Enter oder Verlassen des Feldes =
+Replot. Klick auf ein Min- / Max-Label: Kalender (für X bei Datumsachse;
+für Y / Yr wenn das Feld ein Datum enthält).
+
+X Min / Max      Sichtbarer X-Bereich.
+Y Min / Max      Bereich der linken Y-Achse.
+Yr Min / Max     Bereich der rechten Y-Achse (Serien mit Yr).
+Tick X / Tick Y  Ticks: « auto » oder eine Zahl.
+                 Polar Yg/Yr: manuelles Tick Y steuert die ungefaehre
+                 Ringanzahl mit runden Yg-Werten; Yr nutzt dieselben Radien.
+                 Auto waehlt die Dichte selbst.
+Tx / Ty          Neben-Gitter X / Y: Kästchen + Anzahl Unterteilungen.
+X0: ↔            Overlay: alle Tabellen beginnen beim selben X0
+                 (Kalender-Überlagerung).
+X0: ↔↔↔          Sequential: die Tabellen folgen in Tab-Reihenfolge. Der
+                 aktive Modus ist grün; Offsets werden bei jedem Hinzufügen,
+                 Entfernen oder Verschieben eines Tabs neu berechnet.
+
+
+══════════════════════════════════════
+ TABELLEN-TABS (Multi-Tabellen-Query)
+
+Ein Tab pro Tabelle; die Haupttabelle ist der 1. Tab. Das Raster zeigt die
+Serien des aktiven Tabs.
+Grüner / grauer Punkt  Tabelle im aktuellen Graphen gezeichnet oder nicht.
+                       Klick auf den Punkt: umschalten ohne Tabwechsel. Pro
+                       Graph (Graph 1, Graph 2…) und in der Query
+                       gespeichert. Tabelle und Area sind nicht betroffen.
+◀ ▶ / Mausrad          Tabs blättern, wenn sie breiter als die Palette sind.
+Rechtsklick (oder Strg+Klick) auf einen Tab:
+  Set as main           Zur Haupttabelle machen: der Graph wechselt auf
+                        sie (Table, rows), ihr Datum wird X-Achse und
+                        X Min / Max folgen ihrem Kalender.
+  Propagate UI          (Haupt-Tab) kopiert In/G/T/A, Yr, Koeffizient und
+                        Stil seiner Serien auf die gleichnamigen Serien der
+                        anderen Tabellen; Metrik-Kopien folgen ebenfalls.
+  Propagate metrics     kopiert seine Metriken in jede andere Tabelle
+                        (« RTE2023.<Metrik> », Zutaten umgelenkt; eine
+                        Tabelle ohne benutzte Spalte wird übersprungen).
+  Propagate thresholds  kopiert seine Alarmregeln und Below / Above-Stile.
+  Propagate All         alle drei auf einmal.
+  Shown in this graph   wie der grüne / graue Punkt.
+  << Move left / >> Move right, Rename…, Remove table.
+
+
+══════════════════════════════════════
+ SPALTENKÖPFE
+
+Create Metric from "In"  Klick: neue Metrik aus den mit In markierten
+                         Serien. Rechtsklick: Metrik importieren (Katalog).
+@                        Klick: alle Metriken speichern. Rechtsklick:
+                         ❄ alle einfrieren / ⚠ alle auftauen.
+In / G / T / A           Klick: ganze Spalte AN / AUS.
+*X                       Multiplikator jeder Serie.
+Yr                       Klick: alle Serien auf rechte / linke Y-Achse.
+
+
+══════════════════════════════════════
+ SERIENZEILEN
+
+Name         Farbe = Serienfarbe (grau wenn G aus). Hover: voller Name.
+             Klick: Stil-Fenster. Rechtsklick: Menü.
+@            (Metriken) @ live · ❄ eingefroren · ⚠ veralteter Cache.
+             Klick: Zusammensetzungs-Editor; Rechtsklick: diese Metrik
+             einfrieren / auftauen; Hover: Zutaten.
+In           Quelle für eine neue Metrik (zeichnet nicht selbst).
+G            Im Graphen zeichnen (pro Graph gespeichert).
+T            Im Tabellenfenster anzeigen.
+A            In der Area-Palette anzeigen.
+*X           Koeffizient (z. B. -1 zum Invertieren, 1.2 für +20 %).
+Yr           Rechte Y-Achse verwenden.
+
+Rechtsklick-Menü auf den Namen
+  Set alert thresholds…  Variablenkatalog im Schwellwert-Modus für diese
+                         Serie: Variable wählen, dann Set Low, dann
+                         Set High.
+  Duplicate              Virtuelle Kopie der Serie in derselben Tabelle.
+                         Vorgeschlagener Name: Kurzname + _2 (z. B.
+                         Achat_import_2), ohne Tabellenpräfix.
+  Rename…                Metrik: umbenennen; Multi-Tabellen-Serie: kurzer
+                         Alias (Legende, Tooltip).
+  Composition…           (Metrik) Zutaten, WHERE, Fensterung.
+  Delete                 (nur virtuelle Serien).
+
+
+══════════════════════════════════════
+ SERIENSTIL (Klick auf den Namen)
+
+Mehrere Stil-Fenster können offen sein (eines pro Serie); das neue öffnet
+sich darüber, leicht versetzt, jedes lässt sich einzeln verschieben.
+Änderungen wirken sofort.
+
+Point state  Normal  Stil der Serie;
+             Below   Punkte unter der unteren Schwelle;
+             Above   Punkte über der oberen Schwelle (und Modus inside).
+Color        Palette oder More… .
+Depth (z)    Zeichentiefe (vorne / hinten).
+Position     Normal: Reihenfolge der Serie in der Liste. Below / Above:
+             Versatz vorne / hinten der Alarmpunkte.
+Type         Inherit, Line, Point, Both, Fill, Bar.
+             Bar: senkrechte Balken bzw. gefüllte Polarsektoren.
+             Fenster per Ziehen einer freien Fläche oder Beschriftung bewegen.
+Marker       Inherit, Circle, Square, Tri ▲, Tri ▼, Diamond, X, Plus.
+Size         Normal: Linienbreite oder Punktfläche. Below / Above: Faktor
+             der Seriengröße (1 = gleich).
+Alpha        Deckkraft 0 – 1. 0 blendet die Serie aus (Loch auf einem transparenten Graphen).
+Blink        (Below / Above) nur die Alarmpunkte blinken.
+Standard Below / Above: Inherit, Größe 1, Blink an, orange (Below), rot
+(Above). Die 3 Zustände werden mit der Query gespeichert.
+
+
+══════════════════════════════════════
+ METRIKEN
+
+Eine Metrik ist eine aus mehreren Spalten berechnete Serie, mit optionalem
+WHERE und X-Fensterung; als JSON gespeichert, zwischen Queries
+wiederverwendbar, in Y oder als X-Achse nutzbar.
+• Metriken und übernommene Szenarien oben in der Liste, Spalten darunter.
+• Globale Filterung: Tabellen-Palette (WHERE), wie eine echte Serie.
+• Einfrieren (❄): Cache wird nicht neu berechnet; eine geänderte Quelle
+  setzt abhängige eingefrorene Metriken auf ⚠ (Apply im Editor).
+
+
+══════════════════════════════════════
+ ALARME (Schwellwerte)
+
+Workspace-weite Regeln (workspace_alerts.json), identifiziert durch
+Tabelle + Serie; Low / High = Zahl, Variable (&1.4) oder Formel-Variable
+mit [Serie]. Daten, SQL und Metriken bleiben unverändert: es wird nur eine
+Grafik-Überlagerung hinzugefügt.
+
+Schwelle setzen: Rechtsklick auf den Namen ▸ Set alert thresholds…,
+Variable wählen, Set Low dann Set High (eine Schwelle genügt); der Graph
+wechselt auf ⚠. Alle Regeln verwalten: Variables ▸ Thresholds.
+
+Multi-Tabellen: die Schaltfläche △ ⚠ ⚠• wirkt auf den ganzen Graphen, egal
+welcher Tab aktiv ist. Eine Serie ohne eigene Regel verwendet die Regel der
+gleichnamigen Serie einer anderen Tabelle (aktiver Tab, dann Haupttabelle),
+mit deren Below / Above-Stil, falls sie keinen hat. Eine eigene Regel der
+Tabelle (Propagate thresholds, Thresholds-Fenster) hat Vorrang.
+
+Auswertung: echte Werte (inkl. Koeffizient); Marker auf der angezeigten
+Kurve (Cum / Norm, Yr-Achse). Exakte Serienidentität (« Solaire » ≠
+« SolaireThermique »). [Consommation] ist die Serie DERSELBEN Tabelle wie
+die geprüfte Serie, auch wenn nicht gezeichnet; [RTE2023.Consommation] ist
+immer diese Tabelle. Fehlender Referenzwert = kein Alarm an diesem X. Nur
+gezeichnete Serien (G) werden ausgewertet. Statusleiste des Graphen:
+« Alerts …: N points (Serie: n…) ».
+
+Tabelle im Modus ⚠•: die Tabelle behält nur die Alarm-Zeitpunkte (Zeilen,
+in denen eine Serie derselben Tabelle im Alarm ist, alle Spalten); Kopf-
+Statistiken und Export nutzen diese Zeilen. Ein Moduswechsel aktualisiert
+die Tabelle.
+
+Area im Modus ⚠•: Serien im Alarm kommen in die Area (auch mit A aus) und
+zählen nur ihre Alarmpunkte; die übrigen A-Serien werden zu den
+Alarm-Zeitpunkten ihrer Tabelle berechnet. Ein Moduswechsel aktualisiert
+Area. Das Area-Rechteck darf auf den Achsenskalen beginnen / enden: es wird
+an den Rand gesetzt (X0, Y0…).
+
+
+══════════════════════════════════════
+ MEHRERE GRAPHEN
+
+G- und Yr-Häkchen, Y Min / Max, Yr Min / Max und die Tab-Punkte werden pro
+Graph gespeichert (Graph-Combo des Graphfensters): ein Graphwechsel stellt
+sie wieder her, Änderungen betreffen nur den gewählten Graphen.

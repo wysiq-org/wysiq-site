@@ -1,0 +1,13 @@
+AI ACCESS — Copy a table to an AI
+
+Open « Add AI access… » from Create table / Save to select one or more AI Setup profiles. This WysiQ Full Python edition offers direct copies only; it does not request access through an external collector.
+
+Origin: LAI means local/company network AI, WAI means web/cloud AI. Platform describes server capabilities (file API, tools, sandbox, MCP), sometimes determined with Test AI capabilities.
+
+Copy exports the table and a JSON descriptor (columns, units, sample interval, origin, sources and period) to the AI platform's file API. Use Parquet or CSV when supported. Frequencies: Once, At each Save, or Live for Live tables. Copy period (from/to) limits the exported range.
+
+Without a file API, Copy is disabled. Data Policy denies exports from ANALYSIS ONLY tables and sources marked snapshot=none. The table owner or an account with control rights may authorize copies. Cloud uploads (WAI) require explicit confirmation. The profile must allow send_raw_data and obey max_raw_points or its explicit copy_max_raw_points override.
+
+In Create table / Save, selections are applied after EXEC; WysiQ prepares exports and uploads them in a background worker. At each Save repeats the operation. Revoke deletes remote files where supported, otherwise reports remaining copies. Table metadata stores ai_access and actions are journaled in <workspace>/AI/destinations/journal.jsonl.
+
+Once data has been uploaded, retention and deletion are controlled by the AI platform. Any legacy external-access requests kept in existing metadata are inactive.

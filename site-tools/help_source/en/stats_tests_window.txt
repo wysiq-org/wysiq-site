@@ -29,7 +29,12 @@ This file documents the behavior actually implemented in:
 2.3 Cleaning and alignment
 - values are converted to float;
 - NaN / +inf / -inf are removed;
-- paired tests align A and B to the same usable length;
+- pair tests match A and B on the same graph row (same X value for
+  other sources): a gap or an out-of-Area point in one series only
+  removes that row from the pair, without shifting the other series;
+- lags (Best lag, Best corr) are applied before gaps are removed;
+- t-test independent, Welch, Mann-Whitney and Cohen d compare two
+  populations: each series keeps all its values, with no pairing;
 - the displayed n is the effective usable sample size after filtering
   and alignment.
 
@@ -140,8 +145,11 @@ If a test does not produce a p-value, p_adj stays blank.
   - Variation Spearman
 
 6.14 Partial corr
-- correlation between A and B while controlling a 3rd selected series
-- requires at least 3 selected series
+- correlation between A and B while controlling a 3rd series
+- control series: the first series checked G that is neither A nor B
+- without a control series, an Info row says so
+- p-value: t test with n - 3 degrees of freedom; the note gives the
+  control series and the raw A-B correlation
 - formula:
   r_xy.z = (r_xy - r_xz*r_yz) / sqrt((1-r_xz²)(1-r_yz²))
 
@@ -188,6 +196,50 @@ If a test does not produce a p-value, p_adj stays blank.
   DW = sum((e_t - e_{t-1})²) / sum(e_t²)
 - target value around 2
 
+6.21 Pearson (autocorr-adjusted)
+- same r as Pearson; the p-value uses the effective sample size
+  n_eff = n (1 - r1A*r1B) / (1 + r1A*r1B), r1 = lag-1 autocorrelation
+- consecutive points of a time series are not independent: the classic
+  p-value is far too small; this one is honest
+- the note gives n_eff and the two lag-1 autocorrelations
+
+6.22 Bland-Altman
+- agreement of two measurements of the same quantity (same unit)
+- stat = bias = mean(A - B); effect = bias / sd(A - B)
+- note: 95 % limits of agreement bias ± 1.96 sd, share of points
+  inside, slope of A - B on (A + B)/2
+- p = p-value of that slope: p < 0.05 means a proportional bias (the
+  gap grows with the level)
+
+6.23 TOST equivalence
+- two one-sided paired t-tests: is |mean(A - B)| smaller than a margin?
+- margin (Params): % of mean |B| (default 5 %) or an absolute value
+- stat = mean(A - B), p = larger of the two one-sided p-values,
+  effect = mean / sd of the differences
+- p < 0.05: equivalent within the margin. A high p of a classic t-test
+  never proves equality; TOST does.
+
+6.24 Theil-Sen regression
+- robust slope of B on A: median of all pairwise slopes, 95 % CI
+- insensitive to outliers; the note also gives the OLS slope
+- above Max points (default 3000) an evenly spaced sample is used
+
+6.25 Breusch-Pagan
+- Koenker LM = n R² of the squared residuals of B ~ A regressed on A
+- p < 0.05: heteroscedastic residuals (the error spread changes with A)
+
+6.26 Cointegration (Engle-Granger)
+- two non-stationary series tied by a stable long-run combination
+- statsmodels coint(A, B); note: 5 % critical value and verdict
+- check first with ADF / KPSS that both series are non-stationary
+- slow test; needs statsmodels (an Info row says so if missing)
+
+6.27 Bootstrap CI
+- moving-block bootstrap (block = n^(1/3), fixed seed 42, reproducible)
+- stat = Pearson r, effect = mean(A - B)
+- note: 95 % percentile intervals of both; Resamples in Params
+- slow test
+
 7. GROUP / MULTI-SERIES TESTS (G)
 
 7.1 Shapiro
@@ -221,14 +273,28 @@ If a test does not produce a p-value, p_adj stays blank.
 
 7.8 Friedman
 - repeated-measures non-parametric comparison
-- XiQuery truncates all groups to the shortest usable length
-- note explicitly states the truncation
+- series are compared on the rows where all of them have a value
+  (same graph row or same X)
+- the note gives the number of common rows
 
 7.9 KS 2-sample
 - distribution equality test between A and B style samples
 - for group runs, this is still driven by the selected series values
   used by the engine
 - note: H0 = same distribution
+
+7.10 Welch ANOVA
+- one-way ANOVA without equal-variance assumption (weights n/s²)
+- note: degrees of freedom
+
+7.11 Tukey HSD
+- post-hoc after ANOVA: one row per pair of series (first 6 series)
+- stat = mean gap, p = family-wise adjusted p-value,
+  effect = Cohen d of the pair, note = 95 % CI of the gap
+
+7.12 Dunn
+- post-hoc after Kruskal-Wallis: z on mean ranks, ties corrected
+- one row per pair (first 6 series); raw p-values, read p_adj
 
 8. TIME-SERIES TESTS ON INDIVIDUAL SERIES
 
@@ -269,6 +335,36 @@ If a test does not produce a p-value, p_adj stays blank.
 - this is a screening indicator for a single dominant break, not a full
   segmentation framework
 
+8.6 Ljung-Box
+- portmanteau test on lags 1..h together, h = min(Lags, n // 5)
+- Q = n (n + 2) Σ r_k² / (n - k), chi²(h)
+- p < 0.05: autocorrelated. Unlike ACF (best of many lags), the
+  p-value is honest. Lags in Params (default 10).
+
+8.7 Pettitt
+- non-parametric single change-point test computed from ranks
+- stat = K = max |U_t|, p ≈ 2 exp(-6K² / (n³ + n²))
+- effect = (mean after - mean before) / sd; note: idx and means
+- complements Change point, whose p-value is optimistic
+
+8.8 Sen slope
+- robust trend size: median of pairwise slopes against the graph X
+- stat = slope per X unit (per day when X is a date), 95 % CI
+- effect = change over the whole range / sd; note: change over range
+- pairs with Mann-Kendall (which gives the p-value)
+
+8.9 Seasonal Mann-Kendall
+- Mann-Kendall run season by season, S and Var(S) summed (Hirsch)
+- season = position modulo Period (Params, default 12): 12 for
+  monthly data, 24 for hourly data with a daily cycle, 7 for daily
+  data with a weekly cycle
+- assumes regular sampling
+
+8.10 ARCH LM
+- Engle test of volatility clusters on the demeaned series
+- LM = n R² of e²_t regressed on e²_(t-1..t-q), chi²(q); Lags in Params
+- use it on returns or changes, not on trending levels
+
 9. SLOW TESTS
 
 XiQuery flags these tests as slow and excludes them from Quick tests:
@@ -279,7 +375,11 @@ XiQuery flags these tests as slow and excludes them from Quick tests:
 - Rolling corr
 - Mutual information
 - Granger causality
+- ADF
+- KPSS
 - Change point
+- Cointegration (Engle-Granger)
+- Bootstrap CI
 
 Main reason:
 - repeated lag scans;

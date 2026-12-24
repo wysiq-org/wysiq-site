@@ -4,6 +4,14 @@ est supprimee : un replay n'est pas une acquisition externe. Les anciens
 replays deja enregistres restent lisibles, gerables et supprimables.
 DB Live utilise une base SQL externe connectee, ou uniquement une table locale
 WWW liee a un vrai connecteur Internet avec actualisation Live active.
+Les dossiers surveilles, MQTT et les tables WWW en WL restent operationnels.
+
+WORKSPACE / LIVE
+WYSIBROKER / DUCKDB V2 : Un broker valide ses mesures MQTT par lots de
+500 lignes au plus ou au bout de 200 ms, selon la premiere condition atteinte.
+En DB Live DuckDB V2 (Quack), WysiQ interroge les commits sans attendre le
+snapshot Parquet, qui reste propre au mode WysiQ Folder (30 s normalement).
+Polling DB Live 500 ms par defaut, ajustable de 100 a 60000 ms.
 
 WysiQ Live Sources — Aide
 
@@ -166,8 +174,9 @@ DESCRIPTION FACULTATIVE : stream.json
   "buffer_points": 100000
 }
 « separator » (auto, virgule, point-virgule ou tabulation) et « decimal »
-(« . » ou « , ») concernent les CSV. « xlsx_sheet » désigne l'onglet Excel ;
-sans cette option, le premier est utilisé. Pour les dates françaises non ISO,
+(« . » ou « , ») concernent les CSV. « xlsx_sheet » désigne l'onglet Excel des fichiers .xlsx et .xls ;
+sans cette option, le premier est utilisé. .xlsx est lu avec openpyxl
+et .xls (Excel 97-2003) avec xlrd. Pour les dates françaises non ISO,
 ajouter par exemple « format": "%d/%m/%Y %H:%M" dans l'objet « x ».
 Les dates ISO 8601 sont recommandées : 2026-10-10T20:00:00.
 
@@ -198,7 +207,7 @@ en attente de nouveaux fichiers. Un fichier déjà lu n'est pas relu dans la
 même session. Les fichiers ajoutés rétroactivement avant le dernier nom lu
 ne seront pas rejoués : publier toujours dans l'ordre chronologique.
 Le DSI écrit d'abord « fichier.tmp », puis le renomme dans son nom final
-(.json/.jsonl/.csv/.xlsx) une fois terminé. Sur un partage réseau, une copie
+(.json/.jsonl/.csv/.xlsx/.xls) une fois terminé. Sur un partage réseau, une copie
 inachevée ne doit jamais porter son nom définitif. WysiQ ne supprime, ne
 renomme et ne déplace aucun fichier. Après redémarrage de WysiQ, une source
 LIVE temporaire relit les fichiers depuis le début.
@@ -220,6 +229,7 @@ Aucun fichier source CSV/XLSX/JSON n'est chargé en table de données du
 workspace. Seuls les tuples sont injectés progressivement dans le tampon
 LIVE interne (DuckDB temporaire) pour garder les fonctions Query/Table/Graph.
 
+VRAI LIVE : POINT PAR POINT (PAS DE CHARGEMENT PAR LOT)
 La lecture d'un CSV n'importe pas le fichier comme table DuckDB : le lecteur
 garde le CSV courant ouvert et transmet UN SEUL n-uplet a la fois. Le petit
 tampon LIVE1/LIVE2 est utilise par les queries/graphes comme une fausse table
@@ -374,3 +384,10 @@ Clear (un Live) : arrête ce lecteur si nécessaire, puis réinitialise uniqueme
 
 
 Fenetre Live Sources : sa taille, sa position, son etat ouvert/ferme et le Live detaille sont memorises dans le query.json de chaque query a Save Query, puis restaures lors de sa reouverture. Taille compacte par defaut, redimensionnable par la suite.
+
+BROKER MQTT ET ÉQUIPEMENTS (DATABASE ▸ MQTT CONNECTION)
+Une table MQTT Live s'abonne à des topics : chaque série possède son filtre de topic et son chemin JSON. L'écoute commence avec Start et se termine avec Stop. QoS 1 ne garantit pas une reprise sans perte ni doublon : il faut une session persistante sur un broker correctement configuré ; QoS 0 ne garantit aucune restitution des messages manqués. Modifier les paramètres avec Edit MQTT… après arrêt.
+Pour connecter rapidement du matériel interne, ouvrir Database > MQTT Connection > Equipment catalog… : choisir le modèle et le broker déjà déclaré, saisir son ID réel, Preview topics, Register equipment, puis Discover IoT. Le modèle ne fabrique aucune donnée et les actions de commande restent de simples aperçus. Le bouton ? de Equipment Catalog donne l'aide ; JSON ? dans l'éditeur détaille la personnalisation des profils. Pour MQTT Push à quelques millisecondes, séparer période des données, acquisition et rafraîchissement du graphe.
+
+MQTT — LIGNE BROKER
+Une Live MQTT affiche une ligne Broker au-dessus de Tempo / refresh : temps de réponse du broker, intervalle entre deux messages Push des topics de CETTE Live (médiane, min–max) et date du test au format Date Tables. Test remesure sur environ 10 secondes sans interrompre la Live. L'info-bulle reprend l'essentiel. Identique à Database > MQTT Connection > Test.

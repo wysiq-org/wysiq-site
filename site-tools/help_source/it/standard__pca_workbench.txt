@@ -1,0 +1,27 @@
+WORKBENCH PCA — Analisi delle componenti principali
+
+Scopo
+La PCA riduce più serie correlate a pochi assi sintetici (PC1, PC2, PC3...), ordinati per varianza decrescente. WysiQ lavora direttamente sulle serie visibili nel grafico dopo coefficienti, maschere, filtri, shrink, offset e NaN; non rilegge le tabelle.
+
+Scelta delle serie
+Nella palette Series selezionare la colonna A per almeno due serie e aprire il workbench PCA dalla barra del grafico. Le modifiche di configurazione ricalcolano automaticamente; Refresh PCA rilegge completamente lo stato corrente del grafico.
+
+Modalità di proiezione
+Sequence (concatenated): impila periodi successivi e X offset conserva l'offset reale del grafico. Utile per derive e rotture.
+Overlay (superposition): le tabelle condividono lo stesso spazio e tutti gli X offset sono 0. Utile per confrontare anni o popolazioni.
+Reference: la prima tabella calcola gli assi; le altre vengono soltanto proiettate su di essi.
+Fusion (common space): tutte le tabelle costruiscono insieme uno spazio comune; X offset conserva l'offset reale.
+Rows used mostra sempre il numero reale di righe di ogni tabella.
+
+Standardizzazione e valori mancanti
+Z-score porta tutte le serie sulla stessa scala ed è consigliato con unità diverse. Center only rimuove la media. None usa i dati grezzi. Interpolate linear interpola i vuoti, Mean imputation usa la media della colonna e Drop complete rows elimina le righe incomplete.
+
+Lettura dei risultati
+Explained variance mostra la varianza singola e cumulata. PCA loadings mostra il peso con segno di ogni serie: segni uguali indicano movimento comune, segni opposti un'opposizione. PCA scores colloca le tabelle nel piano PC1/PC2; punti vicini hanno comportamenti simili, un punto isolato può essere anomalo. Quality indicators riassume Kaiser, broken-stick, condizionamento, residuo medio e qualità di ricostruzione.
+
+Tabelle interattive e dettagli PC
+Tutte le tabelle scorrono in verticale e orizzontale. Le colonne sono ridimensionabili; un clic sull'intestazione ordina e il secondo inverte l'ordine. Un doppio clic o clic destro su una riga PC di Explained variance apre loading e contributo percentuale di ogni serie.
+
+
+Guida rapida
+Confrontare anni: Overlay o Fusion. Seguire una deriva: Sequence. Confrontare nuovi dati con lo storico: Reference. Modello globale: Fusion. Trovare una popolazione atipica: Scores e distanza PCA. Serie dominanti: Loadings e contributo.

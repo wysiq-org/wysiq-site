@@ -1,0 +1,35 @@
+Conexión a un broker MQTT — Añadir / Editar
+
+OBJETIVO
+Esta ventana crea o edita un perfil de CLIENTE MQTT en el Workspace de WysiQ. No inicia otro servidor MQTT. El destino puede ser el servidor integrado en WysiQ, un broker de la red local o uno remoto. La conexión permite descubrir sensores numéricos y crear tablas MQTT Live para consultas y gráficos.
+
+CONNECTION — CONEXIÓN
+Name: nombre único y descriptivo de la conexión en el Workspace; no tiene que coincidir con el nombre del servidor.
+Protocol: formato de los mensajes. JSON interpreta topics JSON y valores numéricos; Sparkplug interpreta mensajes Sparkplug B (normalmente spBv1.0/#). No es la versión del protocolo MQTT.
+Host: dirección IP o nombre DNS del broker. 127.0.0.1 es este PC; 192.168.1.20 puede ser otro equipo de la LAN. No usar 127.0.0.1 para conectarse a otra máquina.
+Port: puerto TCP o WebSocket del servidor. 1883 es el puerto habitual de MQTT sin TLS; 8883 se usa frecuentemente con TLS. El servidor WysiQ puede utilizar un puerto personalizado, como 3234 o 3400; consultar el valor actual en su ventana.
+Username / Password: credenciales si el servidor exige autenticación. En el CLIENTE del broker WysiQ deben introducirse las mismas. El servidor solo conserva un hash de la contraseña y no puede copiarla automáticamente.
+Topics: filtro de suscripción MQTT. # incluye todos los niveles; fabrica/# incluye una rama; fabrica/+/temperatura admite un nivel intermedio variable. + y # son comodines MQTT. Evitar # en brokers públicos con mucho tráfico.
+QoS: calidad de entrega de la suscripción. 0 = como máximo una vez y sin confirmación; 1 = al menos una vez y con confirmación, pueden existir duplicados. El editor ofrece 0 y 1, compatibles con el broker integrado WysiQ. Aquí no se ofrece QoS 2.
+
+ADVANCED — OPCIONES AVANZADAS
+Keepalive (s): intervalo para mantener activa una sesión MQTT inactiva; normalmente 60 segundos. Rango: 5–3600 segundos.
+Listen (s): duración de Test connection y tiempo predeterminado de escucha para el descubrimiento, entre 1 y 120 segundos. No recibir mensajes no significa necesariamente que el sensor esté desconectado.
+Transport: tcp para MQTT sobre TCP; websockets para MQTT sobre WebSocket si el servidor lo admite.
+WS path: ruta de acceso WebSocket, normalmente /mqtt; solo se usa con websockets.
+CA file: archivo de una autoridad de certificación para verificar certificados TLS específicos. Generalmente innecesario con certificados de confianza pública.
+TLS / verify server: cifra la conexión cliente y verifica el certificado del servidor. El servidor Python integrado en WysiQ no admite TLS actualmente.
+Remember password (obfuscated): almacena la contraseña cliente en el Workspace con ofuscación local; NO equivale a cifrado fuerte ni a un almacén seguro del sistema operativo. Desmarcar para conservarla solo durante la sesión de WysiQ.
+
+BOTONES
+Test connection: prueba los parámetros actuales, incluso sin guardar, se suscribe a Topics durante Listen (s) y muestra los resultados. No guarda el perfil, no crea una tabla Live ni envía comandos a los sensores.
+Save: valida y guarda el perfil cliente. Después, usar Discover IoT y Live table… para seleccionar las medidas.
+Cancel: cierra sin guardar los cambios.
+?: abre esta ayuda con selector de idioma: francés, inglés, alemán, español e italiano.
+
+EJEMPLO CON WYSIQ
+Si Local MQTT broker muestra RUNNING en 127.0.0.1:3234 con Username toto, indicar Host=127.0.0.1, Port=3234, Username=toto y su contraseña, Protocol=json y Topics=#. Esto conecta un CLIENTE al servidor existente; no inicia otro.
+Si la conexión falla, comprobar RUNNING, Host, Port y las credenciales. Un puerto ocupado se corrige en Local MQTT broker, no en esta pantalla.
+
+SEGURIDAD
+En redes remotas o no fiables se recomienda TLS con un broker compatible. El servidor integrado WysiQ solo admite MQTT 3.1.1 sin cifrar: utilizarlo en este PC o una LAN de confianza y nunca redirigir su puerto desde Internet.

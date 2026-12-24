@@ -1,0 +1,23 @@
+WysiQ - Catalogue : scripts SQL (technique)
+==========================================
+
+Le catalogue distingue la liste distante, les colonnes et les statistiques.
+1. Liste des tables distantes :
+   xiquery/connexions/bundled/<connecteur>/list_tables.sql
+2. Colonnes et statistiques (created/modified/row_count) :
+   xiquery/connexions/bundled/dialect_lexicon.json
+   section catalog_sql (dialectes de chaque SGBD).
+3. Execution et assemblage :
+   xiquery/connexions/catalog_sql_runner.py
+   xiquery/connexions/table_column_rows.py
+
+Les définitions metier et See (Owner/World) / Recipe appartiennent aux JSON de
+workspace/tables/, pas aux scripts SQL. Les connecteurs WWW ne sont pas
+une connexion SQL : leurs ressources et paramètres sont dans
+workspace/WWW/connectors/ et leur provenance dans source/www_source.
+Les sources L sont gerees dans workspace/live/live_tables.json.
+
+Consultez aussi l'aide Catalogue des tables (?) pour les codes LO, RS,
+RL, WS, WL et L. Il n'existe pas de bascule Static / Live dans le catalogue.
+Les objets V historiques restent lisibles lorsqu'ils existent; ils ne sont
+pas une famille d'acquisition de données.

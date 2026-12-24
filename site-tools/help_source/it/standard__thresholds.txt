@@ -1,0 +1,50 @@
+SOGLIE / AVVISI
+
+Le soglie sono regole globali del workspace applicate alle serie dei grafici.
+
+ACCESSO DA RULES & VARS
+Thresholds accanto a Catalog apre le soglie del grafico attivo.
+Current Query mostra inizialmente solo le regole delle serie usate dalla Query corrente, incluse le tabelle secondarie.
+All workspace mostra tutte le soglie del workspace.
+Il filtro riguarda soltanto la visualizzazione e non cambia le regole salvate. Create, Edit e Delete operano sempre sulle regole globali.
+
+CREARE UNA REGOLA
+• Table: scegliere una tabella della query.
+• Series: scegliere una serie di quella tabella.
+• Low: soglia inferiore facoltativa.
+• High: soglia superiore facoltativa.
+• Mode: outside, above, below oppure inside.
+
+Low e High possono contenere:
+• un valore numerico;
+• un riferimento a variabile, per esempio &1.4;
+• una variabile calcolata tramite formula.
+
+VARIABILI E SERIE
+Una formula di variabile può usare una serie.
+[Consommation] indica la serie Consommation della tabella corrente.
+[RTE2023.Consommation] indica sempre Consommation della tabella RTE2023.
+Se manca il valore della serie di riferimento per una X, a quel punto non viene applicata alcuna soglia.
+
+VISUALIZZAZIONE
+Lo stile dei punti di allerta è definito nella finestra Style della serie:
+• Normal
+• Below
+• Above
+Ogni stato può avere colore, tipo, marker, dimensione, alpha, profondità, posizione e Blink propri.
+
+Il pulsante di allerta nella palette Series passa tra:
+△  avvisi disattivati
+⚠  avvisi visualizzati
+⚠• solo punti in allerta; gli altri restano attenuati come contesto.
+
+In modalità ⚠•, Area usa solo gli istanti in allerta: i punti in allerta propri della serie, altrimenti le X in allerta di una serie della stessa tabella.
+
+CATALOG
+Catalog apre il catalogo completo delle variabili del workspace per creare o modificare le variabili usate dalle soglie.
+
+CLIC DESTRO SU UNA SERIE (palette Series)
+Set alert thresholds… apre il catalogo in modalità soglia: selezionare una variabile, poi Set Low / Set High.
+In una query multi-tabella, attivare gli allarmi (△ ⚠ ⚠•) da una tabella li attiva per tutte le tabelle del grafico: una serie senza regola propria usa la regola della serie omonima di un'altra tabella (scheda attiva, poi tabella principale).
+Scheda principale ▸ Propagate thresholds copia tutte le regole e gli stili Below / Above della tabella principale.
+Tipo / Marker « Inherit » in Below / Above riprendono quelli della serie; la dimensione è un moltiplicatore di quella della serie (default: Inherit, dimensione 1, Blink, arancione / rosso).

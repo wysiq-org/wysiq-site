@@ -1,0 +1,56 @@
+QUERY — Last PCA / Axes
+
+Purpose
+This section documents the latest PCA computation performed from the Area palette.
+It helps explain what AXIS_PC1, AXIS_PC2, AXIS_PC3, AXIS_RECONSTRUCTION_ERROR and AXIS_DIST_PCA mean when they have been created.
+
+What is stored
+WysiQ stores only a compact summary of the latest PCA in the Query parameters:
+
+- number of rows used
+- number of input series
+- Area bounds: Xmin, Xmax, Ymin, Ymax
+- number of principal components
+- explained percentage for each PC
+- cumulative percentage
+- coefficients of the original series in PC1, PC2, PC3, etc.
+
+AXIS_* series remain temporary series. They are not saved directly inside the Query.
+To keep PC values permanently, create/export a working table containing the PC columns.
+
+Line 1 and line 2
+The first line summarizes the context: rows, number of series and Area bounds.
+The second line displays explained variance:
+
+PC1 = information explained by the first axis
+PC2 = information explained by the second axis
+PC3 = information explained by the third axis
+Cumulative = total information retained by the displayed PCs
+
+Coefficient table
+Each row is one original input series used to build the PCA.
+The PC1, PC2, PC3 columns show the coefficient of that series in each axis.
+
+Example:
+- a strong positive coefficient means the series contributes strongly in the same direction as the axis
+- a strong negative coefficient means the series contributes strongly in the opposite direction
+- Main shows the axis where the series contributes most
+- Sigma |coef| gives a quick view of the global importance of the series across displayed PCs
+- mean and scale show the centering and scaling parameters used
+
+TOTAL |coef| row
+This row sums absolute coefficients by PC.
+It is a visual guide to understand how contributions are distributed.
+
+Recommended workflow
+1. Select A-series in the Series palette.
+2. Open Area.
+3. Enable PCA.
+4. ReCalc.
+5. Read PC1/PC2/PC3 variance in Area.
+6. Open Params > Query to inspect detailed coefficients.
+7. Use Post-it or PPTX to keep several PCA analyses.
+
+WysiQ rule
+Query parameters keep only the latest PCA summary.
+Multiple histories should be kept through Post-it, PPTX or exported tables.

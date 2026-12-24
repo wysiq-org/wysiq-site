@@ -1,0 +1,39 @@
+Sort X — Guida
+
+Sort X definisce l'ORDINE dei punti (le righe della query) lungo X, con fino a
+tre chiavi di priorità. Si apre dal pulsante Sort X della palette Serie (riga
+Table + X Axis). L'ordinamento viene salvato con la query.
+
+OGNI RIGA (Sort 1, Sort 2, Sort 3)
+  Colonna  Su cosa si ordina: «<X> — X-axis value» (la X tracciata, compresa
+           una metrica X composta) oppure uno degli input della metrica X
+           attiva. Vuota = riga non usata. Si applica prima Sort 1, poi Sort 2
+           in caso di parità, poi Sort 3.
+  Modalità Come viene letto il valore:
+             Value               il valore stesso (data o numero)
+             Weekday             giorno della settimana; l'ordine parte da
+                                 Impostazioni ▸ Globals ▸ Core ▸ Week 1st day
+             Day of month (1–31) raggruppa tutti i giorni 1 del mese, tutti i 2, …
+             Week-in-month       numero della settimana nel suo mese (1–5)
+             Month               mese dell'anno (gen … dic)
+             Year                anno solare
+           Le modalità proposte si impostano in Impostazioni ▸ Globals ▸ List
+           values ▸ Sort X (chiavi separate da virgole raw, dow, dom, wom,
+           month, year; liste distinte per X data e X numerico; i vecchi passi
+           polari inseriti lì vengono ignorati).
+  ASC/DESC Ordine crescente o decrescente.
+           «<X> — X-axis value» in DESC con la modalità Value inverte l'asse X
+           (valori grandi a sinistra; le tacche restano lineari).
+
+VISUALIZZAZIONE
+  Le modalità calendario (Weekday, Month, …) mantengono l'ordine Sort X delle
+  righe. Con Line / Step / Area i punti vengono allora disegnati solo come
+  marcatori (senza linea di collegamento), altrimenti il grafico si
+  riempirebbe di segmenti che vanno avanti e indietro nel tempo. I grafici
+  Scatter e polari non cambiano.
+
+PULSANTI
+  ?        Questa guida.
+  Clear    Rimuove l'ordinamento (ordine naturale di X) e ridisegna.
+  Cancel   Chiude senza applicare.
+  Apply    Applica e ridisegna; la finestra resta aperta per confrontare.

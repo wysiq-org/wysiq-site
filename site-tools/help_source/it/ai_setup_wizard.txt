@@ -1,0 +1,75 @@
+AI Setup / Bench — Guida
+
+L'assistente trova i modelli di IA utilizzabili — su questo PC, sugli altri
+computer della rete e nel cloud —, li prova con una vera domanda e crea i
+profili. Scegliete un modello, o più modelli per confrontarli fianco a
+fianco (bench).
+
+Si apre con l'AI Command Center (togliete la spunta a «Open this assistant
+when the AI Command Center opens» per evitarlo), dalla barra laterale
+(🧭 AI Setup / Bench), da Settings › AI (🧭 Assistant…) e da ⚡ Analyze graph
+quando nessun profilo è ancora utilizzabile.
+
+1 · DOVE SONO LE VOSTRE IA?
+  This PC        Ollama (porta 11434) e LM Studio (porta 1234) su questo
+                 computer.
+  Ollama start script
+                 Il vostro .bat (o .cmd) che avvia Ollama. L'assistente
+                 cerca un *ollama*.bat nel workspace, nella cartella
+                 WysiQ, nella cartella utente, sul Desktop e in Documenti;
+                 Browse… per sceglierne un altro. Viene ricordato.
+  Start Ollama if it is not running
+                 Se nulla risponde sulla porta 11434 viene eseguito lo
+                 script (console ridotta a icona) — o «ollama serve» se
+                 non c'è uno script — e l'assistente attende fino a 30 s.
+  Local network  Altri computer, ad es. un Mac con Ollama. Scrivete i loro
+                 IP o nomi (MacBook-Pro.local) separati da virgole.
+                 Vengono ricordati.
+  Scan the whole subnet
+                 Interroga tutti gli indirizzi della sottorete (≈ 10 s).
+  Cloud APIs     Provider la cui chiave è già salvata (o in una variabile
+                 d'ambiente). Aggiungere una chiave: incollatela — il
+                 provider viene riconosciuto dal prefisso quando possibile
+                 (sk-ant- → Anthropic, sk-or- → OpenRouter, AIza → Gemini,
+                 xai- → Grok) — poi Add.
+  ↻ Last selection — test →
+                 Salta la ricerca e riprova i modelli dell'ultimo bench.
+
+2 · SCEGLIERE I MODELLI
+  I modelli sono raggruppati per luogo (This PC, LAN <host>, Cloud —
+  provider). Un clic su una riga (o Spazio) la spunta. Più modelli
+  spuntati = un bench. Colonna Profile: il profilo esistente riutilizzato,
+  o «new profile». L'ultima selezione viene rispuntata automaticamente.
+
+3 · PROVA E CONNESSIONE
+  Ogni modello riceve una piccola domanda reale, in parallelo. ✔ = ha
+  risposto (con il tempo), ✖ = errore, con un suggerimento. Doppio clic su
+  una riga per l'errore completo.
+  Corretto automaticamente (🔧): /v1 mancante (Anthropic, OpenAI,
+  Ollama…), /api/v1 di OpenRouter, /v1beta/openai di Gemini, un URL che
+  termina con /chat/completions, «Bearer » o virgolette incollate con la
+  chiave.
+  Connect       Salva e attiva i profili che hanno risposto, li connette
+                (una scheda ciascuno) e rende il primo il profilo
+                predefinito.
+  ⚡ Connect & analyze graph
+                Come sopra, poi invia la domanda Analyze graph a ogni
+                modello connesso: ogni risposta arriva nella sua scheda. I
+                Send successivi vanno solo alla scheda attiva.
+  Retry failed  Riprova i modelli in errore (un modello locale caricato per
+                la prima volta può essere lento).
+
+ERRORI FREQUENTI
+  Nulla risponde su questo PC  Ollama / LM Studio non è avviato.
+  Computer della LAN irraggiungibile
+                               Su quel computer Ollama deve ascoltare in
+                               rete: OLLAMA_HOST=0.0.0.0 (Mac: launchctl
+                               setenv OLLAMA_HOST 0.0.0.0, poi riavviare
+                               Ollama), e il firewall deve accettare le
+                               connessioni in entrata.
+  Chiave API rifiutata (401/403)
+                               Ricopiate la chiave per intero; verificate
+                               il provider.
+  Quota / credito (429)        Controllate la fatturazione del provider.
+  Modello non trovato (404)    Quel nome di modello non esiste più per il
+                               vostro account — sceglietene un altro.

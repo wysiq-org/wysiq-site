@@ -1,0 +1,104 @@
+WWW MCP — Datenverbindungen und Download
+========================================
+
+NAVIGATION — NUR EIN WWW-FENSTER
+--------------------------------
+Data > WWW Connection öffnet eine einzige Oberfläche mit vier Reitern:
+WWW providers, WWW tables, MCP providers, MCP tables. Ohne das optionale MCP-Modul werden nur WWW providers und WWW tables angezeigt;
+MCP-Register und -Erfassungen erfordern dieses Modul.
+WWW- und MCP-Daten bleiben getrennte Verbindungsarten im selben Workspace.
+Unter MCP providers Server, Discover und ein [read]-Tool auswählen;
+Arguments... füllt Parameter, Test / Read data liest Daten. Die X-Datei-
+Spalte und die Y-Serien ausdrücklich wählen: Doppelklick auf eine Serie;
+Rechtsklick bietet Select all / Unselect all. X wird nie als Y ausgewählt.
+MCP tables zeigt Server > Tool > Tabelle links, Details und Live-Intervall
+rechts. Save settings speichert Live-Einstellungen. Unten stehen Messages /
+trace, Clear und Copy. Start lädt statische Tabellen neu oder schaltet Live.
+
+ZWECK
+WWW MCP ergänzt die WWW-Konnektoren. WysiQ Expert/Enterprise übernimmt
+datierte, numerische Daten eines MCP-Dienstes in eine WysiQ-Tabelle. Dies ist
+weder ein KI-Chat noch eine MQTT-/IoT-Steuerung. MCP selbst bedeutet nicht,
+dass die Daten von einer KI erzeugt wurden.
+
+1 — SERVER AUSWÄHLEN
+Workspace öffnen: Data > WWW Connection > MCP providers. Unter Server erscheinen JSON-
+Profile aus mcp.so, z. B. CitySignal. Sie sind Kandidaten, keine geprüften
+Verbindungen. Info zeigt Anbieter, Quellseite, URL, Transport und Anmeldung.
+Endpoint URL: vertrauenswürdiges HTTPS (HTTP nur lokal). Discover ruft die
+Werkzeugliste ab, ohne ein Werkzeug auszuführen. Remember speichert eine
+eigene URL im Workspace, keine Zugangsdaten. Lokale stdio-Server werden
+nicht gestartet. OAuth/API-Key-Anmeldung ist noch nicht integriert.
+
+2 — WERKZEUG UND PARAMETER
+Unter Data tools ein [read]-Werkzeug auswählen; [blocked] kann nicht
+aufgerufen werden. Die Kennzeichnung als lesend ist eine Angabe des Servers,
+keine Sicherheitsgarantie. Tool details / input schema beschreibt die Felder.
+Mit Arguments... die Parameter einzeln eingeben: Required * = Pflichtfeld;
+Use = optionales Feld aktivieren. Typ, Beschreibung und Standardwerte stammen
+vom Server. JSON arguments zeigt die fertigen Eingaben.
+{"city":"atlanta","radius":3} ist nur ein Syntaxbeispiel; die tatsächlichen
+Feldnamen müssen zum gewählten Werkzeug passen. Ein anderes Werkzeug kann
+zwingend Breiten- und Längengrade verlangen.
+Beim Werkzeugwechsel werden alte Argumente gelöscht. Test / Read data führt
+einen Leseaufruf aus und zeigt die Vorschau.
+From/To sind Filter in WysiQ und werden NICHT automatisch als MCP-Parameter
+gesendet. Vom Anbieter verlangte Zeiträume in Arguments... angeben.
+
+3 — DATENSÄTZE AUF ZEITREIHEN ABBILDEN
+Benötigt werden datierte Zeilen und mindestens eine numerische Datenspalte.
+Ein Fließtext oder eine Liste von Orten ohne Zeitstempel ist nicht direkt
+als Zeitreihe speicherbar. Date / X field wählen und Output series explizit
+ankreuzen. Nichts wird vorausgewählt. Doppelklick schaltet eine Spalte um;
+Rechtsklick: Select all / Unselect all. WysiQ erfindet keine Zeitstempel.
+
+4 — DOWNLOAD / LIVE WIE BEI WWW
+From: optionaler Beginn. To / Live until: Enddatum oder Live-Stoppdatum.
+Auf die Beschriftung klicken, um den WWW-Kalender zu öffnen. Die kurzen
+Felder nutzen Params > Globals > Date format (tables); ISO 2026-11-15 geht
+immer. Gespeichert wird ISO, Zeitstempel werden auf UTC normiert.
+Leeres To = unbegrenzt. +3d / +2w = festes Enddatum, berechnet beim Download.
+Ein bereits vergangenes To kann kein neues Live starten.
+From/To filtern Ergebniszeilen und ersetzen keine MCP-Parameter.
+Table = Name der Zieltabelle. Update Replace ersetzt; Append ergänzt
+Zeilen gleicher Datenquelle und gleichen Schemas nach Datum.
+Polling ist eine KLEINE Zahleneingabe in MINUTEN (0 bis 1440).
+0 = aus / statische WS-Tabelle; für WL Live 1 bis 1440 wählen.
+Polling bezeichnet den Abstand zwischen Erfassungen, nicht zwischen
+HTTP-Einzelaufrufen. Live läuft nur, solange WysiQ geöffnet ist.
+Download to WS table = einmalig; Download + start WL Live = periodisch.
+
+5 — HERKUNFT UND SPEICHERUNG
+Origin = Data bei normalen Serverdaten. AI nur auswählen, wenn ein Modell
+die Werte tatsächlich erzeugt hat; Model Web/Local entsprechend setzen.
+WAI/LAI: KI-Daten. WMP/LMP: normale Web-/lokale MCP-Daten.
+Persistenz: tables/NAME.duckdb und tables/NAME.json, kein Parquet/CSV.
+Unter MCP tables und Running lassen sich gespeicherte Live-Tabellen starten,
+stoppen, erneut laden und zeitlich begrenzen. Ändern von Werkzeug, Parametern,
+Datumsspalte oder Serien erfordert einen neuen Tabellennamen.
+
+6 — SICHERHEIT UND FEHLER
+Nur vertrauenswürdige Server verwenden. Eingaben gehen an den Anbieter.
+Datenschutz, Kosten, API-Limits und Datennutzungsrechte selbst prüfen.
+Ein mcp.so-Eintrag ist keine Freigabe durch WysiQ.
+"MCP SDK missing": MCP-v2-SDK in den Expert/Enterprise-Build aufnehmen.
+"No tools": URL, Anmeldung, Serververfügbarkeit prüfen.
+"No dated numeric data": Werkzeug mit datierten, numerischen Zeilen wählen.
+Rechtliche Hinweise: xiquery/legal/MCP_PACKAGE_NOTICE.txt.
+
+
+STADT- UND KATEGORIEAUSWAHL
+---------------------------
+Wenn der Server Staedte per JSON-Schema (enum, oneOf) oder in einer Liste
+'One of: ...' nennt, oeffnet Cities... eine alphabetische Suchliste.
+Nach Name oder Stadtcode suchen, per Doppelklick auswaehlen. WysiQ sendet
+den urspruenglichen Code. Kurze Kategorien erscheinen als Dropdown.
+Die Auswahl aktiviert Use; nicht benoetigte Felder abwaehlen. Falls der
+Server keine Liste angibt, bleibt die freie Eingabe moeglich.
+
+WERKZEUGSICHERHEIT
+------------------
+[read] explizit als lesend markiert; [verify] Suche ohne Annotation mit
+Bestätigung fuer jeden einzelnen Aufruf, nie automatisches Live-Polling;
+[blocked] explizit schreibende oder unbekannte Operation. Angaben zu
+'read-only' sind nur Hinweise: nur vertrauenswuerdige Server verwenden.

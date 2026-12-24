@@ -1,0 +1,43 @@
+WORKSPACE / LIVE
+ATTENTION AU MOT OWNER : Le champ OWNER historique de copie des Tables
+designe l'organisation de stockage, pas le droit Owner/World. Le droit O/W
+appartient au JSON de chaque objet et se change depuis la colonne See du
+Table Catalog. Une copie explicite peut creer une nouvelle table.
+
+Copie de table — Aide
+
+Copie de table permet de dupliquer une table depuis sa source (DuckDB local ou une connexion
+distante) vers une destination cible.
+
+SOURCE
+  Indique l'origine des données : Local (DuckDB) ou un profil de connexion nommé.
+
+TABLE SOURCE
+  Le nom de la table dans la connexion source / DuckDB.
+
+OWNER
+  Libellé propriétaire utilisé pour organiser les fichiers sous workspace/tables/<owner>/.
+
+CONNEXION (cible)
+  Sélectionnez la connexion de destination :
+  - Local (DuckDB) : crée la table dans la session DuckDB courante.
+  - Un profil distant : pousse également les données vers la base distante.
+
+TABLE CIBLE
+  Nom de la table sur le serveur distant. Par défaut identique à la table source.
+
+DUCKDB
+  Create table : matérialise le résultat en table DuckDB persistante.
+  Create view  : crée une vue virtuelle (pas de copie de données dans DuckDB).
+  Add row#     : ajoute une colonne de numéro de ligne séquentiel.
+
+ENTERPRISE DDL
+  Copie un script DDL dans le presse-papier pour exécution manuelle par un DBA.
+
+TABLE DISTANTE (quand Connexion ≠ Local)
+  Create table + load       : CREATE TABLE puis INSERT toutes les lignes.
+  Drop + recreate           : DROP TABLE IF EXISTS, puis CREATE + chargement (GRANTs perdus).
+  Append rows               : INSERT dans une table compatible existante.
+  Replace all rows          : DELETE toutes les lignes, puis INSERT (structure conservée).
+
+Cliquez sur Copier pour exécuter. Annuler pour abandonner.

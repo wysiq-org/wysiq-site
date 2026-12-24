@@ -5,8 +5,18 @@ Settings > Query shows the current graph's axes and table layout together
 on ONE page. Without an active graph, the axes fields use WysiQ defaults.
 
 AXES / Y AXIS
-  Unit label      Y axis unit label (MW, EUR, etc.).
-  Scale (x)      Y unit conversion multiplier; 1 = unchanged.
+  Unit label      Y axis unit label (MW, EUR, etc.),
+                  unit of the left Y scale (Yr and X: Legend ▸ Units).
+  Y scale        Multiplier of the values written on the Y scales
+                 (e.g. 0.001 for MW → GW); 1 = unchanged. Data,
+                 cursor and Table unchanged; the graph is redrawn.
+                 Also in the graph list Rules & params ▸ Y scale.
+  X scale        Same for a numeric X axis (Rules & params ▸ X scale);
+                 a date X axis is never scaled.
+  Y scales       Full numbers up to « Nb digits for Exp notation »
+                 (Settings ▸ Globals ▸ Core), beyond that 1.50e+13. The
+                 right scale uses round values, on the left grid lines
+                 when possible.
   Decimal        Display decimal places.
   Period factor  Factor used by period-dependent calculations.
   X min / X max    Visible X axis bounds, not a per-table selection.
@@ -17,6 +27,17 @@ AXES / Y AXIS
 Click X min or X max labels to open the date picker. Press Enter or
 leave an axes field to commit a change.
 
+DATE FORMATS (THIS QUERY)
+  Date Min Max   X min / X max fields of the query and Series palette.
+  Date Cursor    Date shown by the graph cursor.
+  Date X axis    X axis tick labels (graph and export default).
+  Date Tables    Table, Area, Signal and AI Feed dates.
+  Core (...)     Default: follows Settings > Globals > Core (live).
+  Another choice applies to THIS query only and is saved with it, so a
+  source with very different dates (an MQTT broker sending milliseconds,
+  monthly data...) does not change the workspace defaults.
+  Pick a preset or type a strftime pattern (e.g. %d.%m.%Y %H:%M:%S.%f),
+  then Enter. Choose Core again to remove the override.
 
 X AXIS - BOUNDS BY TABLE
   X min / X max  Date/time selection per TABLE INSTANCE of the query.

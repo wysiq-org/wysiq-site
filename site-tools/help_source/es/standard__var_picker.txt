@@ -1,0 +1,131 @@
+Selector de variables — Ayuda
+WysiQ
+
+Lista compacta abierta desde campos numéricos de métricas (clic derecho en k,
++/-, Min, Max, Δ, Fill, Lag, valor WHERE…).
+
+
+ABRIR / INSERTAR
+================
+
+Clic derecho en un campo vinculado → abre este selector.
+Clic en una fila → inserta &ref en el campo activo.
+« Stay open » mantiene la ventana abierta mientras edita el campo.
+
+Filtros Theme / Variable reducen la lista (memoria de sesión).
+
+
+CREAR UNA VARIABLE
+==================
+
+New… crea una variable sin pasar por el Variables Catalog: tema, nombre,
+valor, unidad, descripción. Un nombre de tema inexistente crea el tema.
+Si hay un campo destino (métrica, valor WHERE…), se inserta la ref de la
+nueva variable. Abierto desde Rules & params ▸ Rules & Vars… (sin campo destino),
+la variable solo se crea y se selecciona.
+Clic derecho en una fila: Create / Duplicate / Rename / Delete.
+
+
+UMBRALES Y QUERY
+Thresholds, junto a Catalog, abre los umbrales. Desde un gráfico muestra
+primero las reglas de la Query actual; All workspace muestra todos los umbrales.
+Este filtro visual no modifica las reglas guardadas.
+
+IN QUERY / SHOW / VARS SERIES
+==============================
+
+IN
+  ✓ = variable usada por al menos una métrica de la consulta abierta
+      (combo k/+/−/Min/Max/Δ/Fill, WHERE, WHERE de tabla…).
+
+Show  (solo variables IN)
+  Activa/desactiva la variable en la vista previa.
+  Clic en cabecera Show → todo ON / todo OFF.
+  Las casillas G/T/A de la paleta Series se mantienen; la vista previa filtra.
+
+Vars series
+  • Lista limitada a variables IN.
+  • La columna Description se sustituye por deslizadores (rango entre valor
+    JSON y valor simulado actual).
+  • Otras métricas ocultas en la vista previa mientras Vars series esté ON.
+  • Hover/clic derecho en el nombre Variable sigue mostrando la lista de métricas.
+  • La ventana se reduce a sus deslizadores y recupera su tamaño al
+    desmarcar Vars series.
+
+PLOT
+  Actualiza el gráfico (como PLOT de la paleta Series) tras cambiar valores.
+
+
+MÉTRICAS QUE USAN ESTA VARIABLE
+================================
+
+Hover columna Variable (modo normal) o nombre Variable (Vars series):
+  tooltip « Uses: … » (refs directas) y « Depends: … » (cadena combo/alias).
+
+Clic derecho en el nombre Variable:
+  lista de métricas (solo lectura), luego Insert ref / Duplicate / Rename / Delete.
+
+
+VALOR — SIMULAR vs GUARDAR
+===========================
+
+Clic en celda Value (o etiqueta en modo Vars series) → edición directa.
+
+Valor simulado
+  Aplicado de inmediato a métricas y vista previa (Min/Max siguen la simulación).
+  Mostrado con * final (no guardado).
+
+Save
+  Escribe valores simulados en JSON del tema en disco.
+  Solo activo si hay al menos un valor *.
+  Diálogo de confirmación antes de escribir.
+
+Close sin Save
+  Descarta valores simulados (*) y restaura valores JSON.
+  Borra vista previa de variables en el gráfico.
+
+
+VENTANA
+=======
+
+Tamaño predeterminado más ancho para ver PLOT y ?.
+Posición y tamaño guardados por consulta (como paletas Series / Table).
+
+Redimensione o mueva la ventana — la geometría se restaura al reabrir esta query.
+
+
+CAMPOS DE MÉTRICAS (&x.y)
+=========================
+
+En el editor Composition una variable se muestra en forma compacta &x.y
+(x = n.º de tema, y = n.º de variable), p. ej. &1.4.
+Pasar el ratón por el campo → tooltip con tema, nombre, valor, unidad y
+descripción, p. ej. « &1.4 = energie.min_nucl = 35000 MW ».
+Clic derecho en el campo → abre este selector.
+Los números &x.y son locales al workspace: la query guarda la forma por
+nombre (&theme.variable), portable entre workspaces.
+
+
+ORDEN
+=====
+
+Clic en una cabecera (IN, Ref, Theme, Variable, Value, Description):
+orden ascendente; nuevo clic: descendente. Sin marcador en la cabecera.
+
+
+?
+  Esta ayuda (idioma desde Params de la aplicación).
+
+
+DISPLAY EN EL GRAFICO / ESTILO
+==============================
+
+Show conserva su funcion actual para la vista previa de la consulta.
+Display es independiente: permite trazar la variable en el grafico.
+Un valor numerico crea una linea de referencia horizontal con nombre y valor;
+una expresion con series crea una curva si las fuentes estan disponibles.
+Display empieza desactivado y no cambia Series, Metrics ni WHERE.
+Style abre el dialogo SIN Position: color, profundidad, tipo, marcador,
+tamano, transparencia y Blink. Normal / Below / Above estan disponibles;
+Below y Above heredan los valores iniciales de Normal. Display y estilos
+se guardan en el JSON del tema. Blink tambien funciona en Normal.

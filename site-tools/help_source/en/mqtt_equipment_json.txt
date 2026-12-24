@@ -1,0 +1,88 @@
+HARDWARE MODELS — JSON EDITING GUIDE
+
+WHY EDIT A MODEL?
+To match a custom firmware topic, adjust numeric field names, JSON paths or units, or create a template for your own sensor. If the provided model already matches, there is no need to edit JSON: use Configure on broker… and fill in the device ID.
+
+FILE LOCATIONS
+Packaged read-only models: xiquery/assets/iot/device_models/*.json
+Your Workspace overrides: <Workspace>/iot/device_models/<id>.json
+Registered devices: <Workspace>/iot/devices.json
+Broker profiles: <Workspace>/iot/brokers.json (may include obfuscated secrets; do not share)
+A model must not contain passwords, API keys or private telemetry.
+
+RECOMMENDED METHOD
+1. Select the closest model in Hardware models.
+2. Choose Duplicate JSON… and enter a new lowercase ID starting with a letter (2–64 characters; letters, numbers, _ and -).
+3. Change only what is needed. JSON ? opens this guide from the editor.
+4. Click Save JSON. WysiQ validates syntax and model structure, then saves it in the Workspace.
+5. Select your model, Configure on broker… and Preview topics.
+6. Verify incoming messages with Discover IoT before building a Live table.
+Edit model JSON… using the original ID overrides that model in the Workspace only, not the packaged template.
+
+MODEL FIELDS
+schema: exactly "wysiq.iot.device_model/v1"; version: informative version number.
+id: stable technical ID, also used as the JSON filename.
+vendor, model, category, description: human-readable catalog text.
+connection: native_mqtt, firmware_mqtt or gateway_mqtt.
+mode: mapped (at least one numeric series) or discover (requires discovery).
+generic_type: a known IoT type such as temperature_sensor, power_meter or generic_sensor.
+doc_url: HTTPS documentation URL; setup: a list of setup instructions.
+inputs: parameters requested during registration. Each entry has key, label, required and optional default/example. Declared {key} placeholders are expanded in topics. Typed device identifiers must be exact names without MQTT wildcards.
+series: proposed measurements. Each entry uses a unique id, label, topic, path (JSON payload field), unit and role. Use a dotted path like aenergy.total for nested data. For this registration assistant, all mapped series must use ONE source topic. Use Discover IoT and the existing MQTT tools for multi-topic setups.
+actions: descriptive id, label, topic and payload. PREVIEW ONLY — never published by this catalog.
+frequency, notes, tags: optional reference metadata; frequency is NOT a polling schedule or a device rate controller.
+
+JSON SYNTAX
+Use double quotes for JSON names and strings, commas between items but never a trailing comma, and no // or # comments. The filename must match id. Every {device_id}-style topic variable must be declared in inputs.
+
+COMPLETE EXAMPLE (ONE READ-ONLY MEASUREMENT)
+{
+  "schema": "wysiq.iot.device_model/v1",
+  "version": 1,
+  "id": "my_shelly_power",
+  "vendor": "Shelly",
+  "model": "Plug M Gen3 (power only)",
+  "category": "Power & energy",
+  "connection": "native_mqtt",
+  "mode": "mapped",
+  "generic_type": "power_meter",
+  "doc_url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen3/ShellyPlugMG3/",
+  "description": "Customized local power reading; confirm actual MQTT payload.",
+  "setup": [
+    "Enable MQTT and status_ntf on the device.",
+    "Select the same broker in WysiQ."
+  ],
+  "inputs": [
+    {
+      "key": "device_id",
+      "label": "Device MQTT ID",
+      "required": true
+    }
+  ],
+  "series": [
+    {
+      "id": "power",
+      "label": "Active Power",
+      "topic": "{device_id}/status/switch:0",
+      "path": "apower",
+      "unit": "W",
+      "role": "measurement"
+    }
+  ],
+  "actions": [],
+  "frequency": "Set by device; not by WysiQ"
+}
+
+EXAMPLE INCOMING MESSAGE
+Topic: office-plug-01/status/switch:0
+Payload: {"apower": 42.5}
+With path="apower", the sample above produces a 42.5 W value. Without a real incoming MQTT message, no reading is invented.
+
+AFTER SAVING
+The catalog reloads the selected model. Already registered devices, observed telemetry and Live tables are NOT automatically migrated. An invalid workspace override may be skipped during catalog reload; correct the file in the Workspace. Even ON/OFF entries inside actions remain NON-EXECUTABLE here.
+
+
+OPTIONAL INDUSTRIAL FIELDS
+The integration JSON object is documentation-only. source_protocol describes the actual factory interface; mqtt_path describes the approved bridge; format, requirements (string list) and telemetry (list of label, unit, role objects) are hints, not observed series. mqtt_topic_input must match an inputs key, and is supported only with mode=discover. read_only=true forbids actions from being defined in this profile; topic_note documents topic entry.
+Example: inputs may contain {"key":"telemetry_topic","label":"Actual MQTT topic","required":false}; integration may contain {"source_protocol":"OPC UA","mqtt_path":"OPC UA -> approved read-only MQTT bridge","mqtt_topic_input":"telemetry_topic","requirements":["Licensed server enabled"],"telemetry":[{"label":"Cycle count","unit":"count","role":"counter"}],"read_only":true}. Leave series and actions as [] until Discover IoT confirms the payload.
+NEVER assume example Modbus registers, OPC UA NodeIDs or MQTT topics are universal. Do not store credentials in the model JSON; this screen does not configure equipment or publish commands.

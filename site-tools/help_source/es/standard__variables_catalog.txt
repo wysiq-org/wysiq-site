@@ -1,0 +1,112 @@
+WORKSPACE / LIVE
+OWNER / WORLD: Compartir una Query o Metric puede compartir sus Rules y
+Variables dependientes. Nunca cambia automaticamente los permisos de Tables.
+Sel en este catalogo es la activacion, no los permisos.
+
+Catálogo de variables — Ayuda
+WysiQ
+
+El catálogo de variables lista packs de constantes del workspace por tema
+(energía, finanzas, custom…). En campos numéricos: &theme_id.var_id (ej. &1.4).
+
+Misma disposición que el catálogo Tables: temas a la izquierda, variables a la derecha.
+
+Abrir: Metric → Variables…
+
+
+Barra de herramientas
+=====================
+
+Create / Duplicate / Delete
+  Bajo listas de temas y variables (clic derecho: Rename, Edit…).
+
+Import / Export
+  JSON portable (nombres sin IDs de workspace). Nuevos IDs al importar;
+  nombres estables en métricas (&energie.seuil_kwh).
+
+Refresh — Recargar, asignar IDs, limpiar caché.
+JSON — JSON crudo del tema (con IDs).
+Search theme / Search variable — Filtros.
+Close / ? — Cerrar o esta ayuda.
+
+
+Panel izquierdo: temas
+======================
+
+Sel — Incluir tema en resolución &…
+ID — Id numérico del tema (&1.4).
+Theme — Nombre técnico (stem, ej. energie).
+Description — Texto libre.
+
+
+Panel derecho: definición + variables
+===================================
+
+Definition — Nombre, ID, prefijo Ref (&1.), descripción, modificación.
+Grilla — Sel, Display, Style, ID, Variable, Value, Unit, Description, Ref.
+Doble clic para editar.
+
+
+Selector compacto (al editar métrica / WHERE)
+===============================================
+
+Este catálogo NO muestra « usadas en la query » — eso está en el selector
+compacto Variables (clic derecho en k, +/-, Min, Max, Δ, Fill, Lag, WHERE…).
+
+Muestra: ● (solo lectura) · Legend · Display · Vars series con sliders · simulación (* hasta Save).
+Detalle: ayuda (?) del selector.
+
+
+IDs numéricos (UI) vs nombres (persistencia)
+============================================
+
+UI: &1.4 · &1.&4 · &4 (único en workspace).
+JSON: nombres estables &energie.seuil_kwh. Import/export solo nombres.
+
+
+Uso en editor de métrica
+========================
+
+Campos k, +/-, Min, Max, Δ, Fill (y Lag/Size/Step/X0):
+  • &1.4 directo o clic derecho → selector compacto
+  • « Stay open » · valores simulados (*) al instante · Save escribe JSON
+
+Apply/Save guarda &energie.seuil_kwh. Ref rota → valor por defecto del campo.
+
+
+Uso en cláusulas WHERE
+======================
+
+Campo Value: ref simple o expresión (&a.x + &b.y …).
+Clic derecho → selector compacto.
+Operadores = != < <= > >= ~ ^ $ in · AND/OR entre líneas.
+Cambiar valor aquí actualiza métricas y WHERE tras refresh.
+
+
+DISPLAY EN EL GRÁFICO / ESTILO
+===============================
+
+Legend = texto de variables usadas en la query, en el bloque Legend.
+Display = solo referencia gráfica, sin nombre, valor ni unidad escritos
+en el gráfico. No crea Series ni Metrics. Puede mostrar constantes que
+no utiliza ninguna métrica.
+
+Para una constante numérica, un único elemento ocupa TODO el ancho:
+  Line  : línea horizontal en Y = valor.
+  Fill  : banda horizontal estrecha alrededor del umbral y línea de nivel.
+  Bar   : banda horizontal rellena a todo el ancho, desde Y = 0 hasta
+          el umbral. Size cambia el grosor del contorno y Alpha su opacidad.
+  Point : un marcador; Both : línea completa con un marcador.
+Una expresión según X puede dibujar una curva; Bar rellena el área
+continua entre la curva y cero, no barras aisladas por cada X.
+Polar: Line = círculo; Bar = disco transparente de 360 grados hasta el
+radio del umbral, nunca sectores de un gráfico de pastel.
+
+Fuera del rango Y, el valor permanece real y reaparece con un zoom
+adecuado; no se dibuja texto ni una línea ficticia en el borde.
+No se alteran las escalas ni las series; se mantiene en PNG/PDF.
+
+Style como Series salvo Position: Color, Depth (z), Type, Marker, Size,
+Alpha, Blink. Valores iniciales: Z = 0, Type = Inherit,
+Marker = Inherit. Normal / Below / Above independientes.
+Legend, Display y estilos se guardan en el JSON del tema.

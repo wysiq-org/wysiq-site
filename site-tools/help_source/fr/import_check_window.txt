@@ -1,12 +1,12 @@
 Fenêtre Check file — Préparer un fichier avant import
 
-Cette fenêtre prépare un fichier (CSV, XLS, XLSX, TXT…) avant son import dans WysiQ. Elle permet de nettoyer, recadrer, typer et sous-échantillonner les données, puis de les exporter vers une table DuckDB ou un fichier.
+Cette fenêtre prépare un fichier (CSV, XLSX, XLS, TXT…) avant son import dans WysiQ. Elle permet de nettoyer, recadrer, typer et sous-échantillonner les données, puis de les exporter vers une table DuckDB ou un fichier.
 
 BARRE SUPÉRIEURE
 
 File…        Sélectionner ou changer le fichier source.
 Separator    Choix du séparateur de lecture CSV : Auto, ; , Tab, Pipe. Auto est coché quand WysiQ a détecté un séparateur probable.
-Sheet        (XLS/XLSX uniquement) Sélectionner la feuille à traiter.
+Sheet        (XLSX et XLS) Sélectionner la feuille à traiter. Le format est reconnu automatiquement : openpyxl pour .xlsx, xlrd pour .xls (Excel 97-2003). Les nombres, dates, heures et cellules vides sont conservés au chargement DuckDB. Le fichier peut être local ou sur un dossier partagé.
 First N      Limite le nombre de lignes lues dans le fichier (utile sur les très grands fichiers pour l'aperçu).
 Mask         Appliquer une configuration colonnes/types sauvegardée.
 Reload       Relit le fichier avec le séparateur et le First N courants.
@@ -77,3 +77,5 @@ Import Excel : XLS (97-2003) et XLSX ; export XLS inchangé (non proposé).
 Formats d'import : XLS, XLSX, XLSM, XLSB, ODS, ODT, DOCX, CSV, TSV, TXT et Parquet. Le filtre initial de l'explorateur WysiQ affiche tous les formats pris en charge. Pour ODT et DOCX, choisir le tableau comme une feuille ; seules les tables sont importees, pas le document entier. Les tableaux imbriques et les cellules fusionnees Word sont refuses. Les macros ne sont jamais executees.
 
 Fichiers Parquet : les noms de colonnes proviennent du schéma du fichier. Header est désactivé tant que la table n’est pas transposée. La première ligne reste une observation ; Top permet de retirer volontairement des lignes. Les anciens masks créés avec des noms issus de la première observation doivent être vérifiés et enregistrés à nouveau.
+
+Bases DuckDB : choisir la table ou la vue dans Sheet / Table. Les noms de colonnes proviennent du schéma de la base (Header désactivé ; la première ligne reste une observation), Separator n'est pas utilisé et l'aperçu ne lit que les lignes demandées. Tables… ouvre la fenêtre Base DuckDB pour importer plusieurs tables ou vues d'un coup avec leurs types DuckDB exacts.

@@ -1,0 +1,145 @@
+AI SESSION CENTER — WysiQ
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OBJETIVO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AI Session Center es la herramienta de archivo y replay de las conversaciones
+de AI Analyst. No se comunica directamente con la IA: AI Analyst envía
+preguntas y recibe respuestas, y cada intercambio se archiva aquí
+automáticamente.
+
+AI Session Center permite:
+  - explorar sesiones y su historial completo de eventos
+  - consultar el snapshot del Query Core y cualquier respuesta archivada
+  - construir una cola de replay con preguntas pasadas
+  - reproducir pasos seleccionados en la query/tabla actual en AI Analyst
+
+Filosofía: DATOS → QUERY → AI SESSION → CONOCIMIENTO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+UNA SESIÓN COMPARTIDA POR TODOS LOS PERFILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Una sesión WysiQ es única y compartida entre todos los perfiles de IA que
+participan en ella. No hay una sesión separada por perfil.
+
+  Estructura de la sesión
+    La sesión contiene un historial secuencial de todos los eventos,
+    independientemente del perfil que los produjo. Cada evento está
+    fechado e identificado por su profile_id.
+
+  Perfil principal (main)
+    El primer perfil conectado a la sesión es el principal. Sus preguntas
+    forman la línea de tiempo de referencia. Estos eventos se reproducen
+    automáticamente en los perfiles secundarios al conectarse.
+
+  Perfiles secundarios
+    Cualquier perfil conectado después del principal es secundario. Al
+    conectarse, recibe un replay automático de todas las preguntas del
+    perfil principal ya archivadas. Sus respuestas se archivan en la misma
+    sesión.
+
+  Libertad de replay
+    Cada perfil puede tener su propia cola de replay manual. Solo las
+    preguntas del perfil principal se duplican automáticamente en los
+    secundarios; las preguntas formuladas en un perfil secundario son
+    exclusivas de ese perfil.
+
+  Threads en el historial
+    Cada conexión de perfil crea un thread distinto en el árbol
+    Threads / History. La fila del thread muestra el perfil, el estado de
+    conexión y el total de tokens ↑in ↓out consumidos por ese thread.
+    Los eventos reproducidos llevan un campo replay_of_index con el índice
+    del evento original.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ARCHIVO AUTOMÁTICO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Cada vez que usa Connect, envía un JSON AI Feed, Data AI Feed o Send en
+AI Analyst, el intercambio se archiva automáticamente en la sesión compartida:
+  - el handshake Connect (con el perfil correspondiente)
+  - el JSON analítico completo (JSON AI Feed)
+  - la muestra de datos brutos (Data AI Feed) — solo la receta se archiva,
+    nunca los valores de las filas
+  - la pregunta de seguimiento (Send)
+  - la respuesta de la IA recibida
+  - un snapshot query_core cuando corresponda
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BARRA DE HERRAMIENTAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In/out Session   Import, Export, Open sessions folder.
+Query Core       Editar el JSON query_core de la sesión activa.
+Answer HTML      Abrir el último respuesta archivada en el visor.
+Replay (n)       Enviar la cola como plan de replay a AI Analyst.
+Clear queue      Vaciar la cola y reiniciar la numeración.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THREADS / HISTORY (derecha, arriba)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Árbol de todos los eventos archivados, agrupados por thread. Cada thread
+corresponde a una conexión de perfil.
+
+  Fila de thread
+    Muestra: Thread N — perfil (estado), con en la columna Cost el total
+    de tokens ↑in ↓out del thread.
+    Ejemplo: Thread 4 — openrouter_claude_sonnet (connect ✓)  ↑1.234 ↓567
+
+  Columnas de eventos:
+    Sel    Número de selección para la cola de replay.
+    Type   Tipo de evento:
+             Connect     handshake de protocolo enviado
+             Disconnect  perfil desconectado
+             AI_JSON     JSON analítico completo enviado
+             AI_Data     muestra de datos brutos enviada (solo receta)
+             AI_Query    pregunta de seguimiento enviada
+             AI_Answer   respuesta recibida de la IA
+    Cost   Tokens ↑in ↓out para eventos AI_Answer.
+    When   Marca de tiempo del evento.
+
+  Redimensionar columnas
+    Todas las columnas son redimensionables arrastrando el separador del
+    encabezado. Clic derecho en un encabezado para restablecer los anchos.
+
+  Ajustar la altura del historial
+    La separación entre la lista de eventos y la zona Detail se puede
+    ajustar arrastrando el divisor horizontal.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPLAY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Construya una cola (columna Sel), luego pulse Replay. En AI Analyst, el
+botón Next prepara el siguiente paso según su tipo original:
+
+  Connect / AI_JSON  Reconstruido desde lo que está abierto ahora.
+  AI_Data            La receta archivada se aplica a los datos actuales
+                     — nunca las filas antiguas congeladas.
+  AI_Query           El texto de la pregunta se reenvía automáticamente.
+
+Replay automático para perfiles secundarios
+  Al conectar un perfil secundario, las preguntas del perfil principal ya
+  archivadas se reproducen automáticamente, sin acción manual en
+  AI Session Center.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ESTRUCTURA DE CARPETA DE SESIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  <workspace>/AI/sessions/<nombre_sesion>/
+      ai_session.json                       manifest (todos los perfiles)
+      history/
+          001_query_core.json
+          002_ai_protocol_connect_sent.json  (perfil principal)
+          ...
+          018_ai_protocol_connect_sent.json  (perfil secundario)
+          020_ai_json_feed_sent.json         (replay auto de 004)
+          ...
+
+Cada archivo está numerado secuencialmente en la cronología global de la
+sesión, entre todos los perfiles. La sesión es portable y puede compartirse
+como ZIP — sin transportar nunca valores de muestras de datos.

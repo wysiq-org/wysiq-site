@@ -1,0 +1,39 @@
+INDUSTRIAL INTEGRATION — ROBOTS AND REFRIGERATION
+
+The WysiQ catalog is a configuration reference, not an automatically working driver. Factory firmware, optional communication modules, licenses and IT/OT network policies determine availability.
+
+AUTOMOTIVE ROBOTS
+KUKA KR C4 / KR C5: optional KUKA.DeviceConnector supports OPC UA and MQTT, with site-configured data points/topics.
+FANUC R-30iB Plus / R-50iA: optional native MQTT client requiring KAREL. No universal telemetry topic.
+ABB IRC5: IoT Gateway/OPC UA and, when available, an authorized MQTT exporter or OPC-UA/MQTT bridge; verify RobotWare options.
+Yaskawa YRC1000: licensed MotoPlus OPC UA server and a gateway to MQTT.
+Possible observations after verification: status, cycle counts, alarms and operating time. NO start, stop, motion, alarm-acknowledge or safety actions are provided.
+
+REFRIGERATION
+Danfoss AK-SM 800A / AK-CC: fieldbus/Modbus controller interfaces do not automatically expose an external read API; check the export method with the integrator.
+CAREL pCO5+: optional Modbus/BACnet cards and project-dependent registers.
+Dixell XWEB PRO: Modbus TCP gateway and API features depend on model/configuration.
+Eliwell TelevisGo: Modbus/TCP and XML data transfer; a bridge can normalize to MQTT JSON.
+Possible signals (verify source): temperature, setpoint, compressor state, defrost, alarm. No assumed topic or register address is shipped.
+
+WORKFLOW
+1. Hardware models -> Category: Industrial robots or Industrial refrigeration.
+2. Read Overview, Interfaces / Gateway, Setup, and the vendor documentation.
+3. Arrange a site-approved monitoring-only MQTT JSON export with your industrial integrator.
+4. Configure on broker... -> choose the existing PRIVATE broker. Enter the actual precise telemetry topic if known, or leave it blank.
+5. Preview topics and Register equipment only register metadata, with no network publishing.
+6. Discover IoT checks received messages. Then choose actual numeric fields for Live. Do not assume ms polling for cold-storage systems.
+
+SAFETY AND JSON
+Read-only OT gateway, segmentation, authorized access, TLS/certificates where available; no robot or refrigeration commands are sent. WysiQ scenarios cannot replace machine safety controls or cold-chain safeguards. Edit model JSON... / JSON ? explain optional integration and preserve factory files.
+
+PLCs AND IO-LINK (HIGH RATE)
+Siemens S7-1500 / S7-1200: LMQTT library in TIA Portal; topic and JSON written in the PLC program.
+Beckhoff TwinCAT 3: TF6701 IoT Communication license; millisecond cycles possible, batch values per message.
+Opto 22 groov EPIC / RIO: native Sparkplug B, report by exception; select Sparkplug B on the broker profile.
+WAGO PFC200 / CC100: Cloud Connectivity (JSON) or licensed Sparkplug runtime.
+Phoenix Contact PLCnext and Schneider Modicon M262: embedded MQTT client, topics defined by the application.
+IO-Link masters ifm AL13xx, Pepperl+Fuchs ICE, Turck TBEN-IOT, Balluff BNI: per-port process data published as JSON; scale with the sensor IODD. For Balluff, check that the variant supports MQTT.
+Banner DXM + QM30VT: RMS vibration, acceleration and temperature computed in the sensor (not the raw kHz waveform).
+HMS Ewon Flexy and Advantech ADAM / WISE: gateways or remote I/O publishing the selected tags.
+The actual rate depends on the program, CPU load, broker and network. Measure it with Discover IoT before setting the expected period of the Live table.

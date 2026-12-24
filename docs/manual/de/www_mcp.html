@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WWW MCP — Datenverbindungen und Download — WysiQ</title>
+<meta name="description" content="WWW MCP — Datenverbindungen und Download">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/www_mcp.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/www_mcp.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/www_mcp.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/www_mcp.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/www_mcp.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/www_mcp.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="WWW MCP — Datenverbindungen und Download — WysiQ"><meta property="og:description" content="WWW MCP — Datenverbindungen und Download"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/www_mcp.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "WWW MCP — Datenverbindungen und Download — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/www_mcp.html"}</script>
+</head>
+<body data-page="manual:www_mcp">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/www_mcp.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/www_mcp.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/www_mcp.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/www_mcp.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/www_mcp.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / WWW-Konnektoren</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>WWW MCP — Datenverbindungen und Download</h1></div></section><section class="section"><div class="wrap"><article class="prose"><div class="note info"><p>Historische Verweise auf MQTT, IoT und WysiBroker in diesem Quellhandbuch sind keine Funktionen der neuen WysiQ-Editionen. WysiBroker übernimmt den Transport; WysiQ behält Analyse und Datenaktualisierung.</p></div><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">WWW MCP — Datenverbindungen und Download
+========================================
+
+NAVIGATION — NUR EIN WWW-FENSTER
+--------------------------------
+Data &gt; WWW Connection öffnet eine einzige Oberfläche mit vier Reitern:
+WWW providers, WWW tables, MCP providers, MCP tables. Ohne das optionale MCP-Modul werden nur WWW providers und WWW tables angezeigt;
+MCP-Register und -Erfassungen erfordern dieses Modul.
+WWW- und MCP-Daten bleiben getrennte Verbindungsarten im selben Workspace.
+Unter MCP providers Server, Discover und ein [read]-Tool auswählen;
+Arguments... füllt Parameter, Test / Read data liest Daten. Die X-Datei-
+Spalte und die Y-Serien ausdrücklich wählen: Doppelklick auf eine Serie;
+Rechtsklick bietet Select all / Unselect all. X wird nie als Y ausgewählt.
+MCP tables zeigt Server &gt; Tool &gt; Tabelle links, Details und Live-Intervall
+rechts. Save settings speichert Live-Einstellungen. Unten stehen Messages /
+trace, Clear und Copy. Start lädt statische Tabellen neu oder schaltet Live.
+
+ZWECK
+WWW MCP ergänzt die WWW-Konnektoren. WysiQ Expert/Enterprise übernimmt
+datierte, numerische Daten eines MCP-Dienstes in eine WysiQ-Tabelle. Dies ist
+weder ein KI-Chat noch eine MQTT-/IoT-Steuerung. MCP selbst bedeutet nicht,
+dass die Daten von einer KI erzeugt wurden.
+
+1 — SERVER AUSWÄHLEN
+Workspace öffnen: Data &gt; WWW Connection &gt; MCP providers. Unter Server erscheinen JSON-
+Profile aus mcp.so, z. B. CitySignal. Sie sind Kandidaten, keine geprüften
+Verbindungen. Info zeigt Anbieter, Quellseite, URL, Transport und Anmeldung.
+Endpoint URL: vertrauenswürdiges HTTPS (HTTP nur lokal). Discover ruft die
+Werkzeugliste ab, ohne ein Werkzeug auszuführen. Remember speichert eine
+eigene URL im Workspace, keine Zugangsdaten. Lokale stdio-Server werden
+nicht gestartet. OAuth/API-Key-Anmeldung ist noch nicht integriert.
+
+2 — WERKZEUG UND PARAMETER
+Unter Data tools ein [read]-Werkzeug auswählen; [blocked] kann nicht
+aufgerufen werden. Die Kennzeichnung als lesend ist eine Angabe des Servers,
+keine Sicherheitsgarantie. Tool details / input schema beschreibt die Felder.
+Mit Arguments... die Parameter einzeln eingeben: Required * = Pflichtfeld;
+Use = optionales Feld aktivieren. Typ, Beschreibung und Standardwerte stammen
+vom Server. JSON arguments zeigt die fertigen Eingaben.
+{&quot;city&quot;:&quot;atlanta&quot;,&quot;radius&quot;:3} ist nur ein Syntaxbeispiel; die tatsächlichen
+Feldnamen müssen zum gewählten Werkzeug passen. Ein anderes Werkzeug kann
+zwingend Breiten- und Längengrade verlangen.
+Beim Werkzeugwechsel werden alte Argumente gelöscht. Test / Read data führt
+einen Leseaufruf aus und zeigt die Vorschau.
+From/To sind Filter in WysiQ und werden NICHT automatisch als MCP-Parameter
+gesendet. Vom Anbieter verlangte Zeiträume in Arguments... angeben.
+
+3 — DATENSÄTZE AUF ZEITREIHEN ABBILDEN
+Benötigt werden datierte Zeilen und mindestens eine numerische Datenspalte.
+Ein Fließtext oder eine Liste von Orten ohne Zeitstempel ist nicht direkt
+als Zeitreihe speicherbar. Date / X field wählen und Output series explizit
+ankreuzen. Nichts wird vorausgewählt. Doppelklick schaltet eine Spalte um;
+Rechtsklick: Select all / Unselect all. WysiQ erfindet keine Zeitstempel.
+
+4 — DOWNLOAD / LIVE WIE BEI WWW
+From: optionaler Beginn. To / Live until: Enddatum oder Live-Stoppdatum.
+Auf die Beschriftung klicken, um den WWW-Kalender zu öffnen. Die kurzen
+Felder nutzen Params &gt; Globals &gt; Date format (tables); ISO 2026-11-15 geht
+immer. Gespeichert wird ISO, Zeitstempel werden auf UTC normiert.
+Leeres To = unbegrenzt. +3d / +2w = festes Enddatum, berechnet beim Download.
+Ein bereits vergangenes To kann kein neues Live starten.
+From/To filtern Ergebniszeilen und ersetzen keine MCP-Parameter.
+Table = Name der Zieltabelle. Update Replace ersetzt; Append ergänzt
+Zeilen gleicher Datenquelle und gleichen Schemas nach Datum.
+Polling ist eine KLEINE Zahleneingabe in MINUTEN (0 bis 1440).
+0 = aus / statische WS-Tabelle; für WL Live 1 bis 1440 wählen.
+Polling bezeichnet den Abstand zwischen Erfassungen, nicht zwischen
+HTTP-Einzelaufrufen. Live läuft nur, solange WysiQ geöffnet ist.
+Download to WS table = einmalig; Download + start WL Live = periodisch.
+
+5 — HERKUNFT UND SPEICHERUNG
+Origin = Data bei normalen Serverdaten. AI nur auswählen, wenn ein Modell
+die Werte tatsächlich erzeugt hat; Model Web/Local entsprechend setzen.
+WAI/LAI: KI-Daten. WMP/LMP: normale Web-/lokale MCP-Daten.
+Persistenz: tables/NAME.duckdb und tables/NAME.json, kein Parquet/CSV.
+Unter MCP tables und Running lassen sich gespeicherte Live-Tabellen starten,
+stoppen, erneut laden und zeitlich begrenzen. Ändern von Werkzeug, Parametern,
+Datumsspalte oder Serien erfordert einen neuen Tabellennamen.
+
+6 — SICHERHEIT UND FEHLER
+Nur vertrauenswürdige Server verwenden. Eingaben gehen an den Anbieter.
+Datenschutz, Kosten, API-Limits und Datennutzungsrechte selbst prüfen.
+Ein mcp.so-Eintrag ist keine Freigabe durch WysiQ.
+&quot;MCP SDK missing&quot;: MCP-v2-SDK in den Expert/Enterprise-Build aufnehmen.
+&quot;No tools&quot;: URL, Anmeldung, Serververfügbarkeit prüfen.
+&quot;No dated numeric data&quot;: Werkzeug mit datierten, numerischen Zeilen wählen.
+Rechtliche Hinweise: xiquery/legal/MCP_PACKAGE_NOTICE.txt.
+
+
+STADT- UND KATEGORIEAUSWAHL
+---------------------------
+Wenn der Server Staedte per JSON-Schema (enum, oneOf) oder in einer Liste
+&#x27;One of: ...&#x27; nennt, oeffnet Cities... eine alphabetische Suchliste.
+Nach Name oder Stadtcode suchen, per Doppelklick auswaehlen. WysiQ sendet
+den urspruenglichen Code. Kurze Kategorien erscheinen als Dropdown.
+Die Auswahl aktiviert Use; nicht benoetigte Felder abwaehlen. Falls der
+Server keine Liste angibt, bleibt die freie Eingabe moeglich.
+
+WERKZEUGSICHERHEIT
+------------------
+[read] explizit als lesend markiert; [verify] Suche ohne Annotation mit
+Bestätigung fuer jeden einzelnen Aufruf, nie automatisches Live-Polling;
+[blocked] explizit schreibende oder unbekannte Operation. Angaben zu
+&#x27;read-only&#x27; sind nur Hinweise: nur vertrauenswuerdige Server verwenden.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

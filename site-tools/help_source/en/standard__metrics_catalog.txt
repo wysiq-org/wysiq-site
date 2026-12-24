@@ -1,0 +1,245 @@
+METRICS WINDOW — Help
+=====================
+
+OWNER / WORLD (SEE)
+The existing Metrics list shows a single O or W prefix, not an extra column.
+The See header opens All Owner / All World for your displayed Metrics.
+Right-click a Metric to change Owner/World for that Metric alone.
+Saved Metrics are Owner (private) by default. Sharing a Metric can also
+share its dependent Rules & Vars, NEVER the tables it uses.
+
+
+The Metrics window manages the WysiQ metrics catalogue.
+A metric is a virtual series, usually a combination of existing series with
+coefficients, offsets, shifts and aggregations. It is stored in the workspace
+as:
+
+  workspace/metrics/metric_name__table_name.json
+
+This window is used to create, edit, find, import and inspect metrics without
+opening the JSON files directly.
+
+Text zoom (help): Ctrl + mouse wheel or A− / A+ buttons.
+
+
+TOOLBAR
+=======
+
+Refresh
+  Reloads the catalogue from disk. Use it when metric files have been added,
+  removed or changed outside this window.
+
+Search
+  Searches existing query JSON files for metrics. WysiQ opens a directory
+  selector, scans all .json files recursively and extracts combined series.
+
+Create Metric
+  Opens an empty Metric Editor to create a new metric. Series already known
+  by the catalogue are proposed as possible components.
+
+?
+  Opens this help in the standard WysiQ help window.
+
+
+LEFT PANEL: FILTERS AND LISTS
+==============================
+
+Catalog filters
+---------------
+  Metric like
+    Filter the metrics list on part of the name.
+
+  Series like
+    Filter metrics that use at least one series whose name contains the
+    typed text.
+
+  Both filters can be used together.
+
+Metrics list
+------------
+  Shows the metrics matching the active filters.
+  Single click    → select and show detail on the right.
+  Double-click    → open the metric in the Metric Editor.
+  Right-click     → context menu: Rename… | Duplicate | Purge duplicates (keep this one) | Delete.
+
+  Sorting:
+    Left-click on "Metrics" header  → alphabetical sort (A-Z / Z-A).
+    Right-click on "Metrics" header → date sort (newest/oldest first).
+
+  Purge rules:
+    Duplicates are evaluated by metric+table identity (metric__table), not by
+    metric name alone. Same metric name on different tables is intentionally kept.
+
+  Rename…
+    Opens a name/table entry dialog. The JSON file is renamed and the
+    internal alias updated accordingly.
+
+Series used list
+----------------
+  Shows available series and those already used by metrics.
+
+  Columns:
+    Serie  column or series name.
+    In     dot if the series is used in at least one metric.
+
+  Series come from JSON definitions of local and remote tables, plus
+  metrics already in the catalogue.
+
+  Clicking a series automatically fills the Series like filter to show
+  metrics that use it.
+
+
+RIGHT PANEL: METRIC INFORMATION
+=================================
+
+Metric block
+------------
+  Metric   name of the selected metric.
+  Created  creation date read from the JSON, or the file modification date
+           if the creation date is absent.
+  Table    reference table of the metric.
+
+Find Queries
+------------
+  Expands a section that searches for queries using the selected metric.
+
+  include history
+    Also includes query archives and history sub-directories.
+
+  Queries
+    List of queries referencing the metric.
+
+  Tables
+    Tables associated with the found queries.
+
+  → Use Find Queries before renaming or deleting a metric to check the
+    impact on existing queries.
+
+Metric detail
+-------------
+  Displays a structured reading of the metric content: name, table, date,
+  number of components, list of used series and detail of each component.
+  It also shows:
+  - Group by X line (ON/OFF, mode, window size, aggregation, lag/step when present)
+  - Where indicator per component (● when a series-level WHERE is active).
+
+JSON
+----
+  Displays the raw JSON of the selected metric. This area is for
+  inspection and diagnostics; editing should be done via the Metric Editor.
+
+
+METRIC EDITOR
+=============
+
+Window for creating and editing metrics.
+Opened by Create Metric or by double-clicking an existing metric.
+
+Each component can carry:
+  - a source series;
+  - a coefficient;
+  - an offset;
+  - a shift;
+  - an aggregation;
+  - a per-component WHERE filter (operators + conditions);
+  - an active/inactive status depending on available options.
+
+WHERE behavior in Metric Editor:
+  - Per-component WHERE is configured on each component row.
+  - "Serie Where" is a global ON/OFF switch for all component WHERE filters.
+  - "Metric Scope on X" adds X-axis WHERE conditions for metric computation.
+  - Final/global filtering of the resulting metric is done in Table palette WHERE.
+
+Apply
+  Saves the metric. A Save dialog confirms the name and reference table.
+
+Save dialog
+-----------
+  Metric name
+    Final metric name.
+
+  Table
+    Reference table. Used in the JSON file name.
+
+  Hint
+    Indicates whether the action will overwrite an existing file or create
+    a new one.
+
+  Save    Confirms writing the JSON.
+  Cancel  Cancels the save.
+
+If the name or table changes, WysiQ creates a new file
+metric_name__table_name.json. If the name is unchanged and overwrite is
+confirmed, the existing file is replaced.
+
+
+SEARCH: IMPORT METRICS FROM QUERIES
+=====================================
+
+The Search button recovers metrics already embedded in existing queries.
+
+Process:
+  1. Click Search.
+  2. Choose a directory, typically workspace/queries.
+  3. WysiQ scans all .json files in the directory and its sub-folders.
+  4. Combined series found are converted into metric files.
+  5. The catalogue is refreshed.
+
+WysiQ looks for:
+  - y_cfg blocks with expr_type="combo";
+  - blocks containing combo_items;
+  - series keys containing combo_items;
+  - combo_items present at the root of a JSON.
+
+Files are written to workspace/metrics.
+Duplicates that already exist are skipped to avoid overwriting a metric
+without confirmation.
+
+
+ACCESS FROM THE MAIN WINDOW
+============================
+
+Menu Metric → Catalog           opens this window.
+Menu Metric → Import…           imports metrics from a ZIP or .json file
+                                 (duplicates are skipped).
+Menu Metric → Export…           exports all workspace metrics to a
+                                 timestamped ZIP.
+
+
+USAGE TIPS
+==========
+
+- Use short but descriptive metric names.
+- Keep the reference table consistent with the series used.
+- Use Find Queries before renaming or deleting a metric.
+- Use Refresh after external changes to the metrics folder.
+- Avoid editing JSON files by hand except for diagnostics.
+- The JSON file name follows the pattern: name__table.json
+  → changing the table in the Save dialog therefore creates a new file.
+
+RECENT METRIC X0 OPTIONS
+========================
+The Metric Editor now stores X0 placement settings with each metric.
+
+Default
+  Keeps the metric at its normal graph position.
+
+Table X0
+  Aligns the first non-null metric point to the source table/query X0.
+  In multi-table queries, sequential tables keep their own offsets; superposed
+  tables share the global X0.
+
+Free X0
+  Places the first non-null metric point at the entered graph X position.
+  This is useful for comparing quarters, campaigns, scenarios or time slices.
+
+Metric Scope on X still defines the selected time range. X0 only repositions
+that scoped result. A scenario can be shifted by using its scenario series
+inside a metric and applying the metric X0 settings.
+
+METRIC COPIED INTO A MULTI-TABLE QUERY
+
+From a query, the editor's Apply copies the metric into the query and
+saves it in the catalog (tooltips say so). In a multi-table query it goes
+to the active tab: its plain columns (« Nucleaire ») become that tab's
+columns (« RTE2023_2.Nucleaire »).

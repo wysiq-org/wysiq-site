@@ -17,6 +17,8 @@ and can turn it into an editable residual Metric in WysiQ.
                 Metric Editor so it can be checked or edited.
   Clear         Clears the results.
   Export        Copies the grid to the clipboard.
+  → AI          Sends selected rows, or the whole grid when none is
+                selected, to AI Feed.
 
 The selected grid row supplies the lag, slope and intercept used by
 See residual and Create Serie. With no selection, WysiQ uses the best row.
@@ -82,6 +84,10 @@ created is a Metric (a virtual combined series).
 5) INTERPRETATION AND LIMITS
 ══════════════════════════════════════
 
+The residual Metric reveals the target-specific part: anomalies, remaining
+trend, breaks, seasonality or events not explained by the source. It can
+then be studied in the graph, Area, Signals, statistical tests or PCA, and
+can be sent to AI.
 
 • Correlation does not imply causation.
 • Lag is measured in points, not automatically in seconds or days.

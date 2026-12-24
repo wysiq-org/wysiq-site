@@ -7,7 +7,7 @@ Save as — what runs before and after CREATE TABLE / CREATE VIEW (local DuckDB)
 ================================================================================
 
 See also: help/en/db_connections_json.txt (full JSON + SQL template pipeline:
-db_connection.json, data_sources.json, dialect_lexicon, connections/ overrides).
+db_connection.json, connections/<name>/profile.json, dialect_lexicon, connections/ overrides).
 
 This dialog never executes DDL on your remote enterprise database. Everything
 below happens in your workspace and in the embedded DuckDB session.
@@ -17,7 +17,7 @@ below happens in your workspace and in the embedded DuckDB session.
 • Connection / Reference table — stored as lineage in the workspace *tables*
   registry JSON (`tables/_registry.json`): fields such as `db_source` and
   `ref_table` describe where the business data was browsed from.
-• Data source profiles live in `data_sources.json` (connector settings), including
+• Data source profiles live in `connections/<name>/profile.json` (connector settings), including
   optional `sql_before_select` (DuckDB, runs before the assistant SELECT when that
   profile is chosen) and `sql_before_create` (prepended to “Copy SQL for DBA”).
 • Optional catalog cache under the workspace may list remote objects
@@ -47,3 +47,10 @@ below happens in your workspace and in the embedded DuckDB session.
 
 This text is loaded from `help/en/save_dialog_create.txt` (see `help/fr/` for French).
 You can add a copy under your deployment’s help folder to override the packaged text.
+
+
+Add AI access…
+Makes the new table available to AI Setup profiles: WysiBroker access
+(recorded, pending WysiBrokerData) and/or a copy into the AI sandbox (Parquet or
+CSV + JSON descriptor; once, at each Save or Live). Applied after EXEC. See the
+? of the AI access window for the rules.

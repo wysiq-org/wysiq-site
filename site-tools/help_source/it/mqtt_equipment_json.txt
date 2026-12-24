@@ -1,0 +1,85 @@
+MODELLI DISPOSITIVI — GUIDA JSON
+
+PERCHÉ MODIFICARE UN MODELLO?
+Per adattare topic, campi numerici, unità e percorsi JSON al firmware o creare un modello personalizzato. Se il modello funziona già, usare Configure on broker… e inserire l'ID reale.
+
+PERCORSI
+Modelli forniti: xiquery/assets/iot/device_models/*.json
+Override Workspace: <Workspace>/iot/device_models/<id>.json
+Dispositivi configurati: <Workspace>/iot/devices.json
+Broker: <Workspace>/iot/brokers.json (possibili credenziali offuscate, non condividere)
+Non inserire password o API key nel modello.
+
+PROCEDURA
+1. Selezionare un modello simile. 2. Duplicate JSON… e assegnare un nuovo ID di 2–64 caratteri, iniziale a-z, poi a-z/0-9/_/-.
+3. Modificare i campi necessari. 4. Save JSON verifica sintassi e struttura e salva nel Workspace.
+5. Configure on broker… e Preview topics. 6. Verificare i valori reali con Discover IoT.
+Edit model JSON… con lo stesso ID sovrascrive soltanto la copia del Workspace. JSON ? apre questa guida.
+
+CAMPI DEL MODELLO
+schema: "wysiq.iot.device_model/v1"; version: numero informativo.
+id: identificatore tecnico e nome del file.
+vendor, model, category, description: testi descrittivi.
+connection: native_mqtt, firmware_mqtt o gateway_mqtt.
+mode: mapped (almeno una serie numerica) o discover (necessaria discovery).
+generic_type: tipo IoT noto, come temperature_sensor o power_meter.
+doc_url: documentazione HTTPS; setup: elenco dei passaggi.
+inputs: campi richiesti durante la registrazione, con key, label, required ed eventuali default/example. Le variabili {key} usate nei topic devono apparire in inputs; gli ID digitati non consentono wildcard MQTT.
+series: misure con id unico, label, topic, path, unit e role. Per campi JSON annidati usare per esempio aenergy.total. Con mapped tutte le serie devono provenire da UN SOLO topic per questo assistente. Per topic multipli usare Discover IoT.
+actions: descrizione di topic e payload dei comandi, SOLO ANTEPRIMA, mai pubblicati.
+frequency, notes, tags: metadati facoltativi; frequency NON regola il sensore o il polling.
+
+SINTASSI JSON
+Virgolette doppie, virgole fra elementi ma non dopo l'ultimo, nessun commento. Il nome del file deve corrispondere a id.
+
+ESEMPIO COMPLETO (SOLA LETTURA)
+{
+  "schema": "wysiq.iot.device_model/v1",
+  "version": 1,
+  "id": "my_shelly_power",
+  "vendor": "Shelly",
+  "model": "Plug M Gen3 (power only)",
+  "category": "Power & energy",
+  "connection": "native_mqtt",
+  "mode": "mapped",
+  "generic_type": "power_meter",
+  "doc_url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen3/ShellyPlugMG3/",
+  "description": "Customized local power reading; confirm actual MQTT payload.",
+  "setup": [
+    "Enable MQTT and status_ntf on the device.",
+    "Select the same broker in WysiQ."
+  ],
+  "inputs": [
+    {
+      "key": "device_id",
+      "label": "Device MQTT ID",
+      "required": true
+    }
+  ],
+  "series": [
+    {
+      "id": "power",
+      "label": "Active Power",
+      "topic": "{device_id}/status/switch:0",
+      "path": "apower",
+      "unit": "W",
+      "role": "measurement"
+    }
+  ],
+  "actions": [],
+  "frequency": "Set by device; not by WysiQ"
+}
+
+MESSAGGIO MQTT DI ESEMPIO
+Topic: office-plug-01/status/switch:0
+Payload: {"apower": 42.5}
+path="apower" estrae 42.5 W. Senza un messaggio MQTT reale non esiste alcuna misura.
+
+DOPO IL SALVATAGGIO
+I dispositivi registrati e le tabelle Live esistenti non vengono aggiornati automaticamente. Un JSON di override non valido può essere ignorato al caricamento. I comandi in actions restano NON ESEGUIBILI da questa finestra.
+
+
+CAMPI INDUSTRIALI FACOLTATIVI
+integration documenta la connettività senza inventare misure. source_protocol indica il protocollo originale, mqtt_path il percorso via gateway, format il formato, requirements i prerequisiti e telemetry i segnali possibili (label, unit, role). mqtt_topic_input corrisponde a una chiave in inputs e funziona solo con mode=discover. read_only=true proibisce actions nel profilo. topic_note descrive il campo.
+Esempio: inputs contiene {"key":"telemetry_topic","label":"Actual MQTT topic","required":false}; integration contiene {"source_protocol":"OPC UA","mqtt_path":"OPC UA -> gateway MQTT di sola lettura","mqtt_topic_input":"telemetry_topic","requirements":["Server con licenza"],"telemetry":[{"label":"Cycle count","unit":"count","role":"counter"}],"read_only":true}. Conservare series e actions come [] fino a Discover IoT.
+Non inventare registri Modbus, NodeId OPC UA o topic MQTT universali. Niente password nel JSON. Nessun comando.

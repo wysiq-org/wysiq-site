@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WysiQ Free — Ventana principal — WysiQ</title>
+<meta name="description" content="WysiQ Free — Ventana principal">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/free__main_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/free__main_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/free__main_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/free__main_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/free__main_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/free__main_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="es">
+<meta property="og:title" content="WysiQ Free — Ventana principal — WysiQ"><meta property="og:description" content="WysiQ Free — Ventana principal"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/es/free__main_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "WysiQ Free — Ventana principal — WysiQ", "inLanguage": "es", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/es/free__main_window.html"}</script>
+</head>
+<body data-page="manual:free__main_window">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../es.html">Inicio</a><a href="../../../editions-es.html" class="nav-world">Ediciones</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../guides-es.html" aria-current="page">Guías</a><a href="../../../downloads-es.html">Descarga</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Idioma">ES</summary><div class="drop-panel"><a href="../../../docs/manual/fr/free__main_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/free__main_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/free__main_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/free__main_window.html" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../../docs/manual/it/free__main_window.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menú</summary><div class="drop-panel"><a href="../../../es.html">Inicio</a><a href="../../../editions-es.html" class="nav-world">Ediciones</a><a href="../../../catalog-es.html">Catálogo de datos</a><a href="../../../features-es.html">Funcionalidades</a><a href="../../../examples-es.html">Ejemplos y análisis</a><a href="../../../guides-es.html" aria-current="page">Guías</a><a href="../../../downloads-es.html">Descarga</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-es.html">Guías</a> / Ayuda Free (nombre en las fuentes)</p><p class="product">Ayuda integrada de WysiQ</p><h1>WysiQ Free — Ventana principal</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">WysiQ Free — Ventana principal
+==============================
+
+WysiQ Free analiza datos procedentes de archivos. El workspace puede estar en
+este PC o en un servidor: un recurso compartido de red (\\servidor\recurso\...),
+un NAS o un volumen montado puede elegirse como carpeta del workspace. Cada
+tabla es un archivo DuckDB del workspace; WysiQ mantiene sus bloqueos: un solo
+WysiQ escribe una tabla a la vez.
+
+Zoom del texto (ayuda): Ctrl + rueda del ratón o A− / A+.
+
+
+BARRA DE HERRAMIENTAS — MENÚS
+=============================
+
+Data ▸ File
+  Import file             Ventana Import files: gestionar los archivos fuente
+                          e importar (Bulk load / Fine load): CSV, XLSX y otros
+                          formatos locales.
+  Import from workspace…  Importar objetos WysiQ de otro workspace (local o
+                          servidor): tablas, Queries, Metrics, Scenarios,
+                          Masks, Recipes.
+  Export…                 Guardar la TABLE / VIEW seleccionada (CSV, XLSX).
+  Open workspace folder   Abrir la carpeta del workspace.
+
+Data ▸ Database
+  Table / View…           Asistente SQL para tablas y vistas DuckDB.
+  Catalog…                Catálogo de tablas del workspace.
+
+Metric
+  Catalog                 Ventana Metrics (catálogo, creación, búsqueda).
+  Variables…              Rules &amp; Vars: variables de métricas y escenarios.
+  Import… / Export…       Importar métricas (ZIP/JSON) o exportarlas a un ZIP.
+
+Query
+  Catalog                 Catálogo de Queries guardadas.
+  History                 Historial de versiones de la Query seleccionada.
+  Autosave / SOS          Recuperar una query guardada automáticamente.
+  Import query…           Cargar un bundle .zip o un query.json.
+  Export query…           Guardar la Query como bundle .zip (datos DuckDB,
+                          copias Parquet y XLSX opcionales).
+  Graphs / Records        Carpetas workspace/graphs/ y presentations/.
+
+Settings
+  Manual…                 Help Folder (todos los temas, 5 idiomas).
+  Parameters…             Parámetros globales.
+  Clean workspace…        Eliminar entradas huérfanas.
+
+Refresh (arriba a la derecha): releer la lista. Clic derecho: Manual, 1 s, 5 s.
+
+
+LISTA PRINCIPAL
+===============
+
+  TYPE   LS = tabla local (tables/&lt;nombre&gt;.duckdb);
+         WF = tabla de una carpeta compartida (WysiQ Folder), solo lectura;
+         QUERY = query guardada.
+  DB     0 = DuckDB del workspace, otro número = WysiQ Folder.
+  ✓      ● cargada, ○ registrada pero no cargada.
+
+Un workspace creado con WysiQ Connected puede contener otros tipos de tabla
+(adquisiciones). WysiQ Free abre sus datos locales, no adquiere datos nuevos
+y nunca borra sus definiciones: el workspace se reabre sin cambios en
+WysiQ Connected.
+
+
+CAMBIO DE WORKSPACE
+===================
+
+Settings ▸ Parameters… ▸ Globals: Browse… (disco local, recurso de red o
+volumen montado) o New….
+Switch Workspace abre sin transferencia; Transfer / Update fusiona los objetos
+portables y luego abre. El workspace de origen no cambia.
+
+
+BORRAR / RENOMBRAR UNA TABLA
+============================
+
+Data ▸ Database ▸ Catalog…, seleccionar la tabla y luego Drop o Rename….
+
+
+BETA
+====
+
+WysiQ Free es una beta con fecha de fin (título de las ventanas y leyenda de
+los gráficos). Después, descargue la siguiente beta en el sitio de WysiQ.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-es.html#all-guides">Guías</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../es.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Dominio principal previsto: www.wysiq.net. Los dominios wysiq.fr, wysiq.eu y wysiq.org redirigirán a él.</p></div>
+ <div><h2>Producto</h2><ul><li><a href="../../../editions-es.html">Ediciones</a></li><li><a href="../../../discover-es.html">Discover</a></li><li><a href="../../../enterprise-es.html">WysiQ Enterprise</a></li><li><a href="../../../features-es.html">Funcionalidades</a></li><li><a href="../../../decision-es.html">Del dato a la decisión</a></li><li><a href="../../../ai-es.html">Expert AI</a></li><li><a href="../../../downloads-es.html">Descarga</a></li></ul></div>
+ <div><h2>Datos</h2><ul><li><a href="../../../catalog-es.html">Catálogo de datos</a></li><li><a href="../../../examples-es.html">Ejemplos y análisis</a></li><li><a href="../../../store-es.html">Plantillas de conectores descargables</a></li><li><a href="../../../ecosystem-es.html">WysiNetData y ecosistema</a></li></ul></div>
+ <div><h2>Recursos</h2><ul><li><a href="../../../guides-es.html">Guías</a></li><li><a href="../../../help-es.html">Documentación</a></li><li><a href="../../../changes-es.html">Novedades</a></li><li><a href="../../../papers-es.html">Libros blancos</a></li><li><a href="../../../videos-es.html">Vídeos</a></li><li><a href="../../../benchmarks-es.html">Demostraciones medidas</a></li></ul></div>
+ <div><h2>Información</h2><ul><li><a href="../../../legal-es.html">Información legal y licencias</a></li><li><a href="../../../legal-es.html#producers">Menciones de los productores</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Los datos pertenecen a sus productores. WysiQ facilita su acceso respetando sus licencias y condiciones de uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

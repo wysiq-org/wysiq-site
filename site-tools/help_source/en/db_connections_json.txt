@@ -1,11 +1,21 @@
 Data Sources and DB connections (WysiQ)
 ================================================================================
-WYSIQ FOLDERS AND ACCESS RIGHTS
-Workspace tables have Owner (O) or All / World (W) access rights.
-A WysiQ Folder connection reads DuckDB tables in an accessible folder without copying them.
-A remote database connection uses the source configured in DB Connection.
 
+WORKSPACES AND DISTRIBUTED ACCESS
+Standalone and remote workspaces use the same Owner (O) / World (W) objects.
+New Queries, Metrics, Tables and Rules & Vars default to Owner. A WysiBroker
+can serve MQTT, SQL, WWW and Social data; DuckDB V2 (Quack) exposes committed
+rows while WysiQ Folder exposes published Parquet snapshots over a shared
+folder. A DB Connection does NOT make a persistent copy unless Mirror is
+explicitly requested. Never open a broker-owned live .duckdb in another
+process. Network access rights must be enforced by the server, not just by
+an O/W mark in WysiQ. Change Workspace closes the previous workspace;
+Transfer / Update is an explicit copy-and-merge, not in-memory retention.
+
+DUCKDB V2, MQTT COMMIT AND LIVE LATENCY (WYSIBROKER)
+The WysiBroker writer normally commits after up to 500 readings OR 200 ms,
 whichever occurs first (per table). These are ROWS, not a fixed-size network
+packet. MQTT QoS 1 is acknowledged only after the commit. With DuckDB V2
 (Quack), a DB Live query sees committed data without waiting for the Parquet
 snapshot; the graph also depends on its DB Live polling interval (500 ms by
 default, adjustable from 100 to 60000 ms). WysiQ Folder uses atomic Parquet
@@ -28,7 +38,7 @@ files, server databases, managed cloud databases, cloud warehouses, object
 storage, APIs and NoSQL stores. A profile is reused later by the SQL Assistant,
 the Table Catalog, and import/export flows.
 
-Non-sensitive settings are saved to data_sources.json in your workspace.
+Non-sensitive settings are saved to connections/<name>/profile.json in your workspace.
 Passwords and tokens are session-only by default — see "Saving passwords" below.
 
 
@@ -103,7 +113,7 @@ Test      Opens a short connection and runs a harmless probe (typically
           to your database. A trace panel shows each step: driver import,
           connection, version, table count, then close.
 
-Save      Writes the profile to data_sources.json in the workspace. Passwords
+Save      Writes the profile to connections/<name>/profile.json in the workspace. Passwords
           follow the PWD toggle described below.
 
 Connect   Marks the profile active for this session so other windows can use
@@ -124,7 +134,7 @@ and are never written to disk. After restarting WysiQ you re-enter them.
 The PWD checkbox next to Save changes that:
 
   unchecked   "Passwords are session-only — never saved to disk."
-              Nothing sensitive reaches data_sources.json.
+              Nothing sensitive reaches connections/<name>/profile.json.
 
   checked     The password is written to the profile as password_enc, in an
               obfuscated form (never in clear text).
@@ -175,8 +185,8 @@ succeed.
 
 Workspace files
 --------------------------------------------------
-data_sources.json
-  One object per profile: connector identity (family, provider,
+connections/<name>/profile.json
+  One file per profile: connector identity (family, provider,
   connector_service, connector_label, engine_type) plus non-sensitive
   parameters.
 
@@ -219,8 +229,8 @@ Use it when you want to read or fix the JSON directly rather than fill a form.
 
 What you can edit here
 --------------------------------------------------
-data_sources.json
-  One object per connection profile. Each profile carries its connector
+connections/<name>/profile.json
+  One file per connection profile. Each profile carries its connector
   identity — family, provider, connector_service, connector_label,
   engine_type — plus the non-sensitive parameters (host, port, database,
   schema, username, SSL mode, ...).
@@ -318,8 +328,8 @@ dialect apply unchanged.
 
 2) File reference
 --------------------------------------------------
-data_sources.json (workspace)
-  One top-level object per profile name. Each profile keeps the five identity
+connections/<name>/profile.json (workspace)
+  One file per profile name. Each profile keeps the five identity
   fields (family, provider, connector_service, connector_label, engine_type)
   and the connector's non-sensitive parameters. Optional keys not shown on the
   form can be added through the JSON button:

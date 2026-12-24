@@ -1,0 +1,98 @@
+Find Best Correlation — Aide
+══════════════════════════════════════
+
+Cette fenêtre recherche, pour deux séries, le décalage (lag) qui
+maximise la corrélation de Pearson en valeur absolue. Elle calcule
+aussi la régression linéaire associée et permet d'en faire une
+Metric résiduelle éditable dans WysiQ.
+
+1) INTERFACE
+══════════════════════════════════════
+
+  Target        Choisit la cible y. L'autre série devient la source x.
+  Scope         Area limite le calcul à la zone ; All prend tous les points.
+  Lag           Décalage maximal. Le scan va de -Lag à +Lag.
+  Run           Lance la recherche.
+  See residual  Charge le résidu dans __COMBO__ et ouvre le Metric Editor.
+  Create Serie  Crée une Metric nommée dans la palette Series et ouvre
+                le Metric Editor pour la vérifier ou la modifier.
+  Clear         Vide les résultats.
+  Export        Copie la grille dans le presse-papiers.
+
+La ligne choisie dans la grille détermine le lag, la pente et
+l'intercept utilisés par See residual et Create Serie. Sans sélection,
+WysiQ utilise le meilleur résultat.
+
+2) LECTURE DES RÉSULTATS
+══════════════════════════════════════
+
+  lag           Décalage en nombre de points.
+  corr          Corrélation de Pearson r à ce lag.
+  counter_corr  Corrélation obtenue au lag opposé.
+  p             p-value de Pearson (vide si SciPy est indisponible).
+  spearman      Corrélation de rang de Spearman.
+  kendall       Tau de Kendall.
+  slope         Pente de la régression cible ~ source décalée.
+  intercept     Constante de cette régression.
+  n             Nombre de couples valides après alignement.
+  relation      direct si r > 0, inverse si r < 0.
+
+  lag = 0 : séries alignées sans décalage.
+  lag > 0 : la source est décalée de lag points et précède la cible.
+  lag < 0 : décalage dans le sens opposé.
+
+Un lag n'est calculé que si au moins trois couples finis subsistent.
+
+3) METRIC RÉSIDUELLE CRÉÉE
+══════════════════════════════════════
+
+Le modèle ajusté est :
+
+  cible estimée = slope × source décalée + intercept
+
+La Metric créée représente ce qui n'est pas expliqué par ce modèle :
+
+  résidu = cible - (slope × source décalée + intercept)
+
+Dans le Metric Editor, WysiQ construit exactement deux composants :
+
+  cible : coeff = 1,        dx = 0,   offset = 0
+  source : coeff = -slope,  dx = lag, offset = -intercept
+
+Le nom proposé est de la forme :
+
+  residual_cible_vs_source_lag+N
+
+Il est rendu unique automatiquement si ce nom existe déjà.
+
+4) SEE RESIDUAL OU CREATE SERIE ?
+══════════════════════════════════════
+
+See residual ouvre la Metric spéciale __COMBO__ dans le Metric Editor.
+Elle sert à prévisualiser et ajuster le calcul avant de le conserver.
+Elle peut remplacer le contenu précédent de __COMBO__.
+
+Create Serie ajoute immédiatement une nouvelle Metric à la palette
+Series du graphique courant, puis ouvre le Metric Editor. La Metric
+reste entièrement éditable : nom, coefficients, dx, offsets, activation
+des composants, style et autres paramètres disponibles dans l'éditeur.
+Elle fait partie de la configuration de la query et peut être réutilisée
+comme toute autre Metric lorsque la query est sauvegardée et rechargée.
+
+Attention : le bouton porte encore le libellé historique « Create Serie »,
+mais l'objet créé est bien une Metric (série combinée virtuelle).
+
+5) INTERPRÉTATION ET LIMITES
+══════════════════════════════════════
+
+
+• Corrélation ne signifie pas causalité.
+• Le lag est exprimé en points, pas automatiquement en secondes ou jours.
+• Un lag élevé réduit n et peut produire un résultat fragile.
+• Vérifier le signe du lag, la pente, le graphe et le contexte métier.
+• Scope=Area permet d'étudier un régime ou une période particulière.
+• Les coefficients sont calculés sur la zone choisie ; les modifier dans
+  le Metric Editor change la Metric, sans relancer la recherche.
+
+Code auditable : xiquery/stats/tests_engine.py,
+fonction analyze_best_correlation().

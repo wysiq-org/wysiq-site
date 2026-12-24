@@ -1,9 +1,17 @@
 Sources de données et connexions DB (WysiQ)
 ================================================================================
-WYSIQ FOLDERS ET DROITS D’ACCÈS
-Les tables du workspace possèdent des droits Owner (O) ou All / World (W).
-Une connexion WysiQ Folder lit les tables DuckDB d’un dossier accessible sans les recopier.
-Une connexion à une base distante utilise la source enregistrée dans DB Connection.
+
+WORKSPACES ET ACCES DISTRIBUES
+Le mode local et les workspaces distants partagent les mêmes objets Owner
+(O) et World (W), privés par défaut : Queries, Metrics, Tables, Rules & Vars.
+WysiBroker peut gérer MQTT, SQL, WWW et Social. DuckDB V2 (Quack) rend les
+lignes validées consultables ; WysiQ Folder accède aux snapshots Parquet
+publiés via un répertoire partagé. Une DB Connection ne recopie pas la table
+sauf Mirror explicitement choisi. Ne jamais ouvrir directement un .duckdb
+Live que WysiBroker écrit. La sécurité O/W doit être vérifiée côté serveur.
+Change Workspace ferme l'ancien workspace ; Transfer / Update effectue
+une fusion persistante, pas un maintien en mémoire.
+
 
 Cette aide réunit tout ce qui concerne les connexions aux bases :
 
@@ -20,7 +28,7 @@ vos données : fichiers locaux, bases serveur, bases cloud managées, entrepôts
 cloud, stockage objet, API et bases NoSQL. Un profil est réutilisé ensuite par
 l'Assistant SQL, le Catalogue de tables et les imports/exports.
 
-Les paramètres non sensibles sont enregistrés dans data_sources.json, dans votre
+Les paramètres non sensibles sont enregistrés dans connections/<nom>/profile.json, dans votre
 workspace. Les mots de passe et les jetons restent en mémoire de session par
 défaut — voir « Enregistrement des mots de passe » plus bas.
 
@@ -102,7 +110,7 @@ Test      Ouvre une connexion courte et exécute une sonde inoffensive
           étape : import du pilote, connexion, version, nombre de tables,
           fermeture.
 
-Save      Écrit le profil dans data_sources.json, dans le workspace. Les mots
+Save      Écrit le profil dans connections/<nom>/profile.json, dans le workspace. Les mots
           de passe suivent la case PWD décrite plus bas.
 
 Connect   Marque le profil actif pour cette session afin que les autres
@@ -124,7 +132,7 @@ vous les saisissez à nouveau.
 La case PWD à côté de Save change ce comportement :
 
   décochée   « Passwords are session-only — never saved to disk. »
-             Rien de sensible n'atteint data_sources.json.
+             Rien de sensible n'atteint connections/<nom>/profile.json.
 
   cochée     Le mot de passe est écrit dans le profil sous la clé
              password_enc, sous une forme brouillée (jamais en clair).
@@ -177,8 +185,8 @@ plutôt que de simuler un succès.
 
 Fichiers du workspace
 --------------------------------------------------
-data_sources.json
-  Un objet par profil : l'identité du connecteur (family, provider,
+connections/<nom>/profile.json
+  Un fichier par profil : l'identité du connecteur (family, provider,
   connector_service, connector_label, engine_type) et les paramètres non
   sensibles.
 
@@ -226,8 +234,8 @@ plutôt que remplir un formulaire.
 
 Ce que vous pouvez modifier ici
 --------------------------------------------------
-data_sources.json
-  Un objet par profil de connexion. Chaque profil porte l'identité de son
+connections/<nom>/profile.json
+  Un fichier par profil de connexion. Chaque profil porte l'identité de son
   connecteur — family, provider, connector_service, connector_label,
   engine_type — et les paramètres non sensibles (host, port, database, schema,
   username, mode SSL, ...).
@@ -333,8 +341,8 @@ s'appliquent sans changement.
 
 2) Référence des fichiers
 --------------------------------------------------
-data_sources.json (workspace)
-  Un objet par nom de profil. Chaque profil conserve les cinq champs d'identité
+connections/<nom>/profile.json (workspace)
+  Un fichier par nom de profil. Chaque profil conserve les cinq champs d'identité
   (family, provider, connector_service, connector_label, engine_type) et les
   paramètres non sensibles du connecteur. Des clés optionnelles absentes du
   formulaire peuvent être ajoutées via le bouton JSON :
@@ -464,18 +472,25 @@ integree n'est pas prise en charge par ce pilote WysiQ : utiliser un compte
 TIC local. Une vue executee sur une base non-MySQL peut refuser du SQL MySQL ;
 Quest recommande alors de publier un snapshot. Aucune API Toad Desktop
 n'est necessaire et aucun acces direct a la session Toad n'est fourni.
-WWW ET ACQUISITIONS LIVE
+
+
+WWW, MQTT ET ACQUISITIONS EN COURS
 ================================================================================
+Les Hosts WWW et MQTT s'ouvrent comme un arbre (▸) : sous un Host WWW, ses
+connecteurs (configurations enregistrées) ; sous un Host MQTT, ses tables Live.
 Cliquez sur une configuration : résumé (table, paramètres, période, polling) et
+état. Edit… ouvre WWW Connection / MQTT sur cette configuration.
 Colonne Run : nombre d'acquisitions en cours du Host (▶), ▶ / ❚❚ sur une
 configuration en cours / en pause.
 Running… liste toutes les acquisitions (WWW Live, chargements en arrière-plan,
+MQTT, DB et dossiers Live) : Pause, Resume, Stop par table. ■ Stop all arrête
 tout ; clic droit sur un Host : Stop all of this host. Stop conserve les lignes
 déjà chargées. Un WWW Live dont le scénario redémarre avec WysiQ est arrêté
 pour la session en cours (comme Stop Live dans l'éditeur WWW).
 Choisir Auto ou On demand et, si nécessaire, Session only. Les trois anciens scénarios restent compatibles dans les JSON ; voir MODES LIVE en bas de ce guide.
 Drop (une seule table) arrête son acquisition et supprime définitivement la table Live et ses lignes après confirmation ; le connecteur WWW reste enregistré. Fermer d’abord toute Query utilisant la table. Stop ne supprime aucune ligne.
 Tables Live arrêtées : Running… liste aussi les Lives arrêtés (○ stopped, case Show stopped), par exemple un Live de session après redémarrage de WysiQ, ou une table WWW Live (WL) dont le Xmax n'est pas atteint. Start les relance (ou reprend une pause). Start now repart déjà seul à l'ouverture de WysiQ.
+Tables : sous chaque configuration WWW / MQTT, ses tables (▦) forment un niveau de l'arbre. Sélectionner une table affiche à droite son détail (mode WS/WL, lignes, colonnes, dates, source, Xmax, état) avec Catalog, Start, Pause, Stop.
 Reload WWW : sur une table WWW, Reload (aussi clic droit) refait son acquisition sur les dates Début → Fin affichées, Live ou terminée, avec la sélection enregistrée de la connexion (site, données, paramètres, colonnes) — sans nouveau choix de séries. Les dates modifiées sont d'abord enregistrées ; les lignes sont remplacées. La même vue s'ouvre depuis WWW Connection ▸ Live… (connexions WWW seulement), aussi dans WysiQ.
 Connecteur : seulement une case Live (ON / OFF) qui démarre ou arrête l'acquisition de ses tables. Le séparateur entre la liste et le détail se déplace à la souris.
 Dates d'une table Live : le détail d'une table montre sa dernière mise à jour (ou sa création) et permet de changer Start et End (= Xmax : date, NOW, TODAY ou vide), au format « Date format (tables) » du Core — cliquer le libellé « Start » ou « End » ouvre le calendrier (comme X0 / X360 de la télécommande du graphe) — sans ouvrir le connecteur WWW. Pas d'Apply : le bouton Run de la table enregistre les dates modifiées puis lance le Live. Run est grisé pendant que le Live tourne et redevient actif dès qu'on change Start ou End : un Live en cours est alors relancé avec les nouvelles dates. Un End futur garde la table Live (UTC obligatoire) ; un End passé la rend statique.
@@ -483,6 +498,7 @@ Dates d'une table Live : le détail d'une table montre sa dernière mise à jour
 Dans Connections, un site WWW n'apparaît que si l'un de ses connecteurs a une table (ou en télécharge une) ; les autres sites restent dans WWW Connection.
 
 MODES LIVE (INTERFACE ACTUELLE)
+Les écrans WWW, DB Connection et MQTT distinguent le déclenchement et la durée :
 - Automatic : démarre maintenant et lors des prochains lancements de WysiQ.
 - When a Query uses this table : acquisition à la demande. La dernière Query
   fermée arrête l'acquisition ; aucune Query ouverte = aucune acquisition.

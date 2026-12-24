@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI SESSION CENTER — WysiQ — WysiQ</title>
+<meta name="description" content="AI SESSION CENTER — WysiQ">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_session_window.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/ai_session_window.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_session_window.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_session_window.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/ai_session_window.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_session_window.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="AI SESSION CENTER — WysiQ — WysiQ"><meta property="og:description" content="AI SESSION CENTER — WysiQ"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_session_window.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI SESSION CENTER — WysiQ — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_session_window.html"}</script>
+</head>
+<body data-page="manual:ai_session_window">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/ai_session_window.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/ai_session_window.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/ai_session_window.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/ai_session_window.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/ai_session_window.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-it.html">Guide</a> / IA e strumenti esperti (manuale sorgente completo)</p><p class="product">Guida integrata di WysiQ</p><h1>AI SESSION CENTER — WysiQ</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AI SESSION CENTER — WysiQ
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCOPO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AI Session Center è lo strumento di archivio e replay delle conversazioni
+di AI Analyst. Non dialoga direttamente con la IA: AI Analyst invia domande e
+riceve risposte, e ogni scambio viene archiviato qui automaticamente.
+
+AI Session Center consente di:
+  - sfogliare le sessioni e la loro cronologia completa di eventi
+  - consultare il snapshot del Query Core e qualsiasi risposta archiviata
+  - costruire una coda di replay a partire da domande passate
+  - riprodurre passi selezionati sulla query/tabella corrente in AI Analyst
+
+Filosofia: DATI → QUERY → AI SESSION → CONOSCENZA
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+UNA SESSIONE CONDIVISA DA TUTTI I PROFILI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Una sessione WysiQ è unica e condivisa tra tutti i profili IA che vi
+partecipano. Non esiste una sessione separata per profilo.
+
+  Struttura della sessione
+    La sessione contiene una cronologia sequenziale di tutti gli eventi,
+    indipendentemente dal profilo che li ha prodotti. Ogni evento è
+    marcato con data/ora e identificato dal suo profile_id.
+
+  Profilo principale (main)
+    Il primo profilo connesso alla sessione è il principale. Le sue domande
+    (JSON AI Feed, Data AI Feed, AI_Query) formano la timeline di
+    riferimento della sessione. Questi eventi vengono riprodotti
+    automaticamente sui profili secondari alla connessione.
+
+  Profili secondari
+    Qualsiasi profilo connesso dopo il principale è secondario. Alla
+    connessione riceve un replay automatico di tutte le domande del profilo
+    principale già archiviate, nel loro ordine originale. Le proprie risposte
+    vengono archiviate nella stessa sessione.
+
+  Libertà di replay
+    Ogni profilo può avere anche una propria coda di replay manuale. Solo
+    le domande del profilo principale vengono duplicate automaticamente sui
+    secondari; le domande poste direttamente su un profilo secondario
+    rimangono private a quel profilo.
+
+  Thread nella cronologia
+    Ogni connessione di profilo crea un thread distinto nell&#x27;albero
+    Threads / History. La riga del thread mostra il profilo, lo stato di
+    connessione e il totale dei token ↑in ↓out consumati da quel thread.
+    Gli eventi riprodotti portano un campo replay_of_index con l&#x27;indice
+    dell&#x27;evento originale.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ARCHIVIAZIONE AUTOMATICA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ogni volta che si usa Connect, si invia un JSON AI Feed, Data AI Feed o
+Send in AI Analyst, lo scambio viene archiviato automaticamente nella
+sessione condivisa:
+  - l&#x27;handshake Connect (con il profilo interessato)
+  - il JSON analitico completo (JSON AI Feed)
+  - il campione di dati grezzi (Data AI Feed) — viene archiviata solo la
+    ricetta, mai i valori delle righe
+  - la domanda di follow-up (Send)
+  - la risposta IA ricevuta
+  - uno snapshot query_core quando pertinente
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BARRA DEGLI STRUMENTI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In/out Session   Import, Export, Open sessions folder.
+Query Core       Modificare il JSON query_core della sessione attiva.
+Answer HTML      Aprire l&#x27;ultima risposta archiviata nel visualizzatore.
+Replay (n)       Inviare la coda come piano di replay ad AI Analyst.
+Clear queue      Svuotare la coda e azzerare la numerazione.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THREADS / HISTORY (destra, alto)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Albero di tutti gli eventi archiviati, raggruppati per thread. Ogni thread
+corrisponde a una connessione di profilo.
+
+  Riga del thread
+    Mostra: Thread N — profilo (stato), con nella colonna Cost il totale
+    token ↑in ↓out del thread.
+    Esempio: Thread 4 — openrouter_claude_sonnet (connect ✓)  ↑1.234 ↓567
+
+  Colonne degli eventi:
+    Sel    Numero di selezione per la coda di replay.
+    Type   Tipo di evento:
+             Connect     handshake di protocollo inviato
+             Disconnect  profilo disconnesso
+             AI_JSON     JSON analitico completo inviato
+             AI_Data     campione di dati grezzi inviato (solo ricetta)
+             AI_Query    domanda di follow-up inviata
+             AI_Answer   risposta ricevuta dalla IA
+    Cost   Token ↑in ↓out per gli eventi AI_Answer.
+    When   Timestamp dell&#x27;evento.
+
+  Ridimensionamento colonne
+    Tutte le colonne sono ridimensionabili trascinando il separatore
+    dell&#x27;intestazione. Clic destro su un&#x27;intestazione per ripristinare le
+    larghezze predefinite.
+
+  Altezza della zona History
+    La separazione tra l&#x27;elenco eventi e la zona Detail può essere
+    regolata trascinando il divisore orizzontale.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPLAY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Costruire una coda (colonna Sel), poi cliccare Replay. In AI Analyst,
+il pulsante Next prepara il passo successivo in base al tipo originale:
+
+  Connect / AI_JSON  Ricostruito ex novo da ciò che è aperto ora.
+  AI_Data            La ricetta archiviata viene riapplicata ai dati
+                     attivi ora — mai le vecchie righe congelate.
+  AI_Query           Il testo della domanda viene reinviato
+                     automaticamente.
+
+Replay automatico per i profili secondari
+  Quando un profilo secondario si connette a una sessione esistente, le
+  domande del profilo principale già archiviate vengono riprodotte
+  automaticamente nell&#x27;ordine, senza azioni manuali in AI Session Center.
+  Questa coda automatica è indipendente dalla coda manuale qui costruibile.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STRUTTURA DELLA CARTELLA DI SESSIONE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  &lt;workspace&gt;/AI/sessions/&lt;nome_sessione&gt;/
+      ai_session.json                       manifest (tutti i profili)
+      history/
+          001_query_core.json
+          002_ai_protocol_connect_sent.json  (profilo principale)
+          003_ai_answer.html
+          ...
+          018_ai_protocol_connect_sent.json  (profilo secondario)
+          019_ai_answer.html
+          020_ai_json_feed_sent.json         (replay auto da 004)
+          021_ai_query_sent.json             (replay auto da 005)
+          ...
+
+Ogni file è numerato sequenzialmente nella cronologia globale della sessione,
+tra tutti i profili. La sessione è portabile e può essere condivisa come ZIP
+— senza mai trasportare valori di campioni di dati grezzi.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-it.html#all-guides">Guide</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../editions-it.html">Edizioni</a></li><li><a href="../../../discover-it.html">Discover</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">Expert AI</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../guides-it.html">Guide</a></li><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

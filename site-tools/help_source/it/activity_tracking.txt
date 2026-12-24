@@ -1,0 +1,194 @@
+AI Observatory
+
+Questa pagina configura l'AI Observatory di WysiQ: cosa conta WysiQ,
+cosa non invia mai e come alimentare l'osservatorio pubblico wysiq.org
+o il vostro server interno aziendale.
+
+Portata di questa versione
+---------------------------
+
+Questa versione del WysiQ Observatory tiene traccia dell'uso dell'IA
+(provider, modello, token, lingua, SO, versione, ID istanza anonimo)
+nella pagina AI observatory, ed è strutturalmente pronta a tracciare
+condivisioni ed esportazioni nella pagina separata Share observatory —
+ma nessuna funzione WysiQ chiama ancora quel contatore, quindi Share
+observatory mostrerà zero fino a quando quella strumentazione non sarà
+aggiunta in una versione futura.
+
+Scopo
+-----
+
+WysiQ può contabilizzare l'uso reale dell'IA senza trasmettere i dati
+analizzati. Ci sono due casi d'uso:
+
+1) www.wysiq.org / osservatorio pubblico WysiQ
+   - mostrare quali IA vengono realmente usate nei flussi WysiQ
+   - contare sessioni IA, modelli, token e versioni WysiQ
+   - mantenere solo contatori anonimi
+
+2) Server aziendale / intranet
+   - tracciare il consumo interno di IA
+   - consolidare i token per modello, provider, versione o utente
+   - mantenere tutti i dati su un server scelto dal cliente,
+     senza inviare nulla a wysiq.org
+
+Modalità pubblica WysiQ
+------------------------
+
+La modalità pubblica deve rimanere minimale. Campi inviati:
+
+- versione WysiQ
+- lingua WysiQ
+- sistema operativo
+- ID istanza anonimo
+- provider IA
+- modello IA
+- numero di richieste
+- token di ingresso / uscita / totale
+
+Mai inviati in modalità pubblica:
+
+- dati grezzi
+- nomi di tabelle
+- query SQL
+- prompt completi
+- risultati di analisi
+- nome utente Windows
+- nome del computer
+- email o identità personale
+- geolocalizzazione IP
+
+Modalità Enterprise opt-in
+---------------------------
+
+La modalità Enterprise consente a un'azienda di aggiungere campi
+aggiuntivi, ma SOLO sul PROPRIO server (mai su wysiq.org):
+
+- User / login
+- Nome query
+- Nome tabella
+- ID sessione IA
+- ID workspace
+- Progetto / unità di business
+
+Questi campi sono opzioni esplicite, da attivare una per una nella
+scheda "Campi inviati" della finestra di configurazione.
+
+File di configurazione locali WysiQ
+-------------------------------------
+
+   <workspace>/activity/activity_config.json
+
+Contiene:
+
+- enabled: attivare/disattivare il tracciamento
+- server_url: URL del server di attività di destinazione
+- instance_id: ID anonimo creato una volta per macchina
+- tracking_mode: anonymous o enterprise
+- fields: campi attivati nell'elenco di configurazione
+- send_errors_to_log: conservare gli errori di invio locali
+
+File di log locali:
+
+   <workspace>/activity/activity_sent.jsonl
+   <workspace>/activity/activity_errors.jsonl
+
+Server di test locale (su questa macchina)
+--------------------------------------------
+
+Il pulsante "Test local server" avvia, in una finestra CMD visibile,
+il server di test locale fornito con WysiQ:
+
+   py -m xiquery.activity.local_activity_server
+
+Pagine locali:
+
+   http://127.0.0.1:8088/ai.html       AI observatory (contatori uso IA)
+   http://127.0.0.1:8088/share.html    Share observatory (contatori condivisioni)
+   http://127.0.0.1:8088/ping          test di disponibilità
+
+Endpoint di ricezione:
+
+   http://127.0.0.1:8088/api/activity
+
+File di archiviazione del server locale:
+
+   <workspace>/activity/server_data/activity_events.jsonl
+
+Questo server locale è destinato solo ai test sulla macchina di sviluppo
+e non deve essere usato per un tracciamento reale in produzione.
+
+Server aziendale / intranet: attivazione
+------------------------------------------
+
+WysiQ include un server autonomo chiavi in mano per aziende che vogliono
+alimentare i propri contatori di attività IA WysiQ senza inviare nulla a
+wysiq.org. È un singolo file Python senza dipendenze WysiQ — richiede
+solo Python 3 standard.
+
+File in ogni workspace in:
+
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.py
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.bat
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER_README_FR_EN.txt
+
+Passaggi per attivarlo:
+
+1) Ottenere i file dal workspace:
+      <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.py
+      <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.bat
+
+2) Copiarli sulla macchina server (server intranet o PC sempre acceso
+   e accessibile in rete).
+
+3) Avviare il server. Su Windows: doppio clic su WYSIQ_ACTIVITY_SERVER.bat.
+   Oppure da riga di comando:
+      py WYSIQ_ACTIVITY_SERVER.py
+
+   Variabili d'ambiente opzionali:
+      WYSIQ_ACTIVITY_HOST   default 0.0.0.0
+      WYSIQ_ACTIVITY_PORT   default 8088
+      WYSIQ_ACTIVITY_DATA   default ./server_data
+
+4) Verificare da un browser:
+      http://NOME_SERVER:8088/ping
+      http://NOME_SERVER:8088/ai.html
+      http://NOME_SERVER:8088/share.html
+
+5) Su OGNI macchina WysiQ che deve alimentare questo server, aprire:
+      Settings > AI > Observatory > "Observatory Settings..."
+
+6) Scegliere il preset: Enterprise intranet
+
+7) Inserire l'URL di attività:
+      http://NOME_SERVER:8088/api/activity
+
+Da quel momento, ogni sessione IA terminata su quella macchina invia i
+suoi contatori a questo server aziendale. Le pagine /ai.html e /share.html
+si aggiornano automaticamente ogni 5 secondi.
+
+Regola sulla privacy
+----------------------
+
+Il server pubblico WysiQ sa che è avvenuta un'analisi IA, ma non sa
+mai di cosa trattava.
+
+User, Query, Table, Project e Workspace sono riservati ai server
+aziendali, devono essere sempre una scelta esplicita del cliente e non
+devono mai essere attivati per impostazione predefinita né inviati a
+www.wysiq.org.
+
+Rilevamento del tema di attività
+----------------------------------
+
+WysiQ può aggiungere un tema di attività compatto ai contatori di uso
+IA, ad esempio energy, finance_accounting o manufacturing. Il tema viene
+calcolato localmente da un elenco piatto di nomi di tabelle e colonne:
+
+  WysiQ/activity/domain_keywords.json     dizionario aziendale opzionale
+  xiquery/activity/domain_keywords.json   dizionario standard incluso
+
+Nessuna riga di dati, query SQL, prompt, DDL, chiave, relazione né
+elenco grezzo di colonne viene trasmesso all'Observatory WysiQ. Solo il
+tema calcolato, la sua etichetta e il suo livello di fiducia vengono
+inviati con i contatori di token.

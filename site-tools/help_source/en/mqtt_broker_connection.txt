@@ -1,0 +1,35 @@
+MQTT broker connection — Add / Edit
+
+PURPOSE
+This window creates or edits an MQTT CLIENT connection in the current WysiQ Workspace. It does not start a second MQTT server. The broker may be WysiQ's embedded server on this computer, a broker on the local network, or a remote broker on the Internet. Once connected, WysiQ can discover numerical sensors and create MQTT Live tables for queries and graphs.
+
+CONNECTION
+Name: a unique descriptive name for the connection within this Workspace. It does not have to match the broker's server name.
+Protocol: how WysiQ interprets the published data. JSON reads JSON topics and numeric values; Sparkplug reads Sparkplug B messages (commonly spBv1.0/#). This is a payload format, NOT the MQTT protocol version.
+Host: IP address or DNS host name. 127.0.0.1 means this PC; another LAN computer may use an address such as 192.168.1.20. Do not use 127.0.0.1 for a different PC.
+Port: the TCP or WebSocket port opened by the broker. 1883 is conventional for MQTT without TLS; 8883 is commonly used with TLS. WysiQ's embedded broker can use any configured free port, such as 3234 or 3400. Copy its actual port from the Local MQTT broker window.
+Username / Password: optional only if the server permits anonymous clients. When the embedded WysiQ server has a username, enter the same username and its password in this CLIENT connection. The server stores a password hash and cannot supply the password automatically.
+Topics: MQTT subscription filter. # matches all topic levels; factory/# matches that branch; factory/+/temperature matches one level in between. The + and # characters are MQTT wildcards, not regular expressions. Do not subscribe to # on a busy public broker unless necessary.
+QoS: subscription Quality of Service. 0 = at most once, without delivery acknowledgement; 1 = at least once, with acknowledgement (duplicates can occur). This editor offers 0 and 1, which are supported by WysiQ's embedded broker. QoS 2 is not offered here.
+
+ADVANCED
+Keepalive (s): interval at which the client maintains an idle MQTT session; 60 seconds is a typical default. Accepted here: 5–3600 seconds.
+Listen (s): duration of the Test connection subscription and the default discovery listening period. Accepted: 1–120 seconds. A successful test with zero received messages can simply mean nothing was published during the test.
+Transport: tcp uses ordinary MQTT TCP sockets; websockets uses MQTT over WebSocket, when the remote server supports it.
+WS path: URL path for the WebSocket endpoint, commonly /mqtt. This field applies only to the websockets transport.
+CA file: path to a Certificate Authority file when a TLS server uses a certificate that needs a custom CA. Usually unnecessary with a publicly trusted certificate.
+TLS / verify server: encrypts the MQTT client connection and validates the remote server certificate. This requires TLS support and a suitable port on the remote broker. WysiQ's embedded Python server currently does NOT support TLS.
+Remember password (obfuscated): stores the client password in the Workspace with local obfuscation. This is NOT strong encryption or an operating-system credential vault. Uncheck it to keep a password only during the current WysiQ session; re-enter it next time.
+
+BUTTONS
+Test connection: connects to the current, possibly unsaved, server settings, subscribes to Topics for Listen (s), and reports handshake and messages. It does not save the profile, create a Live table, or publish a device command.
+Save: validates the settings and saves the client profile under the Workspace. Use Discover IoT and Live table… afterwards to select your measurements.
+Cancel: closes the window without saving new edits.
+?: opens this help in the current language. The help window can switch between French, English, German, Spanish and Italian.
+
+LOCAL BROKER EXAMPLE
+If Local MQTT broker shows RUNNING at 127.0.0.1:3234 with Username toto, set Host=127.0.0.1, Port=3234, Username=toto, enter its password, Protocol=json and Topics=#. This connects WysiQ as a CLIENT to its embedded server; it does not launch another server.
+If a connection fails, first confirm the server is RUNNING, the host and port match, and the credentials are correct. A port occupied by another server must be resolved in the Local MQTT broker window, not here.
+
+SECURITY
+For remote or untrusted networks, require TLS on a broker that supports it. WysiQ's embedded MQTT server accepts only unencrypted MQTT 3.1.1, so keep it on loopback or a trusted LAN; never forward its listening port from the Internet.

@@ -1,0 +1,80 @@
+AI Knowledge Setup
+
+Questa finestra autonoma gestisce i file JSON di protocollo/conoscenza
+inviati all'IA al momento della connessione (AI Analyst). Apritela dalla
+barra degli strumenti principale: AI > Knowledge.
+
+
+SCHEDA PROTOCOL SCHEMAS
+
+I file di conoscenza sono file JSON inviati all'IA a ogni connessione.
+Forniscono all'IA il contesto permanente del vostro dominio: definizioni
+aziendali, regole di interpretazione, nomenclature, convenzioni,
+ontologie di settore — oltre agli schemi tecnici propri di WysiQ
+(handshake, formato di risposta, schemi di richiesta metrica/PCA/
+segnale/statistica).
+
+Directory unica: WysiQ/AI/protocol/
+    Gli schemi tecnici predefiniti di WysiQ (000_protocol_handshake_
+    generic…, 001_ai_response_required_format… ecc., presenti
+    dall'installazione) e i vostri file JSON di contesto aziendale
+    coesistono nella stessa directory. Ogni file JSON trovato lì è
+    elencato qui con il proprio stato Send.
+
+Colonna Send
+    Clic sulla casella per attivare/disattivare un file: selezionato =
+    inviato alla connessione, deselezionato = ignorato. Lo stato di
+    ogni file viene memorizzato tra le sessioni in
+    WysiQ/AI/protocol_send_selection.json.
+    Solo i file selezionati sono inclusi nell'handshake del protocollo
+    WysiQ trasmesso all'inizio di ogni sessione IA.
+
+Elenco schemi (sinistra) / anteprima JSON (destra)
+    Selezionare un file a sinistra per visualizzarne l'anteprima a
+    destra.
+
+Install from ZIP…
+    Scegliere un file .zip con file JSON di protocollo/conoscenza; ogni
+    file *.json di primo livello nell'archivio viene estratto in
+    WysiQ/AI/protocol/. Utile per condividere un set già pronto di file
+    di conoscenza aziendale tra postazioni o con un collega.
+
+Open protocol folder
+    Apre WysiQ/AI/protocol/ nell'esplora risorse di sistema — per
+    aggiungere, ispezionare o modificare direttamente i file JSON di
+    conoscenza con qualsiasi editor.
+
+Lingua dei file di conoscenza
+    I file di conoscenza non hanno una lingua predefinita: scriveteli
+    nella lingua di lavoro del vostro dominio. Gli schemi predefiniti
+    di WysiQ sono in inglese.
+
+
+STRUTTURA DEL WORKSPACE  (cartella AI/)
+
+AI/protocol/
+    File JSON di protocollo + conoscenza selezionabili con la colonna
+    Send sopra. Inviati alla connessione.
+
+AI/protocol_send_selection.json
+    Memorizza gli interruttori Send di ogni file JSON di protocollo/
+    conoscenza.
+
+AI/Feed/<lang>/
+    Dizionario di domande usato dalla schermata AI Questions
+    (barra degli strumenti principale: AI > Questions).
+
+AI/sessions/
+    Scambi IA archiviati per query/sessione
+    (barra degli strumenti principale: AI > Activity).
+
+Le definizioni delle metriche, i metadati delle serie, i risultati PCA,
+le correlazioni, i test e i segnali vengono inviati con il JSON di
+analisi della query al momento della domanda, non da questa schermata
+Knowledge — questa schermata controlla solo i file *di protocollo /
+contesto aziendale* inviati una sola volta alla connessione.
+
+Le regole di interpretazione PCA, o qualsiasi altra regola specifica
+del vostro dominio, possono essere aggiunte come normale file JSON
+direttamente in AI/protocol/ — dategli un nome file descrittivo e
+selezionatelo nella colonna Send sopra.

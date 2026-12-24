@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP ARGUMENTS — GUIDED INPUT — WysiQ</title>
+<meta name="description" content="MCP ARGUMENTS — GUIDED INPUT">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/mcp_arguments.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/mcp_arguments.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/mcp_arguments.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/mcp_arguments.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/mcp_arguments.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/mcp_arguments.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="MCP ARGUMENTS — GUIDED INPUT — WysiQ"><meta property="og:description" content="MCP ARGUMENTS — GUIDED INPUT"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/mcp_arguments.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "MCP ARGUMENTS — GUIDED INPUT — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/mcp_arguments.html"}</script>
+</head>
+<body data-page="manual:mcp_arguments">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/mcp_arguments.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/mcp_arguments.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/mcp_arguments.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/mcp_arguments.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/mcp_arguments.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-en.html">Guides</a> / AI and expert tools (full source manual)</p><p class="product">WysiQ built-in help</p><h1>MCP ARGUMENTS — GUIDED INPUT</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">MCP ARGUMENTS — GUIDED INPUT
+============================
+The chosen MCP tool publishes its own JSON Schema. Its fields are not universal.
+Required * fields must be filled. Optional fields are sent only when Use is
+checked. Types include text, integer, number, boolean, list and JSON object.
+Defaults are provider suggestions, not verified WysiQ settings.
+Example JSON syntax: {&quot;city&quot;:&quot;atlanta&quot;,&quot;radius&quot;:3}. Only use keys that exist
+in the selected tool schema. For an array enter [&quot;a&quot;,&quot;b&quot;]; for an object,
+enter {&quot;key&quot;:&quot;value&quot;}. The editor validates basic types and required fields,
+then updates JSON arguments; it DOES NOT call the server automatically.
+Click Test / Read data in the main window to execute the read-only tool.
+Changing tools resets the arguments. Never put passwords or API keys into a
+profile shared with others. Read-only labels are advisory; trust the provider.
+The From/To fields are local filters, not the tool&#x27;s own date parameters.
+
+CITY AND CATEGORY CHOICES
+-------------------------
+When the server enumerates cities in JSON Schema (enum, oneOf) or a
+&#x27;One of: ...&#x27; description, Cities... opens a searchable alphabetical tree.
+Search by city name or slug and double-click to select. WysiQ sends the
+exact server-provided code. Short category lists are dropdowns. Choosing
+a city enables its optional Use checkbox. Uncheck optional fields to omit
+them entirely. When no list is given, free-text entry remains available.
+
+TOOL SAFETY
+-----------
+[read]: server declares an explicitly read-only tool.
+[verify]: unannotated search/read-like tool; each call requires your explicit
+one-time confirmation, and unattended Live polling is prohibited.
+[blocked]: explicit write/destructive tool or unrecognized operation.
+Even [read] is only an advisory hint. Trust the provider before calling.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-en.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../editions-en.html">Editions</a></li><li><a href="../../../discover-en.html">Discover</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Expert AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../guides-en.html">Guides</a></li><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

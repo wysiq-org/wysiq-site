@@ -101,6 +101,15 @@ Align on elige la X común y aplica el mismo X0 en la paleta de series:
   Real dates, Sequence (tablas una tras otra, fechas ignoradas),
   Drop year, Drop month, Same weekday, Same time of day.
 Un X place escrito a mano sigue siendo una posición de fila.
+Con Drop year / Drop month / Same weekday / Same time of day:
+  - X Min / X Max escritos DENTRO del periodo plegado hacen zoom en el
+    gráfico (fechas del periodo de referencia); los límites fuera de él se
+    ignoran.
+  - Una tabla con su propio paso (Shrink AVG/SUM/MIN/MAX, Expand, un Step
+    de tiempo o Match dates) se remuestrea en el calendario plegado, p. ej.
+    RTE2025 (15mn) promediado en el reloj de 30mn de RTE2022.
+  - El 29 de febrero se pliega sobre el 28 de febrero cuando el año de
+    referencia no es bisiesto.
 
 Disposición secuencial (<-><-><->, offsets no escritos a mano):
   Una tabla secundaria con X de fecha se coloca según sus FECHAS REALES en el

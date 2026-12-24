@@ -1,0 +1,86 @@
+AI COMMAND CENTER — vereinheitlichtes KI-Zentrum
+
+Zweck
+Das AI Command Center ist der zentrale Ort, um eine KI-Untersuchung an der
+aktiven WysiQuery durchzuführen. Es vereint in einem Fenster den Prompt, den
+Chat-Verlauf, die Verbindungs-Tabs, den AI Feed Stack, die Expert-Konfiguration
+sowie den direkten Zugang zum AI-Profile-Panel, zum AI Case Center, zu Usage
+und zum HTML-Viewer. Der analysierte Graph bleibt der Held: Das Command Center
+liegt darüber, und jeder gesendete Feed beschreibt diesen Graphen, niemals
+einen Rohdaten-Abzug.
+
+Ablauf
+  1. AI Profile (Seitenleiste) — einen AI Case / eine Session anlegen oder
+     öffnen, ein Profil wählen, dann Connect. Das Transportfenster öffnet sich
+     als Panel; Schließen blendet es nur aus. Die Session bleibt aktiv,
+     unabhängig davon, ob das Command Center offen oder geschlossen ist.
+  2. AI Feed Stack — die zu sendenden Analyseblöcke aktivieren (Table, Area,
+     Tests, Signals, PCA, Correlations, Scenario). Die Klickreihenfolge in der
+     Spalte Send # ist die Sendereihenfolge.
+  3. Expert Config — Rolle, Stil und KI-Niveau für den Handshake-Feed festlegen.
+  4. Prompt — Frage eingeben und Send, oder mit Play / Play Next den Stack Feed
+     für Feed durchgehen.
+
+⚡ Analyze graph — Analyse mit einem Klick
+Die Schaltfläche ⚡ Analyze graph (neben Send) erledigt den obigen Ablauf
+für Sie:
+  • legt den AI Case der Query an, falls keiner existiert (kein Create);
+  • nimmt das bereits für diese Query verwendete Profil (Hauptprofil ihres
+    Case), sonst das zuletzt verwendete Profil;
+  • aktiviert Feed 0 (Graph-Kontext) und fügt, wenn sonst nichts im Stack
+    aktiv ist, die kompakte Tabellensynthese hinzu (nie die Rohtabelle);
+  • verbindet das Profil und wartet, bis es bereit ist (ein lokales Modell
+    braucht beim ersten Mal einige Sekunden zum Laden);
+  • sendet eine Standard-Analysefrage in der Hilfesprache — oder die Frage,
+    die Sie im Prompt eingegeben haben.
+Ist noch kein Profil nutzbar, öffnet sich der AI-Setup-Assistent (unten);
+die Analyse startet, sobald die gewählten Modelle verbunden sind. Der
+vollständige Ablauf (Stack, Expert Config, >>AI Next) bleibt für
+detaillierte Analysen verfügbar.
+
+🧭 AI Setup / Bench — Modelle finden, testen und vergleichen
+Öffnet sich mit dem Command Center, solange kein Modell verbunden ist (im
+Assistenten abschaltbar), oder über die Seitenleiste. In drei Schritten: wo
+Ihre KIs sind (dieser PC — er kann Ihre Ollama-Start-.bat ausführen —,
+andere Rechner im Netzwerk wie ein Mac, Cloud-Schlüssel) → die gefundenen
+Modelle, eines oder mehrere anhaken → ein echter Test jedes Modells,
+parallel, mit automatischen Korrekturen. ⚡ Connect & analyze graph
+verbindet alle Modelle, die geantwortet haben (je ein Tab), und schickt
+ihnen dieselbe Analyse: ein Bench mit einem Klick. Details: ? im
+Assistenten.
+
+Verbindungs-Tabs
+Jedes verbundene Profil hat einen eigenen Tab über dem Chat. Der aktive Tab
+erhält das nächste Send. Die Token-Zähler unter einem Tab zeigen den letzten
+Austausch dieses Profils, sodass Kosten und Ausführlichkeit zwischen Modellen
+vergleichbar sind.
+
+Broadcast
+Broadcast (Kopfzeile) fügt weitere bereits verbundene Profile als zusätzliche
+Ziele für den nächsten JSON AI Feed, Data AI Feed und Send hinzu. Das
+Hauptprofil (aktiver Tab) ist immer enthalten. Die Zielzeile zeigt (+N), wenn
+Zusatzprofile scharfgeschaltet sind. Mit Broadcast stellen Sie mehreren
+Modellen dieselbe Frage und vergleichen ihre Antworten in einem einzigen Case.
+
+Play Next
+Play Next geht den Stack Feed für Feed für den aktiven Profil-Tab durch. Ein
+Tab-Wechsel synchronisiert den Cursor neu und schlägt den nächsten kanonischen
+Prompt vor, den dieses Profil noch nicht erhalten hat (+N = Benchmark-Nachlauf).
+So wird ein frisch verbundenes Modell auf denselben Stand wie die anderen
+gebracht, ohne alles von Hand erneut zu senden.
+
+No Fat AI Feed
+Alles, was dieses Fenster verlässt, ist kompaktes strukturiertes JSON:
+Ergebnisse, Metadaten und Inhalts-Fingerabdrücke, niemals die vollständige
+Rohreihe. Rohproben sind opt-in und werden ausdrücklich konfiguriert. Das hält
+die Token-Kosten niedrig und lässt die KI auf berechneten Fakten schließen.
+
+Tastenkürzel
+  Strg+Enter — senden
+  Strg+Auf / Strg+Ab — Prompt-Verlauf
+  Strg+N — AI Profile öffnen (neue Session)
+  Strg+L — Prompt leeren
+  F1 — diese Hilfe
+
+Farben
+Settings > Globals > UI steuert die Palette des Command Center.

@@ -2,7 +2,7 @@ PARAMETERS — WysiQ
 ==================
 
 The Settings window is organised in two levels:
-  • Main tabs: Globals | Query | Statistics | Signal | Help | Help Folder | Legal
+  • Main tabs: Globals | Query | Statistics | Signal | AI | Help | Help Folder | Legal
   • Globals sub-tabs: Core | Display | Output | Style | List values | Screens | Help
 
 WysiQ stores global Settings parameters. Use SaveQuery to retain the
@@ -73,6 +73,19 @@ Changes save immediately — there are no separate Save/Cancel buttons.
 PCA is available through Area and the graph PCA tools, not as a separate Settings tab.
 
 
+AI TAB
+======
+
+AI Feed Question Dictionary — preset questions sent to the AI Feed.
+
+  Language selector    EN / FR / DE / ES / IT (independent of Help language)
+  Search + << / >>     find and jump between matching questions
+  List (left)           all available preset questions
+  Title / text (right)  the exact wording sent in the AI Feed JSON
+
+A− / A+ zoom the text. Files live under xiquery/ai/Feed/<lang>/<question>/.
+
+
 HELP TAB
 ========
 
@@ -94,6 +107,18 @@ just this window), in any of the 5 languages.
   List (left)          all help topics for the selected language
   Text (right)          full content of the selected topic
   A− / A+              zoom the text
+
+
+TRAINING TAB
+============
+
+Opens <workspace>/trainings/ — WysiQ course slides (PPTX/PDF, 5 languages),
+copied there on first launch of the workspace.
+
+  Open trainings folder   open the folder in the system explorer
+  File list                double-click a file to open it with the default
+                           application
+  ↺ Refresh                rescan the folder after adding your own files
 
 
 LEGAL TAB

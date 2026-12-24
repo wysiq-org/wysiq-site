@@ -1,0 +1,63 @@
+Esporta (PNG/PDF/HTML) — Guida
+══════════════════════════════════════
+
+Genera rendering ad alta risoluzione del grafico corrente in PNG, PDF e/o
+HTML interattivo, con controllo completo su risoluzione, stile griglia,
+formato data, numero di tick e posizionamento delle etichette.
+
+BLOCCO OUTPUT
+══════════════════════════════════════
+
+Formato
+  PNG      Raster senza perdita — leggero, universale.
+  PDF      Documento vettoriale, qualità infinita — ideale stampa/report.
+  BOTH     Esporta PNG e PDF simultaneamente.
+  HTML     Solo file HTML interattivo (zoom/pan).
+  HTML+PNG File HTML interattivo + PNG ad alta risoluzione.
+
+Tipo HTML
+  Print quality (res. esportazione, zoom/pan)
+    PNG ad alta risoluzione incorporato in pagina HTML con zoom/pan tattile
+    (Panzoom). Rendering pixel-perfect identico alla schermata WysiQ.
+    Consigliato per condivisione mobile e presentazioni.
+  Plotly hover/zoom (~3.5 MB, offline)
+    Grafico Plotly interattivo autonomo — hover, zoom, pan, toggle serie.
+    Include la libreria Plotly completa (~3.5 MB). Funziona senza internet.
+  Plotly hover/zoom (~500 KB, internet necessario)
+    Grafico Plotly interattivo leggero — libreria caricata da CDN.
+    Richiede connessione internet all'apertura.
+
+Sfondo trasparente
+  Sfondo del grafico trasparente (solo PNG e HTML+PNG).
+
+TICK DI GRIGLIA
+──────────────────────────────────────
+
+TX  Numero di tick principali asse X
+  "auto" = matplotlib decide. Intero = valore forzato (es. 12 = mensile).
+
+tX  Suddivisioni minori X
+  Vuoto = disattivato. Intero = suddivisioni per intervallo principale.
+
+TY / tY  Stesse regole per l'asse Y.
+
+ASSE X
+──────────────────────────────────────
+
+Asse X (formato data)
+  Formato data/ora per le etichette dell'asse X nel file esportato.
+  GG/MM → 31/12     GG/MM HH:MM → 31/12 23:59     AAAA-MM-GG → 2025-12-31
+
+RISOLUZIONE
+──────────────────────────────────────
+
+Linea (cartesiano)  W px / H px — dimensioni del grafico cartesiano.
+Polare              W px / H px — dimensioni del grafico polare.
+DPI                 Punti per pollice. 150 = uso standard. 300 = stampa HQ.
+Tight layout        Rimuove spazi bianchi attorno al grafico.
+
+PULSANTI
+──────────────────────────────────────
+
+Annulla   Chiude il dialogo — i valori vengono salvati per la prossima volta.
+Esporta   Avvia l'esportazione (dialogo salva file).

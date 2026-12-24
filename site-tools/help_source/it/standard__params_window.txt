@@ -1,0 +1,198 @@
+PARAMETRI — WysiQ
+=================
+
+La finestra Parametri è organizzata su due livelli:
+  • Schede principali: Globals | Query | Statistics | Signal | Help | Help Folder | Legal
+  • Sotto-schede di Globals: Core | Display | Output | Style | List values | Screens | Help
+
+WysiQ conserva le impostazioni globali. Usare SaveQuery per salvare
+assi, intervalli, offset e ricampionamento propri della query.
+
+Zoom testo (aiuto): Ctrl + rotellina o pulsanti A− / A+
+
+
+SCHEDA GLOBALS
+===============
+
+Le impostazioni globali del workspace (Core, Display, Output, Style, Screens,
+List values) sono documentate in Globals → Help (stesse lingue
+di questa scheda). Questa scheda copre il resto della finestra
+Parametri: i parametri di Query e i riferimenti condivisi (formati
+data, logica del locator adattivo).
+
+  Display > Linked & transparent graphs: Link delay (ms) regola la latenza di sincronizzazione dei grafici LINKED (0 = immediato, predefinito 50 ms);
+  Hide when transparent (Grid / Legend / Scale) sceglie cosa nasconde un grafico con sfondo trasparente (▧) — valori di default, modificabili per grafico (clic destro su ▧, salvato nella query).
+
+
+SCHEDA QUERY
+============
+
+Un'unica pagina mostra assi del grafico e disposizione tabelle della query.
+Axes / Y axis: unità, Scale, decimali, fattore periodo, limiti X/Y
+della vista, tacche principali e suddivisioni minori.
+X axis - bounds by table: X min/X max modificabili per istanza, Rows
+prima del ricampionamento, Start/End nell'asse X composto.
+Align series across tables: X place (rows), Y shift, Y scale, Align mode
+(Shrink/Expand o Match dates), Point count, Step, Exec e Reset.
+
+IMPORTANTE: i limiti X nella sezione Axes riguardano la VISTA GRAFICO;
+"bounds by table" ritaglia UNA istanza. Un offset in righe non è un
+intervallo temporale. Il ? della sezione Multi-table apre la guida
+table_layout.txt su calendario, AVG/SUM/MIN/MAX e Step (last).
+Salvare le modifiche della query tramite SaveQuery.
+
+
+SCHEDA STATISTICS
+===================
+
+Statistics execution parameters
+  p-adjust    correzione per test multipli (BH, Holm, Bonf, none)
+  Max lag     ritardo massimo per test di autocorrelazione/correlazione
+              incrociata
+  Bins        numero di classi (istogramma) per i test di distribuzione
+  Min size    dimensione minima del campione richiesta per un test
+  Alpha       soglia di significatività
+
+Test Notebooks (elenco a sinistra + editor a destra)
+  Ogni notebook definisce un test statistico personalizzato (codice
+  sorgente + parametri specifici). Selezionare un notebook per
+  visualizzare/modificare i suoi parametri e il codice sorgente.
+  Il pulsante ? apre l'aiuto dei Test Notebooks.
+
+
+SCHEDA SIGNAL
+==============
+
+Controlla quali metriche Signal compaiono nella palette Signal.
+
+  Clic su una riga          attiva/disattiva quella metrica
+  Clic sull'intestazione    attiva/disattiva tutte le metriche insieme
+  Signal
+  HF moving average window  dimensione finestra usata dalla metrica
+                            HF_ENERGY (valori dispari centrati, valori
+                            pari arrotondati per difetto)
+
+Le modifiche vengono salvate immediatamente — non ci sono pulsanti
+Save/Cancel separati.
+
+
+La PCA si trova in Area e negli strumenti PCA del grafico, non in una scheda autonoma di Settings.
+
+
+SCHEDA HELP
+============
+
+Mostra questo testo di aiuto direttamente nella finestra.
+Usare il selettore di lingua per passare tra DE, EN, ES, FR e IT.
+Fare clic su ↺ per ricaricare dopo aver cambiato lingua.
+Zoom: Ctrl + rotellina o pulsanti A− / A+.
+
+
+SCHEDA HELP FOLDER
+====================
+
+Esplorare e cercare tutti i file di aiuto .txt forniti con WysiQ (tutti
+gli argomenti, non solo questa finestra), in una delle 5 lingue.
+
+  Selettore lingua    DE / EN / ES / FR / IT
+  Search + << / >>    ricerca full-text nei file di aiuto della lingua
+                      selezionata, saltare tra i risultati
+  Elenco (sinistra)    tutti gli argomenti di aiuto per la lingua
+                      selezionata
+  Testo (destra)       contenuto completo dell'argomento selezionato
+  A− / A+             zoom del testo
+
+
+SCHEDA LEGAL
+=============
+
+Legal mostra riepilogo, informative software, licenze complete, cataloghi di
+dati (Dateno), fornitori WWW, servizi MCP, testo originale CC BY 4.0 e
+provenienza Dateno. Scegliere FR/EN/DE/ES/IT; i testi e le dichiarazioni
+originali restano invariati. Cercare nella sezione. Apri cartella apre
+legal; Apri documento apre il documento sorgente (la lista WWW è generata
+nella schermata). Aggiorna ricarica la sezione.
+
+
+RIFERIMENTO FORMATI DATA  (codici strftime)
+=============================================
+
+Tutte le stringhe di formato usano la sintassi strftime di Python.
+Combinare liberamente i codici, es. %d/%m/%Y %H:%M:%S
+
+Anno
+  %Y    anno a 4 cifre                  2025
+  %y    anno a 2 cifre                  25
+
+Mese
+  %m    mese con zero                   01 … 12
+  %b    nome mese abbreviato            gen … dic  (locale)
+  %B    nome mese completo              gennaio … dicembre  (locale)
+
+Giorno
+  %d    giorno con zero                 01 … 31
+  %j    giorno dell'anno                001 … 366
+
+Giorno della settimana
+  %a    giorno abbreviato               lun … dom  (locale)
+  %A    giorno completo                 lunedì … domenica  (locale)
+  %u    numero giorno (lun=1)           1 … 7
+  %w    numero giorno (dom=0)           0 … 6
+
+Settimana
+  %W    numero settimana (lun)          00 … 53
+  %V    numero settimana ISO            01 … 53
+
+Ora
+  %H    ora 24h con zero                00 … 23
+  %I    ora 12h con zero                01 … 12
+  %p    AM / PM  (locale)
+
+Minuto
+  %M    minuto con zero                 00 … 59
+
+Secondo
+  %S    secondo con zero                00 … 59
+
+Letterale
+  %%    segno % letterale
+
+Fuso orario
+  %Z    abbreviazione fuso orario       UTC, CET …
+  %z    scarto UTC                      +0100
+
+
+ESEMPI PRATICI
+================
+
+  Solo anni (vista lunga)              %Y
+  Mese + anno                          %m/%Y
+  Giorno + mese                        %d/%m
+  Data completa                        %d/%m/%Y
+  Data + ora (minuti)                  %d/%m %H:%M
+  Data + ora (secondi)                 %d/%m/%Y %H:%M:%S
+  Solo ora (ore:minuti)                %H:%M
+  Solo ora (h:m:s)                     %H:%M:%S
+  ISO 8601                             %Y-%m-%dT%H:%M:%S
+  Numero settimana                     S%W %Y
+  Mese abbreviato + giorno             %b %d
+
+
+LOGICA DEL LOCATOR ADATTIVO
+==============================
+
+WysiQ seleziona automaticamente l'unità dei tick in base all'intervallo
+visibile:
+
+  Intervallo > 180 g    MonthLocator   — tick maggiore ogni N mesi
+  Intervallo 60–180 g   WeekdayLocator — tick maggiore ogni N settimane
+  Intervallo 14–60 g    MonthLocator   — tick su giorni fissi del mese
+  Intervallo 2,5–14 g   DayLocator     — tick maggiore ogni N giorni
+  Intervallo 0,25–2,5 g HourLocator    — tick maggiore ogni N ore
+  Intervallo 5min–6h    MinuteLocator  — tick maggiore ogni N minuti
+  Intervallo < 5 min    SecondLocator  — tick maggiore ogni N secondi
+
+  I tick minori sono un'unità più fine del locator maggiore.
+  Lo spinbox "tick obiettivo" (Zoom 1–6, vedi Globals → Display → Zoom
+  date thresholds) controlla densità e formato delle etichette
+  all'interno di ciascuna unità.

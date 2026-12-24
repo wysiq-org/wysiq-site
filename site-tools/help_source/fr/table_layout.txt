@@ -108,6 +108,14 @@ Align on choisit le X commun, et règle le X0 de la palette série sur le même 
   Same weekday     même jour de semaine et heure, sur la semaine de référence.
   Same time of day même heure, sur le jour de référence.
 Un X place saisi à la main reste une position en lignes et l'emporte pour cette table.
+Avec Drop year / Drop month / Same weekday / Same time of day :
+  - X Min / X Max saisis DANS la période repliée zooment le graphe (dates
+    de la période de référence) ; des bornes hors de celle-ci sont ignorées.
+  - Une table avec son propre pas (Shrink AVG/SUM/MIN/MAX, Expand, un Step
+    de temps ou Match dates) est rééchantillonnée sur le calendrier replié,
+    par ex. RTE2025 au 1/4 h moyenné sur l'horloge 30mn de RTE2022.
+  - Le 29 février est replié sur le 28 février quand l'année de référence
+    n'est pas bissextile.
 
 Placement ↔↔↔ (les séries se suivent ; X place non saisi à la main) :
   Une table secondaire dont le X est une date est placée selon ses DATES

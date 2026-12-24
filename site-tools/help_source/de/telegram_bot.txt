@@ -1,0 +1,32 @@
+TELEGRAM BOT — Setup
+
+See the English or French help for full instructions.
+
+Step 1: Open @BotFather in Telegram → /newbot
+        → give a name → give a username ending in 'bot'
+        → copy the token
+
+Step 2: In WysiQ, fill in ID / Name / @User / Token
+        → click Verify & Save
+
+Step 3: Each recipient sends /start to your bot
+        → click Scan new contacts in WysiQ
+
+👍 Help WysiQ grow — include 'wysiq' in your bot name.
+
+Multiple bots supported — one per team or project.
+
+
+============================================
+TELEGRAM — LIVE-EMPFANG MIT WYSIBROKER
+============================================
+Unter Database > Social Networks > Social Connections Telegram auswaehlen.
+Lokal: bestehende Bot-ID aus Share > Telegram auswaehlen; Share-Ordner wird vorbelegt. Linux-Server: keine Share-Bot-ID angeben; token_env setzen und das Geheimnis in der Serverumgebung hinterlegen.
+
+allowed_chats muss ausdruecklich die Kanalnamen @kanal oder IDs -100... enthalten. Der Bot muss Mitglied des Kanals/der Gruppe sein und die erforderlichen Rechte besitzen. Test ruft getMe auf, ohne Nachrichten abzurufen. Verbindung und Monitor speichern, danach WysiBroker neu starten.
+
+Social Monitor nutzt AND/OR/NOT, Hashtags, Xmin/Xmax, Live-Szenarien, DuckDB und die WysiQ-Auswertung. Accounts kann eine Teilmenge der erlaubten Telegram-Chats waehlen, keine Bluesky-DIDs. Volltext wird standardmaessig nicht gespeichert. Posts zaehlt beobachtete Beitraege; bei anonymen Kanalposts entspricht Authors dem Kanal. Reaktionen sind unbekannt, nicht null. Bearbeitungen werden beruecksichtigt; allgemeine Loeschereignisse liefert die Bot API nicht.
+
+Nur WysiBroker verwendet getUpdates. Share > Telegram Scan liest gespeicherte /start-Abonnenten; /stop deaktiviert Empfaenger beim naechsten Scan. HTML-Versand bleibt erhalten. Andere private Nachrichten werden nicht gespeichert. Eine sichere Fernsynchronisation der Abonnenten fehlt noch.
+
+Keine globale Kanalsuche, kein beliebiger historischer Zugriff; Telegram speichert Bot-Updates maximal 24 Stunden. Ergebnisse sind keine vollstaendige Statistik. Keine verdeckte Geolokalisierung. AI/ML-Nutzung der Telegram-Daten unterliegt API-Beschraenkungen. DuckDB V2 Fernzugriff ist noch nicht produktiv abgesichert.

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI CASE CENTER  (AI Command Center &gt; AI Case...) — WysiQ</title>
+<meta name="description" content="AI CASE CENTER  (AI Command Center &gt; AI Case...)">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_case_center.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/ai_case_center.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_case_center.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_case_center.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/ai_case_center.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_case_center.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="it">
+<meta property="og:title" content="AI CASE CENTER  (AI Command Center &gt; AI Case...) — WysiQ"><meta property="og:description" content="AI CASE CENTER  (AI Command Center &gt; AI Case...)"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_case_center.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI CASE CENTER  (AI Command Center > AI Case...) — WysiQ", "inLanguage": "it", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_case_center.html"}</script>
+</head>
+<body data-page="manual:ai_case_center">
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Lingua">IT</summary><div class="drop-panel"><a href="../../../docs/manual/fr/ai_case_center.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/ai_case_center.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/ai_case_center.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/ai_case_center.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/ai_case_center.html" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../it.html">Home</a><a href="../../../editions-it.html" class="nav-world">Edizioni</a><a href="../../../catalog-it.html">Catalogo dati</a><a href="../../../features-it.html">Funzionalità</a><a href="../../../examples-it.html">Esempi e analisi</a><a href="../../../guides-it.html" aria-current="page">Guide</a><a href="../../../downloads-it.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-it.html">Guide</a> / IA e strumenti esperti (manuale sorgente completo)</p><p class="product">Guida integrata di WysiQ</p><h1>AI CASE CENTER  (AI Command Center &gt; AI Case...)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AI CASE CENTER  (AI Command Center &gt; AI Case...)
+
+Un AI Case è la registrazione completa e riproducibile di un&#x27;indagine con IA
+costruita su una WysiQuery: le domande poste all&#x27;IA (AI Prompts), le esecuzioni
+contro uno o più AI Profiles, le risposte e gli errori, il contesto che ha
+viaggiato con ciascuna domanda (AI feeds — Area e data feeds) e i report HTML
+prodotti. Qui non viene letto nulla da file grezzi; ogni valore proviene dalla
+timeline propria del Case tramite il CaseStore, un registro in sola aggiunta con
+correlazione richiesta / risposta.
+
+DISPOSIZIONE — DUE ELENCHI A SINISTRA, DETTAGLIO A DESTRA
+
+La finestra segue la stessa forma del catalogo delle Metriche.
+
+  AI Case (colonna sinistra) — una riga per Case, per nome. Il Case attivo è
+  contrassegnato da un punto.
+
+  Query (colonna destra) — la o le WysiQuery su cui si basa l&#x27;AI Case
+  selezionato. Seleziona un Case a sinistra per vedere su quale WysiQuery
+  poggia, come il catalogo delle Metriche mostra &quot;Series used&quot; di una metrica.
+
+Il lato destro è un ispettore puro del Case selezionato:
+
+  Intestazione AI Case — Name, Created, Updated, Query (il nome della
+  WysiQuery), Profiles e Counts (prompt, esecuzioni, eventi, report).
+
+  Scheda AI Prompt — le domande poste all&#x27;IA. Un broadcast che ha posto la
+  stessa domanda a più Profiles si riduce a una riga di prompt, con il numero
+  di esecuzioni nella colonna &quot;x&quot;. Selezionando un prompt si elencano le sue
+  esecuzioni e risposte (profilo, token, provenienza, errori).
+
+  Summary / Prompts &amp; executions / Grouped / Chat / Reports — viste del Case
+  completo per un&#x27;ispezione più approfondita. Gli identificatori interni non
+  sono mostrati nella timeline; restano nei file del Case.
+
+VOCABOLARIO
+
+  Query = WysiQuery — la query WysiQ su cui si basa il Case.
+  AI Prompt = una domanda posta all&#x27;IA.
+  Esecuzione = un AI Prompt eseguito contro un AI Profile (un tentativo).
+  AI feed = il contesto inviato con una domanda (Area o data feed), indirizzato
+  per impronta di contenuto, mai come dati grezzi.
+
+BARRA DEGLI STRUMENTI
+
+  Open folder — aprire su disco la cartella del Case selezionato.
+  Add to AI Feed Stack — aggiunge i feed degli AI Cases numerati (Sel), o del
+  Case evidenziato se nessuno è numerato, nell&#x27;AI Feed Stack attivo, in ordine
+  Sel, dopo i feed già presenti. Clic sulla colonna Sel di ciascun Case per
+  assegnare / azzerare la sua sequenza. Ritaglia o riordina poi nella finestra
+  AI Feed Stack.
+  ? — questa guida (bordo destro della finestra).
+  Close — chiudere la finestra.
+
+CLIC DESTRO SU UN AI CASE
+
+  Rename... — cambiare il nome del Case.
+  Duplicate... — clonare l&#x27;intero Case (timeline, feed, report, log) in una
+  nuova cartella con identità nuova. L&#x27;originale non viene mai toccato. Un
+  duplicato è il punto di partenza per rieseguire lo stesso Case su un&#x27;altra
+  WysiQuery o su dati aggiornati — per esempio un altro anno.
+  Delete... — rimuovere definitivamente la cartella del Case e tutti i suoi
+  file. Questa azione è irreversibile.
+
+L&#x27;elenco si aggiorna da solo all&#x27;apertura, alla duplicazione, all&#x27;eliminazione
+o alla rinomina di un Case, quindi non serve alcun aggiornamento manuale.
+
+DATI ORIGINALI vs ATTUALI (nell&#x27;AI Feed Stack)
+
+Un feed riprodotto da un AI Case può essere inviato sui dati inviati
+all&#x27;origine, oppure ricostruito sui dati WysiQ attuali con la stessa ricetta
+(stessi limiti e shrink). La scelta avviene nell&#x27;AI Feed Stack, per voce:
+
+  Clic destro sulla colonna &quot;Send #&quot; di un feed da AI Case → Original data /
+  Current data. Un tooltip mostra la modalità corrente.
+  Clic destro sulla colonna &quot;Feed&quot; → Delete, o Duplicate. Duplicate aggiunge
+  una seconda voce nella modalità OPPOSTA, per inviare la versione originale e
+  quella attuale una accanto all&#x27;altra (per esempio, confrontare due anni).
+
+I feed aggiunti dal pulsante AI di una window sono sempre sui dati attuali e
+non hanno questa scelta.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-it.html#all-guides">Guide</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../it.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Dominio principale previsto: www.wysiq.net. I domini wysiq.fr, wysiq.eu e wysiq.org vi saranno reindirizzati.</p></div>
+ <div><h2>Prodotto</h2><ul><li><a href="../../../editions-it.html">Edizioni</a></li><li><a href="../../../discover-it.html">Discover</a></li><li><a href="../../../enterprise-it.html">WysiQ Enterprise</a></li><li><a href="../../../features-it.html">Funzionalità</a></li><li><a href="../../../decision-it.html">Dal dato alla decisione</a></li><li><a href="../../../ai-it.html">Expert AI</a></li><li><a href="../../../downloads-it.html">Download</a></li></ul></div>
+ <div><h2>Dati</h2><ul><li><a href="../../../catalog-it.html">Catalogo dati</a></li><li><a href="../../../examples-it.html">Esempi e analisi</a></li><li><a href="../../../store-it.html">Modelli di connettori scaricabili</a></li><li><a href="../../../ecosystem-it.html">WysiNetData ed ecosistema</a></li></ul></div>
+ <div><h2>Risorse</h2><ul><li><a href="../../../guides-it.html">Guide</a></li><li><a href="../../../help-it.html">Documentazione</a></li><li><a href="../../../changes-it.html">Novità</a></li><li><a href="../../../papers-it.html">White paper</a></li><li><a href="../../../videos-it.html">Video</a></li><li><a href="../../../benchmarks-it.html">Dimostrazioni misurate</a></li></ul></div>
+ <div><h2>Informazioni</h2><ul><li><a href="../../../legal-it.html">Note legali e licenze</a></li><li><a href="../../../legal-it.html#producers">Note sui produttori di dati</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>I dati appartengono ai rispettivi produttori. WysiQ ne facilita l’accesso nel rispetto delle loro licenze e condizioni d’uso.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

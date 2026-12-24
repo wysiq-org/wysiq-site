@@ -1,0 +1,56 @@
+COMPILATION UND DEPLOYMENT — WysiQ
+
+Dieser Text beschreibt den Build- und Deployment-Prozess für WysiQ.
+
+BUILD-MODI
+
+onedir (empfohlen für Entwicklung und Tests)
+  PyInstaller bündelt alle Abhängigkeiten in einem Verzeichnis.
+  Schnellerer Start. Einfacheres Debugging.
+  Verzeichnisstruktur bleibt sichtbar.
+
+onefile (für Distribution)
+  Alles in einer einzigen ausführbaren Datei gebündelt.
+  Beim Start in ein temporäres Verzeichnis extrahiert.
+  Etwas langsamerer erster Start.
+
+MODUS WECHSELN
+
+wysiq_set_mode.py schaltet zwischen onedir und onefile um.
+  python wysiq_set_mode.py onedir
+  python wysiq_set_mode.py onefile
+
+BUILD AUSFÜHREN
+
+  python -m PyInstaller wysiq.spec
+
+VERSTECKTE IMPORTE
+
+wysiq.spec enthält eine explizite hiddenimports-Liste für dynamisch
+geladene Module. Bei ImportError zur Laufzeit prüfen, ob das fehlende
+Modul in hiddenimports vorhanden ist.
+
+STARTPUNKT
+
+launch_wysiq.py ist der eigentliche Einstiegspunkt.
+Nicht app.py direkt ausführen.
+
+PORTABILITÄT
+
+WysiQ schreibt nicht in die Windows-Registrierung.
+Kein Internetzugang erforderlich.
+Keine Administratorrechte erforderlich.
+Deinstallation = Ordner löschen.
+
+WORKSPACE-STRUKTUR
+
+WysiQ/
+  queries/         Gespeicherte Queries (.json)
+  tables/          Tabellendefinitionen (.json) und Daten (.parquet)
+  metrics/         Metrikdefinitionen (.json)
+  graphs/          Exportierte Graphen (PNG)
+  presentations/   Aufzeichnungen (PPTX, PDF)
+  autosave/        Automatisch gespeicherte Queries
+  exchange/        Import/Export-Verzeichnis
+  connexions/      Verbindungsprofile
+  params.json      Globale Parameter

@@ -11,6 +11,10 @@ ogni punto reale è tracciato, senza campionamento né aggregazione imposta.
 WysiQ comprende:
   • File: CSV, Excel (una tabella per foglio), Parquet e DuckDB, con
     riconoscimento dei tipi di colonna e delle date.
+    Le cartelle .xlsx sono lette con openpyxl e le vecchie cartelle .xls
+    (Excel 97-2003) con xlrd. La stessa schermata sceglie il foglio.
+    Numeri, date, ore e celle vuote sono conservati. Il file può essere
+    locale o in una cartella condivisa.
   • Archiviazione locale: le tabelle salvate nel workspace sono file
     DuckDB con metadati JSON. Il workspace è una cartella locale o di
     rete, copiabile e utilizzabile per il backup. I dati di un database
@@ -39,16 +43,21 @@ I menu e i pulsanti della barra degli strumenti sono descritti per primi.
 
 
 BARRA DEGLI STRUMENTI — MENU
-Menu Data: Import, Export selected…, Database, Open workspace folder
+
+Menu Data: Import, Export selected…, Database, Networks (Social, Others), MQTT sensors, WysiBroker…, Open workspace folder
 
 Data ▸ Import
-  Data file…                Importare file CSV, Excel, Parquet o DuckDB.
-                            Bulk load carica più file direttamente; Fine load
-                            apre Check file per validare e pulire righe e colonne
-                            e salvare la maschera.
-  Objects from workspace…   Importare tabelle, Queries, Metrics, Scenarios,
-                            Masks, Recipes e profili DB da un altro workspace.
-                            Per recuperare tutto il workspace, copiare la cartella.
+  Data file…                Aprire la finestra di importazione dei file sorgente.
+  Objects from workspace…   Importare oggetti WysiQ da un altro workspace.
+                            È supportata la selezione multipla. WysiQ identifica
+                            automaticamente il tipo dalla cartella: tabelle (.parquet
+                            o .json, trovando automaticamente il file associato),
+                            Queries, Metrics, Scenarios, Masks, Recipes, connessioni DB
+                            e profili/identità AI. Non vengono importati file e documenti
+                            utente (CSV/XLSX, PDF, DOC/DOCX, PPT/PPTX, immagini, video…),
+                            contenuti Exchange, export, presentazioni, snapshot, cache,
+                            log o altre cartelle tecniche. Per riutilizzare un workspace
+                            completo è sufficiente duplicarne la directory.
 
 Data ▸ Export selected…
   Esporta la riga selezionata nella lista:
@@ -59,12 +68,36 @@ Data ▸ Open workspace folder
   Aprire la cartella radice del workspace nell'explorer.
 
 Data ▸ Database
-  Table / View…          Aprire SQL Assistant per tabelle e viste DuckDB.
-  Catalog…               Consultare tabelle locali e remote.
-  WWW Connection…        Gestire fornitori WWW, download Static, tabelle
-                         e aggiornamenti Live.
-  DB Connection…         Configurare WysiQ Folders e sorgenti remote
-                         SQL, REST, OData e MongoDB.
+  Table / View…          Aprire l'Assistente SQL.
+  Catalog…               Aprire il Catalogo tabelle.
+  WWW Connection…        Aprire le connessioni ai fornitori di dati (RTE,
+                         ENTSO-E, meteo, finanza…): download singolo
+                         (Static) o aggiornamenti periodici (Live).
+  DB Connection…         Aprire la finestra Sorgenti dati.
+
+Data ▸ Networks
+  Social…                Schermata guidata « Follow a network » (Bluesky,
+                         Telegram…): l'account necessario appare subito.
+  Others (Orange, TomTom…)…
+                         Finestra WysiBroker, scheda « Other networks »: scegliere
+                         il fornitore (Orange Flux Vision, TomTom Traffic…), il suo
+                         account (link di registrazione, chiave salvata su questo PC),
+                         dove, quando e la tabella, poi « Save and start collecting ».
+
+Data ▸ MQTT sensors
+  MQTT Connection…       Aprire le connessioni MQTT (MQTT Live) senza
+                         grafico: Add…, Edit…, Start, Stop, To graph (aggiunge
+                         la tabella LIVEn al grafico attivo, ultima scheda),
+                         Remove. I messaggi arrivano solo se un grafico
+                         mostra la tabella LIVEn (altrimenti stato « No graph »).
+  Sotto la voce della finestra, il menu mostra lo stato del broker
+  MQTT locale e gli indirizzi da dare ai sensori della rete locale
+  (mqtt://<IP di questo PC>:<porta>). Un clic copia l'indirizzo;
+  « Copy device settings » copia host, porta, utente e password.
+
+Data ▸ WysiBroker…
+  Apre la finestra del collettore WysiBroker (avvio / arresto, JSON,
+  Remote server, Central SQL sources, Other networks, Messages).
 
 Metric
   Catalog                Aprire la finestra Metriche.
@@ -83,6 +116,22 @@ Query
                          Parquet; un XLSX si carica con Data → Import → Data file….
   Graphs                 Aprire la cartella workspace/graphs/ nell'explorer.
   Records                Aprire la cartella workspace/presentations/ nell'explorer.
+  Share…                 Aprire lo Share Center (come il menu Share sotto).
+
+AI
+  Ask AI…                 Chiedere a un'IA sui propri dati: il proprio
+                          chatbot web (ChatGPT, Claude, Gemini… senza chiave
+                          API) o un profilo API. Vedere l'aiuto Ask AI.
+  Answers…                Tutte le risposte IA salvate (visualizzatore HTML).
+  Expert ▸                AI Command Center, AI Cases (replay, bench),
+                          Knowledge, Observatory.
+  Settings…               Profili IA, chiavi, domande (Settings › AI).
+  Help                    Aprire l'aiuto AI / AI Knowledge.
+
+Share
+  Share Center             Aprire lo Share Center per pubblicare o ricevere
+                          Query condivise.
+  History                  Aprire lo Share Catalog (cronologia condivisioni).
 
 Settings
   Manual…                Aprire la scheda Help Folder.
@@ -148,23 +197,55 @@ Nell'area vuota (nessuna riga selezionata)
   Clean workspace…       Rimuove tutte le voci orfane.
 
 
-TIPI DI TABELLA (COLONNA TYPE)
-===============================
+TIPI DI TABELLA (COLONNA TYPE, 3 LETTERE)
+=========================================
 
-TYPE indica la provenienza dei dati, indipendentemente dal modo Static/Live
-e dallo stato dell'acquisizione.
+La colonna TYPE mostra un codice di ORIGINE di tre lettere: da dove
+provengono i dati della tabella. Il codice non cambia con la modalità di
+acquisizione (una volta o Live), lo stato (in corso, in pausa) né
+l'archiviazione nel workspace.
 
-  LWT  Tabella DuckDB creata nel workspace.
-  LFI  File locale importato (CSV, Excel, Parquet…).
-  RFI  File importato da cartella o server remoto.
-  DWT  Tabella derivata da Query, analisi o scenario.
-  LWF  Tabella WysiQ Folder locale, letta senza copia.
-  RWF  Tabella WysiQ Folder remota, letta senza copia.
-  RDB  Database SQL o NoSQL remoto.
-  CDB  Database cloud.
-  WWP  Fornitore WWW accessibile via HTTPS.
-  WOT  Misure di stazioni WWW, per esempio openSenseMap.
-  QUERY  Query salvata nel workspace.
+Workspace e file
+  LWT    Local WysiQ Table — tabella nativa del workspace
+         (tables/<nome>.duckdb) che non proviene né da un'importazione di
+         file né da un connettore: risultato del SQL Assistant o copia
+         di tabella.
+  LFI    Local file import — importata da un file di questo PC (CSV, XLSX,
+         Parquet…).
+  RFI    Remote file import — importata da un file su server o condivisione
+         di rete (\\server\condivisione, smb://, sftp://…).
+  DWT    WysiQ derived table — calcolata in WysiQ (risultato di query,
+         metrica, trasformazione, simulazione, replay locale).
+WysiQ Folders (tabelle condivise)
+  LWF    Local WysiQ Folder — tabella di un WysiQ Folder su questo PC
+         (altro workspace o cartella), letta in memoria all'uso, mai
+         copiata.
+  RWF    Remote WysiQ Folder — idem, cartella su server o condivisione di
+         rete (percorso UNC, o ambito di rete del profilo = remote).
+Database
+  RDB    Private / remote database — server della rete aziendale
+         (PostgreSQL, SQL Server, Oracle, MySQL, SAP HANA, MongoDB…).
+  CDB    Cloud database — Snowflake, BigQuery, Athena, Redshift,
+         Databricks, Azure SQL… o database ospitato nel cloud.
+  RWB    Remote WysiBroker — tabella pubblicata da un WysiBroker (DuckDB V2
+         / Quack) di origine iniziale sconosciuta.
+Internet
+  WWP    WWW provider — API di un fornitore pubblico di dati (RTE, ENTSO-E,
+         Open-Meteo, BCE…), traffico e mobilità.
+  WSN    WWW social network — Telegram, Bluesky…
+  WOT    WWW IoT — piattaforma IoT su Internet (openSenseMap, ThingSpeak,
+         Sensor.Community…).
+Sensori e flussi
+  LMQ    Local / LAN MQTT — broker MQTT su questo PC o sulla rete locale.
+  RMQ    Internet / cloud MQTT — broker MQTT su Internet.
+  LOT    Local IoT (non MQTT) — OPC UA, Modbus, BACnet…
+  EVT    Event stream — flusso di eventi Kafka, SSE, WebSocket…
+IA
+  LAI    Local / LAN AI — IA servita su questo PC o sulla rete locale
+         (Ollama, LM Studio…).
+  WAI    Web / cloud AI — servizio di IA su Internet.
+
+  QUERY  Query salvata (query.json in queries/).
 
 ACQUISIZIONE DELLE TABELLE: STATIC E LIVE
 ========================================
@@ -180,6 +261,7 @@ non sono tipi di tabella.
 
   Live (acquisizione continuativa)
     Una fonte configurata alimenta la tabella nel tempo: interrogazioni
+    periodiche di servizi WWW o MCP, lettura di database connessi oppure
     ricezione di misure, secondo l'edizione. Frequenza e regole di
     aggiornamento dipendono dal connettore. Running indica che
     l'acquisizione è attiva; Pause o Stop la interrompono senza
@@ -216,9 +298,11 @@ Dopo un crash o uscita senza salvare:
 
 WORKSPACE E ACCESSO DISTRIBUITO
 Workspace locali e remoti usano gli stessi oggetti Owner (O) / World (W);
+i nuovi oggetti sono privati. WysiBroker puo raccogliere MQTT, SQL, WWW e
 Social. DuckDB V2 (Quack) espone righe confermate; WysiQ Folder legge
 tabelle DuckDB pubblicate in una cartella condivisa, senza copiarle. DB Connection non
 crea copie permanenti senza Mirror esplicito. Mai aprire direttamente un
+.duckdb Live scritto da WysiBroker. O/W richiede diritti sul server.
 Change Workspace chiude il precedente; Transfer / Update fonde in modo
 permanente, senza conservare oggetti solo in memoria.
 
@@ -251,6 +335,11 @@ Due casi, entrambi supportati:
    Tutto funziona come un'applicazione Windows locale, ma «locale» indica
    la macchina remota:
    • file e workspace: quelli della VM (o di una condivisione che vede);
+   • DB Connection, WWW, MQTT: la rete della VM — il server o il broker
+     devono essere raggiungibili dal cloud (VPN, firewall);
+   • IA locale: AI Setup ▸ This PC cerca Ollama / LM Studio sulla VM; per
+     un Ollama sul proprio PC, indicarne l'indirizzo in Local network (se
+     la rete lo consente);
    • Screen2 e PrtScr seguono gli schermi della sessione remota;
    • memoria e processori (DuckDB, Detach graph): quelli della VM.
    Params ▸ Core mostra il tipo di sessione (Remote Desktop / Citrix) e il

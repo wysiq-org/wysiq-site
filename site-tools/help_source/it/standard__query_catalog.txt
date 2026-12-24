@@ -1,0 +1,125 @@
+Catalogo Query
+==============
+
+Il Catalogo Query elenca tutte le query salvate nel workspace corrente.
+Consente di sfogliare, filtrare, aprire, rinominare ed eliminare query senza
+passare attraverso l'albero della finestra principale.
+
+Zoom testo: Ctrl + rotellina del mouse.
+
+
+BARRA DEGLI STRUMENTI
+=====================
+
+Refresh
+  Ricarica l'elenco delle query dal disco. Usare se delle query sono state
+  salvate o eliminate mentre il catalogo era già aperto.
+
+Open
+  Apre la query selezionata in una finestra Graph. Equivalente al doppio clic
+  sul nome della query.
+
+Rename
+  Apre un dialogo per rinominare la query. Il file JSON viene rinominato
+  e il suo campo interno query_name aggiornato.
+
+Delete
+  Elimina permanentemente la query selezionata. Prima dell'azione viene
+  mostrato un dialogo di conferma.
+
+JSON
+  Apre il JSON grezzo della query selezionata in un visualizzatore di testo
+  in sola lettura. Utile per ispezionare la definizione completa senza aprire
+  una finestra Graph. Supporta Ctrl + rotellina del mouse (zoom) e scorrimento
+  orizzontale.
+  Search (in basso a sinistra): digitare una parola, << / >> (o Invio /
+  Maiusc+Invio) per l'occorrenza precedente / successiva, contatore n/N.
+  Ctrl+F: campo di ricerca, Esc: cancellare.
+
+?
+  Apre questa finestra di aiuto.
+
+
+PANNELLO SINISTRO: FILTRI ED ELENCO QUERY
+==========================================
+
+Filtri del catalogo
+--------------------
+  Query like
+    Filtra l'elenco query su una sottostringa del nome della query.
+
+  Table like
+    Filtra le query che referenziano una tabella il cui nome contiene
+    il testo digitato.
+
+  Entrambi i filtri possono essere combinati.
+
+Elenco Query
+------------
+  Colonna See (Owner / World)
+    O = Owner: query privata (impostazione iniziale al salvataggio).
+    W = World: query condivisa nel workspace.
+    Clic destro sulla query: Owner o World; solo il proprietario puo cambiare.
+    Clic sull'intestazione See: All Owner / All World sulle proprie query.
+    La condivisione include Rules & Vars dipendenti se autorizzate, ma NON
+    cambia mai i permessi delle tabelle.
+    Mostra/nascondi nell'albero Main rimane personale: clic destro >
+    Hide/Show in Main oppure Spazio; salvato in params.json.
+
+  Ordinamento
+    Clic sull'etichetta di intestazione "Queries [A-Z ▲]" per ciclare tra
+    quattro modalità: A-Z, Z-A, Data crescente, Data decrescente.
+
+Elenco Tabelle (a destra di Queries)
+--------------------------------------
+  Elenca tutte le tabelle distinte referenziate dalle query caricate.
+  Clic su un nome di tabella per filtrare. Clic su "(all)" per rimuovere
+  il filtro tabella.
+
+
+MENU CONTESTUALE SU UNA QUERY (clic destro)
+============================================
+  Open                    Apre la query in una finestra Graph.
+  Rename…                 Rinomina la query.
+  Save metrics to catalog Salva le metriche virtuali della query nel catalogo
+                          metriche se non esistono già.
+  Delete                  Elimina permanentemente la query.
+
+
+PANNELLO DESTRO: DETTAGLIO QUERY
+==================================
+
+Intestazione Query
+------------------
+  Query     Nome della query selezionata.
+  Owner     Proprietario memorizzato nel JSON (se presente).
+  Table     Tabella di riferimento della query.
+  Modified  Timestamp dell'ultima modifica memorizzato nel JSON.
+
+Elenco Serie
+------------
+  Mostra le serie (colonne) definite nella query selezionata.
+
+  Colonne:
+    @      Marcatore metrica: @ per metrica normale, ❄ per metrica
+           bloccata (frozen).
+    Serie  Nome della colonna o della metrica.
+    Axe    Asse: X, Yl o Yr.
+    G      ✓ se la serie è tracciata nella vista grafico.
+    T      ✓ se la serie appare nella vista tabella.
+    A      ✓ se la serie è attiva nella vista area.
+    Coeff  Coefficiente di scala applicato alla serie.
+
+  Doppio clic su una serie metrica apre direttamente il Combo Editor.
+
+Visualizzatore JSON
+-------------------
+  Mostra il JSON grezzo della query selezionata. Sola lettura; usare Open
+  per modificare la query tramite la finestra Graph.
+  Ctrl + rotellina del mouse per lo zoom.
+
+SELEZIONE PERSONALE NELLA FINESTRA MAIN
+=======================================
+O/W indica un permesso condiviso, non una casella per la finestra Main.
+Clic destro > Hide/Show in Main, o Spazio, nasconde o mostra una query solo
+per l'utente corrente (hidden_queries in params.json).

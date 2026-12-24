@@ -66,6 +66,7 @@ Botones de paletas (lado derecho)
              mando es compartido por todos los gráficos abiertos.
   Series     Abre la paleta Series (series, estilos, métricas, ejes).
   PCA        Abre el taller PCA (análisis de componentes principales).
+  AI Center  Abre el AI Command Center.
   Table      Abre la paleta Tabla (columnas, orden, filtros, exportación).
   Area       Abre la paleta Area (rectángulo, estadísticas, pruebas, PCA,
              Identify/Fit).
@@ -249,6 +250,9 @@ Detach to new process — calcular en paralelo
     ventana principal; se cierra con su último gráfico o al cerrar WysiQ.
   • Un único mando Graph controla todos los procesos; su lista indica
     P1 · …, P2 · …
+  • P1 / P2 (número de proceso) solo aparece en los títulos mientras hay
+    varios procesos; con un único proceso el título muestra solo el nombre
+    de la query.
 
 
 ══════════════════════════════════════
@@ -295,6 +299,13 @@ Display     Opciones (pantalla y exportaciones PNG/PDF):
             One per name — multitabla: una sola entrada por nombre de serie
             (RTE2022.Eolien, RTE2023.Eolien… → « Eolien ») en la leyenda y en la
             lista inferior; ● actúa sobre todo el grupo.
+Units       Unidades de las escalas, como textos flotantes igual que el título:
+            Y (escala izquierda), Yr (escala derecha, su propia unidad) y X
+            (útil si X no es una fecha). Campo vacío = sin texto.
+            Con Legend abierta, cada unidad se arrastra con el ratón;
+            texto, posición y visualización se guardan en la consulta.
+            Reset pos las devuelve arriba de las escalas (X: abajo a la derecha).
+            Size y la muestra de color: tamaño y color de las tres unidades.
 Series columns  De 1 a 8 columnas para la lista de series de la leyenda.
             La lista de valores del cursor utiliza automáticamente
             la misma disposición (X e Y permanecen arriba). Las entradas

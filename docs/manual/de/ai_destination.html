@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI-ZUGRIFF — Tabelle an eine KI kopieren — WysiQ</title>
+<meta name="description" content="KI-ZUGRIFF — Tabelle an eine KI kopieren">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_destination.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/ai_destination.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_destination.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_destination.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/ai_destination.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_destination.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="KI-ZUGRIFF — Tabelle an eine KI kopieren — WysiQ"><meta property="og:description" content="KI-ZUGRIFF — Tabelle an eine KI kopieren"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_destination.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "KI-ZUGRIFF — Tabelle an eine KI kopieren — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_destination.html"}</script>
+</head>
+<body data-page="manual:ai_destination">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/ai_destination.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/ai_destination.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/ai_destination.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/ai_destination.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/ai_destination.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / KI und Expertenwerkzeuge (vollstaendiges Quellhandbuch)</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>KI-ZUGRIFF — Tabelle an eine KI kopieren</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">KI-ZUGRIFF — Tabelle an eine KI kopieren
+
+« Add AI access… » in Create table / Save zeigt die Profile aus AI Setup. Mehrere Profile sind auswählbar. Diese WysiQ Full Python-Version verwendet nur direkte Kopien und fordert keinen Zugriff über einen externen Datensammler an.
+
+Origin: LAI = lokale KI/Firmennetz; WAI = Web-/Cloud-KI. Platform zeigt Datei-API, Tools, Sandbox und MCP (ggf. durch Test AI capabilities erkannt).
+
+Copy exportiert die Tabelle und einen JSON-Deskriptor (Spalten, Einheiten, Zeitabstand, Herkunft, Quellen, Zeitraum) über die Datei-API der KI-Plattform. Format: Parquet oder CSV, soweit unterstützt. Häufigkeit: Once, At each Save oder Live für Live-Tabellen. Copy period (from/to) begrenzt den exportierten Zeitraum.
+
+Ohne Datei-API ist Copy deaktiviert. ANALYSIS ONLY und snapshot=none verbieten den Export. Nur Eigentümer oder Benutzer mit control-Recht können Kopien freigeben. Cloud-Kopien (WAI) erfordern eine ausdrückliche Bestätigung. Das Profil muss send_raw_data erlauben und max_raw_points bzw. copy_max_raw_points beachten.
+
+Bei Create table / Save gelten die Einstellungen nach EXEC. WysiQ bereitet Exporte vor und lädt sie im Hintergrund hoch. At each Save wiederholt die Kopie. Revoke löscht die Datei, wenn die Plattform dies erlaubt, sonst bleibt eine Warnung. Metadaten: ai_access; Protokoll: &lt;workspace&gt;/AI/destinations/journal.jsonl.
+
+Nach dem Upload gelten die Speicher- und Löschregeln der KI-Plattform. Historische externe Zugriffsanfragen in älteren Metadaten bleiben inaktiv.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

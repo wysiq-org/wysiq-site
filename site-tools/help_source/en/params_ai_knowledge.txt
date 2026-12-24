@@ -1,0 +1,107 @@
+AI SETTINGS — Questions · Knowledge · Sessions  (Settings › AI tab)
+
+
+QUESTIONS TAB
+Library of reusable questions to insert into the AI Analyst prompt.
+Files are stored in: WysiQ/AI/Feed/<language>/<question_name>/question.txt
+
+Inserting a question into AI Analyst
+    Double-click on a question in the list → inserts the full text
+    into the prompt field of the AI Analyst window open in the background.
+    Ctrl+D does the same from the list.
+    Ctrl+C on the text on the right → inserts the selected text (or the
+    full body if nothing is selected).
+
+Create question…
+    Opens an editor to create a new question.txt file in
+    WysiQ/AI/Feed/<language>/<question_id>/.
+    The folder name serves as the label in the list (spaces = underscores).
+
+Language
+    Selects the language folder of questions to display.
+    Questions from a second folder (English) are added as a supplement
+    if the chosen language does not cover all folders.
+
+Search in Questions
+    The Search field filters the question list on the left AND highlights
+    occurrences in the text on the right.
+    The << and >> buttons navigate between occurrences in the text.
+    The current occurrence is highlighted in orange, others in yellow.
+
+Right-click on a question
+    Edit — opens the full editor (id rename + text editing).
+    Duplicate — copies the question into a new folder.
+    Rename — renames the folder without opening the text editor.
+    Delete — permanently deletes the question folder.
+
+
+KNOWLEDGE TAB
+Knowledge files are JSON files sent to the AI at each connection
+(Connect button in AI Analyst). They provide the AI with the permanent
+context of your domain: business definitions, interpretation rules,
+nomenclatures, conventions, sector ontologies.
+
+Single directory: WysiQ/AI/protocol/
+    WysiQ technical schemas (Protocol v0.2) and your Knowledge files
+    coexist in the same directory. All JSON files in the directory
+    are listed in the Knowledge screen with their individual Send state.
+    Default WysiQ files (000_protocol_handshake…, 001_ai_response…
+    etc.) are present from installation. You can freely add your own
+    business context JSON files.
+
+Send column  ☑ / ☐
+    Clicking the checkbox toggles the file state: ☑ = sent at connection,
+    ☐ = ignored. The state of each file is remembered between sessions in
+    WysiQ/AI/protocol_send_selection.json.
+    Only checked files are included in the WysiQ Protocol v0.2 handshake
+    transmitted at the start of each AI session.
+
+What the AI does with Knowledge files
+    At Connect, WysiQ sends all ☑ files as system context.
+    The AI then recognises your product codes, units, business thresholds,
+    series names or any interpretation rule specific to your domain, without
+    you having to repeat it with each question.
+
+Language of Knowledge files
+    Knowledge files have no predefined language: write them in the working
+    language of your domain. Default WysiQ schemas are in English.
+
+Create Knowledge…
+    Creates a new JSON file in WysiQ/AI/protocol/.
+    The content can be any free structure: object, array, dictionary.
+    JSON validation is performed on save — an invalid JSON is rejected.
+
+Search in Knowledge
+    The Search field filters the list on the left AND highlights in the
+    JSON preview on the right. The << and >> buttons navigate between
+    occurrences.
+
+Right-click on a file
+    Edit — opens the built-in JSON editor with save-time validation.
+    Duplicate — copies the file under a new name.
+    Rename — renames the file (the Send state follows the rename).
+    Delete — permanently deletes the file.
+
+
+SESSIONS TAB
+Sessions archive all AI exchanges per WysiQ query.
+Each session groups the questions asked, answers received,
+tokens consumed and HTML files exported for that query.
+
+The Sessions screen lets you:
+    Browse the AI exchange history by query.
+    Re-read a past answer in the built-in HTML viewer.
+    Compare two sessions on the same query.
+    Resume an existing session from the AI Analyst window.
+
+Sessions are stored in: WysiQ/AI/sessions/<query_name>/
+
+
+PROFILE TAB
+A Profile is a configured instance of an AI provider: model, URL,
+API key, temperature and timeout. Multiple profiles can coexist;
+the profile marked Default is connected automatically when AI Analyst
+opens if Auto-connect is enabled.
+
+For detailed help on profile fields, open the Profile tab
+and click the ? button on that tab.

@@ -1,0 +1,31 @@
+MCP ARGUMENTS — GUIDED INPUT
+============================
+The chosen MCP tool publishes its own JSON Schema. Its fields are not universal.
+Required * fields must be filled. Optional fields are sent only when Use is
+checked. Types include text, integer, number, boolean, list and JSON object.
+Defaults are provider suggestions, not verified WysiQ settings.
+Example JSON syntax: {"city":"atlanta","radius":3}. Only use keys that exist
+in the selected tool schema. For an array enter ["a","b"]; for an object,
+enter {"key":"value"}. The editor validates basic types and required fields,
+then updates JSON arguments; it DOES NOT call the server automatically.
+Click Test / Read data in the main window to execute the read-only tool.
+Changing tools resets the arguments. Never put passwords or API keys into a
+profile shared with others. Read-only labels are advisory; trust the provider.
+The From/To fields are local filters, not the tool's own date parameters.
+
+CITY AND CATEGORY CHOICES
+-------------------------
+When the server enumerates cities in JSON Schema (enum, oneOf) or a
+'One of: ...' description, Cities... opens a searchable alphabetical tree.
+Search by city name or slug and double-click to select. WysiQ sends the
+exact server-provided code. Short category lists are dropdowns. Choosing
+a city enables its optional Use checkbox. Uncheck optional fields to omit
+them entirely. When no list is given, free-text entry remains available.
+
+TOOL SAFETY
+-----------
+[read]: server declares an explicitly read-only tool.
+[verify]: unannotated search/read-like tool; each call requires your explicit
+one-time confirmation, and unattended Live polling is prohibited.
+[blocked]: explicit write/destructive tool or unrecognized operation.
+Even [read] is only an advisory hint. Trust the provider before calling.

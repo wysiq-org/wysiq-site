@@ -101,6 +101,14 @@ Align on wählt die gemeinsame X und setzt dasselbe X0 in der Serienpalette:
   Real dates, Sequence (Tabellen nacheinander, Daten ignoriert),
   Drop year, Drop month, Same weekday, Same time of day.
 Ein von Hand gesetzter X place bleibt eine Zeilenposition.
+Mit Drop year / Drop month / Same weekday / Same time of day:
+  - X Min / X Max INNERHALB des gefalteten Zeitraums zoomen den Graphen
+    (Daten des Referenzzeitraums); Grenzen außerhalb werden ignoriert.
+  - Eine Tabelle mit eigenem Takt (Shrink AVG/SUM/MIN/MAX, Expand, ein
+    Zeit-Step oder Match dates) wird auf dem gefalteten Kalender neu
+    abgetastet, z. B. RTE2025 (15mn) gemittelt auf den 30mn-Takt von RTE2022.
+  - Der 29. Februar wird auf den 28. Februar gefaltet, wenn das
+    Referenzjahr kein Schaltjahr ist.
 
 Sequenzielles Layout (<-><-><->, Offsets nicht manuell eingegeben):
   Eine Sekundärtabelle mit Datums-X wird nach ihren ECHTEN DATEN auf dem

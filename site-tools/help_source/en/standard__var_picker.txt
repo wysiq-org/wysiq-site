@@ -1,0 +1,132 @@
+Variables Picker — Help
+WysiQ
+
+Compact list opened from metric numeric fields (right-click on k, +/-, Min,
+Max, Δ, Fill, Lag, WHERE value…).
+
+
+OPEN / INSERT
+=============
+
+Right-click a bound field → open this picker.
+Click a row → insert &ref into the active field.
+« Stay open » keeps the picker visible while you edit the metric field.
+
+Filters Theme / Variable narrow the list (session memory).
+
+
+CREATE A VARIABLE
+=================
+
+New… creates a variable without going through the Variables Catalog: theme,
+name, value, unit, description. An unknown theme name creates the theme.
+When a field is targeted (metric, WHERE value…), the new variable's ref is
+inserted into it. Opened from Rules & params ▸ Rules & Vars… (no target field),
+the variable is just created and selected.
+Right-click a row: Create / Duplicate / Rename / Delete.
+
+
+THRESHOLDS AND QUERY
+The Thresholds button next to Catalog opens the thresholds editor. From a
+graph, it initially shows rules for the current Query; All workspace shows
+every threshold. This view filter never changes saved rules.
+
+IN QUERY / SHOW / VARS SERIES
+==============================
+
+IN
+  ✓ = variable used by at least one metric in the open query
+      (combo k/+/−/Min/Max/Δ/Fill, WHERE, table WHERE…).
+
+Show  (IN variables only)
+  Toggle preview visibility for that variable.
+  Click the Show header → all ON / all OFF.
+  Series palette G/T/A flags are kept; preview only filters metrics.
+
+Vars series
+  • List restricted to IN variables.
+  • Description column replaced by sliders (range anchored on JSON value
+    and current simulated value).
+  • Other metrics are hidden in the graph preview until you turn Vars series off.
+  • Hover / right-click on the Variable name still shows the metrics list.
+  • The window shrinks to its sliders and gets its size back when Vars
+    series is unchecked.
+
+PLOT
+  Refresh the graph (same as Series palette PLOT) after changing values.
+
+
+METRICS USING THIS VARIABLE
+============================
+
+Hover the Variable column (normal mode) or the variable name (Vars series):
+  tooltip « Uses: … » (direct refs) and « Depends: … » (combo/alias chain).
+
+Right-click the Variable name:
+  read-only list of metric names, then Insert ref / Duplicate / Rename / Delete.
+
+
+VALUE — SIMULATE vs SAVE
+=========================
+
+Click the Value cell (or the value label in Vars series mode) to edit inline.
+
+Simulated value
+  Applied immediately to metrics and preview (Min/Max caps follow simulated values).
+  Shown with a trailing * (unsaved).
+
+Save
+  Writes all simulated values to workspace theme JSON on disk.
+  Enabled only when at least one * value exists.
+  Confirmation dialog before writing.
+
+Close without Save
+  Discards all simulated (*) values and restores JSON values.
+  Clears variable preview on the graph.
+
+
+WINDOW
+======
+
+Default size is wider so PLOT and ? stay visible.
+Position and size are saved per query (like Series / Table palettes).
+
+Resize or move the window — geometry is restored next time you open this query.
+
+
+METRIC FIELDS (&x.y)
+====================
+
+In the Composition editor a variable is shown in its compact form &x.y
+(x = theme number, y = variable number), e.g. &1.4.
+Hover the field → tooltip with theme, name, value, unit and description,
+e.g. « &1.4 = energie.min_nucl = 35000 MW ».
+Right-click the field → opens this picker.
+&x.y numbers are local to the workspace: the query stores the name form
+(&theme.variable), portable across workspaces.
+
+
+SORT
+====
+
+Click a header (IN, Ref, Theme, Variable, Value, Description): ascending
+sort; click again: descending. No marker is drawn in the header.
+
+
+?
+  This help (language from application Params).
+
+
+GRAPH DISPLAY / STYLE
+=====================
+
+Show keeps its existing query-preview selection behavior.
+Display is separate: check it to draw the variable directly on the graph.
+A numeric value adds a horizontal reference line with its name and value;
+an expression using series creates a curve if its source series are available.
+Display defaults to OFF and does not modify Series, Metrics or WHERE clauses.
+Style opens the style popup WITHOUT Position: color, depth, type, marker,
+size, alpha and Blink. Normal / Below / Above are available; Below and Above
+inherit Normal values until explicitly customized. Display and styles are
+saved in the workspace theme JSON and restored when reopened. Blink can also
+be enabled for ordinary series in Normal mode.

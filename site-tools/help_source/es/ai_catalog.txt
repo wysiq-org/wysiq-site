@@ -1,0 +1,66 @@
+AI MODEL CATALOG  (Ajustes › Pestaña IA › Catalog… / Discover…)
+
+Explore los modelos de IA conocidos y cree Perfiles a partir de ellos.
+Se abre en dos modos: Catalog (lista sin conexión) y Discover (consulta
+en vivo de sus proveedores).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MODELOS — ORDENADOS ALFABÉTICAMENTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Los modelos se muestran en orden alfabético — sin favoritismo. Todos los
+proveedores (anthropic, cursor, deepseek, google, groq, mistral, ollama,
+openai, openrouter, qwen, xai…) aparecen en la misma lista ordenada.
+Dentro de cada grupo, los modelos también están ordenados por nombre.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ICONOS EN LA COLUMNA MODELO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💾  Local — modelo en su PC o LAN (Ollama, LM Studio…).
+🔗  Memoria en servidor — el proveedor cloud guarda caché o archivos
+    entre llamadas (OpenAI, Anthropic, Gemini, Kimi…).
+Sin icono: cloud sin caché/archivos (OpenRouter, Mistral, Groq…).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CATALOG vs DISCOVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Catalog   Lista sin conexión integrada en WysiQ, siempre disponible.
+Discover  Consulta en vivo de los proveedores con su clave API. Muestra
+          solo los modelos accesibles ahora. Recurre al catálogo sin
+          conexión si un proveedor no responde.
+Scan LLM…  (Configuración › AI) Detección en vivo de Ollama, LM Studio
+          y servidores compatibles OpenAI en este PC o la LAN.
+          Ayuda: ? en ese diálogo.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ENTRADA DE CATÁLOGO vs PERFIL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Entrada catálogo  Descripción de un modelo — proveedor, nombre, tamaño
+                  de contexto, etiquetas. Solo lectura, igual para todos.
+Perfil            Su instancia configurada: modelo + clave API + parámetros
+                  (temperatura, máx. tokens, timeout…).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COLUMNAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☑ / ☐       Clic en cualquier lugar de una fila para alternar. Espacio también funciona.
+Proveedor   El proveedor de API (anthropic, openai, google…).
+Modelo      Nombre del modelo. ★ = recomendado WysiQ. 💾 = local. 🔗 = memoria servidor.
+Ctx         Tamaño de la ventana de contexto en K tokens.
+Etiquetas   Capacidades: chat, reasoning, data, code, memory…
+Estado      exists = ya existe un perfil. live = modo Discover únicamente.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BOTONES DE LA BARRA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Filtro [___]       Escribir para filtrar por proveedor, nombre o etiqueta.
+All                Marcar todos los modelos visibles.
+None               Desmarcar todos.
+★ Rec              Marcar solo los modelos recomendados.
+Aplicar selección  Crea un Perfil por modelo marcado.
+Cerrar             Cerrar sin cambios.

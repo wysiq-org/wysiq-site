@@ -1,0 +1,66 @@
+AREA — TESTS-PANEL
+
+Zweck
+Statistische Tests auf den in der Area-Palette ausgewählten Serien durchführen
+(die mit Schalter A = EIN). Tests werden entweder auf der aktuellen Rechteckauswahl
+oder auf der vollständigen Serie berechnet (Scope: All).
+
+Steuerelemente
+Area / All     Geltungsbereich der für Tests verwendeten Daten.
+               • Area  : nur Punkte innerhalb des aktuellen Rechtecks.
+               • All   : vollständige Serie unabhängig vom Rechteck.
+
+Max            Maximale Anzahl berechneter paarweiser Vergleiche.
+               Diesen Wert erhöhen, wenn viele A-Serien vorhanden.
+
+pAdj           Mehrfachtestkorrektur-Methode, die auf alle p-Werte in den
+               Pair- und p_adj-Spalten angewendet wird:
+               • BH    Benjamini–Hochberg (FDR). Empfohlener Standard.
+               • Holm  Schritt-für-Schritt Holm–Bonferroni. Konservativer.
+               • Bonf  Bonferroni. Am konservativsten.
+
+Mode           Welche Testfamilie berechnet werden soll:
+               • Pairwise  Tests für jedes Paar von A-Serien.
+               • Group     ANOVA / Kruskal / Tukey / Dunn (≥ 3 Serien).
+               • Both      Beide Familien ausführen.
+
+ReCalc         Berechnung auslösen. Tests laufen NICHT automatisch,
+               um Verlangsamungen bei großen Datensätzen zu vermeiden.
+               ReCalc immer nach Änderung von Scope, Mode oder
+               Serienauswahl in der Statistiktabelle klicken.
+
+Ergebnistabelle
+Test     Name des Tests oder der Metrik.
+Pair     Beteiligte Serien (z.B. "S1 vs S2").
+stat     Teststatistik (r, t, W, F, H …).
+p        Roher p-Wert.
+p_adj    Korrigierter p-Wert (Methode aus pAdj-Feld).
+n        Stichprobengröße (Anzahl übereinstimmender Punkte).
+note     Zusätzliche Information (z.B. "paired", "non-param").
+
+Paarweise Tests (Mode = Pairwise oder Both)
+Pearson r     Linearer Korrelationskoeffizient + zweiseitiger p-Wert.
+Spearman r    Rangkorrelation + p-Wert.
+t-test        Gepaarter t-Test auf ausgerichteten X-Werten.
+Wilcoxon      Wilcoxon-Vorzeichen-Rang-Test (gepaart, nicht-parametrisch).
+MAE           Mittlerer absoluter Fehler (kein p-Wert).
+RMSE          Wurzel des mittleren quadratischen Fehlers (kein p-Wert).
+Cohen d       Effektgröße für die gepaarte Differenz (kein p-Wert).
+
+X-Werte der Serien werden durch Nähe mit dem Toleranzwert (Tol) im
+Area-Palette-Kopf abgeglichen.
+
+Gruppentest (Mode = Group oder Both, ≥ 3 A-Serien)
+Levene / Bartlett   Varianzgleichheitstests.
+ANOVA (einfaktorig)  Parametrischer Test für gleiche Mittelwerte über alle Gruppen.
+Kruskal             Nicht-parametrische Alternative zu ANOVA.
+
+Tipps
+• Bestimmte Zeilen in der Statistiktabelle vor ReCalc auswählen, um Tests auf
+  diese Serien zu beschränken.
+• Scope = Area verwenden, um Serien innerhalb eines bestimmten Zeitfensters zu
+  vergleichen, ohne die Serienauswahl zu ändern.
+• Die p_adj-Spalte wird immer angezeigt; BH für explorative Analysen verwenden,
+  Bonferroni wenn ein einziges falsch-positives Ergebnis kritisch wäre.
+• Ergebnisse werden zwischengespeichert: ReCalc nur bei Daten-, Scope-, Mode-
+  oder Rechteck-Änderungen nötig.

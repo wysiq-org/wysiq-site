@@ -1,0 +1,61 @@
+ÁREA — PANEL DE PRUEBAS
+
+Propósito
+Ejecutar pruebas estadísticas en las series seleccionadas en la paleta de Área
+(aquellas con el interruptor A = ACTIVADO). Las pruebas se calculan sobre la
+selección rectangular actual o sobre la serie completa (Scope: All).
+
+Controles
+Area / All     Ámbito de los datos utilizados para las pruebas.
+               • Area  : solo puntos dentro del rectángulo actual.
+               • All   : serie completa independientemente del rectángulo.
+
+Max            Número máximo de comparaciones por pares calculadas.
+               Aumentar este valor si hay muchas series A.
+
+pAdj           Método de corrección de pruebas múltiples aplicado a todos los
+               p-valores en las columnas Pair y p_adj:
+               • BH    Benjamini–Hochberg (FDR). Predeterminado recomendado.
+               • Holm  Holm–Bonferroni paso a paso. Más conservador.
+               • Bonf  Bonferroni. El más conservador.
+
+Mode           Qué familia de pruebas calcular:
+               • Pairwise  Pruebas para cada par de series A.
+               • Group     ANOVA / Kruskal / Tukey / Dunn (≥ 3 series).
+               • Both      Ejecutar ambas familias.
+
+ReCalc         Activar el cálculo. Las pruebas NO se ejecutan automáticamente
+               para evitar ralentizaciones en conjuntos de datos grandes.
+               Siempre hacer clic en ReCalc después de cambiar scope, mode o
+               selección de series.
+
+Tabla de resultados
+Test     Nombre de la prueba o métrica.
+Pair     Series involucradas (p.ej. "S1 vs S2").
+stat     Estadístico de prueba (r, t, W, F, H …).
+p        p-valor bruto.
+p_adj    p-valor ajustado (método elegido en el campo pAdj).
+n        Tamaño de muestra (número de puntos coincidentes).
+note     Información adicional (p.ej. "paired", "non-param").
+
+Pruebas por pares (Mode = Pairwise o Both)
+Pearson r     Coeficiente de correlación lineal + p-valor bilateral.
+Spearman r    Correlación de rangos + p-valor.
+t-test        t-test pareado en X alineado.
+Wilcoxon      Prueba de rangos con signo de Wilcoxon (pareada, no paramétrica).
+MAE           Error absoluto medio (sin p-valor).
+RMSE          Raíz del error cuadrático medio (sin p-valor).
+Cohen d       Tamaño del efecto para la diferencia pareada (sin p-valor).
+
+Pruebas de grupo (Mode = Group o Both, ≥ 3 series A)
+Levene / Bartlett   Pruebas de igualdad de varianzas.
+ANOVA (una vía)     Prueba paramétrica para medias iguales entre grupos.
+Kruskal             Alternativa no paramétrica a ANOVA.
+
+Consejos
+• Seleccionar filas específicas en la tabla estadística antes de hacer clic
+  en ReCalc para restringir las pruebas a esas series.
+• Usar Scope = Area para comparar series dentro de una ventana temporal
+  específica sin cambiar la selección de series.
+• La columna p_adj siempre se muestra; usar BH para análisis exploratorio
+  y Bonferroni cuando un solo falso positivo sería crítico.

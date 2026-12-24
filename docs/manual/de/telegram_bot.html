@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TELEGRAM BOT — Setup — WysiQ</title>
+<meta name="description" content="TELEGRAM BOT — Setup">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/telegram_bot.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/telegram_bot.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/telegram_bot.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/telegram_bot.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/telegram_bot.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/telegram_bot.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="de">
+<meta property="og:title" content="TELEGRAM BOT — Setup — WysiQ"><meta property="og:description" content="TELEGRAM BOT — Setup"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/de/telegram_bot.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "TELEGRAM BOT — Setup — WysiQ", "inLanguage": "de", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/de/telegram_bot.html"}</script>
+</head>
+<body data-page="manual:telegram_bot">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Sprache">DE</summary><div class="drop-panel"><a href="../../../docs/manual/fr/telegram_bot.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/telegram_bot.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/telegram_bot.html" lang="de" hreflang="de" aria-current="true">Deutsch</a><a href="../../../docs/manual/es/telegram_bot.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/telegram_bot.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menü</summary><div class="drop-panel"><a href="../../../de.html">Startseite</a><a href="../../../editions-de.html" class="nav-world">Editionen</a><a href="../../../catalog-de.html">Datenkatalog</a><a href="../../../features-de.html">Funktionen</a><a href="../../../examples-de.html">Beispiele und Analysen</a><a href="../../../guides-de.html" aria-current="page">Anleitungen</a><a href="../../../downloads-de.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-de.html">Anleitungen</a> / Datenaktualisierung und Freigabe</p><p class="product">Integrierte WysiQ-Hilfe</p><h1>TELEGRAM BOT — Setup</h1></div></section><section class="section"><div class="wrap"><article class="prose"><div class="note info"><p>Historische Verweise auf MQTT, IoT und WysiBroker in diesem Quellhandbuch sind keine Funktionen der neuen WysiQ-Editionen. WysiBroker übernimmt den Transport; WysiQ behält Analyse und Datenaktualisierung.</p></div><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">TELEGRAM BOT — Setup
+
+See the English or French help for full instructions.
+
+Step 1: Open @BotFather in Telegram → /newbot
+        → give a name → give a username ending in &#x27;bot&#x27;
+        → copy the token
+
+Step 2: In WysiQ, fill in ID / Name / @User / Token
+        → click Verify &amp; Save
+
+Step 3: Each recipient sends /start to your bot
+        → click Scan new contacts in WysiQ
+
+👍 Help WysiQ grow — include &#x27;wysiq&#x27; in your bot name.
+
+Multiple bots supported — one per team or project.
+
+
+============================================
+TELEGRAM — LIVE-EMPFANG MIT WYSIBROKER
+============================================
+Unter Database &gt; Social Networks &gt; Social Connections Telegram auswaehlen.
+Lokal: bestehende Bot-ID aus Share &gt; Telegram auswaehlen; Share-Ordner wird vorbelegt. Linux-Server: keine Share-Bot-ID angeben; token_env setzen und das Geheimnis in der Serverumgebung hinterlegen.
+
+allowed_chats muss ausdruecklich die Kanalnamen @kanal oder IDs -100... enthalten. Der Bot muss Mitglied des Kanals/der Gruppe sein und die erforderlichen Rechte besitzen. Test ruft getMe auf, ohne Nachrichten abzurufen. Verbindung und Monitor speichern, danach WysiBroker neu starten.
+
+Social Monitor nutzt AND/OR/NOT, Hashtags, Xmin/Xmax, Live-Szenarien, DuckDB und die WysiQ-Auswertung. Accounts kann eine Teilmenge der erlaubten Telegram-Chats waehlen, keine Bluesky-DIDs. Volltext wird standardmaessig nicht gespeichert. Posts zaehlt beobachtete Beitraege; bei anonymen Kanalposts entspricht Authors dem Kanal. Reaktionen sind unbekannt, nicht null. Bearbeitungen werden beruecksichtigt; allgemeine Loeschereignisse liefert die Bot API nicht.
+
+Nur WysiBroker verwendet getUpdates. Share &gt; Telegram Scan liest gespeicherte /start-Abonnenten; /stop deaktiviert Empfaenger beim naechsten Scan. HTML-Versand bleibt erhalten. Andere private Nachrichten werden nicht gespeichert. Eine sichere Fernsynchronisation der Abonnenten fehlt noch.
+
+Keine globale Kanalsuche, kein beliebiger historischer Zugriff; Telegram speichert Bot-Updates maximal 24 Stunden. Ergebnisse sind keine vollstaendige Statistik. Keine verdeckte Geolokalisierung. AI/ML-Nutzung der Telegram-Daten unterliegt API-Beschraenkungen. DuckDB V2 Fernzugriff ist noch nicht produktiv abgesichert.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-de.html#all-guides">Anleitungen</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../de.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Geplante Hauptdomain: www.wysiq.net. Die Domains wysiq.fr, wysiq.eu und wysiq.org werden dorthin umgeleitet.</p></div>
+ <div><h2>Produkt</h2><ul><li><a href="../../../editions-de.html">Editionen</a></li><li><a href="../../../discover-de.html">Discover</a></li><li><a href="../../../enterprise-de.html">WysiQ Enterprise</a></li><li><a href="../../../features-de.html">Funktionen</a></li><li><a href="../../../decision-de.html">Von Daten zur Entscheidung</a></li><li><a href="../../../ai-de.html">Expert AI</a></li><li><a href="../../../downloads-de.html">Download</a></li></ul></div>
+ <div><h2>Daten</h2><ul><li><a href="../../../catalog-de.html">Datenkatalog</a></li><li><a href="../../../examples-de.html">Beispiele und Analysen</a></li><li><a href="../../../store-de.html">Herunterladbare Konnektorvorlagen</a></li><li><a href="../../../ecosystem-de.html">WysiNetData und Ökosystem</a></li></ul></div>
+ <div><h2>Ressourcen</h2><ul><li><a href="../../../guides-de.html">Anleitungen</a></li><li><a href="../../../help-de.html">Dokumentation</a></li><li><a href="../../../changes-de.html">Änderungen</a></li><li><a href="../../../papers-de.html">Whitepaper</a></li><li><a href="../../../videos-de.html">Videos</a></li><li><a href="../../../benchmarks-de.html">Gemessene Demonstrationen</a></li></ul></div>
+ <div><h2>Informationen</h2><ul><li><a href="../../../legal-de.html">Rechtliche Hinweise und Lizenzen</a></li><li><a href="../../../legal-de.html#producers">Hinweise zu den Datenproduzenten</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Die Daten gehören ihren Produzenten. WysiQ erleichtert den Zugang unter Beachtung ihrer Lizenzen und Nutzungsbedingungen.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

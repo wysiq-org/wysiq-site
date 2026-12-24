@@ -6,8 +6,18 @@ de las tablas en UNA página. Sin gráfico activo se usan valores
 predeterminados de los ejes.
 
 AXES / Y AXIS
-  Unit label      Unidad del eje Y (MW, EUR, etc.).
-  Scale (x)      Factor multiplicador para Y; 1 = sin cambios.
+  Unit label      Unidad del eje Y (MW, EUR, etc.),
+                  unidad de la escala Y izquierda (Yr y X: Legend ▸ Units).
+  Y scale        Multiplicador de los valores escritos en las escalas Y
+                 (p. ej. 0.001 para MW → GW); 1 = sin cambios. Datos,
+                 cursor y Tabla sin cambios; el gráfico se redibuja.
+                 También en la lista Rules & params ▸ Y scale.
+  X scale        Lo mismo para un eje X numérico (Rules & params ▸
+                 X scale); un eje X de fechas nunca se escala.
+  Escalas Y      Números completos hasta « Nb digits for Exp notation »
+                 (Settings ▸ Globals ▸ Core); más allá, 1.50e+13. La
+                 escala derecha usa valores redondos, sobre las líneas de
+                 la cuadrícula izquierda cuando es posible.
   Decimal        Decimales de visualización.
   Period factor  Factor para cálculos dependientes del periodo.
   X min / X max    Límites visibles del eje X global, NO recorte de
@@ -18,6 +28,18 @@ AXES / Y AXIS
 Pulsar la etiqueta X min/X max para abrir el calendario.
 Confirmar con Intro o al salir del campo.
 
+DATE FORMATS (THIS QUERY)
+  Date Min Max   Campos X min / X max de la query y de la paleta Series.
+  Date Cursor    Fecha que muestra el cursor del gráfico.
+  Date X axis    Etiquetas del eje X (gráfico y valor por defecto de export).
+  Date Tables    Fechas de Table, Area, Signal y AI Feed.
+  Core (...)     Por defecto: sigue Settings > Globals > Core (en directo).
+  Otra elección se aplica solo a ESTA query y se guarda con ella: una
+  fuente con fechas muy distintas (broker MQTT en milisegundos, datos
+  mensuales...) no cambia los valores por defecto del workspace.
+  Elegir un preset o escribir un formato strftime
+  (p. ej. %d.%m.%Y %H:%M:%S.%f) y pulsar Intro. Elegir Core de nuevo
+  para quitar el formato propio.
 
 X AXIS - BOUNDS BY TABLE
   X min / X max  Periodo de cada INSTANCIA de la query.

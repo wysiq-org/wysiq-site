@@ -65,6 +65,7 @@ Pulsanti palette (lato destro)
              Il telecomando è condiviso tra tutti i grafici aperti.
   Series     Apre la palette Serie (serie, stili, metriche, assi).
   PCA        Apre il laboratorio PCA (analisi delle componenti principali).
+  AI Center  Apre l'AI Command Center.
   Table      Apre la palette Tabella (colonne, ordinamento, filtri,
              esportazione).
   Area       Apre la palette Area (rettangolo, statistiche, test, PCA,
@@ -248,6 +249,9 @@ Detach to new process — calcolare in parallelo
     di WysiQ.
   • Un unico telecomando Graph pilota tutti i processi; il suo elenco indica
     P1 · …, P2 · …
+  • P1 / P2 (numero di processo) compare nei titoli solo quando sono attivi
+    più processi; con un solo processo il titolo mostra solo il nome della
+    query.
 
 
 ══════════════════════════════════════
@@ -295,6 +299,13 @@ Display     Opzioni (schermo ed export PNG/PDF):
             One per name — multi-tabella: una sola voce per nome di serie
             (RTE2022.Eolien, RTE2023.Eolien… → « Eolien ») nella legenda e
             nell'elenco sotto; ● agisce sull'intero gruppo.
+Units       Unità delle scale, come testi mobili al pari del titolo:
+            Y (scala sinistra), Yr (scala destra, con la sua unità) e X
+            (utile se X non è una data). Campo vuoto = nessun testo.
+            Con Legend aperta, ogni unità si sposta con il mouse;
+            testo, posizione e visualizzazione sono salvati nella query.
+            Reset pos le riporta in alto sulle scale (X: in basso a destra).
+            Size e il campione di colore: dimensione e colore delle tre unità.
 Series columns  Da 1 a 8 colonne per l’elenco delle serie della legenda.
             L’elenco dei valori del cursore usa automaticamente lo
             stesso layout (X e Y rimangono in alto). Le voci procedono

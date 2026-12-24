@@ -1,0 +1,59 @@
+AI FEED STACK — stage analytical blocks for the next prompt
+
+The AI Feed Stack is the dedicated window where you assemble the analytical
+blocks that travel with your next AI prompt. Open it from the AI Command Center
+(AI Feed Stack panel) or from the Prompt window. Each feed is a compact JSON
+description of one part of the active graph — never a raw data dump.
+
+TOOLBAR
+
++ Add feed
+    Add a feed from the live modules: Table, Area, PCA, Signals, Stats,
+    Correlations, Scenario. The handshake (Feed 0) is rebuilt automatically so
+    the model always receives the protocol it needs.
+
+Clear
+    Uncheck all feeds (including the handshake when required).
+
+Refresh
+    Reload the list from the current basket.
+
+JSON
+    Show or hide the JSON preview of the selected feed (same idea as Knowledge
+    Setup). Hidden by default to keep the window compact. Use it to check
+    exactly what will be sent before spending tokens.
+
+Play
+    Arm the play plan: number the feeds with the Send # column, then use Play
+    Next in the Command Center to walk them one at a time.
+
+?
+    This help.
+
+SEND # COLUMN
+
+    Left-click a cell: assign the next number; click again to clear it.
+    Right-click Send #: join an already used number (same group = one bundled
+    send — needed for no-memory profiles that must compare several Areas in a
+    single message).
+    Click the Send # header: check all / uncheck all.
+    Right-click elsewhere on the row: remove the feed from the stack.
+
+PROTOCOL vs STACK
+
+    Only the three CORE schemas (000-002) are sent at Connect (Knowledge
+    Setup). The other protocol files (PCA, signals, stats...) ship
+    automatically with the JSON AI Feed when a matching kind is staged here —
+    for example, staging a Signals feed also ships the signal schemas. You
+    never manage protocol files by hand; the Stack does it for you.
+
+ORIGINAL vs CURRENT DATA
+
+    A feed replayed from an AI Case can be sent on the data originally sent, or
+    rebuilt on the current data with the same recipe (same bounds and shrink).
+    Right-click the Send # column of an AI-Case feed to switch Original data /
+    Current data; a tooltip shows the current mode. Right-click the Feed column
+    for Delete or Duplicate. Duplicate adds a second entry in the OPPOSITE data
+    mode, so you can send the original and the current version side by side
+    (for example, comparing two years). Feeds added from a window's AI button
+    are always on current data and have no such choice.

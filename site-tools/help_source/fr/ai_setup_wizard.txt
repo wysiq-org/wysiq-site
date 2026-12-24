@@ -1,0 +1,75 @@
+AI Setup / Bench — Aide
+
+L'assistant trouve les modèles d'IA utilisables — sur ce PC, sur les autres
+ordinateurs du réseau et dans le cloud —, les teste avec une vraie question
+et crée les profils. Choisissez un modèle, ou plusieurs pour les comparer
+côte à côte (bench).
+
+Il s'ouvre avec l'AI Command Center (décochez « Open this assistant when
+the AI Command Center opens » pour l'éviter), depuis la barre latérale
+(🧭 AI Setup / Bench), depuis Réglages › AI (🧭 Assistant…) et depuis
+⚡ Analyze graph quand aucun profil n'est encore utilisable.
+
+1 · OÙ SONT VOS IA ?
+  This PC        Ollama (port 11434) et LM Studio (port 1234) sur cet
+                 ordinateur.
+  Ollama start script
+                 Votre .bat (ou .cmd) qui démarre Ollama. L'assistant
+                 cherche un *ollama*.bat dans le workspace, le dossier
+                 WysiQ, votre dossier personnel, le Bureau et Documents ;
+                 Browse… pour en choisir un autre. Il est mémorisé.
+  Start Ollama if it is not running
+                 Si rien ne répond sur le port 11434, le script est lancé
+                 (console réduite) — ou « ollama serve » s'il n'y a pas de
+                 script — et l'assistant attend jusqu'à 30 s.
+  Local network  Les autres ordinateurs, par ex. un Mac avec Ollama.
+                 Tapez leurs IP ou noms (MacBook-Pro.local), séparés par
+                 des virgules. Ils sont mémorisés.
+  Scan the whole subnet
+                 Interroge toutes les adresses du sous-réseau (≈ 10 s).
+  Cloud APIs     Les fournisseurs dont la clé est déjà enregistrée (ou
+                 dans une variable d'environnement). Ajouter une clé :
+                 collez-la — le fournisseur est reconnu par son préfixe
+                 quand c'est possible (sk-ant- → Anthropic, sk-or- →
+                 OpenRouter, AIza → Gemini, xai- → Grok) — puis Add.
+  ↻ Last selection — test →
+                 Saute la recherche et reteste les modèles du dernier
+                 bench.
+
+2 · CHOIX DES MODÈLES
+  Les modèles sont groupés par lieu (This PC, LAN <hôte>, Cloud —
+  fournisseur). Un clic sur une ligne (ou Espace) la coche. Plusieurs
+  modèles cochés = un bench. Colonne Profile : le profil existant
+  réutilisé, ou « new profile ». La dernière sélection est recochée
+  automatiquement.
+
+3 · TEST & CONNEXION
+  Chaque modèle reçoit une petite vraie question, en parallèle. ✔ = il a
+  répondu (temps affiché), ✖ = échec, avec une piste. Double-clic sur une
+  ligne pour l'erreur complète.
+  Corrigé automatiquement (🔧) : /v1 manquant (Anthropic, OpenAI,
+  Ollama…), /api/v1 d'OpenRouter, /v1beta/openai de Gemini, une URL qui
+  finit par /chat/completions, « Bearer » ou guillemets collés avec la clé.
+  Connect       Enregistre et active les profils qui ont répondu, les
+                connecte (un onglet chacun) et fait du premier le profil
+                par défaut.
+  ⚡ Connect & analyze graph
+                Idem, puis envoie la question Analyze graph à chaque
+                modèle connecté : chaque réponse arrive dans son onglet.
+                Les Send suivants partent vers l'onglet actif seulement.
+  Retry failed  Reteste les modèles en échec (un modèle local qui se
+                charge pour la première fois peut être lent).
+
+ÉCHECS FRÉQUENTS
+  Rien ne répond sur ce PC     Ollama / LM Studio n'est pas démarré.
+  Ordinateur du LAN injoignable
+                               Sur cet ordinateur, Ollama doit écouter le
+                               réseau : OLLAMA_HOST=0.0.0.0 (Mac :
+                               launchctl setenv OLLAMA_HOST 0.0.0.0, puis
+                               relancer Ollama), et le pare-feu doit
+                               accepter les connexions entrantes.
+  Clé API refusée (401/403)    Recopiez la clé en entier ; vérifiez le
+                               fournisseur.
+  Quota / crédit (429)         Vérifiez la facturation chez le fournisseur.
+  Modèle introuvable (404)     Ce nom de modèle n'existe plus pour votre
+                               compte — choisissez-en un autre.

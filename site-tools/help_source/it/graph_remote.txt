@@ -44,7 +44,7 @@ per circa 4 secondi, poi torna il contesto abituale.
 
  PULSANTI ROTONDI — PALETTE DEL GRAFICO ATTIVO
 
-Una fila di pulsanti rotondi apre o chiude ogni finestra del grafico
+Una fila di 10 pulsanti rotondi apre o chiude ogni finestra del grafico
 attivo. Verde = aperta, grigio = chiusa. Un clic su un pulsante verde chiude
 la finestra, un clic su uno grigio la apre. Lo stato si aggiorna a ogni
 ritorno sul telecomando.
@@ -55,6 +55,7 @@ ritorno sul telecomando.
        Verde = intestazione visibile.
   Se   Palette Serie (serie, stili, metriche, assi X/Y)
   PC   Laboratorio PCA (analisi delle componenti principali)
+  AI   AI Command Center
   Ta   Palette Tabella (colonne, ordinamento, filtri WHERE, esportazione)
   Ar   Palette Area (rettangolo, statistiche, test, PCA, Identify/Fit)
   Te   Finestra dei test statistici
@@ -69,6 +70,7 @@ LINE / POLAR   Commuta il grafico attivo tra modalità cartesiana e polare.
                L'etichetta indica la modalità corrente.
 PLOT           Ridisegna il grafico attivo e azzera la vista (limiti della
                palette Serie o scala automatica).
+📦             Prepara il grafico per la condivisione (vedi PREP più sotto).
                Clic destro: attivazione rapida di contatti / canali.
 ?              Apre questa guida.
 
@@ -201,6 +203,22 @@ come una Area diventata grafico, restano nel suo combo Graph):
           grigio per designare quel grafico come MAIN
 Nell'elenco aperto, un clic (sinistro o destro) su una serie apre la sua
 finestra di stile.
+
+
+ PREP — PULSANTE 📦
+
+Il pulsante 📦 prepara il grafico attivo in share/outbox/graphs/.
+Non viene inviato nulla finché non usate Finestra principale → Share → Outbox.
+
+  Clic sinistro   Apre la finestra Prep:
+                    • registratore vocale opzionale (● Rec / ■ Stop / ▶ Play / Erase)
+                    • 📦 Prep → scrive l'HTML (+ WAV opzionale) in share/outbox/graphs/
+                    • apre lo Share Center, scheda Outbox
+                    • Cancel → chiude senza scrivere nulla
+  Clic destro     Attivazione rapida di contatti / canali (On/Off).
+
+Invio: Share → Outbox (file, destinatari, canale Email / Telegram / Both).
+Configurazione di contatti e canali: Finestra principale → Share → Setup.
 
 
  SCHERMO 2

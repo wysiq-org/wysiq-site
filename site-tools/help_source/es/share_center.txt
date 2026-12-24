@@ -1,0 +1,102 @@
+CENTRO DE COMPARTIR Y PUBLICAR
+══════════════════════════════════════════════
+
+NUEVA INTERFAZ AUTOMATIZADA
+──────────────────────────────────────────────
+El centro se organiza ahora en 4 pestanas: Send, Channels, Advanced y Help.
+
+Channels detecta y reutiliza automaticamente la configuracion existente.
+  • Auto configure: selecciona automaticamente un bot de Telegram valido cuando
+    es posible, lo verifica e intenta detectar un canal/grupo reciente.
+  • Check channels: comprueba Telegram, el webhook de Discord y la carpeta Gallery.
+  • LinkedIn, Reddit y X aparecen como Assisted: WysiQ prepara el texto
+    y abre el navegador; el envio final sigue siendo manual.
+
+Las antiguas paginas Publish, Gallery/Feeds, Social drafts y Setup se conservan
+en Advanced y solo son necesarias para ajustes detallados.
+
+FLUJO COMPLETO — DE LOS DATOS AL ENVÍO
+──────────────────────────────────────────────
+
+PASO 1 — CONSTRUIR EL GRÁFICO
+  1. Ventana principal: seleccionar una tabla en el árbol workspace.
+  2. Hacer clic en "Open graph" (o doble clic en la tabla).
+     Se abre una ventana de gráfico con los datos.
+  3. Toolbar → Series: añadir series, elegir eje X, establecer estilos.
+  4. Toolbar → PLOT: ejecutar el análisis y trazar el gráfico.
+  5. Ajustar zoom, pan, modo polar, leyenda según necesidad.
+     Controles de navegación en la paleta Graph remote
+     (Toolbar → botón Graph, o el mando flotante WysiQ).
+
+PASO 2 — PREPARAR EL ENVÍO
+  En la paleta Graph remote, hacer clic en 📦 (clic izquierdo):
+    • Se abre un popup con el título del gráfico.
+    • Opcional: ● Rec para grabar comentario de voz,
+                ■ Stop para terminar,  ▶ Play para escuchar,  Erase para borrar.
+    • Hacer clic en 📦 Prep para depositar el gráfico.
+  Qué hace Prep:
+    → Genera el gráfico como HTML interactivo (Plotly para cartesiano,
+      PNG + Panzoom para polar).
+    → Guarda el HTML en workspace/share/outbox/graphs/
+    → Si se grabó voz, guarda el WAV junto al HTML.
+    → Abre automáticamente Share Center → pestaña Outbox.
+
+  Clic derecho 📦 → alternar rápidamente contactos/canales On/Off.
+
+PASO 3 — ENVIAR DESDE OUTBOX
+  En la pestaña Outbox:
+    1. El archivo aparece en la lista (☐ = no seleccionado).
+       Hacer clic en la fila para seleccionar (☑).
+    2. Elegir Canal: Email | Telegram | Ambos.
+    3. Destinatarios: todos los contactos activos preseleccionados.
+       Hacer clic en un nombre para restringir a ese contacto.
+    4. Hacer clic en Send.
+  Al enviar:
+    → Contactos Email: reciben HTML como adjunto (+ WAV si grabado).
+    → Contactos Telegram: reciben HTML via bot (+ WAV como audio).
+    → Canales automáticos (pestaña Publish) también se ejecutan.
+
+PASO 4 — EL DESTINATARIO ABRE EL GRÁFICO
+  El destinatario recibe un archivo .html.
+  Al abrirlo en cualquier navegador:
+    • Cartesiano: Plotly — hover, zoom, pan, leyenda, exportar PNG.
+    • Polar: PNG alta resolución con zoom/pan táctil (Panzoom).
+  Sin instalación. Funciona en móvil y escritorio.
+
+──────────────────────────────────────────────
+PESTAÑA OUTBOX
+──────────────────────────────────────────────
+  Lista archivos en share/outbox/graphs/ y share/outbox/queries/.
+  Clic en fila: seleccionar / deseleccionar (☑ / ☐).
+  Canal / Destinatarios / Send / Refresh / 📂 Outbox.
+
+──────────────────────────────────────────────
+PESTAÑA PUBLISH — CANALES AUTOMÁTICOS
+──────────────────────────────────────────────
+  Se ejecutan en cada Send. Activar y guardar con Save.
+  Telegram broadcast  ID canal TG + ID bot opcional.
+  Discord webhook     https://discord.com/api/webhooks/…
+  Gallery             copiar HTML/ZIP a carpeta de galería.
+  RSS / JSON feeds    actualizados automáticamente en cada Send.
+  Redes sociales (semiautomáticas):
+    LinkedIn → texto copiado + LinkedIn abierto en navegador.
+    Reddit   → preparar título/cuerpo; envío manual.
+    X        → abrir intent tweet.
+  Identidad del mensaje: URL del sitio, firma, etiquetas.
+
+──────────────────────────────────────────────
+PESTAÑAS GALLERY/FEEDS Y SOCIAL DRAFTS
+──────────────────────────────────────────────
+  Gallery/Feeds: carpeta local, URL pública, metadatos RSS/JSON.
+  Social Drafts: Título / URL / Insight → Preview → Copy / Open.
+
+──────────────────────────────────────────────
+COMPARTIR QUERIES (bundles ZIP)
+──────────────────────────────────────────────
+  Ventana principal → Query → Export query…
+  En el popup: 📤 Share… para enviar, o el ZIP va a share/outbox/queries/.
+  Importar en el destinatario: Query → Import query.
+
+PARA CONTACTOS, EMAIL, TELEGRAM, HTTP SERVER Y REGISTRO:
+  Pestaña Setup → sub-pestaña Help.
+──────────────────────────────────────────────

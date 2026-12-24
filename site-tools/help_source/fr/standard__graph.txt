@@ -1,0 +1,64 @@
+Fenêtre Graphe – Type & Options
+
+Type contrôle le rendu des séries visibles (G) :
+
+• Line
+  Tracé en ligne standard.
+
+• Step
+  Tracé en escalier (changements discrets). Utilise des demi-paliers.
+
+• Area
+  Aire remplie de la ligne de base (0) jusqu'à Y pour chaque série.
+
+• Bar
+  Barres verticales. À privilégier avec un nombre modéré de points X.
+
+• Scatter
+  Points seuls (sans ligne de liaison).
+
+• Polar
+  Projection polaire. X est interprété comme un angle (theta).
+  - Si X est datetime, theta est dérivé de sa représentation numérique
+    (l'ordre est préservé).
+  - Si X est numérique, il est utilisé directement comme theta.
+  Note : le mode Polar ignore les modes cartésiens d'empilement /
+  d'agrégation.
+
+Options modifient le rendu et/ou le pré-traitement :
+
+• Default
+  Aucune transformation supplémentaire.
+
+• Log
+  Échelle log symétrique sur Y (symlog). Gère les valeurs négatives.
+  - Utilise une région linéaire autour de 0 (linthresh) pour éviter les
+    valeurs infinies.
+  - Si tous les Y sont strictement positifs et que vous voulez un log
+    pur, utilisez un offset positif ou un filtre.
+
+• Day / Month / Year
+  Agrégation par intervalle de temps quand X est datetime :
+  - Regroupe les lignes par période et trace la valeur moyenne par
+    intervalle.
+  - Destiné à réduire le bruit haute fréquence et à accélérer le rendu.
+
+• Stack
+  Représentation empilée :
+  - Line / Area : stackplot de toutes les séries G visibles.
+  - Bar : barres empilées par accumulation ('bottom').
+
+• Cum
+  Somme cumulée par série selon l'ordre des X (total courant).
+
+• Norm
+  Normalisation par série (0–1) :
+  (Y - min) / (max - min), avec un traitement sûr des séries plates.
+
+Notes / comportement
+- Seules les séries dont G est activé sont tracées.
+- Les filtres (min/max, dx, where, etc.) sont appliqués avant le rendu.
+- Zoom / Pan : préservés d'un tracé à l'autre, sauf si vous utilisez
+  explicitement « reset view ».
+- Grands jeux de données : préférez Line + Default, ou une agrégation
+  (Day / Month / Year).

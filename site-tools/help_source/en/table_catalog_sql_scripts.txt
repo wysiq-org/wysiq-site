@@ -1,0 +1,18 @@
+WysiQ - Catalog SQL scripts (technical)
+=======================================
+
+The catalog has separate remote listing, column and statistics queries.
+1. Remote tables: xiquery/connexions/bundled/<connector>/list_tables.sql
+2. Columns/table stats: xiquery/connexions/bundled/dialect_lexicon.json
+   section catalog_sql (dialect-specific query templates).
+3. Query assembly: xiquery/connexions/catalog_sql_runner.py and
+   xiquery/connexions/table_column_rows.py.
+
+Workspace table selection and recipes live in workspace/tables/*.json,
+not the SQL templates. WWW connectors are NOT SQL connections: their
+resources live in workspace/WWW/connectors/ and references in
+source/www_source. Technical L sources live in workspace/live/live_tables.json.
+
+See Table Catalog help (?) for LO/RS/RL/WS/WL/L. The catalog does not
+provide a direct Static / Live type switch. Legacy V objects, when present,
+remain separate from the source/acquisition classification.

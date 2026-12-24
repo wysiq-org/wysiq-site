@@ -1,0 +1,61 @@
+AXES / PCA — WysiQ HELP
+
+Purpose
+-------
+The Axes tab no longer launches a separate Axes window. It defines the default PCA settings used by Area.
+
+In WysiQ, PCA is not an isolated report: it becomes part of the analytical Query workflow.
+
+Normal workflow
+---------------
+1. In the Series palette, enable A on the series that must enter PCA.
+   A means Area: these are the series used by Area, and therefore by PCA.
+2. Open Area.
+3. Enable PCA.
+4. Area computes PCs on the current X range.
+   If no Area is selected, WysiQ automatically uses the full graph X extent.
+5. Area displays PC rows and explained variance percentages.
+6. Click Create PCA only if you want to publish the PCs as temporary WysiQ series.
+
+Temporary living series
+-----------------------
+Create PCA creates:
+- AXIS_PC1, AXIS_PC2, ...
+- AXIS_RECONSTRUCTION_ERROR
+- AXIS_DIST_PCA
+
+These series can then be used in:
+- Graph
+- Metrics
+- Signals
+- Table
+- AI Feed
+
+They are living series during the session, but they are not saved directly in query.json.
+
+Keeping PC values permanently
+-----------------------------
+If you want to keep PC values for future use, create a work table containing:
+- source columns,
+- derived Metrics used by the PCA,
+- PC columns,
+- AXIS_RECONSTRUCTION_ERROR,
+- AXIS_DIST_PCA.
+
+You can then open that table as a new Query.
+
+Settings
+--------
+Dimensions: maximum number of PCs to compute and display.
+Standardize: standardizes series before PCA. Recommended when series have different units or scales.
+
+What the Query keeps
+--------------------
+Params > Query stores the latest compact PCA summary:
+- X range used,
+- source series,
+- computed PCs,
+- explained variance,
+- main coefficients and contributions.
+
+The Query therefore becomes a PCA analysis recipe: it documents how data, Metrics and Area produced the PCA axes.

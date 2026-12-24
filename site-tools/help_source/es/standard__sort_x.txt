@@ -1,0 +1,39 @@
+Sort X — Ayuda
+
+Sort X define el ORDEN de los puntos (las filas de la query) a lo largo de X,
+con hasta tres claves de prioridad. Se abre desde el botón Sort X de la paleta
+Series (fila Table + X Axis). La ordenación se guarda con la query.
+
+CADA FILA (Sort 1, Sort 2, Sort 3)
+  Columna  Sobre qué se ordena: «<X> — X-axis value» (el X trazado, incluida
+           una métrica X compuesta) o una de las entradas de la métrica X
+           activa. Vacía = fila no usada. Primero se aplica Sort 1, luego
+           Sort 2 para los empates y después Sort 3.
+  Modo     Cómo se lee el valor:
+             Value               el propio valor (fecha o número)
+             Weekday             día de la semana; el orden empieza en
+                                 Ajustes ▸ Globals ▸ Core ▸ Week 1st day
+             Day of month (1–31) agrupa todos los días 1 del mes, todos los 2, …
+             Week-in-month       número de la semana dentro de su mes (1–5)
+             Month               mes del año (ene … dic)
+             Year                año natural
+           Los modos propuestos se configuran en Ajustes ▸ Globals ▸ List values
+           ▸ Sort X (claves separadas por comas raw, dow, dom, wom, month, year;
+           listas distintas para X fecha y X numérico; los antiguos pasos
+           polares escritos ahí se ignoran).
+  ASC/DESC Orden ascendente o descendente.
+           «<X> — X-axis value» en DESC con el modo Value invierte el eje X
+           (valores grandes a la izquierda; las marcas siguen siendo lineales).
+
+VISUALIZACIÓN
+  Los modos de calendario (Weekday, Month, …) conservan el orden Sort X de las
+  filas. En Line / Step / Area los puntos se dibujan entonces solo como
+  marcadores (sin línea que los una); si no, el gráfico se llenaría de
+  segmentos que van y vienen en el tiempo. Los gráficos Scatter y polares no
+  cambian.
+
+BOTONES
+  ?        Esta ayuda.
+  Clear    Quita la ordenación (orden natural de X) y vuelve a trazar.
+  Cancel   Cierra sin aplicar.
+  Apply    Aplica y vuelve a trazar; la ventana sigue abierta para comparar.

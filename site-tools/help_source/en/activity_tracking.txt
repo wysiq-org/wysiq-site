@@ -1,0 +1,271 @@
+AI Observatory
+
+This page configures the WysiQ AI Observatory: what WysiQ counts, what it
+never sends, and how to feed either the public wysiq.org observatory or
+your own company-internal activity server.
+
+Scope of this version
+-----------------------
+
+This version of the WysiQ Observatory tracks AI usage (provider, model,
+tokens, language, OS, version, anonymous instance id) on the AI
+observatory page, and is structurally ready to track social/network
+shares and exports (platform, content type, export format) on the
+separate Share observatory page — but no WysiQ feature currently calls
+the share/export counter yet, so the Share observatory will show zero
+until that instrumentation is added to the relevant share/export code
+paths in a future version.
+
+Purpose
+-------
+
+WysiQ can count real AI usage without sending the analyzed data. There are
+two different use cases:
+
+1) www.wysiq.org / public WysiQ observatory
+   - show which AIs are really used by WysiQ analytics workflows
+   - count AI sessions, models, tokens and WysiQ versions
+   - keep anonymous counters only
+
+2) Enterprise / intranet server
+   - track internal AI consumption
+   - consolidate tokens by model, provider, version or user if the company
+     enables it
+   - keep all events on a server selected by the customer, with nothing
+     sent to wysiq.org
+
+Public WysiQ mode
+------------------
+
+The public mode must remain minimal. Fields sent:
+
+- WysiQ version
+- WysiQ language
+- operating system
+- anonymous instance id
+- AI provider
+- AI model
+- request count
+- input / output / total tokens
+
+Never sent in public mode:
+
+- raw data
+- table names
+- SQL queries
+- full prompts
+- analysis results
+- Windows user name
+- computer name
+- email or personal identity
+- IP geolocation
+
+Enterprise opt-in mode
+------------------------
+
+Enterprise opt-in lets a company add extra fields, but only on ITS OWN
+server (never on wysiq.org):
+
+- User / login
+- Query name
+- Table name
+- AI session id
+- Workspace id
+- Project / business unit
+
+These fields are explicit options, toggled one by one in the "Fields
+sent" tree of the configuration window. They are intended for an IT/data
+team that wants to monitor internal AI consumption per user or per
+project.
+
+WysiQ configuration files
+----------------------------
+
+The local configuration is stored inside the workspace:
+
+   <workspace>/activity/activity_config.json
+
+This file contains:
+
+- enabled: enable/disable tracking
+- server_url: target activity server URL
+- instance_id: anonymous id created once per workstation
+- tracking_mode: anonymous or enterprise
+- fields: enabled fields from the configuration window's treelist
+- send_errors_to_log: keep local sending errors
+
+Local logs on the WysiQ workstation are:
+
+   <workspace>/activity/activity_sent.jsonl
+   <workspace>/activity/activity_errors.jsonl
+
+activity_sent.jsonl shows exactly what WysiQ tried to send (useful to
+double-check that no sensitive data left the workstation).
+activity_errors.jsonl helps diagnose an invalid server URL or a stopped
+server.
+
+Local test server (on this workstation)
+-------------------------------------------
+
+The "Test local server" button starts, in a visible CMD window, the local
+test server bundled with WysiQ:
+
+   py -m xiquery.activity.local_activity_server
+
+Local pages:
+
+   http://127.0.0.1:8088/ai.html         AI observatory (AI usage counters)
+   http://127.0.0.1:8088/share.html      Share observatory (share + export counters)
+   http://127.0.0.1:8088/ping            server availability check
+
+Receiving endpoint:
+
+   http://127.0.0.1:8088/api/activity
+
+Local server storage:
+
+   <workspace>/activity/server_data/activity_events.jsonl
+
+This local server is for testing on the development workstation only: it
+stops when its CMD window is closed and must not be used for real
+production tracking.
+
+Enterprise / intranet server: detailed activation
+------------------------------------------------------
+
+WysiQ ships a ready-to-use standalone server for a company that wants to
+feed its OWN WysiQ AI Activity counters, without sending anything to
+wysiq.org. It is a single Python file with no dependency on the rest of
+WysiQ: it only needs a standard Python 3 install (no library to add),
+which lets it be copied onto and run from any machine on the company
+network.
+
+This file is already provided and copied automatically into every
+workspace, with no action required from you, under:
+
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.py
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.bat
+   <workspace>/techroom/WYSIQ_ACTIVITY_SERVER_README_FR_EN.txt
+
+Steps to activate it and feed the company counters:
+
+1) Locate the files in the workspace:
+
+      <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.py
+      <workspace>/techroom/WYSIQ_ACTIVITY_SERVER.bat
+
+2) Copy them together to the machine that will act as the activity
+   server (an intranet server, or simply an always-on workstation
+   reachable by the other WysiQ workstations for a first pilot).
+
+3) Start the server on that machine. On Windows, the simplest way is
+   to double-click WYSIQ_ACTIVITY_SERVER.bat: it auto-detects Python
+   (py or python), shows a clear message if it is missing, and keeps
+   the window open so you can watch the activity log. Otherwise, from
+   a command line (Windows, Linux, macOS):
+
+      py WYSIQ_ACTIVITY_SERVER.py
+
+   or:
+
+      python WYSIQ_ACTIVITY_SERVER.py
+
+   Note: the .bat file is only auto-copied into new workspaces (or
+   existing techroom folders that do not already have it); a workspace
+   created before this version will not receive it automatically --
+   copy it manually from <workspace>/techroom/ or
+   xiquery/assets/techroom/ if needed.
+
+   Optional environment variables, to set before starting it if the
+   defaults do not fit:
+
+      WYSIQ_ACTIVITY_HOST   default 0.0.0.0 (listen on every interface)
+      WYSIQ_ACTIVITY_PORT   default 8088
+      WYSIQ_ACTIVITY_DATA   default ./server_data (JSONL storage folder)
+
+4) Check from a browser, on that machine or any other workstation on the
+   network:
+
+      http://SERVER_NAME:8088/ping
+      http://SERVER_NAME:8088/ai.html         AI observatory (AI usage counters)
+      http://SERVER_NAME:8088/share.html      Share observatory (share + export counters)
+
+5) On EACH WysiQ workstation that should feed this company server, open:
+
+      Settings > AI > Observatory > "Observatory Settings..."
+
+6) Select the preset:
+
+      Enterprise intranet
+
+7) Set the activity URL to the company server's name or IP:
+
+      http://SERVER_NAME:8088/api/activity
+
+From that point on, every completed AI session on that workstation sends
+its counters (provider, model, tokens, language, OS, version) to this
+automatically every 5 seconds: just leave them open to watch activity
+live.
+
+Server-side storage:
+
+   server_data/activity_events.jsonl
+
+Each line is one independent JSON event. This format is easy to read with
+Python, Excel/PowerQuery, DuckDB, SQLite, PostgreSQL or a BI tool, for
+deeper analysis beyond the two bundled HTML pages.
+
+Both queryable API endpoints (used by the HTML pages, but also directly
+usable by a BI tool) return the same kind of JSON response:
+
+   GET /api/stats/public   aggregated counters, no per-event detail
+   GET /api/stats/admin    same counters, plus the last 50 raw events
+                           (recent_events)
+
+Sample response:
+
+   {
+     "totals": {
+       "active_instances": 12, "ai_sessions": 340,
+       "total_tokens": 512000, "input_tokens": 410000,
+       "output_tokens": 102000, "events_count": 480
+     },
+     "top_providers": [["anthropic", 300000], ["openai", 212000]],
+     "top_models":    [["claude-sonnet-4-6", 280000], ["gpt-4o", 232000]],
+     "languages":      [["fr", 300], ["en", 40]],
+     "os":             [["Windows", 320], ["Linux", 20]],
+     "versions":       [["1.2.4", 340]]
+   }
+
+The enterprise server reuses the exact same HTML pages and the exact same
+counter computation as the local test server: both implementations are
+kept identical so the same dashboard behaves the same way whether the
+data comes from a local test or a real company server.
+
+Recommended privacy rule
+---------------------------
+
+The public WysiQ server may know that an AI analysis happened, but it
+must never know what the analysis was about.
+
+User, Query, Table, Project and Workspace fields are reserved for
+enterprise servers and must remain an explicit customer choice, never
+enabled by default, and never sent to www.wysiq.org.
+
+Activity theme detection
+------------------------
+WysiQ can add a compact activity theme to AI usage counters, for example energy,
+finance_accounting or manufacturing. The theme is computed locally from a flat
+list of table and column names using:
+
+  WysiQ/activity/domain_keywords.json       optional company override
+  xiquery/activity/domain_keywords.json     bundled default dictionary
+
+No rows, no SQL, no prompts, no DDL, no keys, no relations, no indexes and no
+raw column-name list are sent to the WysiQ Observatory. Only the resulting
+activity_theme, activity_theme_label and confidence are sent with token counters.
+
+When a query is saved, WysiQ also stores the detected activity_theme in the
+query JSON. When an AI Analyst window is opened from a query/graph, the theme is
+computed again from the current query/table context so the AI Activity page can
+show usage by practical business domain.

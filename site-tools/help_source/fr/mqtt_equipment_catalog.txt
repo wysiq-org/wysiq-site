@@ -1,0 +1,75 @@
+CATALOGUE DE MATÉRIELS MQTT — AIDE
+
+DUCKDB V2, COMMITS MQTT ET LATENCE LIVE (WYSIBROKER)
+Le writer WysiBroker valide au maximum 500 mesures OU après 200 ms (par
+table) : il s'agit de LIGNES, pas d'un paquet réseau de taille fixe.
+L'ACK MQTT QoS 1 vient après le commit. En DuckDB V2 (Quack), DB Live peut
+lire les données validées sans attendre le snapshot Parquet ; l'actualisation
+du graphe dépend aussi du polling DB Live (500 ms par défaut, réglable de
+100 à 60 000 ms). WysiQ Folder utilise les snapshots Parquet atomiques
+(normalement 30 s) : historique cohérent, mais pas Live immédiat.
+Les agrégats sociaux attendent séparément la fermeture complète des buckets.
+
+
+OBJECTIF
+Cet écran décrit des matériels utilisables avec les brokers MQTT déjà définis dans WysiQ. Il ne remplace pas le catalogue de brokers et ne détecte pas automatiquement un équipement à l'ouverture.
+
+ONGLET HARDWARE MODELS
+1. Find, Category et Readiness filtrent les modèles par fabricant, usage et disponibilité des mappings.
+2. Overview décrit le matériel et la connexion attendue.
+3. Sensors liste les mesures suggérées, leurs unités, topics MQTT et chemins JSON.
+4. Actions montre les topics/payloads de commande à titre documentaire : AUCUNE commande n'est exécutée ni publiée.
+5. Setup donne les étapes de préparation du matériel et un lien vers la documentation constructeur.
+6. Model JSON montre la définition technique exacte du modèle.
+
+MAPPED ET DISCOVER FIRST
+Ready mapping : WysiQ prépare des colonnes numériques et leurs topics sans leur donner de fausses valeurs. Vérifiez les champs et unités avec Discover IoT sur le vrai broker.
+Discover first : le matériel n'a pas de topic numérique universel. Il faut le découvrir ou adapter son firmware avant de définir les séries. C'est le cas notamment de nombreux ESPHome, Milesight, Arduino Opta et équipements Sparkplug B.
+
+INSTALLER UN MATÉRIEL
+1. Configurez réellement le matériel : réseau, broker, identifiants et publication MQTT selon la documentation du fabricant.
+2. Dans WysiQ, sélectionnez le modèle, puis Configure on broker…
+3. Choisissez le même broker déjà enregistré dans WysiQ, ou New… pour créer un profil. Ne saisissez pas de mot de passe dans le JSON du modèle.
+4. Renseignez Display name et le vrai topic/ID MQTT demandé par le profil.
+5. Preview topics affiche les abonnements et commandes prévus, SANS connexion ni publication.
+6. Register equipment sauvegarde la déclaration dans le Workspace. Ce n'est pas une preuve que le capteur est en ligne.
+7. Dans MQTT Connection, lancez Discover IoT, vérifiez les messages réels puis créez une Live table avec les capteurs voulus.
+
+ONGLET CONFIGURED EQUIPMENT
+Affiche les matériels déclarés et le broker associé. Details / mappings… montre les topics effectivement construits. Remove registration supprime uniquement l'inscription ; les données déjà observées et les tables Live existantes sont conservées. Une simple déclaration jamais observée peut disparaître de l'arbre.
+
+FRÉQUENCE ET DONNÉES LIVE
+Un appareil MQTT publie en mode Push. La fréquence réelle dépend du matériel et peut être en millisecondes sur un réseau local. Le champ descriptif frequency du modèle n'impose PAS cette fréquence ; Expected sensor period et Xmax se règlent lors de la création de la table Live. L'affichage du graphe est indépendant de la fréquence des messages.
+
+MODIFIER OU DUPLIQUER LE JSON
+Edit model JSON… crée une surcharge dans <Workspace>/iot/device_models/<id>.json sans modifier le modèle livré avec WysiQ. Duplicate JSON… demande un nouvel ID pour créer un modèle personnalisé. Dans l'éditeur, cliquez sur JSON ? pour une explication de chaque champ et un exemple valide. Sauvegardez le Workspace avant une modification importante. Modifier le modèle ne reconfigure pas automatiquement les tables Live existantes.
+
+SÉCURITÉ
+La consultation, la déclaration et la prévisualisation ne connectent pas de matériel et n'envoient aucune commande. Les actions ne sont que des exemples. Utilisez un broker privé pour les mesures de l'entreprise ; n'envoyez ni secret ni données confidentielles sur un broker public.
+
+
+ROBOTS INDUSTRIELS ET REFRIGERATION
+Le filtre Category affiche maintenant « Industrial robots » (KUKA, FANUC, ABB, Yaskawa) et « Industrial refrigeration » (Danfoss, CAREL, Dixell, Eliwell). Ces profils sont des guides de configuration, pas des connexions directes universelles.
+L'onglet Interfaces / Gateway précise le protocole réellement documenté, les licences/cartes nécessaires, le trajet jusqu'au broker MQTT et des exemples de mesures possibles. Les champs suggérés ne sont PAS des séries précrées et n'ont aucune valeur avant la découverte.
+Pour les appareils utilisant Modbus, OPC UA, BACnet ou XML, prévoir un export ou une passerelle AUTORISÉE vers MQTT JSON ; sélectionner le broker existant.
+Dans Configure on broker..., on peut indiquer le vrai topic MQTT de télémétrie de la passerelle, si connu. Cela inscrit une fiche vide sans inventer de mesure : Discover IoT doit ensuite confirmer les messages. Le champ peut être laissé vide. Un topic MQTT déclaré ne configure pas la passerelle.
+Le bouton Interfaces ? explique l'architecture et les précautions, notamment l'absence totale de commandes de robot, de froid et de sécurité depuis le catalogue. Les écrans Equipment Catalog / Table Catalog restent indépendants.
+
+NOUVEAU : AJOUTER ET TESTER UN CAPTEUR (ONGLET SENSORS / TESTS)
+1. Dans Hardware models, choisissez le modele, puis Configure on broker... et un broker existant. Le bouton New... ouvre la declaration du broker ; Test connection verifie la connexion MQTT et l'abonnement avant sauvegarde, sans commander le materiel.
+2. Cliquez Register + sensors... pour enregistrer l'equipement et ouvrir directement l'onglet Sensors / tests. Depuis Configured equipment, Add / test sensor... ouvre le meme onglet pour le materiel selectionne.
+3. Choisissez le broker, le materiel et le format JSON / scalar ou Sparkplug B. Indiquez le filtre d'ecoute puis cliquez Discover sensors (read only). Seuls les champs numeriques effectivement observes sont proposes.
+4. Cliquez sur un champ pour remplir son topic MQTT et son chemin JSON. Test sensor (read only) reecoute le vrai topic. Le message distingue une valeur fraiche d'un simple message MQTT retained (dernier etat publie, sans preuve de presence actuelle).
+5. Add / update sensor enregistre le capteur dans le catalogue du Workspace. Il est visible sous son broker. Vous pouvez aussi enregistrer un topic exact et un chemin JSON manuellement : aucune fausse valeur n'est creee et le capteur reste non verifie.
+6. Create Live (on query) declare une table MQTT Live en utilisant le mecanisme existant. La collecte commence lorsqu'une query utilise cette table ; elle suit les regles WysiBroker / DuckDB du Workspace.
+
+Un robot KUKA KR C4 / KR C5 ne publie pas necessairement de MQTT directement : il faut une passerelle autorisee et un topic de telemetrie reel. Aucune mesure n'est inventee par le modele. Les operations Discover, Test connection et Test sensor ne publient aucune commande. Les donnees de production, le maintien en ligne et la creation de Live ne peuvent etre valides qu'avec le vrai broker et un Workspace DuckDB fonctionnel.
+
+AUTOMATES, MAÎTRES IO-LINK ET CAPTEURS À CADENCE ÉLEVÉE
+Category propose aussi Industrial PLCs (Siemens S7-1500/S7-1200 LMQTT, Beckhoff TwinCAT TF6701, Opto 22 groov EPIC/RIO, WAGO PFC200/CC100, Phoenix Contact PLCnext, Schneider Modicon M262), IO-Link masters (ifm, Pepperl+Fuchs, Turck, Balluff), Condition monitoring (Banner DXM + QM30VT) et Industrial gateways (HMS Ewon Flexy, Advantech ADAM/WISE). Ces équipements peuvent publier plusieurs messages par seconde. Ce sont des références de configuration en lecture seule : topic et payload sont définis par le programme automate ou la configuration du maître, à vérifier avec Discover IoT. Opto 22 se lit en Sparkplug B (NBIRTH/DBIRTH), sans topic JSON à saisir.
+
+APPAREILS ZIGBEE (ZIGBEE2MQTT)
+Category = Zigbee (Zigbee2MQTT) regroupe les petits appareils Zigbee les plus courants. Ils ne parlent pas MQTT eux-mêmes : une clé coordinateur Zigbee (Sonoff ZBDongle, SMLIGHT SLZB-06, ConBee…) et Zigbee2MQTT publient chaque appareil sur le broker, dans <base_topic>/<friendly_name> en JSON.
+Modèles prêts (Ready mapping) : climat Aqara WSDCGQ11LM, SONOFF SNZB-02, Tuya TS0201 ; qualité d'air IKEA VINDSTYRKA, Aqara TVOC ; ouverture Aqara MCCGQ11LM, SONOFF SNZB-04 ; mouvement Aqara RTCGQ11LM, Philips Hue, SONOFF SNZB-03 ; fuite d'eau Aqara SJCGQ11LM ; fumée frient SMSZB-120 ; prises avec mesure Tuya TS011F, Aqara SP-EUC01, IKEA INSPELNING ; têtes thermostatiques Danfoss Ally, Aqara E1 ; ampoules Hue / TRADFRI / Ledvance. Les autres appareils passent par Any other Zigbee2MQTT device puis Discover IoT.
+Saisir le base topic (normalement zigbee2mqtt) et le friendly_name donné dans Zigbee2MQTT. Les états true/false et ON/OFF (contact, occupancy, water_leak, smoke, state) sont enregistrés en 1/0 et se tracent comme des mesures.
+Cadence : les capteurs sur pile publient au changement ou toutes les quelques minutes, les prises toutes les 1 à 10 s environ. Régler la période attendue de la table Live en conséquence. Les actions ON/OFF restent des aperçus : aucune commande n'est envoyée.

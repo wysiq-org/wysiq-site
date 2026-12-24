@@ -7,7 +7,7 @@ lorsqu'on partage une Query ou une Metric.
 Enregistrer sous — ce qui se passe avant et après CREATE TABLE / CREATE VIEW (DuckDB local)
 
 Voir aussi : help/fr/db_connections_json.txt (parcours complet JSON + modèles SQL :
-db_connection.json, data_sources.json, lexique dialecte, dossier connections/).
+db_connection.json, connections/<nom>/profile.json, lexique dialecte, dossier connections/).
 
 Cette boîte de dialogue n’exécute jamais de DDL sur votre base distante
 d’entreprise. Tout ce qui suit reste dans l’espace de travail et dans la
@@ -17,7 +17,7 @@ session DuckDB embarquée.
 • Connexion / table de référence — conservées comme traçabilité dans le
   registre JSON des tables du workspace (`tables/_registry.json`) : champs
   `db_source`, `ref_table`, etc.
-• Les profils de sources de données sont dans `data_sources.json`, avec en option
+• Les profils de sources de données sont dans `connections/<nom>/profile.json`, avec en option
   `sql_before_select` (DuckDB, exécuté avant le SELECT de l’assistant lorsque ce
   profil est choisi) et `sql_before_create` (préfixe pour « Copier SQL pour le DBA »).
 • Un cache de catalogue peut lister des objets distants (`connexions_cache`) :
@@ -45,3 +45,10 @@ session DuckDB embarquée.
 
 Texte chargé depuis `help/fr/save_dialog_create.txt` (voir `help/en/` pour l’anglais).
 Vous pouvez dupliquer ce fichier dans le dossier help de votre déploiement pour le personnaliser.
+
+
+Add AI access…
+Rend la nouvelle table accessible à des profils de l'AI Setup : accès WysiBroker
+(enregistré, en attente de WysiBrokerData) et/ou copie dans le bac à sable de
+l'IA (Parquet ou CSV + fiche JSON ; une fois, à chaque Save ou Live). Appliqué
+après EXEC. Les règles sont dans le ? de la fenêtre AI access.

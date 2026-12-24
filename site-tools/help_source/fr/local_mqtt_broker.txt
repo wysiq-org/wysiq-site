@@ -1,0 +1,109 @@
+Broker MQTT local — Aide
+
+À QUOI SERT CETTE FENÊTRE ?
+WysiQ Full contient son propre serveur MQTT 3.1.1 écrit en Python. Il s'exécute dans un thread dédié du processus WysiQ : aucun Mosquitto, aucun WysiBroker C et aucun processus supplémentaire ne sont nécessaires. Ce serveur reçoit les publications des appareils et les distribue aux clients abonnés. WysiQ peut lui-même s'y connecter depuis « MQTT Connection » pour créer des tables Live et des graphes.
+
+RÉGLAGES
+Démarrer automatiquement avec WysiQ : lance le serveur au démarrage suivant (ou immédiatement avec Démarrer).
+Écouter sur : 127.0.0.1 (ordinateur uniquement, par défaut) ; ::1 (IPv6 local) ; 0.0.0.0 (toutes les interfaces IPv4, accès depuis le réseau local).
+Port TCP : 1883 par défaut. Les éditeurs et abonnés doivent utiliser le même port.
+Nom d'utilisateur / Nouveau mot de passe : facultatifs pour 127.0.0.1 et ::1 ; obligatoires pour 0.0.0.0. Le mot de passe est enregistré sous forme de hachage, pas en clair.
+
+IDENTIFIANTS
+Pour l'accès local sans authentification, laissez le nom d'utilisateur et le nouveau mot de passe vides. Pour activer l'authentification, saisissez les deux. Si un mot de passe a déjà été enregistré, laisser le champ Nouveau mot de passe vide conserve ce mot de passe, y compris lors du changement de nom d'utilisateur. Pour désactiver l'authentification sur 127.0.0.1 ou ::1, effacez le nom d'utilisateur. Un nom d'utilisateur seul, sans mot de passe enregistré, ne constitue pas une authentification valide.
+
+BOUTONS
+Save : valide et conserve les réglages. Le broker doit être arrêté pour modifier sa configuration.
+Start : enregistre les éventuelles modifications puis démarre le thread MQTT.
+Stop : arrête le broker et déconnecte ses clients. Les acquisitions Live utilisant ce serveur peuvent perdre leur connexion.
+? : ouvre cette aide, avec sélection de langue.
+Close : ferme la fenêtre de contrôle, sans arrêter le broker.
+
+ÉTAT DU BROKER
+RUNNING : le port écoute et accepte les clients.
+STARTING / STOPPING : transition en cours.
+STOPPED : aucun serveur n'écoute depuis WysiQ.
+ERROR, port déjà utilisé (WinError 10048) : un autre logiciel ou une autre instance de WysiQ écoute sur cette adresse et ce port. Arrêtez cet autre broker (par exemple un ancien Mosquitto), ou changez de port et mettez à jour les clients. Le serveur ne peut pas partager le même port TCP.
+Les compteurs indiquent les clients actuellement connectés, les publications reçues et les messages transférés.
+
+RÉSEAU ET SÉCURITÉ
+Le port 1883 utilise MQTT sans TLS : les mots de passe et données peuvent être interceptés sur le réseau. N'ouvrez jamais ce port vers Internet. N'utilisez 0.0.0.0 que sur un réseau local de confiance, avec identifiants et règles de pare-feu appropriées. 127.0.0.1 est le choix recommandé pour les clients sur le même PC. Pour les appareils du réseau local ou d'Internet, utiliser plutôt les ports chiffrés de l'onglet TLS / Web.
+
+COMPATIBILITÉ ET LIMITES
+MQTT 3.1.1 : CONNECT, PUBLISH, SUBSCRIBE, UNSUBSCRIBE, QoS 0 et 1, messages retenus, Last Will et keepalive. QoS 2 et MQTT 5 ne sont pas pris en charge. TLS est disponible sur les ports sécurisés (onglet TLS / Web). Les sessions MQTT sont conservées en mémoire pendant l'exécution de WysiQ, mais ne survivent pas à sa fermeture. Les clients MQTT de WysiQ utilisent toujours leurs propres connecteurs ; le serveur embarqué est un composant séparé. WysiBroker en C reste un projet indépendant.
+
+TEST RAPIDE
+Démarrer le broker puis, dans un autre terminal ouvert à la racine des sources WysiQ, exécuter : py TEST_BROKER_MQTT.py. Il vérifie une connexion, un abonnement et un échange MQTT sans Mosquitto.
+
+ONGLETS DE LA FENÊTRE
+Server : écoute MQTT simple utilisée par WysiQ lui-même (127.0.0.1:1883 recommandé).
+TLS / Web : écoutes chiffrées pour les appareils du réseau local ou d'Internet.
+Devices : un compte par smartphone, PS3 ou capteur.
+Save, Start, Stop, ? et Close sont les mêmes sur tous les onglets.
+
+ONGLET TLS / WEB — ACCÈS CHIFFRÉ
+MQTT over TLS (MQTTS), port 8883 par défaut : ESP32, Shelly / Tasmota avec TLS, clients Paho et l'éditeur PS3.
+Web sensors (smartphone), port 8884 par défaut : page HTTPS pour les téléphones et MQTT sur WebSocket sécurisé (/mqtt). Les navigateurs ne donnent accès aux capteurs de mouvement et au GPS que sur une page HTTPS : ce port est donc toujours chiffré.
+Listen on : 0.0.0.0 (réseau local, et Internet via la box), 127.0.0.1 ou ::1 (ce PC uniquement).
+Public DNS name / IP : facultatif, nom utilisé depuis Internet (par exemple un nom DNS dynamique) ; il est ajouté au certificat.
+L'authentification est toujours exigée sur ces ports (compte administrateur ou compte d'appareil) ; TLS 1.2 minimum.
+Generate certificate : crée une autorité de certification WysiQ (ca.crt, valable 10 ans) et un certificat serveur signé par elle, valable pour les noms de ce PC, ses adresses locales et le nom public. Régénérer conserve l'autorité : les appareils déjà configurés restent valides. Save avec TLS coché le génère automatiquement s'il manque. Un nouveau certificat est pris en compte au Start suivant.
+Use my certificate… : certificat PEM (chaîne complète) et clé privée, par exemple Let's Encrypt pour votre nom DNS ; les téléphones font alors confiance au broker sans rien installer.
+Export CA certificate… : copie ca.crt pour les appareils. Les téléphones peuvent aussi le télécharger sur https://<adresse>:8884/ca.crt.
+Les fichiers sont dans le dossier mqtt_tls du workspace ; server.key ne quitte jamais ce PC.
+
+ONGLET DEVICES — UN COMPTE PAR APPAREIL
+Saisir un nom, choisir Phone, PS3 ou Sensor, cliquer Add. WysiQ crée un mot de passe aléatoire affiché une seule fois : le copier tout de suite, seule son empreinte est conservée. New password le remplace ; Enable / Disable bloque ou autorise un appareil ; Remove le supprime et le déconnecte aussitôt. Les modifications d'appareils s'appliquent immédiatement, même broker démarré.
+Un appareil ne peut publier que sous wysiq/<nom>/ (par exemple wysiq/phone1/phone) et ne peut pas s'abonner : un mot de passe de téléphone volé ne donne accès à aucune autre donnée. Le compte administrateur (onglet Server) a tous les droits.
+Address for devices : adresse locale de ce PC, ou votre nom public pour un accès Internet ; utilisée pour le QR code et les instructions.
+
+SMARTPHONE (ANDROID / IPHONE), SANS APPLICATION
+1. Onglet TLS / Web : cocher Web sensors (smartphone), Save, Start.
+2. Onglet Devices : ajouter un appareil Phone.
+3. Scanner le QR code avec l'appareil photo du téléphone : la page s'ouvre avec le nom et le mot de passe déjà remplis (ils sont aussitôt retirés de la barre d'adresse).
+4. Choisir la cadence et Motion / Orientation / GPS, puis appuyer sur Start.
+JSON publié sur wysiq/<nom>/phone : timestamp, Ax Ay Az A_total A_dynamique (g), Gx Gy Gz Gyro (deg/s), Alpha Beta Gamma (deg), Lat Lon Alt Speed GPS_acc, Battery. Les capteurs absents sont simplement omis.
+Certificat généré par WysiQ : le navigateur affiche un avertissement. Android Chrome : Paramètres avancés > Continuer. iPhone : ouvrir https://<adresse>:8884/ca.crt, installer le profil (Réglages > Profil téléchargé), puis Réglages > Général > Informations > Réglages des certificats : activer WysiQ MQTT CA. Avec votre propre certificat Let's Encrypt, aucune étape n'est nécessaire.
+Garder la page au premier plan : les téléphones suspendent les capteurs des pages en arrière-plan et écran verrouillé (la page demande à garder l'écran allumé).
+
+PS3 DUALSHOCK 3 VIA LE BROKER
+Le capteur local PS3 lit une manette branchée sur ce PC. Pour une manette reliée à un autre PC Windows (USB ou Bluetooth, DsHidMini), ajouter un appareil PS3, copier ca.crt sur ce PC et lancer dans le dossier des sources WysiQ :
+py PS3_TO_MQTT.py --host <adresse WysiQ> --port 8883 --user <nom> --cafile ca.crt
+Le mot de passe est demandé (ou lu dans WYSIQ_MQTT_PASSWORD). Publication sur wysiq/<nom>/ps3 avec les mêmes séries que la PS3 locale : Ax, Ay, Az, A_total, A_dynamique, Gyro. Bibliothèque standard Python uniquement. Des identifiants faux arrêtent le script : il ne réessaie jamais jusqu'au bannissement.
+
+Linux : le capteur local PS3 utilise le pilote du noyau hid-sony à la place de DsHidMini (USB ou Bluetooth). Ax, Ay, Az, A_total et A_dynamique sont disponibles ; Linux ne publie pas le gyroscope de la DS3, Gyro reste donc vide. Votre utilisateur doit appartenir au groupe input : sudo usermod -aG input $USER, puis se déconnecter et se reconnecter.
+
+AUTRES CAPTEURS (ESP32, PAHO, MOSQUITTO_PUB…)
+Ajouter un appareil Sensor, puis se connecter au port 8883 en TLS, fichier CA ca.crt, utilisateur = nom de l'appareil, et publier sous wysiq/<nom>/.
+
+AFFICHER LES DONNÉES DANS WYSIQ
+Data > MQTT sensors > MQTT Connection : ouvrir la connexion au serveur local WysiQ (127.0.0.1, port simple), découvrir wysiq/#, choisir le topic de l'appareil et ses champs, créer la table Live. Le graphe se remplit comme pour toute table Live MQTT.
+
+ACCÈS DEPUIS INTERNET
+Sur la box, rediriger uniquement TCP 8883 et/ou 8884 vers ce PC, jamais 1883. Saisir votre nom DNS fixe ou dynamique dans Public DNS name / IP, régénérer le certificat (ou utiliser votre certificat Let's Encrypt), et autoriser WysiQ sur ces ports dans le pare-feu Windows.
+
+PROTECTIONS
+Après 5 échecs d'authentification en 10 minutes, l'adresse distante est refusée pendant 5 minutes (compteur « banned »). 16 connexions simultanées au plus par adresse. Les messages hors des topics d'un appareil sont ignorés (compteur « denied »). Un appareil ne peut jamais reprendre la session MQTT d'un autre compte. Les connexions venant de ce PC ne sont jamais bannies. Limites réglables dans mqtt_local_broker.json : auth_max_failures, auth_ban_seconds, max_clients_per_ip.
+
+TEST RAPIDE EN TLS
+py TEST_BROKER_MQTT.py --tls --port 8883 --user <administrateur> --cafile <workspace>/mqtt_tls/ca.crt
+
+CATALOGUE IOT — BROKERS LOCAUX/LAN ET DISTANTS
+Ouvrir Data > MQTT sensors > Brokers. Le serveur intégré apparaît automatiquement
+sous « Local / LAN brokers », avec son port TCP réel (même 3400) et son état
+RUNNING / STOPPED. Double-cliquer sur « WysiQ embedded MQTT broker » ou choisir
+« Configure / Start / Stop… » pour ouvrir les réglages du serveur.
+« Add / open MQTT connection… » crée ou sélectionne un profil CLIENT séparé.
+Il reprend l'adresse et le port actuels du serveur, avec le protocole MQTT JSON
+plutôt que Sparkplug par défaut. Ce profil permet de découvrir les topics et
+de créer les tables Live ; il ne lance aucun deuxième serveur.
+Si le serveur demande un mot de passe, le saisir manuellement dans le profil :
+le serveur ne conserve que son empreinte et ne peut pas restituer le secret.
+« Search MQTT brokers on the LAN… » recherche les brokers du réseau privé ;
+« Add MQTT broker… » permet aussi d'ajouter un broker distant. La recherche
+propose également le port actuel du serveur WysiQ.
+127.0.0.1 et ::1 sont accessibles seulement depuis ce PC ; pour des appareils
+sur le LAN, utiliser 0.0.0.0 avec identifiants et réseau de confiance.
+Une modification du port du serveur ne réécrit pas silencieusement les profils
+clients existants : corriger leur port via « Edit broker… » si besoin.
+Tous les libellés à l'écran sont en anglais ; cette aide reste multilingue.

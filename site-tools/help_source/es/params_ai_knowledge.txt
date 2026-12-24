@@ -1,0 +1,108 @@
+CONFIGURACIÓN AI — Questions · Knowledge · Sessions  (Configuración › pestaña AI)
+
+
+PESTAÑA QUESTIONS
+Biblioteca de preguntas reutilizables para insertar en el prompt de AI Analyst.
+Los ficheros se almacenan en: WysiQ/AI/Feed/<idioma>/<nombre_pregunta>/question.txt
+
+Insertar una pregunta en AI Analyst
+    Doble clic en una pregunta de la lista → inserta el texto completo
+    en el campo prompt de la ventana AI Analyst abierta en segundo plano.
+    Ctrl+D hace lo mismo desde la lista.
+    Ctrl+C sobre el texto de la derecha → inserta el texto seleccionado
+    (o el cuerpo completo si no hay selección).
+
+Create question…
+    Abre un editor para crear un nuevo fichero question.txt en
+    WysiQ/AI/Feed/<idioma>/<id_pregunta>/.
+    El nombre de la carpeta sirve como etiqueta en la lista
+    (espacios = guiones bajos).
+
+Language
+    Selecciona la carpeta de idioma de las preguntas a mostrar.
+    Las preguntas de una segunda carpeta (inglés) se añaden como complemento
+    si el idioma elegido no cubre todas las carpetas.
+
+Búsqueda en Questions
+    El campo Search filtra la lista de preguntas a la izquierda Y resalta
+    las ocurrencias en el texto a la derecha.
+    Los botones << y >> navegan entre las ocurrencias en el texto.
+    La ocurrencia actual se resalta en naranja, las demás en amarillo.
+
+Clic derecho sobre una pregunta
+    Edit — abre el editor completo (renombrar id + editar texto).
+    Duplicate — copia la pregunta en una nueva carpeta.
+    Rename — renombra la carpeta sin abrir el editor de texto.
+    Delete — elimina definitivamente la carpeta de la pregunta.
+
+
+PESTAÑA KNOWLEDGE
+Los Knowledge son ficheros JSON enviados a la IA en cada conexión
+(botón Connect de AI Analyst). Aportan a la IA el contexto permanente
+de su dominio: definiciones de negocio, reglas de interpretación,
+nomenclaturas, convenciones, ontologías sectoriales.
+
+Un único directorio: WysiQ/AI/protocol/
+    Los esquemas técnicos WysiQ (Protocol v0.2) y sus ficheros Knowledge
+    coexisten en el mismo directorio. Todos los ficheros JSON del directorio
+    se listan en la pantalla Knowledge con su estado Send individual.
+    Los ficheros WysiQ por defecto (000_protocol_handshake…, 001_ai_response…
+    etc.) están presentes desde la instalación. Puede añadir libremente sus
+    propios ficheros JSON de contexto de negocio.
+
+Columna Send  ☑ / ☐
+    Clicar en la casilla alterna el estado del fichero: ☑ = enviado en la
+    conexión, ☐ = ignorado. El estado de cada fichero se memoriza entre
+    sesiones en WysiQ/AI/protocol_send_selection.json.
+    Solo los ficheros marcados se incluyen en el handshake del Protocolo
+    WysiQ v0.2 transmitido al inicio de cada sesión AI.
+
+Qué hace la IA con los ficheros Knowledge
+    Al conectar, WysiQ envía todos los ficheros ☑ como contexto de sistema.
+    La IA reconoce así sus códigos de producto, unidades, umbrales de negocio,
+    nombres de series o cualquier regla de interpretación propia de su dominio,
+    sin necesidad de recordárselo en cada pregunta.
+
+Idioma de los ficheros Knowledge
+    Los Knowledge no tienen idioma predefinido: escríbalos en el idioma de
+    trabajo de su dominio. Los esquemas WysiQ por defecto están en inglés.
+
+Create Knowledge…
+    Crea un nuevo fichero JSON en WysiQ/AI/protocol/.
+    El contenido puede ser cualquier estructura libre: objeto, array,
+    diccionario. Se realiza validación JSON al guardar — un JSON inválido
+    es rechazado.
+
+Búsqueda en Knowledge
+    El campo Search filtra la lista a la izquierda Y resalta en la
+    previsualización JSON a la derecha. << y >> navegan entre ocurrencias.
+
+Clic derecho sobre un fichero
+    Edit — abre el editor JSON integrado con validación al guardar.
+    Duplicate — copia el fichero con un nuevo nombre.
+    Rename — renombra el fichero (el estado Send sigue al renombrado).
+    Delete — elimina definitivamente el fichero.
+
+
+PESTAÑA SESSIONS
+Las Sessions archivan todos los intercambios AI por consulta WysiQ.
+Cada sesión agrupa las preguntas realizadas, las respuestas recibidas,
+los tokens consumidos y los ficheros HTML exportados para esa consulta.
+
+La pantalla Sessions permite:
+    Explorar el historial de intercambios AI por consulta.
+    Releer una respuesta pasada en el visor HTML integrado.
+    Comparar dos sesiones sobre la misma consulta.
+    Retomar una sesión existente desde la ventana AI Analyst.
+
+Las sesiones se almacenan en: WysiQ/AI/sessions/<nombre_consulta>/
+
+
+PESTAÑA PROFILE
+Un Profile es una instancia configurada de un proveedor AI: modelo, URL,
+clave API, temperatura y timeout. Pueden coexistir varios perfiles;
+el perfil marcado como Default se conecta automáticamente al abrir AI Analyst
+si Auto-connect está activado.
+
+Para ayuda detallada sobre los campos del perfil, abrir la pestaña Profile
+y clicar el botón ? de esa pestaña.

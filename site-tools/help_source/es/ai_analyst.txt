@@ -1,0 +1,51 @@
+VENTANA AI PROFILE — Intercambio analítico con la IA
+
+Función
+La ventana AI Profile construye una carga (payload) analítica WysiQ estructurada y la intercambia con uno o varios perfiles de IA. Nunca envía los datos brutos de la tabla: solo se transmiten los resultados analíticos que usted elige explícitamente (No Fat AI Feed). Cada intercambio se archiva automáticamente en la sesión activa (véase AI Session).
+
+Una sesión, varios perfiles
+Una única sesión agrupa todos los perfiles de IA activos. No hay una sesión por perfil: todos comparten la misma carpeta de sesión, el mismo historial y el mismo nombre mostrado.
+
+Perfil principal: el primer perfil conectado en una sesión pasa a ser el perfil principal. Sus preguntas (JSON AI Feed, Data AI Feed, Send) son los eventos de referencia de la sesión, los que podrán reproducirse automáticamente en los perfiles secundarios.
+
+Perfiles secundarios: todo perfil añadido a la misma sesión después del principal es secundario. Al conectarse recibe automáticamente como replay las preguntas ya formuladas por el principal, para producir su propia respuesta sobre el mismo feed analítico. Cada perfil conserva su propia pestaña de respuesta.
+
+Cambiar de pestaña: seleccionar una pestaña AI Interpretation cambia a ese perfil, su propia cola Replay/Next y su historial dentro de la sesión común. La sesión en sí no cambia.
+
+AI Session
+El campo superior es un combo editable AI Session: escriba un nombre; propone el nombre de la query como punto de partida.
+Create crea la sesión (común a todos los perfiles) o la reabre si ya existe. Debe seleccionarse un perfil de IA antes de crear.
+Close pregunta «Keep session data?»: Yes conserva la carpeta de sesión (eventos, JSON, respuestas de todos los perfiles); No la elimina. Cerrar la ventana sin pulsar Close también elimina la sesión.
+
+Connect / Disconnect / Protocol
+Connect envía los archivos JSON de protocolo seleccionados y el contexto query/sesión como handshake, para el perfil actual. No envía la carga analítica (véase JSON AI Feed).
+Conectar un perfil secundario desencadena automáticamente el replay de las preguntas ya formuladas por el perfil principal en esta sesión.
+Protocol abre AI Knowledge Setup para elegir qué esquemas de protocolo envía Connect. Reset restablece la selección por defecto si ha desmarcado todo por error.
+Disconnect desconecta el perfil actual pero deja la sesión abierta y los demás perfiles activos.
+
+Carga y envío
+Las casillas Payload (Graph context, Tests, Signals, Corr, PCA) deciden el contenido del JSON analítico.
+Build ensambla el JSON sin enviarlo. → AI Feed (JSON AI Feed) lo envía al perfil actual y archiva el evento en la sesión común.
+Select Data… configura una receta de muestra (columnas, modo First/Last/Every/Max, número de filas). Data AI Feed envía esa muestra por separado del JSON analítico. Solo se archiva la receta, nunca los valores de las filas: Replay regenera una muestra fresca a partir de los datos activos en el momento de la reproducción.
+▶ Send envía la pregunta del prompt. Requiere un JSON AI Feed o un Data AI Feed ya enviado y sin cambios para el perfil actual.
+
+Integridad de los datos: los esquemas de protocolo obligan a la IA a usar únicamente los datos recibidos en las cargas WysiQ. Nunca debe inventar, extrapolar ni imaginar valores, nombres, importes o identificadores ausentes de la carga. Si falta un dato, la IA debe decirlo explícitamente.
+
+Replay / Next
+Replay/Next reproduce paso a paso las preguntas en cola para el perfil actual. La cola se construye en AI Session.
+Cuando un perfil secundario está conectado, el replay de las preguntas del principal se desencadena automáticamente: no hace falta construir la cola manualmente para este caso básico.
+Los perfiles secundarios también pueden tener su propia cola de replay manual, para preguntas complementarias específicas.
+Solo las preguntas del perfil principal se duplican automáticamente en los secundarios. Las preguntas formuladas directamente en un perfil secundario quedan propias de ese perfil.
+
+Contadores de tokens
+«Last req» (barra superior) muestra los tokens del último intercambio, entre todos los perfiles.
+«Session Tokens» es el total acumulado de la sesión activa, entre todos los perfiles. Ambos se ponen a cero en cada Create y Close.
+El pequeño contador encima de las pestañas AI Interpretation muestra los tokens de la última petición para el perfil cuya pestaña está abierta.
+
+Respuestas y consulta
+Una pestaña AI Interpretation por perfil conectado. Cambiar de pestaña restaura ese perfil, su rama en la sesión común y su cola.
+Cada envío se marca con una línea de pregunta antes de la respuesta, para que lo realmente enviado quede visible.
+Open JSON abre el editor del Query Core JSON de la sesión activa.
+Open Nav abre el visor HTML de las respuestas.
+Clear vacía la pestaña de respuesta visible sin borrar la sesión.
+AI Params abre Params > AI para gestionar los perfiles (claves, modelos, opciones).

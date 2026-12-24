@@ -1,0 +1,86 @@
+WysiQ Free — Finestra principale
+================================
+
+WysiQ Free analizza dati provenienti da file. Il workspace può trovarsi su
+questo PC o su un server: una condivisione di rete (\\server\condivisione\...),
+un NAS o un volume montato può essere scelto come cartella del workspace. Ogni
+tabella è un file DuckDB del workspace; WysiQ mantiene i suoi blocchi: un solo
+WysiQ scrive una tabella alla volta.
+
+Zoom del testo (aiuto): Ctrl + rotellina o A− / A+.
+
+
+BARRA DEGLI STRUMENTI — MENU
+============================
+
+Data ▸ File
+  Import file             Finestra Import files: gestire i file sorgente e
+                          importare (Bulk load / Fine load): CSV, XLSX e altri
+                          formati locali.
+  Import from workspace…  Importare oggetti WysiQ da un altro workspace
+                          (locale o server): tabelle, Queries, Metrics,
+                          Scenarios, Masks, Recipes.
+  Export…                 Salvare la TABLE / VIEW selezionata (CSV, XLSX).
+  Open workspace folder   Aprire la cartella del workspace.
+
+Data ▸ Database
+  Table / View…           Assistente SQL per tabelle e viste DuckDB.
+  Catalog…                Catalogo delle tabelle del workspace.
+
+Metric
+  Catalog                 Finestra Metrics (catalogo, creazione, ricerca).
+  Variables…              Rules & Vars: variabili di metriche e scenari.
+  Import… / Export…       Importare metriche (ZIP/JSON) o esportarle in un ZIP.
+
+Query
+  Catalog                 Catalogo delle Queries salvate.
+  History                 Cronologia delle versioni della Query selezionata.
+  Autosave / SOS          Recuperare una query salvata automaticamente.
+  Import query…           Caricare un bundle .zip o un query.json.
+  Export query…           Salvare la Query come bundle .zip (dati DuckDB,
+                          copie Parquet e XLSX facoltative).
+  Graphs / Records        Cartelle workspace/graphs/ e presentations/.
+
+Settings
+  Manual…                 Help Folder (tutti gli argomenti, 5 lingue).
+  Parameters…             Parametri globali.
+  Clean workspace…        Rimuovere le voci orfane.
+
+Refresh (in alto a destra): rileggere l'elenco. Clic destro: Manual, 1 s, 5 s.
+
+
+ELENCO PRINCIPALE
+=================
+
+  TYPE   LS = tabella locale (tables/<nome>.duckdb);
+         WF = tabella di una cartella condivisa (WysiQ Folder), sola lettura;
+         QUERY = query salvata.
+  DB     0 = DuckDB del workspace, altro numero = WysiQ Folder.
+  ✓      ● caricata, ○ registrata ma non caricata.
+
+Un workspace creato con WysiQ Connected può contenere altri tipi di tabella
+(acquisizioni). WysiQ Free apre i loro dati locali, non acquisisce nuovi dati
+e non cancella mai le loro definizioni: il workspace si riapre invariato in
+WysiQ Connected.
+
+
+CAMBIO DI WORKSPACE
+===================
+
+Settings ▸ Parameters… ▸ Globals: Browse… (disco locale, condivisione di rete
+o volume montato) oppure New….
+Switch Workspace apre senza trasferimento; Transfer / Update unisce gli oggetti
+portabili e poi apre. Il workspace di origine resta invariato.
+
+
+ELIMINARE / RINOMINARE UNA TABELLA
+==================================
+
+Data ▸ Database ▸ Catalog…, selezionare la tabella poi Drop o Rename….
+
+
+BETA
+====
+
+WysiQ Free è una beta con data di scadenza (titolo delle finestre e legenda
+dei grafici). Dopo tale data, scaricare la beta successiva dal sito WysiQ.

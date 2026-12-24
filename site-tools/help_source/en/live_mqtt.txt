@@ -1,0 +1,329 @@
+MQTT Live — Help
+
+THIS SCREEN
+Database ▸ MQTT Connection. The steps are Broker, then sensors in one or
+several streams, then Live table…
+A stream (kind IoT) is one published object: a JSON topic or a Sparkplug
+device. It groups values that arrive together.
+A sensor is one value inside that stream: an integer, a float, or a
+Sparkplug Boolean. A checked sensor becomes one column of the Live table.
+Text, files and structures stay in the tree and are not columns. An on/off
+value is a sensor when the broker publishes it as a Boolean.
+Select all / Deselect all apply to the broker of the current row. A
+right-click selects or clears one stream or one station. Space toggles the
+sensors of the selected row.
+
+CREATE LIVE TABLE
+Live table… lists the table that will be created. DateTime is the time
+column. Each following row is a series: Stream is the IoT it comes from,
+Series is the measure. Click a series to keep it or drop it.
+Acquisition Xmax empty / NOW / TODAY / 1d / 1w means open-ended or
+rolling Live. A future ISO date (e.g. 2026-11-30) keeps Live active only
+until that deadline, then stops automatically. A date-only bound includes
+the whole selected day; a past date bounds historical acquisition.
+Expected sensor period is optional, expressed in MILLISECONDS: it describes
+incoming PUSH messages and never initiates MQTT polling.
+In WWW table settings, Live mode separates two triggers: Auto (now
+and on startup) or On demand (while a Query uses the table). Session
+only makes On demand temporary. Polling is in minutes (0 = off);
+Request gap is the delay in seconds between provider HTTP calls.
+Messages from different topics add dated rows in the same table. Columns of
+the other streams stay empty until those streams publish.
+
+ONE TABLE PER SENSOR — DELETE
+A sensor has a single Live table: same PS3 slot, or same broker (host and
+port) with exactly the same topics / paths. Creating a table again for this
+sensor creates nothing: the message names the existing table, which is
+selected. Another set of sensors on the same broker is still allowed.
+Delete Live table… (right-click a table, or More ▾) deletes the table even
+while it acquires: stop, removal from the tabs of open queries, deletion
+of its data and definition. One confirmation line. Refused only for the
+main table of an open query: close that query first. Delete in the main
+window and Drop in Running acquisitions do the same deletion.
+
+In DB Connection, Set default saves this Live scenario for new data sources that do not ask for a mode; it does not start a Live. The UI label Session only means an on-demand rule is not retained after WysiQ closes.
+
+PRINCIPLE
+Main window ▸ Database ▸ MQTT Connection opens the tree Broker → IoT → Live
+table. Declared JSON brokers are listed. Local sensors ▸ Search brokers on the
+network checks an address range for MQTT brokers; the last range used stays in
+iot/network_search.json.
+WWW sites that are also brokers appear under
+WWW brokers. openSenseMap is one of them (HTTPS): its station sensors are the
+series. Discover IoT listens. Live table… shows the future columns; click a series
+to keep it. Subscription starts now (and again each time WysiQ starts), or
+while a query shows the table, for this session or saved.  A table created
+for this session leaves the catalog at the next start. Both kinds appear in
+the main window and in
+the table catalog, under a DB connection named after the broker. Rename…
+changes the label and can keep a temporary table while it is running.
+Each sensor is a row under its IoT. A checked sensor becomes a column of the
+Live table. Right-click a broker, a stream or a station to select or clear
+only that list. A temporary Live and the broker connection created only for
+it leave the table catalog at the next start. A permanent Live keeps both. openSenseMap stations are in the same tree (Search stations…);
+the separate station window is not used. The table keeps the IoT name. A second object from the same broker becomes
+Name_1 and Name_2. The sensor names shown on the IoT row are the series.
+Sparkplug B shows the sensor description (MetaData or a property). The MQTT
+broker is a Data Sources family (host and port) and takes the next free DB
+number. The graph
+no longer creates an MQTT
+Live: select its table in the Series palette, then the series checkboxes. Each received
+measurement becomes a point of a LIVEn table, exactly like a Files Live: same
+graph, thresholds, metrics, Start X / End X, Export current table.
+Type MQTT in the source list. The broker connection is opened at Start and
+closed at Stop. A stopped Live does not collect. QoS 1 redelivery while offline depends on
+the broker retaining the persistent client session and matching subscriptions.
+
+BROKER
+Host, Port (1883, or 8883 with TLS), QoS, User / Password, TLS and CA file.
+TLS always verifies the server certificate. Remember stores the password
+obfuscated in the workspace, like DB connections; unchecked, it is kept for
+this WysiQ session only. Client id must be stable and unique: leave it empty
+for an automatic id (PC name + Live).
+QoS 1 (recommended): WysiQ acknowledges after a DuckDB commit.
+This is at-least-once delivery only when the broker retains the session;
+duplicates are possible after a crash, and offline retention is not guaranteed. QoS 0: no acknowledgement, no redelivery.
+
+TOPICS → SERIES
+Each series is one topic filter + one JSON path.
+  {"timestamp": "...", "temperature": 72.4}  → path temperature
+  {"sensor": {"t": 72.4}}                    → path sensor.t
+  payload 72.4 on usine/l1/temperature       → empty path
+Wildcards: + one level, # all following levels. Two machines sending the
+same field on different topics must be two series (l1_temperature,
+l2_temperature), otherwise their points are mixed in one curve.
+Discover listens to the broker for 5 s on the Filter (default #) without
+acknowledging anything, and proposes one series per numeric field found,
+plus the timestamp field. Use (☑/☐) chooses the series to create; double-
+click Series, Topic or JSON path to edit. Add / Remove edit the list by hand.
+
+X (TIME)
+Payload field: the device timestamp (ISO 8601 with or without offset, or
+Unix seconds / milliseconds). A message without this field is rejected.
+Reception time: the instant WysiQ receives the message (devices without
+clock). Bare-number topics always use reception time.
+Timezone: X is stored in this timezone, like WysiQ tables (default: this
+PC local time). Timestamps without offset are read in this timezone. Use
+the same convention as the tables combined in the query.
+Include retained messages: off by default, a retained message is the last
+value stored by the broker, not necessarily a new measurement.
+
+BROKER TEST (RESPONSE AND PUSH TIMES)
+Test (button, or right-click a broker, a stream or a Live table) opens a
+short clean MQTT session (QoS 0, about 10 s, nothing stored on the broker):
+TCP connect, CONNACK and SUBACK times (broker response), first push, and the
+interval between two pushes of the SAME topic (median, min–max). Retained
+messages are not pushes and are not counted in intervals. A broker row tests
+all its known streams; a stream or Live row tests only its topics. The
+Resp. · push column shows the last result; the status line shows the detail
+(dates in the Core « Date format (tables) »). Results are kept in
+iot/broker_tests.json (no password) and shown in the graph's Live Sources
+screen for every MQTT Live of that broker.
+
+STATE AND ERRORS
+Unreachable broker, refused login or disconnection appear as error in the
+State column (double-click for the text); WysiQ reconnects automatically.
+Invalid messages (not numeric, missing timestamp) are counted and ignored.
+
+EDIT
+Right-click an MQTT Live ▸ Edit MQTT… (Live stopped): broker, password,
+topics, paths and X settings. Series names are the LIVEn columns and cannot
+change: use Add sensors... to extend the same MQTT Live with new series.
+
+STORAGE AND LIMITS
+
+PER-TABLE RETENTION: Create Live table has a 'Keep last records' field
+(default 100,000; 0 = unlimited). In IoT, double-click a stopped MQTT
+Live table to change this limit. Oldest rows are permanently deleted;
+acquisition continues. Existing tables keep their previous default.
+
+Received messages are inserted directly into the LIVEn DuckDB table, with
+no intermediate file; with QoS 1 a message is acknowledged to the broker only
+once it is stored in the table (a later redelivery requires a broker-retained session). During Pause nothing is acknowledged: the broker holds the flow. The LIVEn table keeps the
+last buffer_points records (100,000 by default); use Export current table
+to keep history. The broker's in-flight window (Mosquitto: 20) is respected
+automatically.
+Installation: paho-mqtt>=2.1. Sparkplug B also requires protobuf>=4.
+MQTT 5 is not supported; MQTT 3.1.1 is used.
+
+OUTSIDE WYSIQ
+The same collector can run on another machine near the broker and write to
+a shared folder read by WysiQ with Live graph from Files ▸ Watch files:
+python -m xiquery.live.mqtt_bridge --config mqtt_live.json
+(the 'mqtt' object of a Live plus "output_folder" and "source_id").
+
+
+IOT CATALOG / SPARKPLUG B
+Database ▸ MQTT Connection ▸ IoT Catalog… creates reusable BROKER PROFILES
+without creating a Live table. Each profile is MQTT JSON or Sparkplug B.
+Discover listens to the broker without a graph and stores the object/metric
+metadata in <Workspace>/iot/. It sees only messages arriving during the
+observation window; if BIRTH happened before connecting, the catalog may
+stay incomplete. Request Rebirth… sends an explicit Node Control/Rebirth
+NCMD ONLY after user confirmation and an active subscription.
+
+Three catalog columns: ENSEMBLES (user-defined business groups), IoT OBJECTS
+(Sparkplug group/edge-node/device identity), SERIES (type, latest value,
+unit, flags). A Sparkplug Group ID is NOT a WysiQ ensemble. Double-click
+(or Space) a numeric/Boolean series to select it; Create Live from selected
+series… creates one LIVEn per selected broker, using direct DuckDB INSERT.
+A Live collects after Start, even with no graph open. Stop preserves rows
+in the current in-memory table; Clear explicitly empties it. Collection
+and graphs are separate. A restarted WysiQ session must re-create the
+in-memory Live table; export data to preserve a durable history.
+
+BIRTH/DEATH, alias resolution, timestamps, null, historical/transient flags,
+types and properties, plus selected numeric Template/UDT members, are decoded.
+A device's physical type can only be inferred when properties, a template or
+manual WysiQ classification supplies it. DATA arriving before BIRTH with
+unknown aliases cannot be resolved; request Rebirth from the catalog.
+Sparkplug B discovery/decoding here is read-only and NOT a certification of
+Sparkplug 3.0 Primary Host interoperability; WysiQ does not issue process
+control commands automatically. Rebirth is the only explicit NCMD, published with QoS 0.
+Broker profiles are reusable SETTINGS; for isolation, each LIVEn still uses
+a separate MQTT client ID and broker TCP connection. Changing a profile
+does not silently rewrite existing Live snapshots.
+
+Sparkplug B normally publishes DATA at QoS 0: WysiQ cannot recover data
+that the broker did not retain. This is not an exactly-once historian.
+If cold discovery finds no objects, Request Rebirth can accept a manual
+Group ID and Edge Node ID, with confirmation.
+
+JSON IOT CATALOG — TYPES / PARAMETERS
+Like WWW connector definitions, factory JSON lives in xiquery/assets/iot/:
+iot_type/*.json (device types, series, units, parameters), protocols/*.json,
+connectors/*.json, defaults.json and manifest.json. On first use WysiQ seeds
+editable copies in <Workspace>/iot/iot_type/ and protocols/. Type JSON...
+can view, duplicate and edit these JSONs in the workspace without changing
+EXE resources. Brokers, ensembles and discovered objects remain in the
+workspace iot/{brokers,catalog,ensembles}.json files. MQTT Lives also save
+password-free reusable mappings in iot/connectors/<source_id>.json; Saved
+JSON... reapplies selected metrics when those objects have been discovered.
+Sparkplug properties and Templates may identify an equipment type. Name-only
+matches are tentative and marked ?; Edit object / type... confirms the type.
+Edit series... controls display label, unit, role, description and tags.
+Expected parameter fields not published by the device show (not published):
+no manufacturer values are invented. Tables scroll both ways; pane dividers
+and the windows can be resized.
+
+MQTT TEST SITES — JSON CATALOG (LIKE WWW)
+Database > MQTT Connections > Sites... or IoT Catalog > Sites... opens the
+declared brokers that publish sensors (HiveMQ, EMQX, Sondahub, Gambit, TBMQ).
+Each host is one broker. Details show the response time and the time between
+two data pushes. A broker with no numeric sensor is hidden. The
+rows under it are feeds (a topic and a format), not extra brokers. Import
+saves that feed as a reusable profile in <Workspace>/iot/brokers.json;
+Discover subscribes to its topic filter. Import + Discover performs both
+only when asked. These MQTT brokers are not WWW connections. A WWW site
+that is also a declared MQTT broker shows B in Database > WWW Connection,
+in the narrow column immediately to the right of Sites.
+Merely browsing/importing a site never connects or publishes. Factory site
+JSON lives in xiquery/assets/iot/test_sources/*.json and contains protocol,
+broker, topic filter, listening duration, documentation and availability
+notes, without credentials. Edit JSON... / Duplicate... save user-specific
+JSON in <Workspace>/iot/test_sources/*.json; factory assets stay intact.
+Reimporting the same site reuses the existing profile without overwriting
+its edited settings. Edit Broker lets you adjust Topics and Listen seconds.
+Included examples: MIMIC Sparkplug B (HiveMQ/Mosquitto), Bosch JSON
+(HiveMQ/Mosquitto/EMQX), MQTT 5 publisher JSON and generic public brokers.
+Generic brokers do not publish sensor data themselves. WysiQ currently
+subscribes with MQTT 3.1.1, not MQTT 5 user-property support. Sparkplug
+BIRTH messages might have been published before discovery; DATA without
+BIRTH may be insufficient for full equipment metadata. Rebirth is never
+sent automatically. Shared public brokers are best-effort; do not publish
+secret or personal information.
+
+PUBLIC BROKERS AND WEBSOCKET TRANSPORT
+The JSON catalog lists Sondahub simulated Fleet (WSS), Gambit MIMIC
+Bosch sensor lab and TBMQ. Mosquitto, ConnectMQ, tyckr, FreeMQTT, ELX MQTT
+and Switchsys published no numeric sensor on their declared topics, so they
+stay out of the broker list.
+Database > MQTT Connection displays one broker per host and the suggested
+example topics. IoT Catalog > Sites... imports a feed into the workspace
+without contacting the broker. The editor supports TCP or WebSocket with
+an explicit WS path (/mqtt).
+Sondahub uses WSS/TLS only: api.sondahub.com:443, /mqtt,
+fleet/+/telemetry; TCP port 1883 is not supported. Each MQTT connection
+gets its own isolated simulated fleet.
+Published shared demo accounts for TBMQ, FreeMQTT and ELX can be filled on
+import; they are public test credentials, never private customer secrets.
+Switchsys is non-commercial only and prohibits #, + and $SYS subscriptions.
+Most generic test brokers have no built-in telemetry: publish your own
+examples with another MQTT client. Existing workspace broker JSON edits
+are preserved when new factory brokers are added. Never send confidential
+data to any public broker; no uptime guarantee is made.
+
+MQTT HARDWARE EQUIPMENT CATALOG AND CONTEXT HELP
+Database > MQTT Connection > Equipment catalog… (also IoT Catalog > Equipment…) opens Hardware models and Configured equipment. The ? button opens mqtt_equipment_catalog.txt in the selected WysiQ help language.
+Select Shelly, Tasmota, Zigbee2MQTT, ESPHome, Milesight, Arduino Opta or Sparkplug B, then Configure on broker… using an existing broker. Ready mapping proposes topics and numeric columns without fabricated readings; Discover first requires actual MQTT discovery. Verify real payloads and units with Discover IoT before creating a Live table.
+Edit model JSON… writes a Workspace-only override. Duplicate JSON… creates a separate custom model. The editor's JSON ? opens mqtt_equipment_json.txt with JSON structure, a valid example, MQTT topics, paths, units and validation. Models: <Workspace>/iot/device_models/*.json ; registrations: <Workspace>/iot/devices.json. Never put secrets in model JSON.
+Actions (preview) describes NON-EXECUTABLE command topics and payloads: this catalog does not publish commands or actuate devices. Register equipment does not connect hardware. Remove registration preserves existing telemetry and Live tables.
+MQTT devices may publish at millisecond periods on local networks. Model frequency is informational; Expected sensor period and Acquisition Xmax belong to the Live table. Graph redraw frequency is independent. Use a private broker for confidential company data.
+
+BINARY STATES: TRUE/FALSE AND ON/OFF
+The values true / false (motion sensor occupancy, door sensor contact, water leak…) and ON / OFF (plug or relay state: Zigbee2MQTT, Tasmota, Shelly) are stored as 1 / 0. Discover IoT proposes them like the other measurements and the graph draws them as steps, which can be overlaid on a power or a temperature. Other texts (for instance "auto", "standby") are still refused.
+
+ONE MQTT WINDOW
+Database > MQTT Connection has two pages: Brokers and Equipment catalog. WysiQ is an MQTT client and does not start a Mosquitto service.
+
+ADDING SENSORS TO AN EXISTING LIVE TABLE (INDUSTRIAL)
+In Database > MQTT Connection choose the broker and check the sensors.
+Select Add sensors... or Live table... > Add sensors to an existing Live
+table. Find sensor filters hundreds of available sensor measurements.
+The destination must be an MQTT Live owned by the same broker. Existing
+sensors are skipped, and column-name clashes receive distinct names.
+The LIVEn technical identifier, existing series and query links stay
+unchanged. Newly added columns are NULL for earlier timestamps.
+
+Choose one operation:
+- Extend columns (fast, preserve history): ALTER TABLE ADD COLUMN, retaining
+  historical observations. Recommended for normal operation.
+- Recreate the table with the new columns: replace the table with its
+  extended schema. Copy existing historical rows is checked by default;
+  unchecking requires a separate destructive confirmation.
+Acquisition pauses during schema changes and resumes afterwards. Historical
+recovery means COPYING observations ALREADY in DuckDB. This does NOT fetch
+previously unarchived MQTT messages or backfill new sensor measurements.
+WysiQ MQTT Live buffers may be capped (100,000 points by default); export
+historical rows for long-term retention. 
+LIVE MODES (CURRENT INTERFACE)
+WWW, DB Connections and MQTT separate when to start from how long to keep it:
+- Automatic: starts now and on every WysiQ launch.
+- When a Query uses this table: on demand; the last closing Query stops it.
+- Only this session: on-demand option; checked = current session only,
+  unchecked = saved for future sessions.
+A single dynamic button provides Start live / Stop live.
+Existing JSON modes now, query and keep_query remain compatible.
+
+ADD A BROKER
+Remote / workspace brokers ▸ Add MQTT broker… (double-click), or More ▾ ▸ Add MQTT broker…. Enter Host, Port (1883, or 8883 with TLS), User / Password if required. Test connection checks the connection without saving. The broker appears under Workspace brokers; Discover IoT then lists its sensors. More ▾ ▸ Edit broker… / Delete broker… change or remove a Workspace broker (existing Live tables keep their own settings). Declared (catalog) brokers cannot be edited.
+
+SEARCH BROKERS ON THE NETWORK
+Local / LAN brokers ▸ Search MQTT brokers on the LAN… Enter an address range: 192.168.1.0/24, 192.168.1.10-200 or a single address (1024 addresses at most). Default ports 1883 and 8883. Only addresses that really answer MQTT (CONNACK) are listed, with "anonymous access accepted" or "authentication required". Nothing is subscribed or published. Add as broker… pre-fills the broker form. The last range used is remembered.
+
+BLUETOOTH LE SENSORS
+Local sensors ▸ Bluetooth LE sensors ▸ Search Bluetooth sensors… listens to nearby sensor broadcasts for a few seconds, without pairing or connecting. Recognised formats: BTHome v2 (Shelly BLU…), Xiaomi LYWSD03MMC / MHO-C401 with pvvx or ATC firmware, RuuviTag, Govee H5075 / H5072, SwitchBot Meter. Encrypted broadcasts (stock Xiaomi MiBeacon) cannot be read: flash the pvvx firmware or use BTHome. Any device can be recorded by its signal strength (rssi), e.g. for presence.
+Select a device, tick its measurements, then Create Live table: a LIVEn table is created, like the PS3 (Start / Stop, Delete, history kept). Minimum period limits the rate (0 = one row per broadcast, often every 1 to 10 s). One table per device. Bluetooth must be turned on in Windows.
+
+
+
+IOT CATALOG — LOCAL / LAN VS REMOTE BROKERS
+Open Data > MQTT sensors > Brokers. WysiQ's MQTT server is shown automatically
+under "Local / LAN brokers" as "WysiQ embedded MQTT broker", with its real
+TCP port (including custom ports such as 3400) and RUNNING / STOPPED state.
+Double-click it or choose "Configure / Start / Stop…" to open this control panel.
+"Add / open MQTT connection…" creates (or selects) a separate MQTT client
+profile for WysiQ's own server. The client uses MQTT JSON and the current
+listening port, not an unrelated default port or Sparkplug settings. A saved
+client profile is needed to discover topics and create Live tables.
+If server authentication is enabled, enter its password manually in the
+client profile: WysiQ stores only a hash for the server and cannot retrieve
+plaintext passwords. This does not start another server or process.
+Other LAN brokers can be found via "Search MQTT brokers on the LAN…" or
+entered manually; remote servers use "Add MQTT broker…". LAN/remote profiles
+are grouped by address. Search ports also include WysiQ's current local port.
+127.0.0.1 and ::1 accept connections only from this PC. To accept LAN clients,
+configure listening on 0.0.0.0, require authentication and use a trusted LAN.
+Changing the embedded server's port never silently rewrites existing client
+profiles: update their port in "Edit broker…" when necessary.
+All on-screen control labels remain in English; this help is translated.

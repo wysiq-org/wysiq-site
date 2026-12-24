@@ -16,6 +16,7 @@ WysiQ puede crear una Metric residual editable.
   Create Serie  Crea una Metric con nombre en la paleta Series y abre
                 Metric Editor para comprobarla o modificarla.
   Clear/Export  Borra la tabla/la copia al portapapeles.
+  → AI          Envía las filas elegidas, o toda la tabla, a AI Feed.
 
 La tabla muestra lag, corr Pearson, counter_corr en el lag opuesto,
 p de Pearson, Spearman, Kendall, slope, intercept, n y relation. La fila
@@ -46,6 +47,9 @@ es decir, una serie combinada virtual.
 3) USO Y LÍMITES
 ══════════════════════════════════════
 
+La Metric residual revela la parte del objetivo no explicada por la fuente:
+anomalías, tendencia restante, rupturas o estacionalidad. Puede analizarse en
+el gráfico, Area, Signals, tests estadísticos y PCA, o enviarse a AI.
 
 • Correlación no implica causalidad.
 • El lag se expresa en puntos, no automáticamente en tiempo.

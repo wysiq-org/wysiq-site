@@ -32,7 +32,15 @@ Ce fichier documente le comportement réellement implémenté dans :
 2.3 Nettoyage et alignement
 - conversion en float ;
 - suppression des NaN / +inf / -inf ;
-- les tests par paire alignent A et B sur la même longueur utile ;
+- les tests par paire apparient A et B sur la même ligne du graphe
+  (même valeur X pour les autres sources) : un trou ou un point hors
+  Area dans une série retire seulement cette ligne de la paire, sans
+  décaler l'autre série ;
+- les décalages (Best lag, Best corr) sont appliqués avant le retrait
+  des trous ;
+- t-test independent, Welch, Mann-Whitney et Cohen d comparent deux
+  populations : chaque série garde toutes ses valeurs, sans
+  appariement ;
 - le n affiché est la taille d’échantillon réellement exploitable après
   filtrage et alignement.
 
@@ -144,8 +152,11 @@ Si un test ne produit pas de p-value, p_adj reste vide.
   - Variation Spearman
 
 6.14 Partial corr
-- corrélation entre A et B en contrôlant une 3e série sélectionnée
-- nécessite au moins 3 séries sélectionnées
+- corrélation entre A et B en contrôlant une 3e série
+- série de contrôle : la première série cochée G qui n'est ni A ni B
+- sans série de contrôle, une ligne Info l'indique
+- p-value : test t à n - 3 degrés de liberté ; la note rappelle la
+  série de contrôle et la corrélation A-B brute
 - formule :
   r_xy.z = (r_xy - r_xz*r_yz) / sqrt((1-r_xz²)(1-r_yz²))
 
@@ -193,6 +204,60 @@ Si un test ne produit pas de p-value, p_adj reste vide.
   DW = sum((e_t - e_{t-1})²) / sum(e_t²)
 - valeur cible proche de 2
 
+6.21 Pearson (autocorr-adjusted)
+- même r que Pearson ; la p-value utilise la taille effective
+  n_eff = n (1 - r1A*r1B) / (1 + r1A*r1B), r1 = autocorrélation au
+  retard 1
+- les points successifs d'une série temporelle ne sont pas
+  indépendants : la p-value classique est bien trop petite ; celle-ci
+  est honnête
+- la note donne n_eff et les deux autocorrélations
+
+6.22 Bland-Altman
+- accord entre deux mesures de la même grandeur (même unité)
+- stat = biais = moyenne(A - B) ; effect = biais / écart-type(A - B)
+- note : limites d'accord à 95 % biais ± 1,96 écart-type, part des
+  points à l'intérieur, pente de A - B selon (A + B)/2
+- p = p-value de cette pente : p < 0,05 signale un biais
+  proportionnel (l'écart grandit avec le niveau)
+
+6.23 TOST equivalence
+- deux tests t appariés unilatéraux : |moyenne(A - B)| est-il
+  inférieur à une marge ?
+- marge (Params) : % de la moyenne de |B| (5 % par défaut) ou valeur
+  absolue
+- stat = moyenne(A - B), p = la plus grande des deux p-values,
+  effect = moyenne / écart-type des différences
+- p < 0,05 : équivalents à la marge près. Un p élevé d'un t-test
+  classique ne prouve jamais l'égalité ; TOST le permet.
+
+6.24 Theil-Sen regression
+- pente robuste de B selon A : médiane des pentes entre toutes les
+  paires de points, IC 95 %
+- insensible aux valeurs extrêmes ; la note donne aussi la pente OLS
+- au-delà de Max points (3000 par défaut), un échantillon régulier
+  est utilisé
+
+6.25 Breusch-Pagan
+- LM de Koenker = n R² des résidus au carré de B ~ A régressés sur A
+- p < 0,05 : résidus hétéroscédastiques (la dispersion de l'erreur
+  change avec A)
+
+6.26 Cointegration (Engle-Granger)
+- deux séries non stationnaires liées par une combinaison stable à
+  long terme
+- statsmodels coint(A, B) ; note : valeur critique à 5 % et verdict
+- vérifier d'abord avec ADF / KPSS que les deux séries sont non
+  stationnaires
+- test lent ; nécessite statsmodels (une ligne Info le signale sinon)
+
+6.27 Bootstrap CI
+- bootstrap par blocs mobiles (bloc = n^(1/3), graine fixe 42,
+  reproductible)
+- stat = r de Pearson, effect = moyenne(A - B)
+- note : intervalles à 95 % des deux ; Resamples dans Params
+- test lent
+
 7. TESTS GROUPE / MULTI-SÉRIES (G)
 
 7.1 Shapiro
@@ -229,15 +294,31 @@ Si un test ne produit pas de p-value, p_adj reste vide.
 
 7.8 Friedman
 - comparaison non paramétrique à mesures répétées
-- XiQuery tronque toutes les séries à la plus petite longueur
-  exploitable
-- la note explicite ce troncage
+- les séries sont comparées sur les lignes où elles ont toutes une
+  valeur (même ligne du graphe ou même X)
+- la note indique le nombre de lignes communes
 
 7.9 KS 2-sample
 - test d’égalité de distribution entre échantillons de type A/B
 - en mode groupe, le moteur reste piloté par les valeurs des séries
   sélectionnées
 - note : H0 = même distribution
+
+7.10 Welch ANOVA
+- ANOVA à un facteur sans hypothèse d'égalité des variances
+  (pondération n/s²)
+- note : degrés de liberté
+
+7.11 Tukey HSD
+- post-hoc après ANOVA : une ligne par paire de séries (6 premières
+  séries)
+- stat = écart de moyennes, p = p-value ajustée pour l'ensemble des
+  paires, effect = Cohen d de la paire, note = IC 95 % de l'écart
+
+7.12 Dunn
+- post-hoc après Kruskal-Wallis : z sur les rangs moyens, ex aequo
+  corrigés
+- une ligne par paire (6 premières séries) ; p brutes, lire p_adj
 
 8. TESTS SÉRIE TEMPORELLE SUR CHAQUE SÉRIE
 
@@ -278,6 +359,43 @@ Si un test ne produit pas de p-value, p_adj reste vide.
 - il s’agit d’un indicateur de rupture dominante unique, pas d’un
   framework complet de segmentation
 
+8.6 Ljung-Box
+- test portmanteau sur les retards 1..h ensemble, h = min(Lags, n // 5)
+- Q = n (n + 2) Σ r_k² / (n - k), chi²(h)
+- p < 0,05 : autocorrélée. Contrairement à ACF (meilleur de nombreux
+  retards), la p-value est honnête. Lags dans Params (10 par défaut).
+
+8.7 Pettitt
+- test non paramétrique d'une rupture unique, calculé sur les rangs
+- stat = K = max |U_t|, p ≈ 2 exp(-6K² / (n³ + n²))
+- effect = (moyenne après - moyenne avant) / écart-type ; note : idx
+  et moyennes
+- complète Change point, dont la p-value est optimiste
+
+8.8 Sen slope
+- ampleur robuste de la tendance : médiane des pentes selon le X du
+  graphe
+- stat = pente par unité de X (par jour quand X est une date), IC 95 %
+- effect = variation sur toute la plage / écart-type ; note : variation
+  sur la plage
+- à lire avec Mann-Kendall (qui donne la p-value)
+
+8.9 Seasonal Mann-Kendall
+- Mann-Kendall calculé saison par saison, S et Var(S) additionnés
+  (Hirsch)
+- saison = position modulo Period (Params, 12 par défaut) : 12 pour
+  des données mensuelles, 24 pour des données horaires avec un cycle
+  journalier, 7 pour des données journalières avec un cycle
+  hebdomadaire
+- suppose un échantillonnage régulier
+
+8.10 ARCH LM
+- test d'Engle des grappes de volatilité sur la série centrée
+- LM = n R² de e²_t régressé sur e²_(t-1..t-q), chi²(q) ; Lags dans
+  Params
+- à utiliser sur des rendements ou des variations, pas sur des
+  niveaux avec tendance
+
 9. TESTS LENTS
 
 XiQuery marque ces tests comme lents et les exclut de Quick tests :
@@ -288,7 +406,11 @@ XiQuery marque ces tests comme lents et les exclut de Quick tests :
 - Rolling corr
 - Mutual information
 - Granger causality
+- ADF
+- KPSS
 - Change point
+- Cointegration (Engle-Granger)
+- Bootstrap CI
 
 Raisons principales :
 - scans répétés sur plusieurs lags ;

@@ -2,7 +2,7 @@ PARAMÈTRES — WysiQ
 ==================
 
 La fenêtre Paramètres est organisée en deux niveaux :
-  • Onglets principaux : Globals | Query | Statistics | Signal | Help | Help Folder | Legal
+  • Onglets principaux : Globals | Query | Statistics | Signal | AI | Help | Help Folder | Legal
   • Sous-onglets de Globals : Core | Display | Output | Style | List values | Screens | Help
 
 Les réglages globaux sont conservés par WysiQ ; pour enregistrer
@@ -75,6 +75,21 @@ Les modifications sont sauvegardées immédiatement — pas de boutons
 Save/Cancel séparés.
 
 
+ONGLET AI
+=========
+
+AI Feed Question Dictionary — questions prédéfinies envoyées à l'AI Feed.
+
+  Sélecteur de langue   EN / FR / DE / ES / IT (indépendant de la langue
+                        d'aide)
+  Search + << / >>      rechercher et naviguer entre les questions
+                        correspondantes
+  Liste (gauche)         toutes les questions prédéfinies disponibles
+  Titre / texte (droite) le texte exact envoyé dans le JSON de l'AI Feed
+
+A− / A+ pour zoomer le texte. Fichiers dans xiquery/ai/Feed/<lang>/<question>/.
+
+
 ONGLET HELP
 ===========
 
@@ -97,6 +112,49 @@ langues.
   Liste (gauche)         tous les sujets d'aide pour la langue sélectionnée
   Texte (droite)         contenu complet du sujet sélectionné
   A− / A+               zoom du texte
+
+
+ONGLET CONTACTS
+===============
+
+Carnet de contacts utilisé par le Share Center pour envoyer des rapports
+et graphiques (email, Telegram…).
+
+  Add / Edit    ajoute ou modifie un contact (nom, email, identifiants de
+                diffusion)
+  Add / Remove  gère la liste des destinataires
+
+
+ONGLET EMAIL/SMTP
+=================
+
+Réglages du serveur d'envoi d'email utilisé par le Share Center.
+
+  SMTP / Host / Port   serveur et port d'envoi
+  User / Password      identifiants du compte d'envoi
+Les secrets ne sont pas stockés dans les fichiers de query ; ils restent
+dans le workspace portable.
+
+
+ONGLET TELEGRAM
+===============
+
+Réglages du bot Telegram pour la diffusion de rapports (jeton du bot,
+identifiant de discussion). Voir l'aide telegram_bot pour l'usage complet.
+
+
+ONGLET HTTP SERVER
+==================
+
+Petit serveur HTTP local optionnel (hôte / port) permettant de publier ou
+partager des sorties WysiQ sur le réseau local.
+
+
+ONGLET LOG
+==========
+
+Affiche le journal d'exécution courant de WysiQ (📋 Log) — utile pour le
+diagnostic et le signalement de problèmes.
 
 
 ONGLET LEGAL

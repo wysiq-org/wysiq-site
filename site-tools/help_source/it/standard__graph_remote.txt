@@ -1,0 +1,221 @@
+Palette Graph — Telecomando
+
+Il telecomando Graph è una palette unica, condivisa da tutte le finestre
+grafico aperte. Agisce sempre sul grafico attivo (l'ultimo grafico cliccato).
+Riunisce l'apertura delle palette, la modalità LINE / POLAR, la navigazione,
+le catture, l'immagine di sfondo, gli stili degli assi, il collegamento tra
+grafici e l'elenco dei grafici aperti.
+
+Un clic sulla barra del titolo del telecomando riporta in primo piano il
+grafico attivo (utile quando un'altra finestra lo copre).
+Il pulsante Graph nell'intestazione di un grafico riapre il telecomando.
+Per spostare il telecomando, trascinare una qualsiasi zona non cliccabile
+(titoli di sezione, sfondo): utile se la barra del titolo è uscita dallo
+schermo. Vale per tutte le palette.
+
+
+ BARRA INFO (in alto nella palette)
+
+A sinistra una striscia di testo, a destra il logo WysiQ.
+Il colore indica il livello del messaggio:
+  • Bianco     → informazione normale
+  • Arancione  → avviso
+  • Rosso      → errore o condizione bloccante
+
+In modalità LINE:
+  Mostra Xmin e Xmax visibili della vista corrente.
+  Se l'asse X è una data, si usa il formato completo della tabella
+  (Params > Core > «Date format (tables)»): anche con uno zoom stretto sulle
+  ore, giorno, mese e anno restano visibili.
+  La striscia si aggiorna a ogni zoom, pan o scorrimento.
+
+In modalità POLAR:
+  Scope   durata della finestra polare (es. 365.0 days)
+  Step    passo di rotazione attivo (Window = una finestra intera)
+  X000    inizio della finestra (X0)
+  X360    fine della finestra (X360)
+  Se X0 e X360 coprono tutto l'intervallo dei dati, la rotazione
+  << X / X >> è impossibile → sfondo rosso «⚠ Adjust X0 & X360 for rotation».
+  Riducete la finestra polare per riattivare la rotazione.
+
+Le conferme brevi (Snap, REC, overlay, NewRec, esportazione…) compaiono qui
+per circa 4 secondi, poi torna il contesto abituale.
+
+
+ PULSANTI ROTONDI — PALETTE DEL GRAFICO ATTIVO
+
+Una fila di pulsanti rotondi apre o chiude ogni finestra del grafico
+attivo. Verde = aperta, grigio = chiusa. Un clic su un pulsante verde chiude
+la finestra, un clic su uno grigio la apre. Lo stato si aggiorna a ogni
+ritorno sul telecomando.
+
+  Gr   Intestazione del grafico corrente (barra Table / Graph / pulsanti):
+       un clic la nasconde — resta solo il tracciato, ad es. un polare
+       trasparente sopra un grafico line — un secondo clic la rimostra.
+       Verde = intestazione visibile.
+  Se   Palette Serie (serie, stili, metriche, assi X/Y)
+  PC   Laboratorio PCA (analisi delle componenti principali)
+  Ta   Palette Tabella (colonne, ordinamento, filtri WHERE, esportazione)
+  Ar   Palette Area (rettangolo, statistiche, test, PCA, Identify/Fit)
+  Te   Finestra dei test statistici
+  Si   Palette Signal (rugosità, dinamica di variabilità)
+  Sc   Palette Scenario (curve obiettivo disegnate a mano)
+  Le   Editor della legenda
+
+
+ RIGA DEI COMANDI
+
+LINE / POLAR   Commuta il grafico attivo tra modalità cartesiana e polare.
+               L'etichetta indica la modalità corrente.
+PLOT           Ridisegna il grafico attivo e azzera la vista (limiti della
+               palette Serie o scala automatica).
+               Clic destro: attivazione rapida di contatti / canali.
+?              Apre questa guida.
+
+
+ MODALITÀ DI INTERAZIONE (modalità LINE)
+
+Area   Clic e trascinamento sul grafico: disegna un rettangolo di zoom /
+       selezione (predefinito). Il rettangolo alimenta anche la palette Area.
+Pan    Clic e trascinamento: sposta la vista.
+Zoom   Rotella del mouse: zoom centrato sul cursore.
+Il pulsante premuto indica la modalità attiva.
+
+
+ MODALITÀ POLAR: << X / X >> / Zoom
+
+In modalità polare i tre pulsanti diventano:
+<< X    Sposta la finestra polare indietro di un passo.
+X >>    Sposta la finestra polare avanti di un passo.
+        Maiusc+clic o clic destro su << X / X >>: scelta del passo (Window,
+        1 anno, 6 mesi, 3 mesi, 1 mese, 10 giorni, 7 giorni, 1 giorno, ore,
+        minuti, secondi per un asse data; passi numerici altrimenti).
+        Window = spostamento di una finestra intera.
+Zoom    Zoom radiale con la rotella o trascinando in verticale (il raggio
+        minimo resta fisso).
+Lo zoom radiale viene memorizzato e riapplicato ai ridisegni successivi.
+
+
+ HISTORY — NAVIGAZIONE
+
+⌂      Vista iniziale: vista completa con scala automatica
+       (in polare: rotazione a 0 e zoom radiale cancellato; la finestra
+       X0/X360 viene mantenuta).
+Prev   Torna indietro nella cronologia delle viste.
+Next   Va avanti nella cronologia delle viste.
+
+
+ CAPTURE — CATTURA
+
+Print    Apre la finestra di esportazione PNG/PDF (risoluzione, margini,
+         impaginazione).
+Snap     Clic sinistro: cattura del grafico (+ vista Area se è definito un
+         rettangolo Area). Clic destro: cattura della sola Area.
+         File nella cartella snapshots/ del workspace. Se REC è attivo, le
+         catture vengono aggiunte anche alla presentazione PowerPoint.
+NewRec   Crea una nuova presentazione PowerPoint e attiva REC.
+● REC    Clic sul punto: registrazione ON / OFF.
+         Rosso = ON: ogni PLOT e ogni Snap aggiunge una slide, anche quando
+         si cambia grafico nel combo Graph (il nome del grafico compare
+         nell'intestazione della slide).
+         Verde = OFF.
+
+
+ BACKGROUND — IMMAGINE DI SFONDO
+
+Overlay ...   Mostra / nasconde il blocco di impostazioni dell'immagine di
+              sfondo: W, H (dimensione di esportazione), PNG (file), Zoom,
+              X, Y (posizione) e α (trasparenza).
+Save          Salva le sole curve del grafico MAIN in PNG in overlays/
+              (riutilizzabile come sfondo in un'altra query).
+Load          Carica un PNG e lo applica come sfondo del grafico MAIN.
+Clear         Rimuove l'immagine di sfondo dal grafico MAIN.
+
+
+ ASSI — STILI
+
+X: Top     Mostra anche l'asse X in alto nel grafico.
+X: Y=0     Traccia una linea orizzontale a Y = 0.
+Y: right   Mostra anche le etichette Y a destra.
+
+
+ POLAR — IMPOSTAZIONI (visibili in modalità polare)
+
+Tx / Ty   Griglie secondarie angolare (Tx) e radiale (Ty).
+X0        Inizio della finestra polare (cursore + campo di inserimento).
+X360      Fine della finestra polare.
+          Clic destro sull'etichetta X360: imposta la durata della finestra
+          (1 anno, 6 mesi, 1 mese, 7 giorni, 1 giorno, ore…).
+Disco     Posizione orizzontale del disco: editor Legend ▸ Disk
+          (0 = sinistra, 0,5 = centrato, 1 = destra).
+Ymin      Raggio minimo (centro del grafico).
+Ymax      Raggio massimo (bordo del grafico).
+Sincronizzato con la palette Series: X0/X360 = X Min/Max e
+Ymin/Ymax = Y Min/Max. Ogni modifica nel telecomando (cursore, campo,
+X >>, zoom con rotella) appare subito nella palette Series; Invio /
+PLOT nella palette Series applica i suoi valori alla finestra polare.
+Un clic sull'etichetta X0 o X360 apre un calendario se l'asse X è una data.
+Ymin / Ymax (raggio) sono numerici: la loro etichetta apre un calendario solo
+se il campo contiene una data. Il calendario si apre accanto al telecomando,
+all'altezza del campo cliccato. Passando su un'etichetta se ne vede la
+funzione (📅 = calendario). Invio o l'uscita dal campo convalida il valore.
+
+
+ GRAPH LINK — SINCRONIZZAZIONE DELLE VISTE
+
+ON   Attiva la sincronizzazione tra i grafici spuntati nell'elenco.
+X    Sincronizza l'asse X.
+Y    Sincronizza l'asse Y.
+Il grafico MAIN (punto verde) guida: i grafici spuntati seguono i suoi zoom,
+scorrimenti, Home e ridisegni.
+Il ritardo di propagazione si configura in Settings > Globals > Display > Linked & transparent graphs > Link delay (ms). Predefinito: 50 ms; 0 = sincronizzazione immediata.
+In modalità polare, tenere premuto « << X » o « X >> » per scorrere continuamente; la ripetizione usa lo stesso ritardo.
+
+LINK funziona solo tra grafici dello stesso tipo:
+  line con line      X e Y sincronizzano gli assi (zoom, scorrimento).
+  polar con polar    X sincronizza la finestra X0/X360, la rotazione e il pan
+                     angolare; Y sincronizza lo zoom radiale (Ymin/Ymax).
+Un grafico line e un grafico polare non vengono mai collegati tra loro
+(l'asse X polare è un angolo e l'asse Y un raggio). In modalità polare la
+sezione GRAPH LINK compare sotto la sezione POLAR.
+
+Suggerimento: clic destro sul combo Graph nell'intestazione di un grafico
+▸ Duplicate = stessa query in una 2ª finestra su un altro grafico; con LINK X
+le due viste si muovono insieme. ▸ Detach to new process = una copia del grafico
+mostrato viene calcolata in parallelo in un altro processo (P2 · …); questa
+finestra conserva il suo grafico.
+
+
+ ELENCO DEI GRAFICI APERTI
+
+Una riga per finestra grafico, solo con il grafico mostrato (le altre viste,
+come una Area diventata grafico, restano nel suo combo Graph):
+  ☐       casella LINK: questo grafico segue il grafico MAIN quando LINK è ON
+  nome    nome della query e grafico mostrato, es. «PPE · Graph 2»
+          (clic: rende attivo questo grafico e apre l'elenco delle sue
+          serie tracciate; doppio clic: lo rende attivo). Nome lungo: la
+          fine resta visibile, la rotella fa scorrere il nome, il
+          passaggio del mouse mostra il nome completo.
+  nS      numero di serie tracciate
+  ●       punto verde = grafico MAIN (guida il LINK); clic su un punto
+          grigio per designare quel grafico come MAIN
+Nell'elenco aperto, un clic (sinistro o destro) su una serie apre la sua
+finestra di stile.
+
+
+ SCHERMO 2
+
+Il pulsante Screen2 si trova nell'intestazione di ogni grafico (non più nel
+telecomando). Clic sinistro: invia il grafico allo schermo secondario o lo
+riporta indietro. Clic destro: ricentra tutte le finestre.
+Configurazione: Params → Globals → Screen.
+
+
+ SUGGERIMENTI
+
+• Il telecomando resta visibile anche se la finestra principale è ridotta
+  a icona.
+• LINK X confronta due grafici sullo stesso periodo mantenendo scale Y
+  indipendenti.
+• Snap è più rapido di Print per una cattura senza finestra di dialogo.
+• Con lo zoom sulle ore, la barra info mostra sempre la data completa.

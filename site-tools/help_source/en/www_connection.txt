@@ -36,22 +36,25 @@ Polling (min): how often a Live table requests new observations; 0 turns
 periodic polling off. It is NOT the delay between HTTP requests.
 Request gap (s): minimum pause between successive provider requests.
 WysiQ applies the provider's configured minimum and API restrictions.
+Timeout (s): maximum wait for one provider response. The starting value
+is the connector default (25 s for World Bank annual indicators). Raise it
+when the provider answers slowly.
 Live mode: when acquisition can start or resume (for example automatically
 on application start, on demand or for this session). The exact choices
 are shown in the menu. Session only: do not retain the Live rule.
 API limits: provider-specific rate or quota details; Docs opens the
 provider's published reference, when available.
 Load: create, reload or append a table with the explicit selections.
+A download of another site can run at the same time, up to eight. The same site keeps a single download. Stop load stops only the connector on screen. Each WWW table settings window stays open until Close. Opening another one, or checking Background, does not close the one that is loading.
 Stop load: stop a running download; existing saved rows are preserved.
 Background: download in chunks while keeping the interface responsive.
 Start live / Stop live: control live acquisition without deleting rows.
 Delete: delete the selected table after confirmation, not the connector.
-Messages / trace: detailed progress, warnings and errors; use Copy or
-Clear. Drag the separator if you need a larger message area.
+Messages from before Load (discover, test, selection) stay in Messages / trace on the WWW Connector window. Load progress is shown at the bottom of this download window, in Messages / trace.
 
 CONNECTOR TAB
 Name: connector's saved name. Site: data provider. Data: dataset.
-Series: inspect/change the connector's explicit selections.
+Series: inspect/change the connector's explicit selections. A published name replaces the code when the site provides one.
 Account: API keys, authentication and proxy settings for this provider;
 these are shared by its connectors. Available API Docs or Website links
 open the provider's own pages. Duplicate makes a separate connector;
@@ -74,10 +77,19 @@ WysiQ — WWW Connection | Help
 
 COMPACT WWW INTERFACE
 To create a connector, open Add WWW connector and use its ? button for the three-step guide.
-WYSIQ FOLDERS AND ACCESS RIGHTS
-Workspace tables have Owner (O) or All / World (W) access rights.
-A WysiQ Folder connection reads DuckDB tables in an accessible folder without copying them.
-A remote database connection uses the source configured in DB Connection.
+
+
+WORKSPACES AND DISTRIBUTED ACCESS
+Standalone and remote workspaces use the same Owner (O) / World (W) objects.
+New Queries, Metrics, Tables and Rules & Vars default to Owner. A WysiBroker
+can serve MQTT, SQL, WWW and Social data; DuckDB V2 (Quack) exposes committed
+rows while WysiQ Folder exposes published Parquet snapshots over a shared
+folder. A DB Connection does NOT make a persistent copy unless Mirror is
+explicitly requested. Never open a broker-owned live .duckdb in another
+process. Network access rights must be enforced by the server, not just by
+an O/W mark in WysiQ. Change Workspace closes the previous workspace;
+Transfer / Update is an explicit copy-and-merge, not in-memory retention.
+
 
 WWW CONNECTIONS — TABLES AND ACQUISITION
 The WWW tables tab lists WS and WL tables as Site → Connector → Table.
@@ -119,7 +131,7 @@ WWW Connection discovers Internet datasets, lets you choose series, and creates 
 MAIN CATALOG
 Search looks through all known sites and indexed resources. Where AND requires every word; OR matches any word. The search stays local and does not contact APIs while typing.
 Choose a provider and a saved connection. Account manages credentials and Test connection checks that exact selection. In Connection / Test, New creates a new connection using the displayed settings, with a new table name and no table data, history or inherited Ready validation.
-In Data / resources, Show filters the item types. Discover datasets retrieves the provider's dataset catalog; Discover series obtains published dimensions, codes and series for a selected dataset. Neither operation creates a table.
+In Data / resources, Show filters the item types. Discover datasets retrieves the provider's dataset catalog; Discover series obtains published dimensions, codes and series for a selected dataset. Neither operation creates a table. Fit names widens the Name column so a long title can be read; click again to fit Name, Code and Type in the window. The dividers can also be dragged narrower or wider. Select values… opens every value of the selected parameter or dimension (countries, codes, series) so several can be checked. The boxes already shown in the table do the same thing.
 Check the desired datasets or individual series. Download selection opens a separate preparation screen: review the list, and uncheck anything you no longer want.
 
 ONE TABLE WITH MULTIPLE SERIES
@@ -151,20 +163,17 @@ SAFETY AND PROVENANCE
 A failed test or timeout does not prove the dataset is empty. Check the endpoint and try later rather than forcing Ready. Never share API credentials. Observe source reuse licences and retain series provenance.
 
 WORKFLOW AND SDMX KEYS
-Below the list: Account and Test connection. In Connection / Test: only New. Messages and traces appear in scrollable white fields at the bottom of both windows, even after the Test trace is closed. Right-click the field for Copy all or Clear messages.
+Below the list: Account and Test connection. In Connection / Test: only New. Messages and traces appear in scrollable white fields at the bottom of the WWW Connector window, even after the Test trace is closed. The table window does not repeat that list. Right-click the field for Copy all or Clear messages.
 Under Data / resources: Show, Discover datasets, Discover series, Download selection. Check datasets or individual series, then uncheck anything unwanted in the final review before Download. Independent IDBANK series are merged in one dated static WS table, preserving missing values.
 UNData accepts requests without a series key. Series filter is optional: choose DSD codes with Dimensions or explicitly confirm All series. WysiQ omits the key segment in the UNdata URL; INSEE BDM instead uses /all. No unfiltered dataflow is requested by accident. A successful numeric Test is required before downloading a full UNdata dataflow.
 Between requests uses whole seconds. Docs is hidden if no official quota-documentation URL is configured.
 
+OPENSENSEMAP — REAL IOT STATIONS THROUGH WWW
+In WWW Connection, « IoT stations… » opens the openSenseMap browser. Search by name, station ID, latitude/longitude and radius, or bounding box (W,S,E,N). Select a station to inspect sensor titles, sensor types, units and last readings. Use Ctrl/Shift for multiple sensors.
 STATION SELECTION: with openSenseMap selected, Browse stations… and Choose sensors… open the station browser, never SDMX/DSD metadata. Test and Download on an unconfigured template also open the browser. It starts a bounded 20-station search automatically; refine by name or area. Choose a station and sensors, then Import WS / Import WL fills both technical IDs. Test and Load the imported connection afterwards.
+Register IoT saves station and sensor definitions as JSON in the WysiQ IoT catalog without loading data. Import WS creates static WWW connectors; Import WL creates WWW Live connectors using HTTPS polling (default 15 minutes). In the IoT catalog the source is « WWW · openSenseMap », not an MQTT broker.
 The provider and connector definitions ship as JSON. Instances and station snapshots are saved in your workspace; user changes survive rediscovery. Reading public data needs no API key; openSenseMap declares PDDL 1.0 for API data.
-
-OPENSENSEMAP — WWW STATION DATA
-Choose the openSenseMap WWW provider to find public stations by name or
-location. Select measurement series, check them with Test, then import as
-a Static table or start Live updates via HTTPS polling. Observation dates
-and values come from the provider; check the API licence, time range and
-quotas before a large acquisition.
+IMPORTANT: history is requested in one-day UTC chunks. The API caps responses at 10,000 observations and periods at one month. WysiQ refuses a chunk reaching 10,000 to prevent silent truncation. High-frequency sensors may require shorter chunks. WL uses HTTPS polling, not MQTT streaming. A last reading does not prove that a sensor is online now.
 
 LIVE STYLE
 Choose Auto or On demand, optionally Session only. The three former modes remain compatible in saved JSONs; see LIVE MODES at the end.
@@ -175,10 +184,11 @@ This applies to every write: Load (step by step), Download selection, background
 
 CRYPTO — WWW LIVE
 Choose Crypto in the Themes browser: Kraken, Coinbase, Binance, Bitstamp and CoinGecko. Select a trading pair (BTC/EUR, ETH/EUR, BTC/USDT...) or a quote currency, save the connection and use Test connection before enabling a WL table. Prices may differ between exchanges.
+Spot ticker resources only report current quotes, not historical data. WysiBroker uses the provider's timestamp when available; Kraken ticker has no timestamp, so its UTC capture time is used and labelled accordingly. Consecutive observations can be stored in DuckDB. OHLCV resources return actual historic candles within each API's limits.
 CoinGecko requires a Demo API key in Account (sent as x-cg-demo-api-key). New resources are beta: confirm real numeric values with Test and check rate limits and data licences before commercial use. No trading orders are sent.
 
 WWW TRACE PANES AND INSEE METADATA
-WWW Connection and the Single data / Live dialog automatically clear old traces when you change provider or connector. Clear is available in both windows and clears both trace areas; Copy remains available. Drag the horizontal handle between the resource tree and messages up or down to resize the trace area without changing tree columns.
+WWW Connection and the Single data / Live dialog automatically clear old traces when you change provider or connector. Clear and Copy are on the WWW Connector message list. Drag the horizontal handle between the resource tree and messages up or down to resize that list without changing tree columns.
 For INSEE BDM, Discover series first uses the actual DSD reference published by the dataflow, then the documented structure endpoint. Persistent HTTP 404 errors include the dataflow ID and requested path: run Discover datasets again to select a currently published dataflow. Metadata failures never trigger unfiltered data downloads.
 
 Yahoo Finance groups: directly under the dataset, expand NASDAQ, NYSE or a European exchange and its main index (CAC 40, DAX 40, AEX, FTSE 100, FTSE MIB, IBEX 35, BEL 20, SMI). CAC 40 and DAX 40 list 40 proposed codes; other index lists are examples, not a constantly updated official composition. Only the original ten US technology codes are preselected (ORCL is listed on NYSE). Right-click a group to check/uncheck its own codes. Unchecking does not remove a proposal; right-click a code to remove it from suggestions. User additions and removals survive restarts and catalogue updates. All selected symbols still go to ONE WWW table. The top-right grid shows connectors and tests; table rows and load dates are in WWW tables.
@@ -195,6 +205,7 @@ For providers declaring series_selection.enabled in JSON, the catalogue displays
 “WWW table settings” now contains a dedicated “Series values” field with the same selection, without issuing an HTTP request. Output values are never preselected for a new connector; at least one must be explicitly selected before Test or Load. Choices are saved in the connector JSON (columns); [] means no output series selected. Changing the columns of an existing table requires a confirmed replacement load or a new table. Simply checking values does not overwrite historical observations. The Main “LAST MODIFIED” sort uses the full underlying timestamp even if the chosen date display hides the time.
 
 LIVE MODES (CURRENT INTERFACE)
+WWW, DB Connections and MQTT separate when to start from how long to keep it:
 - Automatic: starts now and on every WysiQ launch.
 - When a Query uses this table: on demand; the last closing Query stops it.
 - Only this session: works with Auto (start now, no automatic restart)
@@ -209,3 +220,52 @@ Run offers four explicit choices: Auto (now and on restart); Session only
 and Saved, while a query displays it (restored on future launches).
 The old JSON scenario ids now, query and keep_query keep their original meanings.
 The new session_now id starts immediately but does not auto-start next session.
+
+DIMENSIONS — OPEN DATA PORTALS
+For dynamic Socrata/Opendatasoft datasets, choose numeric fields, then use the Dimensions (JSON) list button. Choose a text field and explicitly check its published values (first page, up to 100 values, across all dates). Repeat for other dimensions; nothing is preselected. Codes outside the first page can be entered in the JSON field, e.g. {"region":["Normandie","Bretagne"]}. Limits: three dimensions, 20 values each, 100 combinations and 200 series. Test the selected dates before Load. Each observed combination becomes a separate series per measure; no automatic sum or average. If several rows share a date and combination, add a dimension or choose another dataset.
+
+FORMATS THE ENGINE CAN READ
+When the connector JSON declares it, the engine reads a remote XLSX workbook, XML records, and paged ArcGIS, OData, CKAN, Socrata or Opendatasoft responses. The legacy XLS format is not read. SDMX 3.0 negotiates the metadata version and reads URN references; an SDMX 2.1 route is not converted on its own. Paging starts only when the connector enables it and publishes a stable sort. A discovered series is never checked automatically.
+
+
+CATALOGUE DISCOVERY
+Discover datasets can read a catalogue declared in the provider JSON: PxWeb, Socrata or Opendatasoft, in addition to SDMX and CKAN. PxWeb, Socrata and Opendatasoft results are references, not connectors ready to load. A discovered series is never checked automatically. Socrata and Opendatasoft return the first page; PxWeb walks a bounded number of subcatalogues.
+
+
+PXWEB QUERY
+For a discovered PxWeb table, every non-time dimension must be chosen explicitly. The engine builds the JSON POST from those codes and from dates that match the start of the published periods. A request above 100,000 cells is refused. Test is required before Load. At most five discovered tables become dynamic resources; the others stay references.
+
+
+OPENDATASOFT AND SOCRATA QUERY
+For a discovered dataset, the date field is part of the resource and numeric fields must be chosen explicitly. No field is checked by default. The engine requests only those fields, over the chosen dates. A repeated date, including across pages, is refused. A selected field with no numeric value is refused. Test is required before Load. At most five datasets per search, and three for ODRÉ, become drafts; they are not certified connectors.
+
+
+CKAN, ODATA, ARCGIS AND SDMX 3
+CKAN DataStore, OData v4 and ArcGIS can offer a simple time-series draft. The numeric field must be chosen explicitly. SDMX 3 remains partial: discovery, dimensions, and a single-measure REST or CSV request. No series is checked automatically. A discovered draft is not a certified connector. A catalogue release happens only after numeric qualification and a DuckDB load.
+
+
+ERDDAP (OCEAN, WEATHER, CLIMATE)
+Discover datasets reads an ERDDAP server declared in the provider JSON: tabledap tables and griddap grids. Ocean, weather and climate datasets are listed first; Search narrows the list. Variables must be chosen explicitly; quality flags and coordinates are not offered. For a station table, choose the stations (20 at most) and, if needed, a server time mean (hour, day or month); otherwise the published observations are loaded. For a grid, enter one latitude and one longitude inside the published range: the series is read at the nearest grid point, and a time after the last published step is read up to the last one. A projected grid (polar stereographic, Lambert...) asks for one x and one y in its own units (metres), never for a latitude or a longitude. Units come from the provider metadata and appear next to each variable. The provider licence is kept whole with the connector. A repeated date for one series is refused. When a station measures at several fixed depths, each depth is a separate series (an optional filter keeps one depth); nothing is averaged or dropped. A dataset without a time axis is listed as a reference and is never given an invented date. Only HTTPS servers are used. Test is required before Load. A near-real-time dataset proposes Live every 60 minutes. A discovered draft is not a certified connector.
+
+
+OPEN SDG (SUSTAINABLE DEVELOPMENT GOALS)
+Discover datasets reads an Open SDG platform declared in the provider JSON: its indicator list and the indicator files of its data repository. Indicators on energy, economy, climate, health and population are listed first; indicators not reported, or without statistical data, are not proposed. Each indicator is offered as series: one series per combination of published disaggregations (sex, age, area, unit...), the headline series first. Choose the series explicitly. Every published value is kept: nothing is summed, averaged or deleted. Observation status and unit multiplier do not create series. Periods must be years, months, quarters or dates; any other period is refused, never guessed. Test is required before Load. A discovered draft is not a certified connector.
+
+PXSTAT (CSO IRELAND, NISRA)
+Discover datasets reads the PxStat collection declared in the provider JSON: one list of all published tables with their periods. Tables with a time dimension are offered first when they are maintained and deal with the economy, prices, population, labour, energy or health; Search narrows the list by table code or title. A table is read as PxStat publishes it in JSON-stat: one series per combination of its categories, nothing is summed or dropped. The whole table is downloaded and only the requested period is kept. A table without a time dimension is listed as a reference and is never given an invented date. Only HTTPS servers are used. Test is required before Load. A discovered draft is not a certified connector.
+
+KNOEMA (STATISTICAL PLATFORMS)
+Discover datasets reads the dataset list of a Knoema platform (knoema.com, Open Data for Africa portals...) declared in the provider JSON. Time-series datasets are offered with their dimensions (country, indicator...) and published frequencies; other dataset types are listed as references. Choose the members explicitly: each checked member is a separate request and a separate series, nothing is summed. Choose one frequency: two frequencies would repeat dates. Access is anonymous; the provider quota applies and is reported when reached. Test is required before Load.
+
+SWING (REGIONAL STATISTICS)
+Discover datasets reads the Open Data Service of a SWING site (municipal and regional statistics) when its administrator has enabled it. Each indicator is offered by area level; choose the areas explicitly (20 at most), one series per area, yearly periods as published. Hidden, confidential or missing values stay missing. Indicators with extra dimensions, and half-year or quarter periods, are listed as references until their format is verified. If the site requires an API key, enter it in the credentials of the provider; no key is guessed. Test is required before Load.
+
+DATA FAIR (OPEN DATA PORTALS)
+Discover datasets reads the dataset list of a Data Fair portal with its columns, types, units and licence. A dataset with one row per date is offered as a time series (period filtered by the server). Other numeric datasets, for example records with several rows per date, are described as tables: they are read whole, row by row as published, never aggregated. Test is required before Load.
+
+DATAVERSE (RESEARCH DATA)
+Discover datasets searches a Dataverse installation, or one of its collections, for numeric files: CSV, TSV, Excel, JSON and Parquet. Each file keeps the licence and terms of its dataset, its checksum, its columns and their types; ingested tables are read in their original format. A file with one date column and unique dates is also offered as a time series. Restricted or embargoed files are listed only; their access conditions are never bypassed. Tables that are not time series are described for loading as tables, without any invented date. Test is required before Load.
+
+
+
+Platform setup: in Add from URL, select Knoema, SWING, Data Fair or Dataverse. The site remains untested; use Discover datasets. For an available table-file reference, right-click Test and import table: a static DuckDB copy is created after validation and confirmation, with no automatic series selection. The portable recipe and licence remain in the table definition. No Live update for table files in this version.

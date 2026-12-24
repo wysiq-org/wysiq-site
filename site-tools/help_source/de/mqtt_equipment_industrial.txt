@@ -1,0 +1,39 @@
+INDUSTRIELLE GERÄTE — ROBOTER UND KÄLTEANLAGEN
+
+Der Katalog dokumentiert mögliche Integrationen; er installiert keine Steuerungssoftware. Controller, Firmware, Optionen und OT-Netzwerkfreigaben sind entscheidend.
+
+ROBORDER AUTOMOBILINDUSTRIE
+KUKA KR C4 / KR C5: KUKA.DeviceConnector unterstützt optional MQTT oder OPC UA; Topics werden vor Ort konfiguriert.
+FANUC R-30iB Plus / R-50iA: optionales MQTT mit KAREL.
+ABB IRC5: IoT Gateway / OPC UA; MQTT nur mit entsprechendem Export oder Gateway.
+Yaskawa YRC1000: lizenzierter MotoPlus OPC-UA-Server und OPC-UA/MQTT-Gateway.
+Status, Zyklen, Alarmmeldungen sind mögliche Lesewerte. KEINE Bewegung, Start-/Stopp- oder Sicherheitsbefehle.
+
+INDUSTRIEKÄLTE
+Danfoss AK-SM 800A / AK-CC: Modbus/Feldbus ist nicht automatisch eine externe lesbare Server-Schnittstelle.
+CAREL pCO5+: optionale Modbus-/BACnet-Karten, anlagenspezifische Register.
+Dixell XWEB PRO: Modbus-TCP-Gateway und API abhängig von Version und Installation.
+Eliwell TelevisGo: Modbus/TCP und XML-Export.
+Temperaturen, Sollwerte, Verdichter, Abtauung und Alarme erst nach Prüfung der Gerätewerte verwenden.
+
+ABLAUF
+1. Hardware models -> Industrial robots oder Industrial refrigeration.
+2. Interfaces / Gateway und Herstellerdokumentation prüfen.
+3. Zugelassenen Nur-Lese-Export nach MQTT JSON einrichten lassen.
+4. Configure on broker... : vorhandenen privaten Broker wählen und bestätigten Topic eintragen oder Feld leer lassen.
+5. Preview topics / Register equipment erstellen nur Metadaten.
+6. Discover IoT prüft tatsächliche Nachrichten; daraus Live-Tabellen erzeugen.
+
+SICHERHEIT
+Segmentiertes OT-Netz, autorisierter Lesezugriff, TLS. Keine Befehle; WysiQ ersetzt weder Robotersicherheit noch Schutz der Kühlkette. JSON ? erklärt die Änderungen.
+
+SPS UND IO-LINK (HOHE RATE)
+Siemens S7-1500 / S7-1200: LMQTT-Bibliothek in TIA Portal; Topic und JSON im SPS-Programm.
+Beckhoff TwinCAT 3: Lizenz TF6701 IoT Communication; Millisekunden-Zyklen möglich, Werte pro Nachricht bündeln.
+Opto 22 groov EPIC / RIO: natives Sparkplug B (report by exception); Sparkplug B im Broker-Profil wählen.
+WAGO PFC200 / CC100: Cloud Connectivity (JSON) oder lizenzierte Sparkplug-Runtime.
+Phoenix Contact PLCnext und Schneider Modicon M262: integrierter MQTT-Client, Topics durch die Anwendung definiert.
+IO-Link-Master ifm AL13xx, Pepperl+Fuchs ICE, Turck TBEN-IOT, Balluff BNI: Prozessdaten je Port als JSON; Skalierung laut IODD. Bei Balluff MQTT-Unterstützung der Variante prüfen.
+Banner DXM + QM30VT: RMS-Schwingung, Beschleunigung und Temperatur im Sensor berechnet (keine kHz-Rohdaten).
+HMS Ewon Flexy und Advantech ADAM / WISE: Gateways bzw. Remote-I/O für ausgewählte Tags.
+Die tatsächliche Rate hängt von Programm, CPU-Last, Broker und Netzwerk ab. Vor dem Einstellen der Periode der Live-Tabelle mit Discover IoT messen.

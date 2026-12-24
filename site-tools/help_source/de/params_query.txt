@@ -5,8 +5,19 @@ Settings > Query zeigt Achsen und Tabellenanordnung auf EINER Seite.
 Ohne aktiven Graphen werden die allgemeinen Achsen-Standardwerte genutzt.
 
 AXES / Y AXIS
-  Unit label      Beschriftung der Y-Einheit (MW, EUR usw.).
-  Scale (x)      Umrechnungsfaktor für Y, 1 = unverändert.
+  Unit label      Beschriftung der Y-Einheit (MW, EUR usw.),
+                  Einheit der linken Y-Skala (Yr und X: Legend ▸ Units).
+  Y scale        Faktor für die an den Y-Skalen geschriebenen Werte
+                 (z. B. 0.001 für MW → GW); 1 = unverändert. Daten,
+                 Cursor und Tabelle unverändert; der Graph wird neu
+                 gezeichnet. Auch in der Liste Rules & params ▸ Y scale.
+  X scale        Dasselbe für eine numerische X-Achse
+                 (Rules & params ▸ X scale); eine Datumsachse wird
+                 nie skaliert.
+  Y-Skalen       Volle Zahlen bis « Nb digits for Exp notation »
+                 (Settings ▸ Globals ▸ Core), darüber 1.50e+13. Die rechte
+                 Skala nutzt runde Werte, wenn möglich auf den
+                 Gitterlinien der linken Skala.
   Decimal        Angezeigte Dezimalstellen.
   Period factor  Faktor für periodenabhängige Berechnungen.
   X min / X max    Sichtbare Grenzen der gesamten X-Achse, KEIN
@@ -17,6 +28,17 @@ AXES / Y AXIS
 Mit Klick auf X min oder X max wird die Datumsauswahl geöffnet.
 Änderungen mit Enter oder Verlassen des Feldes bestätigen.
 
+DATE FORMATS (THIS QUERY)
+  Date Min Max   Felder X min / X max der Query und der Series-Palette.
+  Date Cursor    Datum, das der Graph-Cursor anzeigt.
+  Date X axis    Beschriftung der X-Achse (Graph und Export-Vorgabe).
+  Date Tables    Datumsangaben in Table, Area, Signal und AI Feed.
+  Core (...)     Standard: folgt Settings > Globals > Core (live).
+  Eine andere Wahl gilt nur für DIESE Query und wird mit ihr gespeichert.
+  So ändert eine Quelle mit ganz anderen Daten (MQTT-Broker mit
+  Millisekunden, Monatsdaten...) die Workspace-Vorgaben nicht.
+  Preset wählen oder strftime-Muster eingeben (z. B. %d.%m.%Y %H:%M:%S.%f),
+  dann Enter. Core erneut wählen, um die Überschreibung zu entfernen.
 
 X AXIS - BOUNDS BY TABLE
   X min / X max  Zeitfenster je TABELLENINSTANZ dieser Query.

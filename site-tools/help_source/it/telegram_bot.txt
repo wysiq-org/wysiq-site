@@ -1,0 +1,32 @@
+TELEGRAM BOT — Setup
+
+See the English or French help for full instructions.
+
+Step 1: Open @BotFather in Telegram → /newbot
+        → give a name → give a username ending in 'bot'
+        → copy the token
+
+Step 2: In WysiQ, fill in ID / Name / @User / Token
+        → click Verify & Save
+
+Step 3: Each recipient sends /start to your bot
+        → click Scan new contacts in WysiQ
+
+👍 Help WysiQ grow — include 'wysiq' in your bot name.
+
+Multiple bots supported — one per team or project.
+
+
+============================================
+TELEGRAM — RACCOLTA LIVE CON WYSIBROKER
+============================================
+In Database > Social Networks > Social Connections selezionare Telegram.
+Locale: selezionare il bot gia presente in Share > Telegram; la cartella Share viene precompilata. Server Linux: lasciare vuoti ID e cartella Share, usare token_env e impostare la variabile segreta sul server.
+
+allowed_chats deve elencare esplicitamente i canali/gruppi autorizzati come @canale o -100... Il bot deve essere membro con permessi appropriati. Test usa getMe senza leggere messaggi. Salvare connessione e monitor, poi riavviare WysiBroker dopo le modifiche.
+
+Social Monitor riutilizza AND/OR/NOT, hashtag, Xmin/Xmax, scenari Live, tabelle DuckDB e analisi WysiQ. Accounts seleziona solo chat gia consentite, non DIDs Bluesky. Il testo integrale non viene salvato per impostazione predefinita. Posts conta i messaggi osservati; Authors puo riferirsi al canale per messaggi anonimi. Reazioni non disponibili rimangono sconosciute, non zero. Le modifiche aggiornano i conteggi; la Bot API non notifica le eliminazioni generali.
+
+Solo WysiBroker legge getUpdates. Share > Telegram Scan usa l'elenco /start memorizzato dal broker; /stop disabilita i destinatari al prossimo Scan. Restano gli invii HTML. Gli altri messaggi privati non sono conservati. La sincronizzazione remota sicura dei contatti manca ancora.
+
+La Bot API non offre ricerca globale o storico arbitrario; Telegram conserva gli aggiornamenti al massimo per 24 ore. I dati non sono esaustivi e non rivelano posizioni private. I termini Telegram limitano l'uso dei dati per IA. Accesso remoto DuckDB V2 non ancora validato per la produzione.

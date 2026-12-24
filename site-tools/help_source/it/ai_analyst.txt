@@ -1,0 +1,51 @@
+FINESTRA AI PROFILE — Scambio analitico con l'IA
+
+Ruolo
+La finestra AI Profile costruisce un payload analitico WysiQ strutturato e lo scambia con uno o più profili IA. Non invia mai i dati grezzi della tabella: vengono trasmessi solo i risultati analitici che scegliete esplicitamente (No Fat AI Feed). Ogni scambio viene archiviato automaticamente nella sessione attiva (vedi AI Session).
+
+Una sessione, più profili
+Un'unica sessione raggruppa tutti i profili IA attivi. Non c'è una sessione per profilo: tutti condividono la stessa cartella di sessione, la stessa cronologia e lo stesso nome visualizzato.
+
+Profilo principale: il primo profilo connesso in una sessione diventa il profilo principale. Le sue domande (JSON AI Feed, Data AI Feed, Send) sono gli eventi di riferimento della sessione, quelli che potranno essere riprodotti automaticamente sui profili secondari.
+
+Profili secondari: ogni profilo aggiunto alla stessa sessione dopo il principale è secondario. Alla connessione riceve automaticamente in replay le domande già poste dal principale, per produrre la propria risposta sullo stesso feed analitico. Ogni profilo mantiene la propria scheda di risposta.
+
+Cambiare scheda: selezionare una scheda AI Interpretation passa a quel profilo, alla sua coda Replay/Next e alla sua cronologia all'interno della sessione comune. La sessione stessa non cambia.
+
+AI Session
+Il campo in alto è una combo editabile AI Session: digitate un nome; propone il nome della query come punto di partenza.
+Create crea la sessione (comune a tutti i profili) o la riapre se esiste già. Prima di creare va selezionato un profilo IA.
+Close chiede «Keep session data?»: Yes conserva la cartella di sessione (eventi, JSON, risposte di tutti i profili); No la elimina. Chiudere la finestra senza cliccare Close elimina anch'esso la sessione.
+
+Connect / Disconnect / Protocol
+Connect invia i file JSON di protocollo selezionati e il contesto query/sessione come handshake, per il profilo corrente. Non invia il payload analitico (vedi JSON AI Feed).
+Connettere un profilo secondario avvia automaticamente il replay delle domande già poste dal profilo principale in questa sessione.
+Protocol apre AI Knowledge Setup per scegliere quali schemi di protocollo invia Connect. Reset ripristina la selezione predefinita se avete deselezionato tutto per errore.
+Disconnect disconnette il profilo corrente ma lascia la sessione aperta e gli altri profili attivi.
+
+Payload e invio
+Le caselle Payload (Graph context, Tests, Signals, Corr, PCA) decidono il contenuto del JSON analitico.
+Build assembla il JSON senza inviarlo. → AI Feed (JSON AI Feed) lo invia al profilo corrente e archivia l'evento nella sessione comune.
+Select Data… configura una ricetta di campione (colonne, modo First/Last/Every/Max, numero di righe). Data AI Feed invia questo campione separatamente dal JSON analitico. Viene archiviata solo la ricetta, mai i valori delle righe: Replay rigenera un campione fresco a partire dai dati attivi al momento della riproduzione.
+▶ Send invia la domanda del prompt. Richiede un JSON AI Feed o un Data AI Feed già inviato e invariato per il profilo corrente.
+
+Integrità dei dati: gli schemi di protocollo impongono all'IA di usare esclusivamente i dati ricevuti nei payload WysiQ. Non deve mai inventare, estrapolare o immaginare valori, nomi, importi o identificatori assenti dal payload. Se un dato manca, l'IA deve dichiararlo esplicitamente.
+
+Replay / Next
+Replay/Next riproduce passo dopo passo le domande in coda per il profilo corrente. La coda si costruisce in AI Session.
+Quando un profilo secondario è connesso, il replay delle domande del principale viene avviato automaticamente: non serve costruire la coda manualmente per questo caso di base.
+I profili secondari possono avere anche una propria coda di replay manuale, per domande complementari specifiche.
+Solo le domande del profilo principale vengono duplicate automaticamente sui secondari. Le domande poste direttamente su un profilo secondario restano proprie di quel profilo.
+
+Contatori di token
+«Last req» (barra in alto) mostra i token dell'ultimo scambio, su tutti i profili.
+«Session Tokens» è il totale cumulato della sessione attiva, su tutti i profili. Entrambi si azzerano a ogni Create e Close.
+Il piccolo contatore sopra le schede AI Interpretation mostra i token dell'ultima richiesta per il profilo la cui scheda è aperta.
+
+Risposte e consultazione
+Una scheda AI Interpretation per profilo connesso. Cambiare scheda ripristina quel profilo, il suo ramo nella sessione comune e la sua coda.
+Ogni invio è contrassegnato da una riga di domanda prima della risposta, affinché ciò che è stato realmente inviato resti visibile.
+Open JSON apre l'editor del Query Core JSON della sessione attiva.
+Open Nav apre il visualizzatore HTML delle risposte.
+Clear svuota la scheda di risposta visibile senza cancellare la sessione.
+AI Params apre Params > AI per gestire i profili (chiavi, modelli, opzioni).

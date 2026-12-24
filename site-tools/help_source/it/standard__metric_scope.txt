@@ -1,0 +1,35 @@
+METRIC SCOPE — Guida
+====================
+
+Metric Scope definisce i filtri applicati durante il calcolo di una metrica.
+
+☑ Where Series
+---------------
+Propaga alla metrica i filtri WHERE definiti sulle serie sorgenti.
+Esempio numerico: una serie filtrata con "<= 0" o "< -15000" conserva solo
+i punti che rispettano la condizione; gli altri diventano NaN intenzionali.
+
+NaN Policy
+----------
+Definisce come trattare i NaN prodotti dai filtri nelle composizioni.
+
+  NaN+0=0
+    Modalità flessibile: i NaN vengono ignorati se esistono altri valori.
+
+  NaN+0=NaN
+    Modalità rigorosa: se una serie-condizione elimina un punto, il risultato
+    resta assente. Utile per ricerche di eventi con più condizioni, ad esempio:
+      PROD-CONSO < -15000
+      AND Solare <= 0
+    Una serie con coefficiente 0 può servire da condizione senza creare una
+    falsa linea orizzontale a 0.
+
+Metric Scope on X
+-----------------
+Limita il calcolo a un intervallo dell'asse X.
+Esempio: X >= 2023-01-01 AND X <= 2023-12-31.
+
+Metric Where
+------------
+Filtra le righe della tabella prima dell'aggregazione, ad esempio con una
+soglia numerica come c1 < -15000.

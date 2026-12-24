@@ -1,0 +1,105 @@
+AI-EINSTELLUNGEN — Questions · Knowledge · Sessions  (Einstellungen › Reiter AI)
+
+
+REITER QUESTIONS
+Bibliothek wiederverwendbarer Fragen zum Einfügen in den AI-Analyst-Prompt.
+Dateien werden gespeichert in: WysiQ/AI/Feed/<Sprache>/<Fragenname>/question.txt
+
+Eine Frage in AI Analyst einfügen
+    Doppelklick auf eine Frage in der Liste → fügt den vollständigen Text
+    in das Prompt-Feld des im Hintergrund geöffneten AI-Analyst-Fensters ein.
+    Ctrl+D macht dasselbe aus der Liste heraus.
+    Ctrl+C auf den Text rechts → fügt den markierten Text ein (oder den
+    gesamten Inhalt, wenn nichts markiert ist).
+
+Create question…
+    Öffnet einen Editor, um eine neue question.txt-Datei in
+    WysiQ/AI/Feed/<Sprache>/<Fragen-ID>/ zu erstellen.
+    Der Ordnername dient als Label in der Liste (Leerzeichen = Unterstriche).
+
+Language
+    Wählt den Sprachordner der anzuzeigenden Fragen aus.
+    Fragen aus einem zweiten Ordner (Englisch) werden ergänzend hinzugefügt,
+    wenn die gewählte Sprache nicht alle Ordner abdeckt.
+
+Suche in Questions
+    Das Suchfeld filtert die Fragenliste links UND hebt Treffer im Text
+    rechts hervor. Die Schaltflächen << und >> navigieren zwischen Treffern.
+    Der aktuelle Treffer wird orange hervorgehoben, die übrigen gelb.
+
+Rechtsklick auf eine Frage
+    Edit — öffnet den vollständigen Editor (ID-Umbenennung + Textbearbeitung).
+    Duplicate — kopiert die Frage in einen neuen Ordner.
+    Rename — benennt den Ordner um, ohne den Texteditor zu öffnen.
+    Delete — löscht den Fragenordner endgültig.
+
+
+REITER KNOWLEDGE
+Knowledge-Dateien sind JSON-Dateien, die bei jeder Verbindung an die KI
+gesendet werden (Schaltfläche Connect in AI Analyst). Sie vermitteln der KI
+den dauerhaften Kontext Ihrer Domäne: Geschäftsdefinitionen, Interpretations-
+regeln, Nomenklaturen, Konventionen, branchenspezifische Ontologien.
+
+Einziger Ordner: WysiQ/AI/protocol/
+    Technische WysiQ-Schemata (Protocol v0.2) und Ihre Knowledge-Dateien
+    befinden sich im selben Ordner. Alle JSON-Dateien des Ordners werden
+    im Knowledge-Bildschirm mit ihrem individuellen Send-Status aufgelistet.
+    Standard-WysiQ-Dateien (000_protocol_handshake…, 001_ai_response… usw.)
+    sind bereits bei der Installation vorhanden. Sie können beliebig eigene
+    Fachkontext-JSON-Dateien hinzufügen.
+
+Spalte Send  ☑ / ☐
+    Ein Klick auf das Kästchen schaltet den Dateistatus um: ☑ = wird bei
+    der Verbindung gesendet, ☐ = wird ignoriert. Der Status jeder Datei
+    wird sitzungsübergreifend in WysiQ/AI/protocol_send_selection.json
+    gespeichert. Nur aktivierte Dateien werden im WysiQ-Protocol-v0.2-
+    Handshake zu Beginn jeder AI-Sitzung übertragen.
+
+Was die KI mit Knowledge-Dateien macht
+    Beim Connect sendet WysiQ alle ☑-Dateien als Systemkontext.
+    Die KI erkennt dann Ihre Produktcodes, Einheiten, Geschäftsschwellenwerte,
+    Seriennamen oder domänenspezifische Interpretationsregeln, ohne dass Sie
+    diese bei jeder Frage erneut angeben müssen.
+
+Sprache der Knowledge-Dateien
+    Knowledge-Dateien haben keine vordefinierten Sprache: Schreiben Sie sie
+    in der Arbeitssprache Ihrer Domäne. Standard-WysiQ-Schemata sind englisch.
+
+Create Knowledge…
+    Erstellt eine neue JSON-Datei in WysiQ/AI/protocol/.
+    Der Inhalt kann beliebig strukturiert sein: Objekt, Array, Dictionary.
+    JSON-Validierung erfolgt beim Speichern — ungültiges JSON wird abgelehnt.
+
+Suche in Knowledge
+    Das Suchfeld filtert die Liste links UND hebt Treffer in der
+    JSON-Vorschau rechts hervor. << und >> navigieren zwischen Treffern.
+
+Rechtsklick auf eine Datei
+    Edit — öffnet den integrierten JSON-Editor mit Speichervalidierung.
+    Duplicate — kopiert die Datei unter einem neuen Namen.
+    Rename — benennt die Datei um (der Send-Status folgt der Umbenennung).
+    Delete — löscht die Datei endgültig.
+
+
+REITER SESSIONS
+Sessions archivieren alle AI-Austausche pro WysiQ-Abfrage.
+Jede Session gruppiert die gestellten Fragen, erhaltenen Antworten,
+verbrauchten Token und für diese Abfrage exportierten HTML-Dateien.
+
+Der Sessions-Bildschirm ermöglicht:
+    Den AI-Austauschaustausch-Verlauf nach Abfrage durchsuchen.
+    Eine vergangene Antwort im integrierten HTML-Viewer erneut lesen.
+    Zwei Sessions zur selben Abfrage vergleichen.
+    Eine bestehende Session aus dem AI-Analyst-Fenster fortsetzen.
+
+Sessions werden gespeichert in: WysiQ/AI/sessions/<Abfragename>/
+
+
+REITER PROFILE
+Ein Profile ist eine konfigurierte Instanz eines AI-Anbieters: Modell, URL,
+API-Schlüssel, Temperatur und Timeout. Mehrere Profile können koexistieren;
+das als Default markierte Profil wird beim Öffnen von AI Analyst automatisch
+verbunden, wenn Auto-connect aktiviert ist.
+
+Ausführliche Hilfe zu den Profilfeldern: Reiter Profile öffnen und dort
+die Schaltfläche ? klicken.

@@ -1,9 +1,27 @@
 Sources de données et connexions DB (WysiQ)
 ================================================================================
-WYSIQ FOLDERS ET DROITS D’ACCÈS
-Les tables du workspace possèdent des droits Owner (O) ou All / World (W).
-Une connexion WysiQ Folder lit les tables DuckDB d’un dossier accessible sans les recopier.
-Une connexion à une base distante utilise la source enregistrée dans DB Connection.
+
+WORKSPACES ET ACCES DISTRIBUES
+Le mode local et les workspaces distants partagent les mêmes objets Owner
+(O) et World (W), privés par défaut : Queries, Metrics, Tables, Rules & Vars.
+WysiBroker peut gérer MQTT, SQL, WWW et Social. DuckDB V2 (Quack) rend les
+lignes validées consultables ; WysiQ Folder accède aux snapshots Parquet
+publiés via un répertoire partagé. Une DB Connection ne recopie pas la table
+sauf Mirror explicitement choisi. Ne jamais ouvrir directement un .duckdb
+Live que WysiBroker écrit. La sécurité O/W doit être vérifiée côté serveur.
+Change Workspace ferme l'ancien workspace ; Transfer / Update effectue
+une fusion persistante, pas un maintien en mémoire.
+
+DUCKDB V2, COMMITS MQTT ET LATENCE LIVE (WYSIBROKER)
+Le writer WysiBroker valide au maximum 500 mesures OU après 200 ms (par
+table) : il s'agit de LIGNES, pas d'un paquet réseau de taille fixe.
+L'ACK MQTT QoS 1 vient après le commit. En DuckDB V2 (Quack), DB Live peut
+lire les données validées sans attendre le snapshot Parquet ; l'actualisation
+du graphe dépend aussi du polling DB Live (500 ms par défaut, réglable de
+100 à 60 000 ms). WysiQ Folder utilise les snapshots Parquet atomiques
+(normalement 30 s) : historique cohérent, mais pas Live immédiat.
+Les agrégats sociaux attendent séparément la fermeture complète des buckets.
+
 
 Cette aide réunit tout ce qui concerne les connexions aux bases :
 
@@ -20,7 +38,7 @@ vos données : fichiers locaux, bases serveur, bases cloud managées, entrepôts
 cloud, stockage objet, API et bases NoSQL. Un profil est réutilisé ensuite par
 l'Assistant SQL, le Catalogue de tables et les imports/exports.
 
-Les paramètres non sensibles sont enregistrés dans data_sources.json, dans votre
+Les paramètres non sensibles sont enregistrés dans connections/<nom>/profile.json, dans votre
 workspace. Les mots de passe et les jetons restent en mémoire de session par
 défaut — voir « Enregistrement des mots de passe » plus bas.
 
@@ -102,7 +120,7 @@ Test      Ouvre une connexion courte et exécute une sonde inoffensive
           étape : import du pilote, connexion, version, nombre de tables,
           fermeture.
 
-Save      Écrit le profil dans data_sources.json, dans le workspace. Les mots
+Save      Écrit le profil dans connections/<nom>/profile.json, dans le workspace. Les mots
           de passe suivent la case PWD décrite plus bas.
 
 Connect   Marque le profil actif pour cette session afin que les autres
@@ -124,7 +142,7 @@ vous les saisissez à nouveau.
 La case PWD à côté de Save change ce comportement :
 
   décochée   « Passwords are session-only — never saved to disk. »
-             Rien de sensible n'atteint data_sources.json.
+             Rien de sensible n'atteint connections/<nom>/profile.json.
 
   cochée     Le mot de passe est écrit dans le profil sous la clé
              password_enc, sous une forme brouillée (jamais en clair).
@@ -177,8 +195,8 @@ plutôt que de simuler un succès.
 
 Fichiers du workspace
 --------------------------------------------------
-data_sources.json
-  Un objet par profil : l'identité du connecteur (family, provider,
+connections/<nom>/profile.json
+  Un fichier par profil : l'identité du connecteur (family, provider,
   connector_service, connector_label, engine_type) et les paramètres non
   sensibles.
 
@@ -226,8 +244,8 @@ plutôt que remplir un formulaire.
 
 Ce que vous pouvez modifier ici
 --------------------------------------------------
-data_sources.json
-  Un objet par profil de connexion. Chaque profil porte l'identité de son
+connections/<nom>/profile.json
+  Un fichier par profil de connexion. Chaque profil porte l'identité de son
   connecteur — family, provider, connector_service, connector_label,
   engine_type — et les paramètres non sensibles (host, port, database, schema,
   username, mode SSL, ...).
@@ -333,8 +351,8 @@ s'appliquent sans changement.
 
 2) Référence des fichiers
 --------------------------------------------------
-data_sources.json (workspace)
-  Un objet par nom de profil. Chaque profil conserve les cinq champs d'identité
+connections/<nom>/profile.json (workspace)
+  Un fichier par nom de profil. Chaque profil conserve les cinq champs d'identité
   (family, provider, connector_service, connector_label, engine_type) et les
   paramètres non sensibles du connecteur. Des clés optionnelles absentes du
   formulaire peuvent être ajoutées via le bouton JSON :

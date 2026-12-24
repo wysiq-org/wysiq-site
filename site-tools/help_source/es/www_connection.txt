@@ -36,21 +36,24 @@ Polling (min): frecuencia de actualización Live; 0 desactiva la
 consulta periódica. NO es la pausa entre peticiones HTTP.
 Request gap (s): pausa entre llamadas al proveedor, respetando el
 mínimo configurado y los límites de la API.
+Timeout (s): espera máxima de una respuesta del proveedor. El valor
+inicial es el del conector (25 s para los indicadores anuales del Banco
+Mundial). Auméntelo si el proveedor responde con lentitud.
 Live mode: cuándo iniciar o reanudar la captura (al iniciar WysiQ,
 bajo demanda o durante la sesión, según las opciones disponibles).
 Session only: no guardar de forma permanente la regla Live.
 API limits: límites del proveedor; Docs abre su documentación si existe.
 Load: crea, recarga o completa la tabla con las opciones elegidas.
+Una descarga de otro sitio puede ejecutarse a la vez, hasta ocho. El mismo sitio conserva una sola descarga. Stop load detiene solo el conector en pantalla. Cada ventana WWW table settings sigue abierta hasta Close. Abrir otra, o marcar Background, no cierra la que está cargando.
 Stop load: detiene la descarga sin borrar las filas ya guardadas.
 Background: descarga por bloques sin bloquear la interfaz.
 Start live / Stop live: inicia o detiene la adquisición continua.
 Delete: elimina la tabla tras confirmación, no el conector.
-Messages / trace: progreso, errores y avisos; Copy o Clear.
-Arrastre el separador para ampliar los mensajes.
+Los mensajes anteriores a Load (descubrimiento, prueba, selección) siguen en Messages / trace de la ventana WWW Connector. El avance del Load aparece abajo en esta ventana de descarga, en Messages / trace.
 
 PESTAÑA CONNECTOR
 Name: nombre del conector. Site: proveedor. Data: dataset usado.
-Series: selección explícita de las series del conector.
+Series: selección explícita de las series del conector. Un nombre publicado sustituye al código cuando el sitio lo ofrece.
 Account: credenciales, claves API y proxy compartidos por los conectores
 del mismo proveedor. API Docs / Website abren sus páginas.
 Duplicate crea otro conector sin copiar el histórico de la tabla.
@@ -71,10 +74,18 @@ WysiQ — WWW Connection | Ayuda
 
 INTERFAZ WWW COMPACTA
 Para crear un conector, abrir Add WWW connector y pulsar ? para la guía de los tres pasos.
-WYSIQ FOLDERS Y PERMISOS DE ACCESO
-Las tablas tienen permisos Owner (O) o All / World (W).
-Una conexión WysiQ Folder lee tablas DuckDB de una carpeta accesible sin copiarlas.
-Las bases de datos remotas se configuran en DB Connection.
+
+
+WORKSPACES Y ACCESO DISTRIBUIDO
+Los workspaces locales y remotos usan los mismos objetos Owner (O) / World
+(W); los nuevos son privados. WysiBroker puede adquirir MQTT, SQL, WWW y
+Social. DuckDB V2 (Quack) muestra filas confirmadas; WysiQ Folder lee
+snapshots Parquet publicados por una carpeta compartida. DB Connection no
+crea una copia persistente salvo Mirror explicito. Nunca abrir directamente
+un .duckdb Live escrito por WysiBroker. O/W requiere permisos del servidor.
+Change Workspace cierra el anterior; Transfer / Update fusiona archivos de
+forma persistente, no conserva los objetos solo en memoria.
+
 
 CONEXIONES WWW — TABLAS Y ADQUISICIÓN
 WWW tables muestra las tablas WS y WL como Sitio → Conector → Tabla.
@@ -116,7 +127,7 @@ WWW Connection descubre conjuntos de datos en Internet, permite seleccionar seri
 CATÁLOGO PRINCIPAL
 Search busca en todos los sitios y recursos indexados. Where AND exige todas las palabras; OR acepta cualquiera de ellas. La búsqueda es local y no consulta las API mientras se escribe.
 Seleccione un proveedor y una conexion guardada. Account gestiona las credenciales y Test connection verifica esa seleccion exacta. En Connection / Test, New crea otra conexion a partir de la configuracion mostrada, con nueva tabla y sin datos, historial ni estado Ready heredado.
-En Data / resources, Show filtra los tipos de elementos. Discover datasets consulta el catálogo del proveedor; Discover series obtiene dimensiones, códigos y series del dataset elegido. Estas acciones no crean una tabla.
+En Data / resources, Show filtra los tipos de elementos. Discover datasets consulta el catálogo del proveedor; Discover series obtiene dimensiones, códigos y series del dataset elegido. Estas acciones no crean una tabla. Fit names ensancha la columna Name para leer un título largo; otro clic vuelve a meter Name, Code y Type en la ventana. Los separadores también se arrastran, más estrechos o más anchos. Select values… abre todos los valores del parámetro o la dimensión seleccionados (países, códigos, series) para marcar varios. Las casillas ya visibles en la tabla hacen lo mismo.
 Marque los datasets o las series que necesite. Download selection abre la lista final para revisarla y desmarcar cualquier serie antes de descargar.
 
 VARIAS SERIES EN UNA TABLA
@@ -148,13 +159,17 @@ SEGURIDAD Y PROCEDENCIA
 Un timeout o Test fallido no demuestra que los datos estén vacíos. Verifique el endpoint y vuelva a intentarlo; no fuerce Ready. No comparta claves API. Respete las licencias y conserve la procedencia de los datos.
 
 FLUJO Y CLAVES SDMX
-Bajo las conexiones: Account y Test connection. En Connection / Test: solo New. Los mensajes y trazas se muestran en campos blancos desplazables al pie del catalogo y del editor, incluso despues de cerrar Test. Clic derecho: Copy all o Clear messages.
+Bajo las conexiones: Account y Test connection. En Connection / Test: solo New. Los mensajes y trazas se muestran en campos blancos desplazables al pie de la ventana WWW Connector, incluso despues de cerrar Test. La ventana de tabla no repite esa lista. Clic derecho: Copy all o Clear messages.
 En Data / resources: Show, Discover datasets, Discover series y Download selection. Marque datasets o series individuales y revise la selección antes de Download. Las series IDBANK se reúnen en una tabla WS con eje Date; los valores ausentes permanecen vacíos.
 UNData admite consultas sin clave de serie. Series filter es opcional: elija códigos con Dimensions o confirme All series explícitamente. WysiQ omite el segmento de clave en la URL de UNdata; INSEE BDM utiliza /all. Nunca se solicita un dataflow completo sin confirmación. Para descargarlo de UNdata se requiere un Test con datos numéricos válido.
 Between requests usa segundos enteros. Docs se oculta si el proveedor no proporciona un enlace de documentación de cuotas.
 
+OPENSENSEMAP — ESTACIONES IOT REALES POR WWW
+En WWW Connection, « IoT stations… » abre el explorador. Busque por nombre, identificador, latitud/longitud y radio o zona geografica (W,S,E,N). Al elegir una estacion se muestran nombre, tipo, unidad y ultima medida de cada sensor. Ctrl/Mayus permite seleccion multiple.
 NUEVO FLUJO: con openSenseMap seleccionado, Browse stations… y Choose sensors… abren el explorador, nunca los metadatos SDMX/DSD. Test y Download de una plantilla sin identificadores tambien abren el explorador. Se buscan automaticamente 20 estaciones como maximo; filtre por nombre o zona. Elija estacion y sensores; Import WS / Import WL completa los dos IDs. Despues, use Test y Load en la conexion importada.
+Register IoT guarda definiciones JSON en el catalogo IoT sin tabla. Import WS crea conexiones WWW estaticas; Import WL crea conexiones WWW Live actualizadas mediante consultas HTTPS (15 minutos por defecto). La fuente « WWW · openSenseMap » no es un broker MQTT.
 Los modelos y las personalizaciones se guardan en JSON; los cambios del usuario se conservan al redescubrir. Los datos publicos no requieren clave API; la licencia de los datos es PDDL 1.0 segun el proveedor.
+IMPORTANTE: la historia se descarga por dias UTC. La API limita las respuestas a 10.000 observaciones y cada solicitud a un mes. WysiQ rechaza un bloque que alcance el limite para evitar series truncadas sin aviso. WL utiliza sondeo HTTPS, no flujo MQTT en tiempo real. Una ultima lectura no garantiza que el sensor este conectado.
 
 ESTILO DEL LIVE
 Elija Auto u On demand, opcionalmente Session only. Los tres modos JSON antiguos siguen compatibles; consulte MODOS LIVE al final.
@@ -165,10 +180,11 @@ Esto vale para toda escritura: Load (paso a paso), Download selection, carga en 
 
 CRYPTO - NUEVO TEMA WWW LIVE
 En Themes, elija Crypto: Kraken, Coinbase, Binance, Bitstamp y CoinGecko. Seleccione el par de negociacion o la moneda, guarde la conexion y use Test connection antes de activar una tabla WL. Los precios pueden variar entre mercados.
+Spot ticker devuelve cotizaciones actuales, no un historial. WysiBroker utiliza la fecha de la plataforma si existe; en Kraken se usa la hora UTC de recepcion, ya que el ticker no trae fecha. Las observaciones sucesivas pueden almacenarse en DuckDB. OHLCV devuelve velas historicas sujetas a los limites de cada API.
 CoinGecko requiere una clave API Demo en Account (cabecera x-cg-demo-api-key). Los nuevos conectores son beta: compruebe las mediciones reales con Test y las condiciones de uso y limites antes del uso comercial. No se envian ordenes de negociacion.
 
 MENSAJES WWW Y METADATOS INSEE
-Al cambiar de proveedor o conexion, los mensajes anteriores de WWW se borran automaticamente en ambas ventanas. Clear limpia los dos registros y Copy sigue disponible. Arrastre la barra horizontal entre el arbol de recursos y los mensajes para ajustar la altura del registro sin cambiar las columnas.
+Al cambiar de proveedor o conexion, los mensajes anteriores de WWW se borran automaticamente. Clear y Copy están en Messages / trace de la ventana WWW Connector. Arrastre la barra horizontal entre el arbol de recursos y los mensajes para ajustar la altura de esa lista sin cambiar las columnas.
 En INSEE BDM, Discover series usa la referencia DSD publicada por el dataflow. Si persiste un HTTP 404, se muestran el ID del dataflow y la ruta solicitada. Vuelva a Discover datasets y elija un dataflow disponible. Un error de metadatos nunca dispara una descarga sin filtro.
 
 Grupos de Yahoo Finance: directamente bajo el conjunto de datos, expandir NASDAQ, NYSE o una bolsa europea y su índice principal (CAC 40, DAX 40, AEX, FTSE 100, FTSE MIB, IBEX 35, BEL 20, SMI). CAC 40 y DAX 40 incluyen 40 códigos cada uno; los demás grupos son muestras, no una composición oficial actualizada automáticamente. Solo las diez acciones tecnológicas de EE. UU. anteriores están marcadas (ORCL cotiza en NYSE). Clic derecho en un grupo: seleccionar o desmarcar solo sus códigos. Desmarcar no elimina la sugerencia; clic derecho en un código para ocultarla. Las adiciones y eliminaciones personales permanecen tras reinicios y actualizaciones. Todos los símbolos marcados van a UNA sola tabla WWW. Arriba a la derecha se muestran conectores y pruebas; filas y fechas de carga están en WWW tables.
@@ -185,6 +201,7 @@ Para los conectores que declaran series_selection.enabled en JSON, el catálogo 
 «WWW table settings» muestra el mismo selector sin realizar una consulta HTTP. En un conector nuevo no se marca ninguna serie automáticamente; hay que elegir al menos una antes de Test o Load. Las preferencias se guardan en el JSON de la conexión (columns); [] significa ninguna serie de salida seleccionada. Para cambiar las columnas de una tabla ya cargada, se requiere una sustitución confirmada o una nueva tabla. La ordenación «LAST MODIFIED» utiliza la fecha y hora internas completas.
 
 MODOS LIVE (INTERFAZ ACTUAL)
+WWW, DB Connections y MQTT separan el inicio de la permanencia:
 - Automatic inicia ahora y cada vez que se abre WysiQ.
 - When a Query uses this table funciona solo mientras haya una Query abierta.
 - Only this session sirve con Auto (ahora, sin reinicio automatico)
@@ -200,10 +217,51 @@ y Guardado, mientras una Query la muestra (sesiones futuras).
 Los antiguos identificadores JSON now, query y keep_query no cambian.
 El nuevo session_now inicia ahora, pero no automáticamente al reiniciar.
 
-OPENSENSEMAP — DATOS DE ESTACIONES WWW
-Seleccione openSenseMap entre los proveedores WWW y busque estaciones por
-nombre o ubicación. Elija las series, verifique los valores con Test y
-cargue una tabla Static o active actualizaciones Live mediante HTTPS.
-Las fechas y los valores proceden del proveedor; compruebe la licencia
-y las cuotas del servicio.
+DIMENSIONES — PORTALES OPEN DATA
+Para conjuntos dinámicos Socrata/Opendatasoft, elegir los campos numéricos y usar el botón de lista Dimensions (JSON). Elegir un campo de texto y marcar explícitamente sus valores publicados (primera página, hasta 100 valores, todos los períodos). Repetir para otras dimensiones; nada está preseleccionado. Los códigos ausentes de la primera página se pueden introducir en JSON, p. ej. {"region":["Normandie","Bretagne"]}. Límites: tres dimensiones, 20 valores por dimensión, 100 combinaciones y 200 series. Ejecutar Test antes de Load para las fechas elegidas. Cada combinación observada genera una serie por medida; sin suma ni media automática. Si varias filas tienen la misma fecha y combinación, añadir una dimensión o elegir otro conjunto.
 
+FORMATOS QUE LEE EL MOTOR
+Cuando el JSON del conector lo declara, el motor lee un libro XLSX remoto, registros XML y respuestas paginadas de ArcGIS, OData, CKAN, Socrata u Opendatasoft. El formato XLS antiguo no se lee. SDMX 3.0 negocia la version de los metadatos y lee las referencias URN; una ruta SDMX 2.1 no se convierte sola. La paginacion solo empieza si el conector la activa y publica un orden estable. Una serie descubierta nunca se marca sola.
+
+
+DESCUBRIMIENTO DE CATALOGO
+Discover datasets puede leer un catalogo declarado en el JSON del proveedor: PxWeb, Socrata u Opendatasoft, ademas de SDMX y CKAN. Los resultados de PxWeb, Socrata y Opendatasoft son referencias, no conectores listos para cargar. Una serie descubierta nunca se marca sola. Socrata y Opendatasoft devuelven la primera pagina; PxWeb recorre un numero limitado de subcatalogos.
+
+
+CONSULTA PXWEB
+En una tabla PxWeb descubierta, cada dimension que no es de tiempo debe elegirse de forma explicita. El motor construye el POST JSON con esos codigos y con fechas que coinciden con el inicio de los periodos publicados. Una consulta de mas de 100 000 celdas se rechaza. Test es obligatorio antes de Load. Como maximo cinco tablas descubiertas se vuelven recursos dinamicos; las demas siguen siendo referencias.
+
+
+CONSULTA OPENDATASOFT Y SOCRATA
+En un conjunto descubierto, el campo de fecha forma parte del recurso y los campos numericos deben elegirse de forma explicita. Ningun campo esta marcado por defecto. El motor solo pide esos campos, en el intervalo de fechas elegido. Una fecha repetida, incluso entre paginas, se rechaza. Un campo elegido sin valor numerico se rechaza. Test es obligatorio antes de Load. Como maximo cinco conjuntos por busqueda, y tres para ODRÉ, se vuelven borradores; no son conectores certificados.
+
+
+CKAN, ODATA, ARCGIS Y SDMX 3
+CKAN DataStore, OData v4 y ArcGIS pueden proponer un borrador de serie temporal simple. El campo numerico debe elegirse de forma explicita. SDMX 3 sigue siendo parcial: descubrimiento, dimensiones y una consulta REST o CSV de una medida. Ninguna serie se marca automaticamente. Un borrador descubierto no es un conector certificado. La publicacion del catalogo solo ocurre tras la cualificacion numerica y la carga en DuckDB.
+
+
+ERDDAP (OCEANO, METEOROLOGIA, CLIMA)
+Discover datasets lee un servidor ERDDAP declarado en el JSON del proveedor: tablas tabledap y rejillas griddap. Los conjuntos de oceano, meteorologia y clima aparecen primero; Search reduce la lista. Las variables deben elegirse de forma explicita; los indicadores de calidad y las coordenadas no se proponen. En una tabla de estaciones, elija las estaciones (20 como maximo) y, si hace falta, una media temporal calculada por el servidor (hora, dia o mes); si no, se cargan las observaciones publicadas. En una rejilla, introduzca una latitud y una longitud dentro del intervalo publicado: la serie se lee en el punto de rejilla mas cercano, y una fecha posterior al ultimo paso publicado se lee hasta ese ultimo paso. Una rejilla proyectada (estereografica polar, Lambert...) pide un x y un y en sus propias unidades (metros), nunca una latitud o una longitud. Las unidades vienen de los metadatos del proveedor y aparecen junto a cada variable. La licencia del proveedor se conserva entera con el conector. Una fecha repetida en una misma serie se rechaza. Cuando una estacion mide a varias profundidades fijas, cada profundidad es una serie distinta (un filtro opcional conserva una sola profundidad); nada se promedia ni se elimina. Un conjunto sin eje temporal se lista como referencia y nunca recibe una fecha inventada. Solo se usan servidores HTTPS. Test es obligatorio antes de Load. Un conjunto casi en tiempo real propone Live cada 60 minutos. Un borrador descubierto no es un conector certificado.
+
+
+OPEN SDG (OBJETIVOS DE DESARROLLO SOSTENIBLE)
+Discover datasets lee una plataforma Open SDG declarada en el JSON del proveedor: su lista de indicadores y los archivos de indicadores de su repositorio de datos. Los indicadores de energia, economia, clima, salud y poblacion aparecen primero; los indicadores sin informar o sin datos estadisticos no se proponen. Cada indicador se ofrece como series: una serie por combinacion de desagregaciones publicadas (sexo, edad, zona, unidad...), la serie principal primero. Elija las series de forma explicita. Se conserva cada valor publicado: nada se suma, promedia ni elimina. El estado de observacion y el multiplicador de unidad no crean series. Los periodos deben ser anos, meses, trimestres o fechas; cualquier otro periodo se rechaza, nunca se adivina. Test es obligatorio antes de Load. Un borrador descubierto no es un conector certificado.
+
+PXSTAT (CSO IRLANDA, NISRA)
+Discover datasets lee la coleccion PxStat declarada en el JSON del proveedor: una sola lista de todas las tablas publicadas con sus periodos. Las tablas con una dimension temporal aparecen primero cuando se mantienen al dia y tratan de economia, precios, poblacion, empleo, energia o salud; Search reduce la lista por codigo o titulo de tabla. Una tabla se lee tal como PxStat la publica en JSON-stat: una serie por combinacion de sus categorias, nada se suma ni se elimina. Se descarga la tabla entera y solo se conserva el periodo pedido. Una tabla sin dimension temporal se lista como referencia y nunca recibe una fecha inventada. Solo se usan servidores HTTPS. Test es obligatorio antes de Load. Un borrador descubierto no es un conector certificado.
+
+KNOEMA (PLATAFORMAS ESTADISTICAS)
+Discover datasets lee la lista de conjuntos de una plataforma Knoema (knoema.com, portales Open Data for Africa...) declarada en el JSON del proveedor. Los conjuntos de series temporales se proponen con sus dimensiones (pais, indicador...) y sus frecuencias publicadas; los demas tipos se listan como referencias. Elija los miembros de forma explicita: cada miembro marcado es una solicitud y una serie distintas, nada se suma. Elija una sola frecuencia: dos frecuencias repetirian fechas. El acceso es anonimo; la cuota del proveedor se aplica y se indica cuando se alcanza. Test es obligatorio antes de Load.
+
+SWING (ESTADISTICAS REGIONALES)
+Discover datasets lee el Open Data Service de un sitio SWING (estadisticas municipales y regionales) cuando su administrador lo ha activado. Cada indicador se propone por nivel geografico; elija las zonas de forma explicita (20 como maximo), una serie por zona, periodos anuales tal como se publican. Los valores ocultos, confidenciales o ausentes siguen ausentes. Los indicadores con dimensiones adicionales y los periodos semestrales o trimestrales se listan como referencias hasta verificar su formato. Si el sitio exige una clave API, introduzcala en las credenciales del proveedor; ninguna clave se adivina. Test es obligatorio antes de Load.
+
+DATA FAIR (PORTALES DE DATOS ABIERTOS)
+Discover datasets lee la lista de conjuntos de un portal Data Fair con sus columnas, tipos, unidades y licencia. Un conjunto con una fila por fecha se propone como serie temporal (periodo filtrado por el servidor). Los demas conjuntos numericos, por ejemplo registros con varias filas por fecha, se describen como tablas: se leen enteros, fila por fila tal como se publican, nunca agregados. Test es obligatorio antes de Load.
+
+DATAVERSE (DATOS DE INVESTIGACION)
+Discover datasets busca en una instalacion Dataverse, o en una de sus colecciones, archivos numericos: CSV, TSV, Excel, JSON y Parquet. Cada archivo conserva la licencia y las condiciones de su conjunto, su suma de control, sus columnas y sus tipos; las tablas ingeridas se leen en su formato original. Un archivo con una columna de fecha y fechas unicas se propone tambien como serie temporal. Los archivos restringidos o bajo embargo solo se listan; sus condiciones de acceso nunca se eluden. Las tablas que no son series temporales se describen para cargarlas como tablas, sin fecha inventada. Test es obligatorio antes de Load.
+
+
+
+Plataforma: en Add from URL elija Knoema, SWING, Data Fair o Dataverse. El sitio queda sin probar; use Discover datasets. Para una referencia de tabla disponible, clic derecho y Probar e importar tabla: copia estatica DuckDB tras validacion y confirmacion, sin seleccion automatica de series. La receta y licencia quedan en la definicion. Sin actualizacion Live de tablas en esta version.

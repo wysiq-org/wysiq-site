@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI MODEL CATALOG  (Settings › AI tab › Catalog… / Discover…) — WysiQ</title>
+<meta name="description" content="AI MODEL CATALOG  (Settings › AI tab › Catalog… / Discover…)">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_catalog.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/ai_catalog.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_catalog.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/ai_catalog.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/ai_catalog.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/ai_catalog.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="en">
+<meta property="og:title" content="AI MODEL CATALOG  (Settings › AI tab › Catalog… / Discover…) — WysiQ"><meta property="og:description" content="AI MODEL CATALOG  (Settings › AI tab › Catalog… / Discover…)"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_catalog.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI MODEL CATALOG  (Settings › AI tab › Catalog… / Discover…) — WysiQ", "inLanguage": "en", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/en/ai_catalog.html"}</script>
+</head>
+<body data-page="manual:ai_catalog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Language">EN</summary><div class="drop-panel"><a href="../../../docs/manual/fr/ai_catalog.html" lang="fr" hreflang="fr">Français</a><a href="../../../docs/manual/en/ai_catalog.html" lang="en" hreflang="en" aria-current="true">English</a><a href="../../../docs/manual/de/ai_catalog.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/ai_catalog.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/ai_catalog.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../en.html">Home</a><a href="../../../editions-en.html" class="nav-world">Editions</a><a href="../../../catalog-en.html">Data catalogue</a><a href="../../../features-en.html">Features</a><a href="../../../examples-en.html">Examples &amp; analyses</a><a href="../../../guides-en.html" aria-current="page">Guides</a><a href="../../../downloads-en.html">Download</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-en.html">Guides</a> / AI and expert tools (full source manual)</p><p class="product">WysiQ built-in help</p><h1>AI MODEL CATALOG  (Settings › AI tab › Catalog… / Discover…)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AI MODEL CATALOG  (Settings › AI tab › Catalog… / Discover…)
+
+Browse known AI models and create Profiles from them. Opens in two modes:
+Catalog (offline list) and Discover (live query of your providers).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MODELS — SORTED ALPHABETICALLY BY PROVIDER THEN BY NAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Models are listed in alphabetical order — no favoritism. All providers
+(anthropic, cursor, deepseek, google, groq, mistral, ollama, openai,
+openrouter, qwen, xai…) appear in the same sorted list.
+
+Within each provider group, models are also sorted alphabetically.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ICONS IN THE MODEL COLUMN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💾  Local — model runs on your PC or LAN (Ollama, LM Studio, Scan LLM…).
+    WysiQ sends the full conversation history on every prompt; the model
+    stays loaded in GPU/RAM between calls (Ollama warm start).
+
+🔗  Server memory — the cloud provider keeps prompt cache or uploaded files
+    between API calls (OpenAI, Anthropic, Gemini, Moonshot Kimi…). WysiQ
+    can send large context once and reuse it — lower latency and cost on
+    long sessions. Toggle &quot;Use server memory when available&quot; in the profile.
+
+Models with neither icon are cloud APIs without file/cache memory
+(OpenRouter, Mistral, Groq, DeepSeek, Qwen, XAI…) — full history inline
+each time, but they work fine.
+
+  🔗 OpenAI (gpt-5.x and later)
+      Prompt cache + Files API (upload once, reference by file_id).
+
+  🔗 Anthropic (Claude)
+      cache_control ephemeral blocks + Files API (beta).
+
+  🔗 Google (Gemini)
+      Files API (48 h) + implicit cache above 32 K context.
+
+  💾 Ollama / LM Studio
+      No cloud memory API — history resent each prompt; no API key.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CATALOG vs DISCOVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Catalog   Offline list bundled with WysiQ, always available.
+Discover  Live query of providers you have an API key for. Shows only
+          models reachable right now. Falls back to the offline catalog
+          if a provider is unreachable.
+Scan LLM…  (Settings › AI tab) Live detection of Ollama, LM Studio
+          and other OpenAI-compatible servers on this PC or LAN. Creates
+          one profile per found model — ideal for qwen3-coder:30b on
+          192.168.x.x without typing URLs. Help: ? in that dialog.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CATALOG ENTRY vs PROFILE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Catalog entry  A model description — provider, name, context size, tags.
+               Read-only, the same for every WysiQ user.
+Profile        Your own configured instance: model + API key + parameters
+               (temperature, max tokens, timeout…). Checking models and
+               clicking &quot;Apply selection&quot; creates one Profile per checked
+               model, pre-filled with sensible defaults.
+
+A single catalog model can produce several profiles (different keys,
+temperatures, or named variants).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COLUMNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☑ / ☐    Click anywhere on a row to toggle. Space bar also works.
+Provider  The API provider (anthropic, openai, google…).
+Model     Model name. ★ = WysiQ recommended. 💾 = local. 🔗 = server memory.
+Ctx       Context window size in K tokens.
+Tags      Capabilities: chat, reasoning, data, code, memory…
+Status    exists = a profile already exists in this workspace.
+          live   = model confirmed reachable (Discover mode only).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+★ RECOMMENDED MODELS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A star marks models WysiQ recommends for analytical work. Use
+&quot;★ Rec&quot; in the toolbar to reset checkboxes to just the starred models.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TOOLBAR BUTTONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Filter [___]   Type to narrow by provider, name, or tag.
+All            Check every visible model.
+None           Uncheck all.
+★ Rec          Check only recommended models.
+Apply selection  Create one Profile per checked model (skips existing ones)
+                 and remove profiles for unchecked catalog-managed models.
+Close          Close without changes.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-en.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../en.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Planned main domain: www.wysiq.net. The wysiq.fr, wysiq.eu and wysiq.org domains will redirect to it.</p></div>
+ <div><h2>Product</h2><ul><li><a href="../../../editions-en.html">Editions</a></li><li><a href="../../../discover-en.html">Discover</a></li><li><a href="../../../enterprise-en.html">WysiQ Enterprise</a></li><li><a href="../../../features-en.html">Features</a></li><li><a href="../../../decision-en.html">From data to decision</a></li><li><a href="../../../ai-en.html">Expert AI</a></li><li><a href="../../../downloads-en.html">Download</a></li></ul></div>
+ <div><h2>Data</h2><ul><li><a href="../../../catalog-en.html">Data catalogue</a></li><li><a href="../../../examples-en.html">Examples &amp; analyses</a></li><li><a href="../../../store-en.html">Downloadable connector templates</a></li><li><a href="../../../ecosystem-en.html">WysiNetData and ecosystem</a></li></ul></div>
+ <div><h2>Resources</h2><ul><li><a href="../../../guides-en.html">Guides</a></li><li><a href="../../../help-en.html">Documentation</a></li><li><a href="../../../changes-en.html">Release history</a></li><li><a href="../../../papers-en.html">White papers</a></li><li><a href="../../../videos-en.html">Videos</a></li><li><a href="../../../benchmarks-en.html">Measured demonstrations</a></li></ul></div>
+ <div><h2>Information</h2><ul><li><a href="../../../legal-en.html">Legal information and licences</a></li><li><a href="../../../legal-en.html#producers">Data producer notices</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Data belongs to its producers. WysiQ makes it easier to access while respecting their licences and terms of use.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

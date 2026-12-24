@@ -1,0 +1,74 @@
+MQTT EQUIPMENT CATALOG — HELP
+
+DUCKDB V2, MQTT COMMIT AND LIVE LATENCY (WYSIBROKER)
+The WysiBroker writer normally commits after up to 500 readings OR 200 ms,
+whichever occurs first (per table). These are ROWS, not a fixed-size network
+packet. MQTT QoS 1 is acknowledged only after the commit. With DuckDB V2
+(Quack), a DB Live query sees committed data without waiting for the Parquet
+snapshot; the graph also depends on its DB Live polling interval (500 ms by
+default, adjustable from 100 to 60000 ms). WysiQ Folder uses atomic Parquet
+snapshots (normally every 30 seconds): reliable history, not instant Live.
+Social closed-bucket publication is separate, and may wait for watermarks.
+
+
+PURPOSE
+This screen describes hardware that can use the MQTT brokers already configured in WysiQ. It does not replace the broker catalog and opening it does not discover or connect devices.
+
+HARDWARE MODELS TAB
+1. Find, Category and Readiness filter by manufacturer, use and mapping availability.
+2. Overview describes the device and its expected connection.
+3. Sensors lists suggested numeric fields, units, MQTT topics and JSON paths.
+4. Actions displays documented command topics and payloads only. NO command is executed or published.
+5. Setup provides setup steps and a manufacturer documentation link.
+6. Model JSON displays the exact technical model definition.
+
+MAPPED VERSUS DISCOVER FIRST
+Ready mapping: WysiQ can propose numeric columns and topics without fabricating observed values. Verify the payload and units by running Discover IoT against the real broker.
+Discover first: no universal numeric topic is known; actual MQTT discovery or suitable firmware configuration is required. Examples include many ESPHome, Milesight, Arduino Opta and Sparkplug B setups.
+
+CONFIGURE A DEVICE
+1. Set up the actual hardware, network, broker, credentials and MQTT telemetry according to the vendor documentation.
+2. Choose the model and click Configure on broker…
+3. Select the same existing broker used by the device, or New… to add a broker profile. Never put passwords in a model JSON file.
+4. Enter a display name and the actual device topic/ID required by the model.
+5. Preview topics shows resolved subscriptions and command templates WITHOUT connecting or publishing.
+6. Register equipment stores the configuration in the Workspace; it does not prove the hardware is online.
+7. In MQTT Connection, use Discover IoT, verify real messages, then create a Live table from the desired sensors.
+
+CONFIGURED EQUIPMENT TAB
+Lists registered devices with their brokers. Details / mappings… shows resolved topics. Remove registration removes the registration only: previously observed data and existing Live tables are preserved. A configuration-only placeholder that was never observed may disappear from the tree.
+
+LIVE FREQUENCY
+MQTT devices push messages. Their actual rate depends on the hardware and can reach millisecond periods on a local network. Model frequency is descriptive, NOT an emission control. Set Expected sensor period and Xmax when creating a Live table; graph redraw frequency is independent of incoming messages.
+
+CUSTOMIZE MODEL JSON
+Edit model JSON… writes an override at <Workspace>/iot/device_models/<id>.json without editing packaged factory definitions. Duplicate JSON… asks for a new ID to make a custom model. Inside the editor, JSON ? explains every field and gives a complete example. Back up your Workspace before substantial changes. Editing a model does not retrofit existing Live tables.
+
+SAFETY
+Browsing, registering and previewing do not connect devices or publish commands. Action templates are not executable here. Use private brokers for company telemetry; never share credentials or confidential data on public brokers.
+
+
+INDUSTRIAL ROBOTS AND REFRIGERATION
+Category now includes Industrial robots (KUKA, FANUC, ABB, Yaskawa) and Industrial refrigeration (Danfoss, CAREL, Dixell, Eliwell). These are configuration references, NOT universal direct plug-ins.
+The Interfaces / Gateway tab lists verified source protocols, required licenses/cards, the route to MQTT and possible telemetry. Suggested names are not pre-created measurements; use Discover IoT to verify real data.
+For OPC UA, Modbus, BACnet or XML, use an authorized read-only gateway to MQTT JSON and your existing private broker. Configure on broker... can record the ACTUAL exact telemetry topic; when supplied, WysiQ creates an empty declared IoT object with NO invented metrics. The topic is optional and does not configure the gateway.
+Use Interfaces ? for the detailed guide. Equipment Catalog does not enable robot motion or refrigeration control.
+
+NEW: ADD AND TEST A SENSOR (SENSORS / TESTS TAB)
+1. In Hardware models, select a model, choose Configure on broker... and an existing broker. New... opens the broker form; Test connection checks the MQTT connection and subscription before saving, without issuing device commands.
+2. Click Register + sensors... to register the equipment and open Sensors / tests. In Configured equipment, Add / test sensor... opens the same tab for the selected equipment.
+3. Select the broker, equipment and JSON / scalar or Sparkplug B format. Enter a listen filter and click Discover sensors (read only). Only numeric measurements actually observed on the wire are suggested.
+4. Select a field to fill its exact MQTT topic and JSON path. Test sensor (read only) listens to that topic again. A fresh push publication is distinguished from an MQTT retained snapshot (which does not prove the device is currently online).
+5. Add / update sensor stores the mapping in the Workspace IoT catalog, visible under its broker. Manual exact-topic and JSON-path mappings are allowed but stay unverified until observed; no values are invented.
+6. Create Live (on query) registers an MQTT Live table through the existing broker and DuckDB mechanism, which starts collecting when a query displays it.
+
+KUKA KR C4 / KR C5 does not necessarily publish MQTT directly; an authorized telemetry gateway with a real MQTT topic is required. The model never invents sensor values. Discovery and testing subscribe read-only and send no device commands. Validate live collection using a real broker and DuckDB-enabled Workspace.
+
+PLCs, IO-LINK MASTERS AND HIGH-RATE SENSORS
+Category also includes Industrial PLCs (Siemens S7-1500/S7-1200 LMQTT, Beckhoff TwinCAT TF6701, Opto 22 groov EPIC/RIO, WAGO PFC200/CC100, Phoenix Contact PLCnext, Schneider Modicon M262), IO-Link masters (ifm, Pepperl+Fuchs, Turck, Balluff), Condition monitoring (Banner DXM + QM30VT) and Industrial gateways (HMS Ewon Flexy, Advantech ADAM/WISE). These devices can publish several messages per second. They are read-only configuration references: topic and payload are defined by the PLC program or the master configuration, verify them with Discover IoT. Opto 22 is read as Sparkplug B (NBIRTH/DBIRTH), with no JSON topic to enter.
+
+ZIGBEE DEVICES (ZIGBEE2MQTT)
+Category = Zigbee (Zigbee2MQTT) groups the most common small Zigbee devices. They do not speak MQTT themselves: a Zigbee coordinator stick (Sonoff ZBDongle, SMLIGHT SLZB-06, ConBee…) and Zigbee2MQTT publish each device on the broker, in <base_topic>/<friendly_name> as JSON.
+Ready mapping models: climate Aqara WSDCGQ11LM, SONOFF SNZB-02, Tuya TS0201; air quality IKEA VINDSTYRKA, Aqara TVOC; contact Aqara MCCGQ11LM, SONOFF SNZB-04; motion Aqara RTCGQ11LM, Philips Hue, SONOFF SNZB-03; water leak Aqara SJCGQ11LM; smoke frient SMSZB-120; metering plugs Tuya TS011F, Aqara SP-EUC01, IKEA INSPELNING; radiator thermostats Danfoss Ally, Aqara E1; Hue / TRADFRI / Ledvance lights. Other devices use Any other Zigbee2MQTT device, then Discover IoT.
+Enter the base topic (normally zigbee2mqtt) and the friendly_name set in Zigbee2MQTT. true/false and ON/OFF states (contact, occupancy, water_leak, smoke, state) are stored as 1/0 and plotted like measurements.
+Rate: battery sensors publish on change or every few minutes, plugs roughly every 1 to 10 s. Set the expected period of the Live table accordingly. ON/OFF actions remain previews: no command is sent.

@@ -1,0 +1,234 @@
+PALETTE SERIE — Guida
+══════════════════════════════════════
+
+La palette Serie guida il grafico: tabelle e asse X, intervalli degli assi,
+visibilità di ogni serie (grafico, tabella, Area), stili dei punti,
+metriche (serie calcolate) e allarmi di soglia.
+
+Parole chiave: sort, ordinamento → Sort X · yr, asse destro → Yr ·
+allarme, soglia, threshold, blink → ALLARMI · stile, marker, below, above →
+STILE DI UNA SERIE · multi-tabella, scheda, propagate → SCHEDE TABELLE.
+
+
+══════════════════════════════════════
+ BARRA SUPERIORE
+
+  Scorrere l’elenco delle serie con la rotellina o con due dita sul
+  touchpad, anche sopra righe e caselle di selezione.
+
+SaveQuery  Salva la query (serie, stili Normal / Below / Above, metriche,
+           schede, impostazioni della palette).
+Params     Apre le impostazioni globali (Globals ▸ Core).
+≡ / ─      Elenco completo (≡) o Mini (─): l'elenco compatto nasconde le
+           serie con In, G, T e A tutti spenti (le metriche restano visibili).
+Auto / Man Auto: il grafico si ridisegna appena cambia una riga (In, G, T,
+           A, *X, Yr). Man: queste modifiche attendono PLOT (la Tabella si
+           aggiorna comunque). X / Y Min-Max, tacche, asse X, stili e
+           metriche ridisegnano sempre. Salvato con la query.
+△ ⚠ ⚠•     Allarmi di soglia di QUESTO grafico (tutte le sue tabelle), clic =
+           modalità successiva: △ spenti · ⚠ punti in allarme visibili · ⚠•
+           solo i punti in allarme, gli altri attenuati, e Area calcola sugli
+           allarmi. Solo visualizzazione (nessun replot, gli assi non si
+           muovono). Vedi ALLARMI.
+PLOT       Ricalcola e ridisegna il grafico.
+
+
+══════════════════════════════════════
+ TABELLA E ASSE X
+
+Table      Combo delle tabelle del workspace. Scegliere una tabella la
+           aggiunge come scheda (query multi-tabella); sceglierla di nuovo
+           quando è già una scheda crea una 2ª istanza (RTE2023_2,
+           rinominabile), una vista sulla stessa tabella senza copia dei
+           dati, con serie, coefficienti e offset propri. Rimuovere una
+           tabella: clic destro sulla scheda ▸ Remove table. Clic destro (o
+           Maiusc+clic) su « Table » o sul combo: menu tabelle (✓ = nella
+           query; un clic aggiunge o rimuove).
+rows: N    Numero di righe della tabella attiva.
+X Axis     Asse orizzontale: colonna data / numerica, o metrica (serie
+           virtuale). Clic destro sul combo: catalogo metriche X. Una scheda
+           può avere una propria metrica data (es. JourHeure + 1096 giorni →
+           date 2026): le sue righe sono collocate su quelle date.
+           Scheda secondaria: mostra per default l'X della tabella
+           principale (es. RTE_2012_2025.Date); ogni tabella si allinea
+           alle proprie date. L'elenco propone tutte le serie di tutte le
+           tabelle (Tabella.Serie): una serie di un'altra tabella diventa
+           l'X del grafico per tutte le schede; rescegliere l'X
+           principale torna al valore predefinito.
+Sort X     Ordinamento multi-chiave dei punti lungo X (input della metrica
+           X + valore X composto). Modalità: Settings ▸ Globals ▸ List
+           values ▸ Sort X; inizio settimana: Globals ▸ Core.
+?          Apre questa guida.
+
+
+══════════════════════════════════════
+ CONTROLLI VISTA
+
+Campi vuoti = scala automatica. Invio o uscita dal campo = replot.
+Clic su un'etichetta Min / Max: calendario (per X se l'asse è una data;
+per Y / Yr se il campo contiene una data).
+
+X Min / Max      Intervallo visibile di X.
+Y Min / Max      Intervallo dell'asse Y sinistro.
+Yr Min / Max     Intervallo dell'asse Y destro (serie con Yr).
+Tick X / Tick Y  Tacche: « auto » o un numero.
+                 Polar Yg/Yr: Tick Y manuale indica il numero approssimativo
+                 di cerchi con valori Yg arrotondati; Yr usa gli stessi raggi.
+                 In auto la densita e automatica.
+Tx / Ty          Griglia minore X / Y: casella + numero di suddivisioni.
+X0: ↔            Overlay: tutte le tabelle partono dallo stesso X0
+                 (sovrapposizione di calendario).
+X0: ↔↔↔          Sequential: le tabelle si susseguono nell'ordine delle
+                 schede. La modalità attiva è verde; gli offset sono
+                 ricalcolati a ogni aggiunta, rimozione o spostamento.
+
+
+══════════════════════════════════════
+ SCHEDE TABELLE (query multi-tabella)
+
+Una scheda per tabella; la tabella principale è la 1ª scheda. La griglia
+mostra le serie della scheda attiva.
+Pallino verde / grigio  Tabella disegnata o no nel grafico corrente. Clic
+                        sul pallino: commuta senza cambiare scheda.
+                        Memorizzato per grafico (Graph 1, Graph 2…) e nella
+                        query. Tabella e Area non sono interessate.
+◀ ▶ / rotella           Scorrono le schede quando superano la larghezza.
+Clic destro (o Ctrl+clic) su una scheda:
+  Set as main           La rende tabella principale: il grafico passa a
+                        essa (Table, rows), la sua data diventa l'asse X
+                        e X Min / Max seguono il suo calendario.
+  Propagate UI          (scheda principale) copia In/G/T/A, Yr, coefficiente
+                        e stile delle sue serie sulle serie omonime delle
+                        altre tabelle; anche le copie di metriche seguono.
+  Propagate metrics     copia le sue metriche in ogni altra tabella
+                        (« RTE2023.<metrica> », ingredienti reindirizzati;
+                        una tabella senza una colonna usata è saltata).
+  Propagate thresholds  copia le sue regole di allarme e stili Below / Above.
+  Propagate All         tutte e tre insieme.
+  Shown in this graph   come il pallino verde / grigio.
+  << Move left / >> Move right, Rename…, Remove table.
+
+
+══════════════════════════════════════
+ INTESTAZIONI COLONNE
+
+Create Metric from "In"  Clic: nuova metrica dalle serie spuntate In.
+                         Clic destro: importa una metrica (catalogo).
+@                        Clic: salva tutte le metriche. Clic destro:
+                         ❄ congela / ⚠ scongela tutte.
+In / G / T / A           Clic: tutta la colonna ON / OFF.
+*X                       Coefficiente moltiplicatore di ogni serie.
+Yr                       Clic: tutte le serie sull'asse Y destro / sinistro.
+
+
+══════════════════════════════════════
+ RIGHE DELLE SERIE
+
+Nome         Colore = colore della serie (grigio se G è spento). Hover:
+             nome completo. Clic: finestra Style. Clic destro: menu.
+@            (metriche) @ live · ❄ congelata · ⚠ cache scaduta. Clic:
+             editor di composizione; clic destro: congela / scongela questa
+             metrica; hover: ingredienti.
+In           Sorgente per una nuova metrica (non traccia da sola).
+G            Disegna nel grafico (memorizzato per grafico).
+T            Mostra nella finestra Tabella.
+A            Mostra nella palette Area.
+*X           Coefficiente (es. -1 per invertire, 1.2 per +20 %).
+Yr           Usa l'asse Y destro.
+
+Menu clic destro sul nome
+  Set alert thresholds…  Catalogo variabili in modalità soglia per questa
+                         serie: selezionare una variabile, poi Set Low e
+                         Set High.
+  Duplicate              Copia virtuale della serie, sulla stessa tabella.
+                         Nome proposto: nome breve + _2 (es.
+                         Achat_import_2), senza il prefisso di tabella.
+  Rename…                Metrica: rinomina; serie multi-tabella: alias
+                         breve (legenda, tooltip).
+  Composition…           (metrica) ingredienti, WHERE, finestre.
+  Delete                 (solo serie virtuali).
+
+
+══════════════════════════════════════
+ STILE DI UNA SERIE (clic sul nome)
+
+Possono essere aperte più finestre Style (una per serie); la nuova si apre
+sopra, leggermente spostata, e ognuna si sposta da sola. Le modifiche si
+applicano in diretta.
+
+Point state  Normal  stile della serie;
+             Below   punti sotto la soglia bassa;
+             Above   punti sopra la soglia alta (e modalità inside).
+Color        Palette o More… .
+Depth (z)    Profondità di disegno (davanti / dietro).
+Position     Normal: ordine della serie nell'elenco. Below / Above:
+             spostamento avanti / indietro dei punti in allarme.
+Type         Inherit, Line, Point, Both, Fill, Bar.
+             Bar: barre verticali o settori pieni in modalità polare.
+             Sposta la finestra trascinando una zona libera o una etichetta.
+Marker       Inherit, Circle, Square, Tri ▲, Tri ▼, Diamond, X, Plus.
+Size         Normal: spessore linea o area del punto. Below / Above:
+             moltiplicatore della dimensione della serie (1 = uguale).
+Alpha        Opacità 0 – 1. 0 nasconde la serie (un buco su un grafico trasparente).
+Blink        (Below / Above) lampeggiano solo i punti in allarme.
+Default Below / Above: Inherit, dimensione 1, Blink attivo, arancione
+(Below), rosso (Above). I 3 stati sono salvati con la query.
+
+
+══════════════════════════════════════
+ METRICHE
+
+Una metrica è una serie calcolata da più colonne, con WHERE e finestre X
+opzionali; salvata in JSON, riutilizzabile tra query, utilizzabile in Y o
+come asse X.
+• Metriche e scenari confermati in cima all'elenco, colonne sotto.
+• Filtro globale: palette Tabella (WHERE), come una serie reale.
+• Congelamento (❄): cache non ricalcolata; modificare una sorgente porta le
+  metriche congelate dipendenti a ⚠ (Apply nell'editor).
+
+
+══════════════════════════════════════
+ ALLARMI (soglie)
+
+Regole globali al workspace (workspace_alerts.json), identificate da
+Tabella + Serie; Low / High = numero, variabile (&1.4) o variabile-formula
+con [Serie]. Dati, SQL e metriche non vengono modificati: si aggiunge solo
+uno strato grafico.
+
+Impostare una soglia: clic destro sul nome ▸ Set alert thresholds…,
+scegliere una variabile, Set Low poi Set High (basta una soglia); il
+grafico passa a ⚠. Gestire tutte le regole: Variables ▸ Thresholds.
+
+Multi-tabella: il pulsante △ ⚠ ⚠• agisce su tutto il grafico, qualunque sia
+la scheda attiva. Una serie senza regola propria usa quella della serie
+omonima di un'altra tabella (scheda attiva, poi tabella principale), con il
+suo stile Below / Above se non ne ha. Una regola propria della tabella
+(Propagate thresholds, finestra Thresholds) ha la precedenza.
+
+Valutazione: valori reali (coefficiente compreso); marcatori sulla curva
+visualizzata (Cum / Norm, asse Yr). Identità della serie esatta
+(« Solaire » ≠ « SolaireThermique »). [Consommation] è la serie della
+STESSA tabella della serie verificata, anche se non tracciata;
+[RTE2023.Consommation] è sempre quella tabella. Valore di riferimento
+mancante = nessun allarme a quella X. Sono valutate solo le serie
+tracciate (G). Barra di stato del grafico: « Alerts …: N points
+(serie: n…) ».
+
+Tabella in ⚠•: la Tabella conserva solo gli istanti in allarme (righe in
+cui una serie della stessa tabella è in allarme, tutte le colonne); le
+statistiche d'intestazione ed Export usano queste righe. Il cambio di
+modalità aggiorna la Tabella.
+
+Area in ⚠•: le serie in allarme entrano nell'Area (anche con A spento) e
+contano solo i loro punti in allarme; le altre serie A sono calcolate negli
+istanti di allarme della loro tabella. Il cambio di modalità aggiorna
+l'Area. Il rettangolo Area può iniziare / finire sulle scale: è riportato
+al bordo (X0, Y0…).
+
+
+══════════════════════════════════════
+ PIÙ GRAFICI
+
+Le spunte G e Yr, Y Min / Max, Yr Min / Max e i pallini delle schede sono
+memorizzati per grafico (combo Graph della finestra grafica): cambiare
+grafico li ripristina, modificarli riguarda solo il grafico selezionato.

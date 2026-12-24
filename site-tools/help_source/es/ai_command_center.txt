@@ -1,0 +1,85 @@
+AI COMMAND CENTER — centro de IA unificado
+
+Propósito
+El AI Command Center es el lugar principal para llevar a cabo una investigación
+con IA sobre la WysiQuery activa. Reúne en una sola ventana el prompt, el hilo
+de chat, las pestañas de conexión, el AI Feed Stack, la configuración Expert y
+el acceso directo al panel AI Profile, al AI Case Center, a Usage y al visor
+HTML. El gráfico analizado sigue siendo el protagonista: el Command Center se
+posa sobre él y cada feed enviado describe ese gráfico, nunca un volcado de
+datos en bruto.
+
+Flujo de trabajo
+  1. AI Profile (barra lateral) — crear o abrir un AI Case / sesión, elegir un
+     perfil y luego Connect. La ventana de transporte se abre como panel;
+     cerrarla solo la oculta. La sesión permanece activa esté el Command
+     Center abierto o cerrado.
+  2. AI Feed Stack — activar los bloques analíticos a enviar (table, area,
+     tests, signals, PCA, correlations, scenario). El orden de clic en la
+     columna Send # es el orden de envío.
+  3. Expert Config — definir rol, estilo y nivel de IA para el feed handshake.
+  4. Prompt — escribir la pregunta y Send, o usar Play / Play Next para
+     recorrer el Stack feed por feed.
+
+⚡ Analyze graph — el análisis en un clic
+El botón ⚡ Analyze graph (junto a Send) realiza por usted todo el flujo
+anterior:
+  • crea el AI Case de la query si no existe (sin paso Create);
+  • toma el perfil ya usado para esta query (perfil principal de su Case),
+    si no, el último perfil utilizado;
+  • activa el Feed 0 (contexto del gráfico) y, si no hay nada más activo en
+    el Stack, añade la síntesis compacta de la Tabla (nunca la tabla bruta);
+  • conecta el perfil y espera a que esté listo (un modelo local puede
+    tardar unos segundos en cargarse la primera vez);
+  • envía una pregunta de análisis estándar en el idioma de la ayuda — o la
+    pregunta que haya escrito en el prompt.
+Si todavía no hay ningún perfil utilizable, abre el asistente AI Setup
+(abajo); el análisis empieza en cuanto los modelos elegidos están
+conectados. El flujo completo (Stack, Expert Config, >>AI Next) sigue
+disponible para análisis detallados.
+
+🧭 AI Setup / Bench — encontrar, probar y comparar modelos
+Se abre con el Command Center mientras no hay ningún modelo conectado
+(desactivable en el asistente), o desde la barra lateral. En tres
+pantallas: dónde están sus IA (este PC — puede ejecutar su .bat de inicio
+de Ollama —, otros ordenadores de la red como un Mac, claves cloud) → los
+modelos encontrados, marque uno o varios → una prueba real de cada uno, en
+paralelo, con correcciones automáticas. ⚡ Connect & analyze graph conecta
+todos los modelos que respondieron (una pestaña cada uno) y les envía el
+mismo análisis: un bench en un clic. Detalles: ? en el asistente.
+
+Pestañas de conexión
+Cada perfil conectado tiene su propia pestaña sobre el chat. La pestaña activa
+recibe el próximo Send. Los contadores de tokens bajo una pestaña muestran el
+último intercambio de ese perfil, para comparar coste y verbosidad entre
+modelos.
+
+Broadcast
+Broadcast (cabecera) añade otros perfiles ya conectados como destinos
+adicionales para el próximo JSON AI Feed, Data AI Feed y Send. El perfil
+principal (pestaña activa) siempre se incluye. La línea de destino muestra (+N)
+cuando hay perfiles extra armados. Broadcast permite hacer la misma pregunta a
+varios modelos y comparar sus respuestas dentro de un solo Case.
+
+Play Next
+Play Next recorre el Stack feed por feed para la pestaña de perfil activa.
+Cambiar de pestaña resincroniza el cursor y propone el próximo prompt canónico
+que ese perfil aún no ha recibido (+N = puesta al día de benchmark). Así, un
+modelo recién conectado se lleva al mismo punto que los demás sin reenviar todo
+a mano.
+
+No Fat AI Feed
+Todo lo que sale de esta ventana es JSON estructurado y compacto: resultados,
+metadatos y huellas de contenido, nunca la serie bruta completa. Las muestras
+en bruto son opcionales y se configuran explícitamente. Esto mantiene bajo el
+coste en tokens y hace que la IA razone sobre hechos calculados.
+
+Atajos
+  Ctrl+Intro — enviar
+  Ctrl+Arriba / Ctrl+Abajo — historial de prompts
+  Ctrl+N — abrir AI Profile (nueva sesión)
+  Ctrl+L — borrar el prompt
+  F1 — esta ayuda
+
+Colores
+Settings > Globals > UI controla la paleta del Command Center.

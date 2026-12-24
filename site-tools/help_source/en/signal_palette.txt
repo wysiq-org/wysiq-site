@@ -170,6 +170,25 @@ RAMP_CONC = sqrt(TVAR2) / TVAR  (dimensionless, bounded in (0, 1])
   → 1         : a single move carries all the energy — perfect concentration.
   Measures the geometric concentration of movement, complementary to SPIKE_RATIO.
 
+Toolbar and curve creation
+──────────────────────────────────────
+ReCalc: recalculate scalar metrics. Transpose: swap rows and columns. Signals...: open Settings > Signal (28 metrics and HF window). Export stats: export the visible scalar results. Post-it: freeze a snapshot. → AI (if available): stage results for AI, not curve creation. ? opens help.
+
+Create Series: in normal view, click a dot in S to arm its default transformation (◉); right-click it for alternatives. Click source column headers to toggle ✓ marks. Click Create Series once to generate the selected curves. Clear resets the selection without deleting curves. The status line displays the transform, selected count, and creation result; no source or result dialog. For Rolling correlation choose a different partner in the inline combo. Curves use the full source vector and appear in Series with ∿ and G/T/A enabled. They remain session-only, not saved in query.json. Right-click a data cell for a direct conversion.
+
+Additional transformations
+Rolling slope: local regression slope.
+Rolling growth: relative change in percent, not annualized.
+Drawdown: signed distance below running maximum.
+Run-up: distance above running minimum.
+
+Signal → Series (convert a signal into a series)
+──────────────────────────────────────
+Right-click a cell in the table to turn that signal into a full-length series that
+is plotted on the graph like any other series. Unlike the scalar metrics in the
+table (one number per series), these are vectorised: they return one value per X
+point, so the result is a curve you can plot, build Metrics on, run PCA on,
+select Areas on, or send to AI.
 
 Only convertible signals appear in the menu. Scalar-only metrics (e.g. FFT
 dominant frequency, global entropy) are intentionally excluded because they
@@ -206,18 +225,6 @@ Signal Parameters
 - eps: local threshold to ignore tiny moves in SIGN_CHG, PEAKS and VALLEYS.
 - Use rectangle X: limits analysis to the Area rectangle X range; without a
   valid area, all X is analysed.
-
-Toolbar and curve creation
-──────────────────────────────────────
-ReCalc: recalculate scalar metrics. Transpose: swap rows and columns. Signals...: open Settings > Signal (28 metrics and HF window). Export stats: export the visible scalar results. Post-it: freeze a snapshot. → AI (if available): stage results for AI, not curve creation. ? opens help.
-
-Create Series: in normal view, click a dot in S to arm its default transformation (◉); right-click it for alternatives. Click source column headers to toggle ✓ marks. Click Create Series once to generate the selected curves. Clear resets the selection without deleting curves. The status line displays the transform, selected count, and creation result; no source or result dialog. For Rolling correlation choose a different partner in the inline combo. Curves use the full source vector and appear in Series with ∿ and G/T/A enabled. They remain session-only, not saved in query.json. Right-click a data cell for a direct conversion.
-
-Additional transformations
-Rolling slope: local regression slope.
-Rolling growth: relative change in percent, not annualized.
-Drawdown: signed distance below running maximum.
-Run-up: distance above running minimum.
 
 Signal → Series: Rolling slope (local regression), Rolling growth (relative change %, not annualized), Drawdown (distance below running maximum), Run-up (distance above running minimum). Rolling windows are centered and clipped at edges; missing output positions stay missing. Drawdown and Run-up use Y units, not percentages. Centered windows use future observations and are not causal real-time alerts.
 

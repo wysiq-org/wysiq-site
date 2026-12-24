@@ -1,0 +1,80 @@
+AI Knowledge Setup
+
+Esta ventana independiente gestiona los archivos JSON de protocolo/
+conocimiento enviados a la IA al conectar (AI Analyst). Ábrala desde la
+barra de herramientas principal: AI > Knowledge.
+
+
+PESTAÑA PROTOCOL SCHEMAS
+
+Los archivos de conocimiento son archivos JSON enviados a la IA en cada
+conexión. Dan a la IA el contexto permanente de su dominio: definiciones
+de negocio, reglas de interpretación, nomenclaturas, convenciones,
+ontologías sectoriales — además de los esquemas técnicos propios de
+WysiQ (handshake, formato de respuesta, esquemas de solicitud de
+métrica/PCA/señal/estadística).
+
+Directorio único: WysiQ/AI/protocol/
+    Los esquemas técnicos predeterminados de WysiQ (000_protocol_
+    handshake_generic…, 001_ai_response_required_format… etc.,
+    presentes desde la instalación) y sus propios archivos JSON de
+    contexto de negocio coexisten en el mismo directorio. Cada archivo
+    JSON encontrado allí se lista aquí con su propio estado Send.
+
+Columna Send
+    Haga clic en la casilla para alternar un archivo: marcado = enviado
+    al conectar, desmarcado = ignorado. El estado de cada archivo se
+    recuerda entre sesiones en WysiQ/AI/protocol_send_selection.json.
+    Solo los archivos marcados se incluyen en el handshake del
+    protocolo WysiQ transmitido al inicio de cada sesión de IA.
+
+Lista de esquemas (izquierda) / vista previa JSON (derecha)
+    Seleccione un archivo a la izquierda para previsualizar su
+    contenido a la derecha.
+
+Install from ZIP…
+    Elija un archivo .zip con archivos JSON de protocolo/conocimiento;
+    cada *.json de nivel superior del archivo se extrae a
+    WysiQ/AI/protocol/. Útil para compartir un conjunto ya preparado de
+    archivos de conocimiento de negocio entre estaciones de trabajo o
+    con un colega.
+
+Open protocol folder
+    Abre WysiQ/AI/protocol/ en el explorador de archivos del sistema —
+    para añadir, inspeccionar o editar directamente los archivos JSON
+    de conocimiento con cualquier editor.
+
+Idioma de los archivos de conocimiento
+    Los archivos de conocimiento no tienen idioma predefinido:
+    redáctelos en el idioma de trabajo de su dominio. Los esquemas
+    predeterminados de WysiQ están en inglés.
+
+
+ESTRUCTURA DEL WORKSPACE  (carpeta AI/)
+
+AI/protocol/
+    Archivos JSON de protocolo + conocimiento seleccionables con la
+    columna Send anterior. Se envían al conectar.
+
+AI/protocol_send_selection.json
+    Almacena los interruptores Send de cada archivo JSON de protocolo/
+    conocimiento.
+
+AI/Feed/<lang>/
+    Diccionario de preguntas usado por la pantalla AI Questions
+    (barra de herramientas principal: AI > Questions).
+
+AI/sessions/
+    Intercambios de IA archivados por consulta/sesión
+    (barra de herramientas principal: AI > Activity).
+
+Las definiciones de métricas, metadatos de series, resultados de PCA,
+correlaciones, pruebas y señales se envían con el JSON de análisis de
+la consulta en el momento de la pregunta, no desde esta pantalla
+Knowledge — esta pantalla solo controla los archivos *de protocolo /
+contexto de negocio* enviados una vez al conectar.
+
+Las reglas de interpretación de PCA, o cualquier otra regla específica
+de su dominio, pueden añadirse como un archivo JSON normal directamente
+en AI/protocol/ — déle un nombre de archivo descriptivo y márquelo en
+la columna Send anterior.

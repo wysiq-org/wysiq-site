@@ -44,6 +44,33 @@
   // Shared keyword normalisation
   const norm = s => String(s || '').toLocaleLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
+  // HTML guides: client-side search, no backend or extra library needed.
+  const guideSearch = document.querySelector('#guide-search');
+  if (guideSearch) {
+    const items = [...document.querySelectorAll('[data-guide-item]')];
+    const groups = [...document.querySelectorAll('[data-guide-group]')];
+    const count = document.querySelector('#guide-count');
+    const empty = document.querySelector('#guide-empty');
+    const suffix = {
+      fr: ' rubriques disponibles', en: ' available topics', de: ' verfügbare Themen',
+      es: ' temas disponibles', it: ' argomenti disponibili'
+    }[lang] || ' available topics';
+    const filter = () => {
+      const q = norm(guideSearch.value.trim());
+      let n = 0;
+      for (const item of items) {
+        const ok = norm(item.dataset.search).includes(q);
+        item.hidden = !ok;
+        if (ok) n++;
+      }
+      for (const group of groups) group.hidden = !group.querySelector('[data-guide-item]:not([hidden])');
+      if (count) count.textContent = n + suffix;
+      if (empty) empty.hidden = n !== 0;
+    };
+    guideSearch.addEventListener('input', filter);
+    filter();
+  }
+
   // 2a. Template filters
   const search = document.querySelector('#tpl-search');
   const region = document.querySelector('#tpl-region');

@@ -1,0 +1,27 @@
+TALLER PCA — Análisis de componentes principales
+
+Objetivo
+El PCA reduce varias series correlacionadas a unos ejes sintéticos (PC1, PC2, PC3...), ordenados por varianza decreciente. WysiQ trabaja directamente con las series visibles del gráfico después de aplicar coeficientes, máscaras, filtros, shrink, offsets y NaN; no vuelve a leer las tablas.
+
+Elegir las series
+En la paleta Series, marque la columna A para al menos dos series y abra el taller PCA desde la barra del gráfico. Los cambios de configuración recalculan automáticamente; Refresh PCA vuelve a leer por completo el estado actual del gráfico.
+
+Modos de proyección
+Sequence (concatenated): apila periodos sucesivos y X offset conserva el desplazamiento real del gráfico. Útil para derivas y rupturas.
+Overlay (superposition): las tablas comparten el mismo espacio y todos los X offset son 0. Útil para comparar años o poblaciones.
+Reference: la primera tabla calcula los ejes y las demás sólo se proyectan sobre ellos.
+Fusion (common space): todas las tablas construyen juntas un espacio común; X offset conserva el desplazamiento real.
+Rows used siempre muestra el número real de filas de cada tabla.
+
+Estandarización y valores ausentes
+Z-score coloca todas las series en la misma escala y se recomienda con unidades distintas. Center only quita la media. None usa los datos brutos. Interpolate linear interpola huecos, Mean imputation usa la media de la columna y Drop complete rows elimina filas incompletas.
+
+Leer los resultados
+Explained variance muestra la varianza individual y acumulada. PCA loadings muestra el peso con signo de cada serie: signos iguales indican movimiento común y signos opuestos, oposición. PCA scores sitúa las tablas en PC1/PC2; puntos próximos tienen comportamientos similares y un punto aislado puede ser atípico. Quality indicators resume Kaiser, broken-stick, condicionamiento, residuo medio y calidad de reconstrucción.
+
+Tablas interactivas y detalle PC
+Todas las tablas admiten desplazamiento horizontal y vertical. Las columnas se redimensionan y un clic en la cabecera ordena; el segundo invierte el orden. Un doble clic o clic derecho en una fila PC de Explained variance abre el loading y la contribución porcentual de cada serie.
+
+
+Guía rápida
+Comparar años: Overlay o Fusion. Seguir una deriva: Sequence. Comparar datos nuevos con el historial: Reference. Modelo global: Fusion. Detectar una población atípica: Scores y distancia PCA. Series dominantes: Loadings y contribución.

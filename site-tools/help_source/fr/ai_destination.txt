@@ -1,0 +1,13 @@
+ACCÈS IA — Copier une table vers une IA
+
+La commande « Add AI access… » dans Create table / Save donne accès aux profils définis dans AI Setup. Une ou plusieurs IA peuvent être choisies. Cette édition WysiQ Full Python ne propose pas d'accès via un collecteur externe : seule la copie directe depuis WysiQ est disponible.
+
+Origin : LAI indique une IA locale ou du réseau de l'entreprise ; WAI une IA web/cloud. Platform décrit les capacités du serveur (API de fichiers, outils, sandbox et MCP), éventuellement détectées par Test AI capabilities.
+
+L'option Copy exporte la table et un descripteur JSON (colonnes, unités, pas de temps, origine, sources et période), puis utilise l'API de fichiers de la plateforme IA. Le format Parquet ou CSV dépend des capacités du serveur. Fréquences : Once, At each Save, ou Live pour les tables Live. La période Copy period (from/to) permet de limiter la plage exportée.
+
+Une IA sans API de fichiers ne peut pas recevoir de copie par ce mécanisme : Copy est grisé, et l'accès n'est pas proposé. Les règles Data Policy interdisent les copies de tables ANALYSIS ONLY ou de sources déclarées snapshot=none. Le propriétaire ou un utilisateur avec droit control peut autoriser la copie. L'envoi cloud (WAI) demande une confirmation explicite. Le profil doit autoriser les données brutes (send_raw_data) et respecter max_raw_points, éventuellement relevé par copy_max_raw_points.
+
+Dans Create table / Save, les choix sont appliqués après EXEC. Les exports sont préparés dans WysiQ et les uploads exécutés en arrière-plan. At each Save répète la copie après chaque sauvegarde. Revoke supprime les fichiers à distance si l'API le permet, sinon la copie restante est signalée. La définition de la table conserve ai_access et les actions sont journalisées dans <workspace>/AI/destinations/journal.jsonl.
+
+Une copie hébergée par une IA est ensuite soumise aux conditions de conservation et de suppression de cette plateforme. Les anciennes demandes d'accès externe éventuellement présentes dans les métadonnées sont inactives.

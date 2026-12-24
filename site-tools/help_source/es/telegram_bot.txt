@@ -1,0 +1,32 @@
+TELEGRAM BOT — Setup
+
+See the English or French help for full instructions.
+
+Step 1: Open @BotFather in Telegram → /newbot
+        → give a name → give a username ending in 'bot'
+        → copy the token
+
+Step 2: In WysiQ, fill in ID / Name / @User / Token
+        → click Verify & Save
+
+Step 3: Each recipient sends /start to your bot
+        → click Scan new contacts in WysiQ
+
+👍 Help WysiQ grow — include 'wysiq' in your bot name.
+
+Multiple bots supported — one per team or project.
+
+
+============================================
+TELEGRAM — CAPTURA LIVE EN WYSIBROKER
+============================================
+En Database > Social Networks > Social Connections, seleccionar Telegram.
+Local: seleccionar el bot existente en Share > Telegram; la carpeta Share se completa. Servidor Linux: dejar vacios Bot ID y carpeta Share, elegir token_env y definir el secreto en el servidor.
+
+allowed_chats debe contener explicitamente los nombres @canal o los identificadores -100... permitidos. El bot debe pertenecer al canal o grupo y tener permisos suficientes. Test llama a getMe sin consumir mensajes. Guardar la conexion, configurar monitores y reiniciar WysiBroker al cambiar las fuentes.
+
+Social Monitor reutiliza AND/OR/NOT, hashtags, Xmin/Xmax, escenarios Live, tablas DuckDB y analisis WysiQ. Accounts puede seleccionar chats autorizados, no DIDs Bluesky. El texto completo no se almacena por defecto. Posts cuenta publicaciones observadas; Authors puede representar el propio canal si el autor es anonimo. Las reacciones no disponibles no se muestran como ceros. Las ediciones se actualizan, pero la Bot API no informa de todas las eliminaciones.
+
+Solo WysiBroker usa getUpdates. Share > Telegram Scan obtiene los suscriptores /start desde WysiBroker; /stop los desactiva en el proximo Scan. Se conservan los envios HTML. Los mensajes privados ajenos a /start y /stop no se almacenan. No existe aun sincronizacion segura de suscriptores entre servidores.
+
+La Bot API no permite buscar todos los canales ni recuperar cualquier historial; Telegram conserva las actualizaciones como maximo 24 horas. Los datos no son exhaustivos ni implican geolocalizacion. Los terminos de Telegram restringen usos de IA. DuckDB V2 remoto requiere validacion de permisos SQL.

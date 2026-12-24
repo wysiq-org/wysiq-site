@@ -1,0 +1,60 @@
+TAVOLOZZA TABELLA — Guida
+
+La tavolozza Tabella mostra i dati in forma tabellare con aggregati per serie
+(Sum, Avg, Min, Max, Delta) e una tabella di dettaglio scorrevole.
+
+BARRA DEGLI STRUMENTI SUPERIORE
+
+rows / total   Righe mostrate / totale. Modificare e premere Enter.
+Dec            Decimali nelle celle della tabella di dettaglio.
+UF             Fattore di unità: moltiplica tutti i valori prima della visualizzazione.
+Adj            Applicare UF anche alla riga degli aggregati.
+Sort           Aprire il popup di configurazione ordinamento.
+SQL            Anteprima della query SQL corrente.
+Save           Esportare la tabella in file (CSV, Excel…).
+PLOT           Ridisegnare il grafico dai dati della tabella corrente.
+?              Questa guida.
+
+CASELLA RIEPILOGO SUPERIORE
+
+Una riga per serie visibile con aggregati sui dati visibili.
+Colonne: Nome serie | Sum | Avg | Min | Max | Δ
+
+First: primo valore valido in ordine X crescente.
+Last: ultimo valore valido in ordine X crescente.
+ΔT: variazione con segno, Last − First.
+ΔT %: variazione relativa, 100 × ΔT / |First| (indefinita se First = 0).
+
+Clic sul nome serie → aprire l'editor filtro WHERE per quella serie.
+Clic sull'intestazione colonna → ordinare per quella colonna (in qualsiasi punto della casella, non solo sul titolo; trascinare un separatore ridimensiona).
+
+INTERRUTTORE WHERE GLOBALE
+Tutte le condizioni WHERE attive per serie vengono combinate (AND) e applicate
+come filtro di righe alla tabella di dettaglio.
+
+TABELLA DI DETTAGLIO (in basso)
+
+Clic sull'intestazione → ordinare in modo crescente; clic di nuovo → decrescente.
+Ctrl+C → copiare le righe selezionate negli appunti (separato da tabulazioni).
+Rotella del mouse → scorrimento verticale; Shift+rotella → orizzontale.
+
+
+══════════════════════════════════════
+ MODALITÀ ALLARMI ⚠•
+
+Quando il pulsante allarme della palette Serie è su ⚠•, la Tabella conserva
+solo gli istanti in allarme: le righe in cui una serie della stessa tabella
+è in allarme (restano tutte le colonne di quella tabella, anche le serie
+senza allarme). Le statistiche d'intestazione (nb, sum, avg, min, max, Δ)
+ed Export usano queste righe. Tornare a △ o ⚠ ripristina tutte le righe.
+
+
+Filtrare valori mancanti
+  In WHERE, = NaN seleziona NaN / NULL / NaT; != NaN seleziona i valori
+  presenti, incluso lo zero. NaN e distinto da zero.
+  Il filtro non crea righe o istanti temporali assenti.
+  Il filtro SQL DuckDB gestisce NULL e NaN numerici.
+
+Evoluzione temporale — First e Last sono il primo e ultimo valore valido dopo il filtro, in ordine crescente di X. ΔT = Last − First (con segno); ΔT % = 100 × ΔT / |First|, indefinito se First = 0. Il Δ esistente resta Max − Min. I dati mancanti non vengono sostituiti con zero. Servono due osservazioni; l'ordinamento visivo non modifica il calcolo.
+
+Export stats salva la tabella statistica visualizzata (tutte le righe e colonne attive, precisione visualizzata) in CSV o XLSX. In XLSX i valori sono numeri reali (utilizzabili nelle formule) con la precisione visualizzata; nomi, date e testi WHERE restano testo. L’esportazione dei dati grezzi resta separata.

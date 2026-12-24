@@ -1,0 +1,277 @@
+POLITICA LIVE - SOLO FUENTES REALES
+Ya no se puede crear Live reproduciendo una tabla historica DuckDB/Parquet.
+Los replay antiguos guardados siguen disponibles para lectura y borrado.
+DB Live requiere SQL externo conectado, o una tabla DuckDB local que reciba
+actualizaciones reales de un conector WWW activo y verificado.
+
+WysiQ Live Sources — Ayuda
+
+VENTANA LIVE DEL GRAFICO — PILOTAR LOS LIVES DE LA QUERY
+Las tablas Live se eligen en la paleta Series, como las tablas fijas. Esta
+ventana muestra solo los Lives seleccionados en ESTA query y los pilota:
+activar o congelar cada Live, ajustar Start X / End X y el Tempo de
+visualizacion (o el Polling DB) para traer los nuevos valores por lotes.
+Las fuentes se declaran en Database ▸ DB Connection (bases y carpetas WysiQ)
+o Database ▸ MQTT Connection, nunca aqui. Un clic en una fila solo la
+selecciona. ▸ LIVEn abajo abre Start / Resume, Pause y Stop. Run All inicia
+los Lives de la query y Stop All los detiene. Remove detiene la fuente si
+hace falta y la elimina (una linea de confirmacion). Close solo cierra la
+ventana: los Lives activos siguen adquiriendo y la lista sigue la paleta
+Series mientras esta abierta.
+
+MULTI-LIVE — FILAS COMPACTAS, DETALLES, RUN ALL / STOP ALL
+
+La tabla superior enumera solo los Lives de esta query (nombre, tipo, origen, estado,
+Seq y Rate/Min/Max). Se abre con poca altura;
+se puede arrastrar el separador horizontal y cambiar el ancho de cada columna.
+
+Todos los Lives asociados a esta query se muestran juntos en filas compactas,
+con nombre pulsable, ultima fecha X y valores de series visibles. Pulsar
+▸ LIVEn abre series, Start X / End X y controles; pulsar ▾ LIVEn los oculta
+sin esconder las otras filas. Solo un panel detallado se abre a la vez.
+Start/Resume, Pause y Stop tienen la misma ubicacion en todos los tipos.
+
+Un Live elegido en la paleta Series crea su pestaña antes de adquirir datos: se pueden preparar
+series, estilos, Metrics, reglas y fechas. Pause desde Stopped arma (Armed)
+sin iniciar la lectura. Start/Resume inicia solo ese Live; Pause durante
+Running conserva el cursor; Stop termina sin borrar lo recibido.
+
+Clear All detiene y vacia los buffers Live de ESTA query y devuelve el
+cursor a Start X; conserva las definiciones y pestañas. Si un Live se
+comparte, su buffer tambien se vacia en las otras vistas. Pause All pausa
+solo los Lives Running; Run All los reanuda.
+
+Run All inicia los Lives Stopped/Armed/Paused de ESTA query. Despues se
+convierte en Stop All, que detiene los Lives activos sin eliminar sus datos.
+Cuando todos paran o terminan, vuelve Run All. No sincroniza los X punto
+a punto; tampoco inicia fuentes fuera de esta query.
+
+Files: replay guardado (solo heredado) o seguimiento CSV/JSON/JSONL/XLSX en
+carpeta local o remota, sin modificarlos. Databases: conexiones activas de
+Data Sources y tablas de su catalogo (incluido DuckDB local); polling
+incremental (X, clave primaria), no captura CDC. Agents: futuro transporte
+de red, aun no operativo.
+
+Cada LIVEn es una tabla temporal DuckDB. Start X/End X acotan el periodo;
+End vacio significa sin limite. Los textos abren el calendario pequeno.
+X actual es de solo lectura. Tempo define la velocidad Files/Replay;
+Polling define el intervalo SQL. Rate retiene el ultimo valor medido en
+Idle/Finished, mientras Pause conserva la ultima tasa y Stop muestra cero. Min/Max se conservan. Export current table crea una copia independiente de
+las filas aun retenidas, incluso en Running/Pause. Su nombre usa la fecha X
+del ULTIMO registro recibido (LIVEn_YYYYMMDD_HHMMSS; luego _2, _3).
+Para exportar Metrics y joins usar Export Table desde la query.
+
+No hay mensajes permanentes bajo los botones. Si State indica error,
+hacer doble clic en ese estado para ver el diagnostico completo.
+
+
+TIPOS DE ORIGEN (DECLARADOS EN DATABASE ▸ DB CONNECTION / MQTT CONNECTION)
+Live graph from Files: vigilar una carpeta real CSV/JSON/XLSX,
+local o compartida. No se crean nuevos replay de tablas locales.
+Live graph from Databases: SQL externo conectado, o Local (DuckDB) solo
+para tablas WWW con actualizacion externa Live activa y verificada.
+No se admiten tablas historicas locales ni instantaneas WWW estaticas.
+Start date y polling por (X, clave primaria) siguen disponibles; no es CDC.
+Live graph from WWW: configurar las actualizaciones en WWW Connection.
+Un conector WWW activo puede alimentar su tabla en DuckDB local.
+Live graph from agents: previsto, desactivado hasta disponer del lector de red.
+
+Live Sources agrega pestanas LIVE1, LIVE2… a las consultas WysiQ. Cada tupla
+recibida se convierte en un registro de la tabla Live virtual, utilizable por
+las graficas, filtros, reglas y umbrales.
+
+CARPETAS VIGILADAS
+Un Live de carpeta lee una carpeta local
+o compartida. stream.json es OPCIONAL. No se importan los archivos como tablas
+historicas WysiQ ni se convierten a Parquet.
+Las antiguas Local table (replay) funcionan punto a punto; solo journals siguen inactivos.
+Elegido en la paleta Series, el Live agrega su pestana LIVE a la consulta.
+
+DETECCION DE COLUMNAS CSV
+1. stream.json o un JSON de tabla WysiQ define las columnas.
+2. Sin JSON, la primera fila de encabezados define los nombres.
+3. Sin encabezados, la primera fila es un registro. El editor Fine loader
+   muestra los datos; cambiar los nombres, elegir X (fecha/hora), seleccionar
+   series y pulsar >> Live.
+El esquema se guarda en el workspace WysiQ y la carpeta de origen no se
+modifica, incluso si es un recurso de red de solo lectura.
+
+PREPARAR EL PRIMER CSV CON FINE LOADER COMPLETO
+Al declarar una carpeta vigilada, WysiQ abre el PRIMER CSV en
+Check file (Fine loader), incluso si existe stream.json. El JSON precarga
+nombres y seleccion. Siguen disponibles Raw preview, Top/Bottom, Left/Right,
+Header, Transpose, Shrink, Separator, Mask, Apply, Preview, Name, Type,
+Empty/NaN, Extract y Save mask.
+El boton >> Live SUSTITUYE >> File y >> Table. Elegir Date/time X y pulsar
+>> Live. Para CSV sin encabezado, Header = -1 conserva la primera fila
+como dato. Se pueden renombrar Column_1, Column_2, etc.
+Estos ajustes se aplican a TODOS LOS CSV POSTERIORES del directorio, sin
+crear tablas historicas. El esquema se guarda solo en el workspace WysiQ.
+Tempo / refresh (Folder files) va de 0,002 a 5 segundos por punto.
+Start / Resume, Pause y Stop aparecen en la ventana ampliada.
+
+DESCRIPCION OPCIONAL: stream.json
+{
+  "protocol": "wysiq-live/1",
+  "source_id": "energia_live",
+  "name": "Red electrica",
+  "x": {"name": "DateTime", "type": "datetime", "timezone": "Europe/Madrid"},
+  "series": [{"name": "Consumo", "type": "number"},
+             {"name": "Produccion", "type": "number"}],
+  "separator": ";", "decimal": ",",
+  "csv_header": "auto", "xlsx_sheet": "Datos"
+}
+"separator" y "decimal" sirven para CSV. "xlsx_sheet" indica la hoja de
+Excel (por defecto, la primera). Las fechas no ISO pueden indicar
+"format": "%d/%m/%Y %H:%M" en "x". Se recomienda ISO 8601.
+
+ARCHIVOS: JSON, JSONL, CSV, XLSX
+Un archivo JSON puede contener muchas tuplas:
+{"records": [
+  {"x": "2026-10-10T20:00:00", "values": {"Consumo": 100, "Produccion": 90}},
+  {"x": "2026-10-10T20:01:00", "values": {"Consumo": 101, "Produccion": 91}}
+]}
+Tambien se admiten un objeto JSON, una lista o JSONL (una tupla por linea).
+CSV con encabezados (sin encabezados: csv_header=false, csv_columns):
+DateTime;Consumo;Produccion
+2026-10-10T20:02:00;102,5;92,5
+Las cifras ausentes producen NULL, nunca 0.
+
+ORDEN CRONOLOGICO Y ESPERA
+Utilizar nombres de archivo ordenables como 20261010T200000_001.json,
+20261010T200100_002.csv, 20261010T200200_003.xlsx.
+WysiQ procesa los archivos existentes en orden alfabetico y espera otros.
+Los nombres anteriores al ultimo archivo leido no se procesan de nuevo.
+Escribir primero un archivo temporal .tmp y renombrarlo al final cuando este
+completo (importante en carpetas de red). WysiQ no modifica ni mueve archivos.
+Al reiniciar WysiQ, el buffer LIVE temporal vuelve a leer desde el principio.
+Se recomiendan archivos pequenos (varios cientos de tuplas).
+
+CONTROLES
+Las casillas Live activan/desactivan las series. La carpeta no inicia la lectura hasta pulsar Start. Pause conserva el cursor;
+Stop termina la sesion y el siguiente Start reinicia desde el principio. El productor no recibe ordenes.
+Tempo regula la velocidad Live por punto; Points es solo para replay antiguos.
+Close cierra la ventana sin detener los flujos.
+Los archivos no se importan en DuckDB: solo las tuplas alimentan el buffer
+LIVE temporal y limitado para Query/Table/Graph.
+
+LIVE REAL / UNA FILA POR ACTUALIZACION
+Los CSV no se importan como tablas historicas. El lector mantiene abierto el
+archivo actual y solo inserta un registro cuando la grafica ha procesado el
+anterior; no hay lotes de 32 filas. Tempo: 0,002-5 s/punto (0,15 por defecto).
+La tabla LIVE temporal sirve solo para la compatibilidad con consultas/graficos.
+Las Local table (replay) guardadas funcionan punto a punto; los journals siguen inactivos.
+
+
+MANDOS LIVE / CORRECCION STOP-REMOVE
+Las carpetas vigiladas admiten CSV/JSON/XLSX. Los antiguos Local table (replay) guardados funcionan punto a punto.
+
+Inicio manual: crear una fuente o recargar una query la deja Stopped. Start / Resume inicia, Pause conserva el cursor y Stop detiene el lector. Start tras Stop borra la tabla LIVE temporal y reinicia desde el primer registro. Close solo cierra la ventana.
+
+Las fuentes Local table (replay) muestran Tempo (0,002–5 s/punto), Points y Start / Pause / Stop. Sin inserciones por lotes. Los journals antiguos siguen inactivos.
+
+Seq muestra el número a partir de 1: 17.510 significa 17.510 tuplas recibidas (índice interno 17.509). Remove separa la pestaña de todas las queries abiertas y elimina solo la tabla LIVE temporal, sin tocar archivos ni queries guardadas. Guarde después las queries afectadas.
+
+REDIMENSIONAR LISTAS / CLEAR LIVE
+Arrastrar el separador horizontal entre la lista de fuentes Live y las series
+para cambiar la altura de ambos paneles, sin ocultar Tempo y los controles.
+Clear detiene el Live seleccionado, borra puntos y curvas temporales y pone
+Seq/Received a cero, conservando fuente, series y archivos del directorio.
+Start vuelve a reproducir desde el primer registro.
+Series > Remove table sobre una pestana LIVE elimina sus curvas. Si ningun otro
+grafico abierto utiliza ese Live, se detiene y borra sus datos temporales; los
+otros graficos que si lo utilizan conservan sus datos. La fuente sigue
+registrada. Save Query guarda la eliminacion de la pestana en la query.
+
+Ritmo y visualizacion (2026-10-11)
+La lectura sigue el Tempo, no la velocidad de redibujado: si un redibujado 4K
+es lento, varios puntos recibidos se aplican en orden y se muestran en una sola
+imagen. No hace falta PLOT.
+Cuando la curva Live llega al borde derecho, el eje X avanza por paginas
+(un cuarto del ancho visible) en lugar de desplazarse en cada punto.
+Una pestana Live superpuesta (desfase 0) a una tabla historica rellena la
+fila siguiente en el eje X de la query.
+
+BOTONES (confirmación solo para Remove — pasar el ratón muestra su función)
+Remove        : quitar la Live del workspace y de las consultas abiertas. Su tabla LIVE
+                temporal se elimina; los ficheros fuente nunca se tocan.
+                Guardar después las consultas afectadas.
+Clear         : vaciar la Live seleccionada (todos sus puntos) y poner su cursor a 0.
+                La Live pasa a Stopped; la fuente y la selección de series se conservan.
+Live name     : seleccionar una fuente en la lista superior, sin reducir nada.
+Detalles      : pulsar el nombre del Live ENCIMA de las columnas de series
+                para reducir solo el panel inferior a la fila de valores
+                actuales. Pulsar de nuevo para ver series y controles.
+Remove        : detiene la Live si hace falta; una linea de confirmacion. No
+                disponible para la tabla principal de este grafico (cerrar la consulta).
+Clear         : sin confirmacion.
+Polling       : introducir 100–60000 ms al crear DB Live o cambiarlo
+                en los detalles y pulsar Apply/Enter; guardado y aplicado.
+Start / Resume, Pause, Stop : iniciar, pausar (cursor conservado), detener la Live.
+Tempo: de 0,002 s a 5 s por punto. Rate muestra el caudal realmente recibido (pt/s).
+
+DB LIVE — CONEXIONES EXISTENTES
+DB Live se declara en Database ▸ DB Connection y muestra solo las conexiones ACTIVAS,
+incluida Local (DuckDB). Se elige una tabla de su catalogo y Start date
+(AAAA-MM-DD HH:MM:SS). WysiQ detecta X, clave primaria PK y series numericas.
+No se crea otra conexion ni se duplican las credenciales.
+Start lee filas desde la fecha en orden (X, PK). Stop conserva el checkpoint;
+Clear lo borra y vuelve a la fecha inicial. Las consultas estan en los JSON
+existentes db-connection.json para PostgreSQL, SQL Server, MySQL/MariaDB,
+Oracle 18 y DuckDB. La base remota solo recibe SELECT.
+Polling NO es CDC: pueden perderse COMMIT tardios anteriores al cursor;
+no captura UPDATE/DELETE. PK distingue filas con la misma fecha.
+Los replay ya guardados siguen legibles; no se crean nuevos replay locales.
+
+QUEST / TIC: un perfil activo Quest — Toad Intelligence Central aparece en
+Live graph from Databases. El objeto publicado necesita fecha X, clave estable
+y series numericas. El polling MySQL no es CDC; los snapshots no generan un
+flujo garantizado de INSERT.
+
+
+VALOR X ACTUAL (SOLO LECTURA)
+El campo X de los ultimos valores muestra el ultimo punto visualizado.
+Es de solo lectura en las vistas completa y reducida. Para avanzar o
+retroceder en el tiempo, modificar Inicio X en los detalles. El calendario
+pequeno de WysiQ solo se mantiene en Inicio X y Fin X.
+
+PERIODO LIVE — INICIO X / FIN X POR CADA LIVEn
+Pulsar el titulo Live inferior para abrir detalles. Las etiquetas Start X
+y End X abren el calendario WysiQ; las fechas tambien son editables.
+Elegir dia/mes/ano en el calendario y escribir HH:MM:SS en el campo.
+Ambos limites son inclusivos. Fin X vacio significa sin limite.
+Desde Fin X vacio, el calendario elige el final del dia seleccionado.
+Cada Live lee solamente Inicio <= X <= Fin, sin alterar otros Lives.
+Al alcanzar Fin se detiene con estado Finished y conserva los puntos vistos.
+Modificar una fecha reinicia solo el buffer/grafico de esta fuente y
+restaura el modo previo Running/Paused/Stopped. Fin anterior al inicio
+se rechaza sin interrumpir la fuente. Las fechas se guardan por LIVEn.
+El polling SQL aplica Fin X mediante los JSON existentes de conexion.
+
+CAUDAL LIVE — RATE / MIN / MAX (PT/S)
+Rate mide puntos recibidos por segundo en una ventana movil de 5 s.
+Min/Max guardan los valores positivos menor/mayor; los ceros de espera
+no reducen Min. Idle y Finished mantienen el ultimo Rate medido; Pause conserva el ultimo Rate; Stop muestra cero. Min/Max dejan
+de calcularse. Pause/Resume conserva el ultimo Rate y los extremos sin incluir la pausa; un nuevo Start tras
+Stop inicia otras estadisticas. Clear o cambiar el periodo las reinicia.
+
+CALENDARIO Y EXPORT LIVE
+Pulsar directamente la etiqueta subrayada Start X o End X para abrir el
+pequeno calendario WysiQ. No hay boton de calendario. Tambien se puede
+escribir la fecha y confirmar con Intro. El valor X actual es solo lectura.
+Start / Resume, Pause y Stop estan a la derecha del deslizador Tempo;
+en DB Live, a la derecha de Polling.
+
+Cada LIVEn es una tabla temporal real de DuckDB. No se crea ni actualiza
+automaticamente ninguna tabla remota. Clic derecho > Export current table
+exporta solamente las filas que AUN QUEDAN en el buffer en ese instante.
+El nombre LIVEn_YYYYMMDD_HHMMSS usa X del ULTIMO registro realmente recibido, no End X ni la hora de exportacion. Se puede exportar durante Running o Pause; si ya existe la tabla, se usa _2, _3... para conservarla.
+File exporta Parquet/XLSX/CSV; Table materializa DuckDB y permite opcionalmente
+enviar el resultado a una conexion remota. Para exportar el resultado de Query
+(uniones y metricas materializadas), usar Export Table en Query/tabla/grafico.
+
+LISTA LIVE Y DETALLES
+La lista superior muestra solo los Lives de la consulta. Rate, Min y Max se expresan en puntos por segundo (pt/s). Pase el cursor sobre Source para ver la ruta completa de la carpeta o del archivo Parquet. Los detalles aparecen directamente debajo del Live seleccionado; las columnas y los paneles son ajustables.
+
+
+Ventana Live Sources: el tamano, la posicion, el estado abierto/cerrado y el Live expandido se guardan en query.json al usar Save Query y se restauran al reabrir la query. Compacta por defecto y redimensionable.

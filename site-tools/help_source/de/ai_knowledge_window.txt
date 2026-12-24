@@ -1,0 +1,77 @@
+AI Knowledge Setup
+
+Dieses eigenständige Fenster verwaltet die JSON-Protokoll-/Wissensdateien,
+die beim Verbinden (AI Analyst) an die KI gesendet werden. Öffnen über
+die Hauptsymbolleiste: AI > Knowledge.
+
+
+TAB PROTOCOL SCHEMAS
+
+Wissensdateien sind JSON-Dateien, die bei jeder Verbindung an die KI
+gesendet werden. Sie geben der KI den dauerhaften Kontext Ihrer Domäne:
+Geschäftsdefinitionen, Interpretationsregeln, Nomenklaturen, Konventionen,
+Branchen-Ontologien — zusätzlich zu WysiQs eigenen technischen
+Protokollschemata (Handshake, Antwortformat, Metrik-/PCA-/Signal-/
+Statistik-Anfrageschemata).
+
+Einzelnes Verzeichnis: WysiQ/AI/protocol/
+    WysiQs Standard-Technikschemata (000_protocol_handshake_generic…,
+    001_ai_response_required_format… usw., ab Installation vorhanden)
+    und Ihre eigenen geschäftlichen JSON-Kontextdateien liegen im
+    selben Verzeichnis. Jede dort gefundene JSON-Datei wird hier mit
+    eigenem Send-Status aufgelistet.
+
+Spalte Send
+    Klick auf das Kästchen schaltet eine Datei um: aktiviert = wird bei
+    Connect gesendet, deaktiviert = ignoriert. Der Status jeder Datei
+    wird zwischen Sitzungen in WysiQ/AI/protocol_send_selection.json
+    gespeichert.
+    Nur aktivierte Dateien sind im WysiQ-Protokoll-Handshake enthalten,
+    der zu Beginn jeder KI-Sitzung übertragen wird.
+
+Schema-Dateiliste (links) / JSON-Vorschau (rechts)
+    Datei links auswählen, um den Inhalt rechts in der Vorschau zu sehen.
+
+Install from ZIP…
+    Eine .zip-Datei mit Protokoll-/Wissens-JSON-Dateien auswählen; jede
+    *.json-Datei auf oberster Ebene des Archivs wird nach
+    WysiQ/AI/protocol/ extrahiert. Nützlich, um einen fertigen Satz
+    geschäftlicher Wissensdateien zwischen Arbeitsplätzen oder mit
+    Kollegen zu teilen.
+
+Open protocol folder
+    Öffnet WysiQ/AI/protocol/ im System-Dateiexplorer — um Wissens-
+    JSON-Dateien direkt mit einem beliebigen Editor hinzuzufügen, zu
+    prüfen oder zu bearbeiten.
+
+Sprache der Wissensdateien
+    Wissensdateien haben keine vorgegebene Sprache: in der Arbeitssprache
+    Ihrer Domäne verfassen. WysiQs Standardschemata sind auf Englisch.
+
+
+WORKSPACE-STRUKTUR  (Ordner AI/)
+
+AI/protocol/
+    JSON-Protokoll- + Wissensdateien, auswählbar über die Send-Spalte
+    oben. Werden bei Connect gesendet.
+
+AI/protocol_send_selection.json
+    Speichert die Send-Schalter für jede Protokoll-/Wissens-JSON-Datei.
+
+AI/Feed/<lang>/
+    Fragenwörterbuch des AI-Questions-Bildschirms
+    (Hauptsymbolleiste: AI > Questions).
+
+AI/sessions/
+    Archivierte KI-Austausche pro Abfrage/Sitzung
+    (Hauptsymbolleiste: AI > Activity).
+
+Metrikdefinitionen, Seriendaten, PCA-Ergebnisse, Korrelationen, Tests
+und Signale werden mit dem Abfrage-Analyse-JSON zum Zeitpunkt der Frage
+gesendet, nicht von diesem Knowledge-Bildschirm — dieser Bildschirm
+steuert nur die *Protokoll-/Geschäftskontext*-Dateien, die einmalig bei
+Connect gesendet werden.
+
+PCA-Interpretationsregeln oder andere domänenspezifische Regeln können
+als normale JSON-Datei direkt in AI/protocol/ hinzugefügt werden — einen
+beschreibenden Dateinamen vergeben und in der Send-Spalte oben aktivieren.

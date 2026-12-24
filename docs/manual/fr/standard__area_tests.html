@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AREA — TESTS STATISTIQUES (panneau déplacé) — WysiQ</title>
+<meta name="description" content="AREA — TESTS STATISTIQUES (panneau déplacé)">
+<meta name="theme-color" content="#0e2535">
+<link rel="canonical" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/standard__area_tests.html">
+<link rel="alternate" hreflang="fr" href="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/standard__area_tests.html">
+<link rel="alternate" hreflang="en" href="https://wysiq-org.github.io/wysiq-site/docs/manual/en/standard__area_tests.html">
+<link rel="alternate" hreflang="de" href="https://wysiq-org.github.io/wysiq-site/docs/manual/de/standard__area_tests.html">
+<link rel="alternate" hreflang="es" href="https://wysiq-org.github.io/wysiq-site/docs/manual/es/standard__area_tests.html">
+<link rel="alternate" hreflang="it" href="https://wysiq-org.github.io/wysiq-site/docs/manual/it/standard__area_tests.html">
+<link rel="alternate" hreflang="x-default" href="https://wysiq-org.github.io/wysiq-site/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WysiQ"><meta property="og:locale" content="fr">
+<meta property="og:title" content="AREA — TESTS STATISTIQUES (panneau déplacé) — WysiQ"><meta property="og:description" content="AREA — TESTS STATISTIQUES (panneau déplacé)"><meta property="og:url" content="https://wysiq-org.github.io/wysiq-site/docs/manual/fr/standard__area_tests.html">
+<meta property="og:image" content="https://wysiq-org.github.io/wysiq-site/assets/world-hero.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.ico">
+<link rel="preload" href="../../../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/wysiq.css?v=20261207">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AREA — TESTS STATISTIQUES (panneau déplacé) — WysiQ", "inLanguage": "fr", "url": "https://wysiq-org.github.io/wysiq-site/docs/manual/fr/standard__area_tests.html"}</script>
+</head>
+<body data-page="manual:standard__area_tests">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <nav class="primary-nav" aria-label="WysiQ"><a href="../../../fr.html">Accueil</a><a href="../../../editions-fr.html" class="nav-world">Éditions</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../guides-fr.html" aria-current="page">Guides</a><a href="../../../downloads-fr.html">Téléchargement</a></nav>
+ <div class="head-tools">
+  <details class="drop"><summary aria-label="Langue">FR</summary><div class="drop-panel"><a href="../../../docs/manual/fr/standard__area_tests.html" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../../../docs/manual/en/standard__area_tests.html" lang="en" hreflang="en">English</a><a href="../../../docs/manual/de/standard__area_tests.html" lang="de" hreflang="de">Deutsch</a><a href="../../../docs/manual/es/standard__area_tests.html" lang="es" hreflang="es">Español</a><a href="../../../docs/manual/it/standard__area_tests.html" lang="it" hreflang="it">Italiano</a></div></details>
+  <details class="drop menu-toggle"><summary>Menu</summary><div class="drop-panel"><a href="../../../fr.html">Accueil</a><a href="../../../editions-fr.html" class="nav-world">Éditions</a><a href="../../../catalog-fr.html">Catalogue de données</a><a href="../../../features-fr.html">Fonctionnalités</a><a href="../../../examples-fr.html">Exemples et analyses</a><a href="../../../guides-fr.html" aria-current="page">Guides</a><a href="../../../downloads-fr.html">Téléchargement</a></div></details>
+ </div>
+</div></header>
+<main id="main">
+<section class="intro paper manual-h1"><div class="wrap"><p class="crumbs"><a href="../../../guides-fr.html">Guides</a> / Manuel Standard (nom dans les sources)</p><p class="product">Aide intégrée de WysiQ</p><h1>AREA — TESTS STATISTIQUES (panneau déplacé)</h1></div></section><section class="section"><div class="wrap"><article class="prose"><pre class="manual-source-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-family:inherit;font-size:1rem">AREA — TESTS STATISTIQUES (panneau déplacé)
+══════════════════════════════════════
+
+Important
+──────────────────────────────────────
+Le panneau de tests autrefois intégré à la palette Area a été retiré. Les
+tests statistiques (Pearson, Spearman, t-test, Wilcoxon, ANOVA, Kruskal,
+Tukey, Dunn…) sont désormais réalisés dans la fenêtre dédiée
+Statistical Tests, ouverte depuis la barre d&#x27;outils. Consultez l&#x27;aide
+stats_tests_window pour la documentation complète.
+
+
+Ce qui reste dans la palette Area
+──────────────────────────────────────
+La palette Area conserve le calcul des statistiques de sélection sur le
+rectangle (nb, sum, avg, min, max, Range, et les colonnes étendues σ, NA,
+IQR, MAD, skew, kurt via la bascule Stats, plus les percentiles via Pct).
+Voir l&#x27;aide area_palette.
+
+Portée des données
+──────────────────────────────────────
+Les tests portent sur les séries dont la bascule A = ON dans la palette
+Series. Dans la fenêtre Statistical Tests, la portée (rectangle Area ou
+série complète) et l&#x27;appariement des valeurs X selon la tolérance sont
+gérés depuis cette fenêtre.
+
+Rappel des tests disponibles (fenêtre Statistical Tests)
+──────────────────────────────────────
+Par paires :
+  Pearson r     Corrélation linéaire + p-valeur bilatérale.
+  Spearman r    Corrélation des rangs + p-valeur.
+  t-test        Test t apparié sur X alignés (SciPy requis).
+  Wilcoxon      Rangs signés de Wilcoxon (apparié, non paramétrique).
+  MAE / RMSE    Erreurs d&#x27;écart (sans p-valeur).
+  Cohen d       Taille d&#x27;effet de la différence appariée (sans p-valeur).
+
+De groupe (≥ 3 séries A) :
+  Levene / Bartlett   Égalité des variances.
+  ANOVA (one-way)     Test paramétrique d&#x27;égalité des moyennes.
+  Kruskal             Alternative non paramétrique à l&#x27;ANOVA.
+  Tukey HSD           Post-hoc par paires (statsmodels requis).
+  Dunn                Post-hoc non paramétrique (scikit-posthocs requis).
+
+Correction pour tests multiples : BH (Benjamini–Hochberg, FDR, par
+défaut), Holm (Holm–Bonferroni), Bonf (Bonferroni, le plus conservateur).
+
+Dépendances
+──────────────────────────────────────
+• Tests de base (Pearson, MAE, RMSE, Cohen d) : NumPy uniquement.
+• Tests paramétriques (t-test, Wilcoxon, ANOVA…) : SciPy requis.
+• Tukey HSD : statsmodels requis.
+• Dunn : scikit-posthocs requis.
+Un package manquant génère une ligne d&#x27;information explicative.
+</pre></article><p style="margin-top:34px"><a href="../../../guides-fr.html#all-guides">Guides</a></p></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+ <div class="foot-brand"><a class="brand" href="../../../fr.html"><img src="../../../assets/wysiq-mark-64.png" alt="" width="30" height="30">WysiQ</a>
+ <p>WysiQ — Explore. Analyze. Understand. Simulate.</p><p>Domaine principal envisagé : www.wysiq.net. Les domaines wysiq.fr, wysiq.eu et wysiq.org y seront redirigés.</p></div>
+ <div><h2>Produit</h2><ul><li><a href="../../../editions-fr.html">Éditions</a></li><li><a href="../../../discover-fr.html">Discover</a></li><li><a href="../../../enterprise-fr.html">WysiQ Enterprise</a></li><li><a href="../../../features-fr.html">Fonctionnalités</a></li><li><a href="../../../decision-fr.html">De la donnée à la décision</a></li><li><a href="../../../ai-fr.html">Expert AI</a></li><li><a href="../../../downloads-fr.html">Téléchargement</a></li></ul></div>
+ <div><h2>Données</h2><ul><li><a href="../../../catalog-fr.html">Catalogue de données</a></li><li><a href="../../../examples-fr.html">Exemples et analyses</a></li><li><a href="../../../store-fr.html">Modèles de connecteurs téléchargeables</a></li><li><a href="../../../ecosystem-fr.html">WysiNetData et écosystème</a></li></ul></div>
+ <div><h2>Ressources</h2><ul><li><a href="../../../guides-fr.html">Guides</a></li><li><a href="../../../help-fr.html">Documentation</a></li><li><a href="../../../changes-fr.html">Évolutions</a></li><li><a href="../../../papers-fr.html">Livres blancs</a></li><li><a href="../../../videos-fr.html">Vidéos</a></li><li><a href="../../../benchmarks-fr.html">Démonstrations mesurées</a></li></ul></div>
+ <div><h2>Informations</h2><ul><li><a href="../../../legal-fr.html">Informations légales et licences</a></li><li><a href="../../../legal-fr.html#producers">Mentions relatives aux producteurs</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 WysiQ</span><span>Les données appartiennent à leurs producteurs. WysiQ en facilite l’accès dans le respect de leurs licences et conditions d’utilisation.</span></div>
+</div></footer>
+<script defer src="../../../assets/wysiq.js?v=20261207"></script>
+</body>
+</html>

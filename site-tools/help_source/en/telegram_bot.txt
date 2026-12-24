@@ -1,0 +1,95 @@
+TELEGRAM BOT — Setup Guide
+══════════════════════════════════════
+
+WysiQ uses Telegram Bots to send graph snapshots from an
+open WysiQuery and Query files directly to your contacts.
+
+You can configure multiple bots — one per
+team, project or purpose.
+
+──────────────────────────────────────
+STEP 1 — CREATE A BOT ON TELEGRAM
+──────────────────────────────────────
+
+1. Open Telegram and search for @BotFather
+2. Send:  /newbot
+3. Give it a name, e.g.:  WysiQ RTE Graphs
+4. Give it a username ending in 'bot',
+   e.g.:  wysiq_rte_graphs_bot
+5. BotFather gives you a token like:
+   123456789:AABBccDDeeFFggHH...
+6. Copy the token — you will need it in Step 2.
+
+👍 Help WysiQ grow — include 'wysiq'
+   in your bot username.
+
+──────────────────────────────────────
+STEP 2 — ADD THE BOT IN WYSIQ
+──────────────────────────────────────
+
+In the form below the bot list:
+  ID     — a unique key, e.g. bot_rte_graphs
+           (no spaces, letters and _ only)
+  Name   — display name shown in WysiQ
+  @User  — the @username from BotFather
+  Token  — paste the token from BotFather
+
+Click "✓ Verify & Save" — WysiQ calls
+Telegram to confirm the token is valid.
+
+──────────────────────────────────────
+STEP 3 — REGISTER SUBSCRIBERS
+──────────────────────────────────────
+
+Each recipient must:
+1. Open Telegram
+2. Search for your bot username
+3. Press Start or send /start
+
+Then in WysiQ, select the bot in the list
+and click "🔄 Scan new contacts".
+
+WysiQ reads all incoming /start messages
+and registers each Chat ID automatically.
+The subscriber appears in the lower list.
+
+──────────────────────────────────────
+SENDING
+──────────────────────────────────────
+
+Graphs (📱 button in graph remote):
+  HTML snapshot of the current WysiQuery — sent to contacts
+  whose Telegram channel is active (✈ on) in the Contacts tab.
+  Uses the bot registered for that contact.
+
+Query (📤 Share in Export query):
+  Query ZIP bundle (saved WysiQuery: table + analysis + graph
+  settings) — same mechanism, sent directly to the contact's
+  Telegram chat.
+
+──────────────────────────────────────
+MULTIPLE BOTS
+──────────────────────────────────────
+
+You can add as many bots as needed:
+  — one bot per project
+  — one bot for graphs, one for data
+  — one per team or department
+
+Each bot has its own subscriber list.
+Contacts can be linked to different bots.
+
+
+============================================
+TELEGRAM — LIVE COLLECTION THROUGH WYSIBROKER
+============================================
+In Database > Social Networks > Social Connections, select Telegram.
+Local computer: select the existing Share > Telegram bot ID; Share folder will be prefilled. Linux server: leave Share bot ID and folder blank; configure token_env and set that secret in the server environment.
+
+You must explicitly list allowed_chats using @channel usernames or -100... IDs. The bot must be a member of each monitored channel/group with the required permissions. Test calls getMe without consuming updates. Save the connection, configure monitors, and restart WysiBroker after changing sources.
+
+Social Monitor reuses expressions AND/OR/NOT, hashtags, Xmin/Xmax, Live scenarios, DuckDB Social tables and WysiQ analytics. Telegram Accounts optionally selects an allowlisted subset (not Bluesky DIDs). Full text storage defaults to off. Posts are observed posts; Authors counts source channel when a channel author is anonymous. LikesEvents/RepostsEvents are unavailable, not measured zeros. Edits correct counts; the Bot API does not deliver general post deletion events.
+
+WysiBroker is the only getUpdates reader. Share > Telegram Scan new contacts reads the broker's /start subscriber snapshot; /stop disables a contact on the next Scan. Share HTML/report sending is unchanged. Private messages other than /start and /stop are not stored. Secure remote subscriber synchronization is not yet included.
+
+The Bot API cannot search all public channels or retrieve arbitrary channel history. Telegram holds updates for at most 24 hours. Volumes are only bot-observed coverage. No private device position is inferred. Telegram API terms impose AI/ML reuse restrictions; do not run sentiment/AI on Telegram content without a legal review. Remote DuckDB V2 SQL permissions are not yet production-validated.

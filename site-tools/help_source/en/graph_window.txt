@@ -63,6 +63,7 @@ Palette buttons (right side)
              shared across all open graphs.
   Series     Opens the Series palette (series, styles, metrics, axes).
   PCA        Opens the PCA workbench (principal component analysis).
+  AI Center  Opens the AI Command Center.
   Table      Opens the Table palette (columns, sort, filters, export).
   Area       Opens the Area palette (rectangle, statistics, tests, PCA,
              Identify/Fit).
@@ -237,6 +238,8 @@ Detach graph — compute in parallel
     window; it closes itself with its last graph, or when WysiQ is closed.
   • A single Graph remote drives every process; its list shows P1 · …,
     P2 · …
+  • P1 / P2 (process number) appears in titles only while several processes
+    are running; with a single process the titles show the query name only.
 
 Area turned into a graph
   • Area palette ▸ → Graph adds an ordinary graph view (Area 1, Area 2…) to
@@ -290,6 +293,13 @@ Display     Options (on-screen and PNG/PDF exports):
             One per name — multi-table: a single entry per series name
             (RTE2022.Eolien, RTE2023.Eolien… → "Eolien") in the legend and in
             the list below; ● acts on the whole group.
+Units       Units of the scales, as floating texts like the Title:
+            Y (left scale), Yr (right scale, its own unit) and X (useful
+            when X is not a date). Empty field = no text.
+            With Legend open, drag each unit with the mouse; text,
+            position and display are saved in the query.
+            Reset pos puts them back at the top of the scales (X: bottom right).
+            Size and the colour swatch: font size and colour of the three units.
 Series columns  Choose 1 to 8 columns for the on-graph series legend.
             The cursor value list uses the same layout automatically
             (X and Y stay at the top). Entries are filled top-to-bottom,
